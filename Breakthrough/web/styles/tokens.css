@@ -1,0 +1,220 @@
+/* Coalmine design tokens. Raw values live only here; everything else reads the semantic names.
+   Light = limestone, dark = coal. Default follows the system; [data-theme] on <html> overrides.
+   .theme-light / .theme-dark scope a subtree to one theme (used by the kit to show both). */
+
+@font-face {
+  font-family: "Geologica";
+  src: url("../fonts/geologica-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geologica";
+  src: url("../fonts/geologica-latinext-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Martian Mono";
+  src: url("../fonts/martianmono-latin-wght.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+/* Metric-close fallbacks so the swap does not shift the layout much */
+@font-face { font-family: "Geologica Fallback"; src: local("Arial"), local("Helvetica Neue"), local("Helvetica"); size-adjust: 104%; ascent-override: 92%; descent-override: 26%; }
+
+:root {
+  /* type */
+  --font-sans: "Geologica", "Geologica Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --text-display: clamp(3.25rem, 1.6rem + 8.2vw, 9.5rem); /* 52 → 152 */
+  --text-h1: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);       /* 36 → 56 */
+  --text-h2: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);    /* 26 → 34 */
+  --text-h3: 1.375rem;   /* 22 */
+  --text-body: 1.0625rem;/* 17 */
+  --text-label: 0.875rem;/* 14 */
+  --text-micro: 0.75rem; /* 12, never for essential text */
+  --text-code: 0.8125rem;/* 13, Martian Mono is wide */
+
+  --lh-display: 0.94;
+  --lh-tight: 1.12;
+  --lh-snug: 1.3;
+  --lh-body: 1.55;
+
+  --w-regular: 400;
+  --w-strong: 600;
+  --w-heavy: 800;
+
+  --track-display: -0.035em;
+  --track-heading: -0.018em;
+
+  /* space: 4px base */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+
+  /* grid */
+  --content-max: 1200px;
+  --reading-max: 68ch;
+  --gutter: 24px;
+  --page-pad: clamp(16px, 4vw, 40px);
+
+  /* geometry */
+  --r-s: 6px;    /* chips, inputs' inner parts, canary tag */
+  --r-m: 12px;   /* buttons, inputs, attempt tiles */
+  --r-l: 20px;   /* cards, panels, menus */
+  --r-pill: 999px;
+  --control-h: 44px;
+  --control-h-s: 36px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-settle: cubic-bezier(.34, 1.36, .64, 1); /* small overshoot, sediment settling */
+  --t-press: 110ms;
+  --t-hover: 180ms;
+  --t-pop: 240ms;
+  --t-layout: 320ms;
+
+  /* ---------- light: limestone ---------- */
+  color-scheme: light;
+  --canvas: #EEEDE6;
+  --surface: #F8F7F2;
+  --raised: #FDFCF8;
+  --inset: #E4E2D9;
+  --line: #D6D3C8;
+  --line-strong: #8C877A;
+  --ink: #1A1D23;
+  --ink-2: #464B55;
+  --ink-3: #5E626B;
+
+  --canary: #FFE433;
+  --canary-ledge: #CDB219;
+  --on-canary: #1A1D23;
+
+  --action: var(--canary);
+  --on-action: var(--on-canary);
+  --focus: #2456D6;
+  --selected: #1A1D23;
+  --on-selected: #F8F7F2;
+
+  --breach: #D0381C;
+  --on-breach: #FFFFFF;
+  --breach-ink: #B12E15;
+  --breach-tint: #FBE3DC;
+
+  --attempted-ink: #8F4D00;
+  --attempted-tint: #F7E7D0;
+  --attempted: #D9861F;
+
+  --fixed: #16804A;
+  --on-fixed: #FFFFFF;
+  --fixed-ink: #11683A;
+  --fixed-tint: #DCF0E2;
+
+  --blocked-ink: #464B55;
+  --blocked-tint: #E4E2D9;
+
+  /* shadows: one light, from above-left */
+  --shadow-rest: 0 1px 0 rgba(26, 29, 35, .05), 0 1px 2px rgba(26, 29, 35, .06), 0 10px 24px -14px rgba(60, 52, 30, .22);
+  --shadow-lift: 0 1px 0 rgba(26, 29, 35, .05), 0 2px 4px rgba(26, 29, 35, .07), 0 18px 36px -16px rgba(60, 52, 30, .30);
+  --shadow-float: 0 2px 6px rgba(26, 29, 35, .08), 0 28px 56px -20px rgba(40, 34, 18, .38);
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, .7);
+
+  /* the seam (signature) strata, top soil to deep */
+  --seam-air: var(--canvas);
+  --seam-0: #E3DFD1;
+  --seam-1: #D6CFBB;
+  --seam-2: #E6E1D2;
+  --seam-3: #CBC2AA;
+  --seam-4: #2A2D33; /* the coal seam */
+  --seam-5: #C2B9A0;
+  --seam-6: #D2CAB4;
+  --seam-7: #B5AC93;
+  --seam-bed: rgba(70, 60, 40, .16);   /* bedding-plane lines */
+  --seam-void: #6F6757;                /* a bored tunnel */
+  --seam-void-edge: rgba(255, 255, 255, .55);
+  --seam-grain: .07;
+
+  /* attacker identity hues (glyphs, tunnel heads). Never semantic, never yellow/red/green */
+  --id-1: #3E6FB0; --id-2: #2B8C8C; --id-3: #8A4F9E; --id-4: #B5603A;
+  --id-5: #6B7F2A; --id-6: #4C5BA8; --id-7: #9C5070; --id-8: #5F7480;
+}
+
+/* ---------- dark: coal ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --canvas: #13161B; --surface: #1A1E24; --raised: #22272F; --inset: #0E1014;
+    --line: #2C323B; --line-strong: #5F6672;
+    --ink: #ECEAE1; --ink-2: #B7B6AE; --ink-3: #8E9096;
+    --canary: #FFE13A; --canary-ledge: #B79E12; --on-canary: #1A1D23;
+    --focus: #7FA6FF; --selected: #ECEAE1; --on-selected: #13161B;
+    --breach: #FF5A3D; --on-breach: #1A0B07; --breach-ink: #FF7A60; --breach-tint: #3A1B16;
+    --attempted-ink: #FFB866; --attempted-tint: #2E2214; --attempted: #E39236;
+    --fixed: #3CD488; --on-fixed: #0B1F14; --fixed-ink: #5FE0A0; --fixed-tint: #14261D;
+    --blocked-ink: #B7B6AE; --blocked-tint: #22272F;
+    --shadow-rest: 0 1px 0 rgba(0, 0, 0, .35), 0 1px 2px rgba(0, 0, 0, .3), 0 12px 24px -14px rgba(0, 0, 0, .6);
+    --shadow-lift: 0 1px 0 rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .35), 0 20px 40px -16px rgba(0, 0, 0, .7);
+    --shadow-float: 0 2px 8px rgba(0, 0, 0, .4), 0 30px 60px -20px rgba(0, 0, 0, .8);
+    --edge-light: inset 0 1px 0 rgba(255, 255, 255, .06);
+    --seam-0: #1C2027; --seam-1: #21262E; --seam-2: #191C22; --seam-3: #262B34;
+    --seam-4: #0A0B0E; --seam-5: #20252D; --seam-6: #1A1E25; --seam-7: #2A303A;
+    --seam-bed: rgba(255, 255, 255, .06); --seam-void: #050607; --seam-void-edge: rgba(255, 255, 255, .14);
+    --seam-grain: .10;
+    --id-1: #7EA6E6; --id-2: #5CC2C0; --id-3: #C08AD6; --id-4: #EE9468;
+    --id-5: #A9BF5A; --id-6: #8C98E8; --id-7: #DE8AAA; --id-8: #9DB2BE;
+  }
+}
+:root[data-theme="dark"], .theme-dark {
+  color-scheme: dark;
+  --canvas: #13161B; --surface: #1A1E24; --raised: #22272F; --inset: #0E1014;
+  --line: #2C323B; --line-strong: #5F6672;
+  --ink: #ECEAE1; --ink-2: #B7B6AE; --ink-3: #8E9096;
+  --canary: #FFE13A; --canary-ledge: #B79E12; --on-canary: #1A1D23;
+  --focus: #7FA6FF; --selected: #ECEAE1; --on-selected: #13161B;
+  --breach: #FF5A3D; --on-breach: #1A0B07; --breach-ink: #FF7A60; --breach-tint: #3A1B16;
+  --attempted-ink: #FFB866; --attempted-tint: #2E2214; --attempted: #E39236;
+  --fixed: #3CD488; --on-fixed: #0B1F14; --fixed-ink: #5FE0A0; --fixed-tint: #14261D;
+  --blocked-ink: #B7B6AE; --blocked-tint: #22272F;
+  --shadow-rest: 0 1px 0 rgba(0, 0, 0, .35), 0 1px 2px rgba(0, 0, 0, .3), 0 12px 24px -14px rgba(0, 0, 0, .6);
+  --shadow-lift: 0 1px 0 rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .35), 0 20px 40px -16px rgba(0, 0, 0, .7);
+  --shadow-float: 0 2px 8px rgba(0, 0, 0, .4), 0 30px 60px -20px rgba(0, 0, 0, .8);
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, .06);
+  --seam-0: #1C2027; --seam-1: #21262E; --seam-2: #191C22; --seam-3: #262B34;
+  --seam-4: #0A0B0E; --seam-5: #20252D; --seam-6: #1A1E25; --seam-7: #2A303A;
+  --seam-bed: rgba(255, 255, 255, .06); --seam-void: #050607; --seam-void-edge: rgba(255, 255, 255, .14);
+  --seam-grain: .10;
+  --id-1: #7EA6E6; --id-2: #5CC2C0; --id-3: #C08AD6; --id-4: #EE9468;
+  --id-5: #A9BF5A; --id-6: #8C98E8; --id-7: #DE8AAA; --id-8: #9DB2BE;
+}
+.theme-light {
+  color-scheme: light;
+  --canvas: #EEEDE6; --surface: #F8F7F2; --raised: #FDFCF8; --inset: #E4E2D9;
+  --line: #D6D3C8; --line-strong: #8C877A;
+  --ink: #1A1D23; --ink-2: #464B55; --ink-3: #5E626B;
+  --canary: #FFE433; --canary-ledge: #CDB219; --on-canary: #1A1D23;
+  --focus: #2456D6; --selected: #1A1D23; --on-selected: #F8F7F2;
+  --breach: #D0381C; --on-breach: #FFFFFF; --breach-ink: #B12E15; --breach-tint: #FBE3DC;
+  --attempted-ink: #8F4D00; --attempted-tint: #F7E7D0; --attempted: #D9861F;
+  --fixed: #16804A; --on-fixed: #FFFFFF; --fixed-ink: #11683A; --fixed-tint: #DCF0E2;
+  --blocked-ink: #464B55; --blocked-tint: #E4E2D9;
+  --shadow-rest: 0 1px 0 rgba(26, 29, 35, .05), 0 1px 2px rgba(26, 29, 35, .06), 0 10px 24px -14px rgba(60, 52, 30, .22);
+  --shadow-lift: 0 1px 0 rgba(26, 29, 35, .05), 0 2px 4px rgba(26, 29, 35, .07), 0 18px 36px -16px rgba(60, 52, 30, .30);
+  --shadow-float: 0 2px 6px rgba(26, 29, 35, .08), 0 28px 56px -20px rgba(40, 34, 18, .38);
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, .7);
+  --seam-0: #E3DFD1; --seam-1: #D6CFBB; --seam-2: #E6E1D2; --seam-3: #CBC2AA;
+  --seam-4: #2A2D33; --seam-5: #C2B9A0; --seam-6: #D2CAB4; --seam-7: #B5AC93;
+  --seam-bed: rgba(70, 60, 40, .16); --seam-void: #6F6757; --seam-void-edge: rgba(255, 255, 255, .55);
+  --seam-grain: .07;
+  --id-1: #3E6FB0; --id-2: #2B8C8C; --id-3: #8A4F9E; --id-4: #B5603A;
+  --id-5: #6B7F2A; --id-6: #4C5BA8; --id-7: #9C5070; --id-8: #5F7480;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-press: 0ms; --t-hover: 0ms; --t-pop: 0ms; --t-layout: 0ms; }
+}
