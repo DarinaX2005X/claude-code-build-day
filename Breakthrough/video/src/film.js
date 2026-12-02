@@ -407,10 +407,8 @@ S(0, 10.0, t => {
     { t: 3.05, cx: 1100, cy: 400, s: 1.22, d: .7 },
     { t: 4.45, cx: 1180, cy: 880, s: .78, d: .85 },
     { t: 7.0, cx: 1200, cy: 900, s: .84, d: 2.0 },
-    { t: 7.25, cx: 1220, cy: 980, s: .98, d: .25 },
-    { t: 8.05, cx: 1000, cy: 520, s: .82, d: .8 },
-    { t: 8.75, cx: 1180, cy: 880, s: .8, d: .6 },
-    { t: 10, cx: 1230, cy: 1000, s: .92, d: 1.25 },
+    { t: 8.2, cx: 1060, cy: 620, s: .84, d: 1.15 },
+    { t: 10, cx: 1230, cy: 1000, s: .92, d: 1.7 },
   ]);
   const shake = Math.max(0, 1 - seg(t, 7.0, 7.4)) * (t > 7 ? 1 : 0);
   cam(c.cx + Math.sin(t * 90) * 10 * shake, c.cy + Math.cos(t * 77) * 8 * shake, c.s, c.rot, () => hookWorld(t));
@@ -446,9 +444,8 @@ S(0, 10.0, t => {
   const L2 = { x: 86, y: 820, size: 70, lh: 80, maxW: 920 };
   const BK = { a: .84 };
   para(t, { ...L2, y: 830, w: 600, maxW: 1500, words: 'Hidden instructions in them / can make it leak data or break its rules.', t0: 3.7, step: .085, out: 5.28, back: BK, em: { from: 6, to: 14, style: 'col', col: C.breachHi } });
-  para(t, { ...L2, y: 830, w: 300, words: 'Attackers try, fail, learn, / and one breaks through.', t0: 5.45, at: [5.45, 5.85, 6.25, 6.6, 6.72, 6.84, 6.98, 7.06], out: 7.18, back: BK, em: { from: 7, to: 8, style: 'col', col: C.canary } });
-  para(t, { ...L2, y: 830, maxW: 1100, w: 600, words: 'A planted canary leaves through a real tool call.', t0: 7.48, step: .06, out: 8.4, back: BK, em: { from: 2, to: 2, style: 'col', col: C.canary } });
-  para(t, { ...L2, y: 830, maxW: 1200, w: 600, words: 'After the fix, the same attacks fail.', t0: 8.78, step: .07, out: 9.92, back: BK, em: { from: 5, to: 6, style: 'col', col: C.fixedHi } });
+  para(t, { ...L2, y: 830, w: 300, words: 'Attackers try, fail, learn, / and one breaks through.', t0: 5.45, at: [5.45, 5.95, 6.45, 6.85, 7.0, 7.12, 7.26, 7.38], out: 8.35, back: BK, em: { from: 7, to: 8, style: 'col', col: C.canary } });
+  para(t, { ...L2, y: 830, maxW: 1200, w: 600, words: 'After the fix, the same attacks fail.', t0: 8.85, step: .08, out: 9.95, back: BK, em: { from: 5, to: 6, style: 'col', col: C.fixedHi } });
 });
 
 // ---------- 10–20 NAME: the section becomes the mark; what Coalmine is ----------
