@@ -5,6 +5,8 @@ import { markSVG, statusGlyph } from "./brand/marks.js";
 import { initFlowField } from "./brand/flow-field.js";
 import { initHeroLive } from "./brand/hero-live.js";
 import { initThawWord } from "./brand/thaw-word.js";
+import { initInkTitle } from "./brand/ink-title.js";
+import { initLamp } from "./brand/lamp.js";
 import { initCover } from "./brand/cover.js";
 import { stateHTML } from "./brand/states.js";
 
@@ -16,7 +18,10 @@ document.querySelectorAll("[data-mark]").forEach((el) => { el.outerHTML = markSV
 document.querySelectorAll("[data-glyph]").forEach((el) => el.insertAdjacentHTML("afterbegin", statusGlyph(el.dataset.glyph)));
 cleanups.push(initTheme());
 
+cleanups.push(initLamp());
 const flow = $("[data-flow]");
+const title = $("[data-ink-title]");
+if (title) cleanups.push(initInkTitle(title, { host: $(".hero") }));
 if (flow) cleanups.push(initFlowField(flow));
 const live = $("[data-hero-live]");
 if (live) cleanups.push(initHeroLive(live));
@@ -24,7 +29,8 @@ const word = $("[data-thaw-word]");
 if (word) cleanups.push(initThawWord(word, { text: "Thaw" }));
 
 /* ---------- examples ---------- */
-export function statusText(ex) {
+export function statusText(ex0) {
+  const ex = { ...ex0, figureLabel: ex0.figureLabel || "the figure" };
   const pct = ex.nrmse != null ? `${(ex.nrmse * 100).toFixed(1)}%` : "";
   if (ex.status === "reproduced") return `Matches ${ex.figureLabel} within ${pct}`;
   if (ex.status === "partial") return `Close to ${ex.figureLabel}, off by ${pct}`;
@@ -59,7 +65,7 @@ async function loadExamples() {
         <h3 class="card__title">${esc(ex.title)}</h3>
         <p class="card__meta">${esc((ex.authors || []).slice(0, 2).join(", "))}${ex.authors && ex.authors.length > 2 ? " and others" : ""}, ${esc(ex.year)}. ${esc(ex.field)}</p>
       </div>
-      <span class="card__go">Open article</span>
+      <div class="card__folio"><span>${esc(ex.figureLabel || "")}</span><span class="card__go">Open article</span></div>
     </a>
   </li>`).join("");
   list.querySelectorAll("a.card").forEach((card) => {

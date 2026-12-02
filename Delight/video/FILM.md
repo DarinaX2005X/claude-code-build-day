@@ -66,3 +66,8 @@ Then look at `video/review/check.jpg`: the crops are page-pixel rectangles and m
 3. 16–22 s (generated chart, HN quote) and 78–84 s (cost) hold too long; tighten by ~1.5 s each or add an acted event.
 4. Sound unheard: check that word pops are not too loud vs music, and the 43.3–44.4 s drop-out (shatter) reads as intended.
 5. The hook states the problem only as "frozen in print" + one line; the Distill and HN evidence comes at 10–22 s.
+
+## Change note (2 Dec, usage-limit stop)
+- Fixed in src/film.js (C5 WRITE): footage now shows the log's real "Write the article · Haiku 5.5" step (footage 31.2–35.4 s, crop zooms to it) instead of the Sonnet "Write the simulation" step. Not yet previewed or rendered.
+- NOT done: tightening 16–22 s / 78–84 s (needs a global time cut or acted events; music is on absolute times), camera moves on real screens (planned: ruler crop ~[880,440,690,200] in C3 at 37.6–40.4 s; slider/curve zoom in D1 59.6–65 s), recapture after the 18:55 restyle, new render, audit. thaw-demo.mp4 is untouched.
+- Clock note: the machine clock read 11:04 UTC at start (not 18:20 as briefed), so the recapture window was still ~2 h away.

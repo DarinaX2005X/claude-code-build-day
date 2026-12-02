@@ -603,7 +603,8 @@ scene(51.4, 55.6, (t) => {
   whip(t, 51.4, 55.4, true, true);
   const p = expoOut(seg(t, 51.4, 52.0));
   ctx.save();
-  footCrop('build', 33.5 + (t - 51.4) * 1.5, cropKeys(t, [[51.4, BUILD_CROP], [53.2, [340, 300, 820, 461]], [55.6, [340, 520, 820, 461]]]), [lerp(1920, 620, p), 110, 1280, 720]);
+  // footage 31.2-35.4 s: the log's real "Write the article / Haiku 5.5" step (was the Sonnet "Write the simulation" step)
+  footCrop('build', 31.2 + (t - 51.4) * 1.0, cropKeys(t, [[51.4, BUILD_CROP], [52.8, [340, 520, 820, 461]], [55.6, [400, 700, 600, 338]]]), [lerp(1920, 620, p), 110, 1280, 720]);
   ctx.restore();
   replayTag(t, seg(t, 51.5, 51.8) * (1 - seg(t, 55.3, 55.6)), 'Replay of a saved 2-minute run · sped up');
   land('WRITE', 80, 300, F(900, 100), C.paper, t, 51.6, { out: 55.2, exitDy: -80 });

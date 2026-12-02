@@ -80,14 +80,17 @@ function render(a) {
   </div>`;
 
   const body = $(".art__body", main);
+  const pendingFigs = [];
   const textSections = [];
   (a.article?.blocks || []).forEach((b, i) => {
     if (b.type === "figure") {
       const fig = figById.get(b.figureId);
       if (!fig) return;
-      const m = mountFigure(fig, ctx);
-      body.appendChild(m.el);
-      articleCleanups.push(() => m.destroy());
+      // figures mount after the text has painted; the holder keeps their place so nothing jumps
+      const holder = document.createElement("div");
+      holder.className = "fig-holder";
+      body.appendChild(holder);
+      pendingFigs.push({ fig, holder });
       return;
     }
     const sec = document.createElement("section");
@@ -139,8 +142,23 @@ function render(a) {
     articleCleanups.push(initEdit({ article: a, root: main, bar: $(".editbar", main), toggle: $("[data-edit]", tools), ctx, rerenderText }));
   }
 
+  const mountToken = {};
+  currentMount = mountToken;
+  const mountNext = () => {
+    if (currentMount !== mountToken) return;
+    const item = pendingFigs.shift();
+    if (!item) return;
+    const m = mountFigure(item.fig, ctx);
+    item.holder.replaceWith(m.el);
+    articleCleanups.push(() => m.destroy());
+    setTimeout(mountNext, 0);
+  };
+  requestAnimationFrame(() => setTimeout(mountNext, 0));
+  articleCleanups.push(() => { if (currentMount === mountToken) currentMount = null; });
+
   loadNext(ctx.slug);
 }
+let currentMount = null;
 
 async function loadNext(current) {
   let items;
@@ -174,7 +192,8 @@ async function load() {
   main.setAttribute("aria-busy", "true");
   try {
     if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(slug)) { showNotFound(); return; }
-    const r = await fetch(`/api/articles/${encodeURIComponent(slug)}`, { headers: { accept: "application/json" }, signal: ctl.signal });
+    const early = window.__thawArticle; window.__thawArticle = null;
+    const r = (early && await early) || await fetch(`/api/articles/${encodeURIComponent(slug)}`, { headers: { accept: "application/json" }, signal: ctl.signal });
     if (r.status === 404) { showNotFound(); return; }
     if (!r.ok) {
       const b = await r.json().catch(() => null);

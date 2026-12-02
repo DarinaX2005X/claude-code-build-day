@@ -29,7 +29,7 @@
 <main>
   <section class="hero" aria-labelledby="hero-title" data-flow>
     <div class="wrap hero__text">
-      <h1 id="hero-title" class="t-display hero__title">Papers whose figures you can <span class="plate">move</span></h1>
+      <h1 id="hero-title" class="t-display hero__title" data-ink-title><span class="ink-title__base">Papers whose figures you can move</span><span class="ink-title__live" aria-hidden="true">Papers whose figures you can move</span></h1>
       <p class="t-lead hero__lead">Thaw reads an arXiv paper, rebuilds its key figure as working code, checks it point by point against the printed one, and gives you the sliders the paper never had.</p>
 
       <form class="source" id="start" novalidate aria-describedby="source-help">
@@ -55,7 +55,6 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="ex-title">Open a finished article</h2>
-        <p class="t-quiet">Saved runs that open instantly. Each shows the paper's figure beside its live rebuild, with the measured difference.</p>
       </div>
       <ul class="ex-grid" role="list" data-examples aria-busy="true">
         <li class="ex-skel"></li><li class="ex-skel"></li><li class="ex-skel"></li>
@@ -68,10 +67,56 @@
       <div class="checks__text">
         <h2 id="checks-title">Every live figure is checked against the printed one</h2>
         <ol class="checks__steps" role="list">
-          <li><b>Reads the paper</b> with its figures and takes every parameter with the page and sentence it came from.</li>
-          <li><b>Reads points off the original figure</b>, the way you would with a ruler and a printout.</li>
-          <li><b>Writes the model as code</b> and runs it at the paper's own values, in your browser.</li>
-          <li><b>Plain code compares the two</b>, point by point, as an error scaled to the height of the axis. No model grades its own work.</li>
+          <li class="step">
+            <div class="step__scene" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <rect class="s-sheet" x="62" y="8" width="116" height="106" rx="2"/>
+                <path class="s-lines" d="M76 26h60M76 36h88M76 46h72M76 56h84M76 78h66M76 88h80M76 98h44"/>
+                <rect class="s-hl" x="74" y="62" width="92" height="9" rx="1.5"/>
+                <path class="s-lines" d="M78 66.5h84"/>
+                <g class="s-tag"><rect x="150" y="14" width="36" height="16" rx="3"/><text x="168" y="26" text-anchor="middle">p. 4</text></g>
+                <path class="s-link" d="M166 66 L172 30"/>
+              </svg>
+            </div>
+            <div class="step__text"><span class="step__no" aria-hidden="true">1</span><h3>Reads the paper</h3><p>With its figures. Every parameter is taken with the page and sentence it came from.</p></div>
+          </li>
+          <li class="step">
+            <div class="step__scene" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <path class="s-axes" d="M26 12V104H226" />
+                <path class="s-print" d="M30 96C54 94 70 74 94 42S146 18 168 40 206 92 224 98"/>
+                <g class="s-pts"><circle cx="52" cy="90" r="4.2"/><circle cx="80" cy="60" r="4.2"/><circle cx="112" cy="30" r="4.2"/><circle cx="148" cy="28" r="4.2"/><circle cx="180" cy="58" r="4.2"/><circle cx="212" cy="94" r="4.2"/></g>
+                <path class="s-ruler" d="M112 30V104M108 104h8"/>
+              </svg>
+            </div>
+            <div class="step__text"><span class="step__no" aria-hidden="true">2</span><h3>Reads points off the figure</h3><p>The way you would with a ruler and a printout.</p></div>
+          </li>
+          <li class="step">
+            <div class="step__scene" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <rect class="s-code" x="12" y="14" width="112" height="92" rx="3"/>
+                <text class="s-codetext" x="22" y="36">dS = −β·S·I</text>
+                <text class="s-codetext" x="22" y="54">dI = β·S·I − γ·I</text>
+                <text class="s-codetext" x="22" y="72">dR = γ·I</text>
+                <path class="s-lines" d="M22 88h50"/>
+                <path class="s-axes" d="M140 100H228"/>
+                <path class="s-live" pathLength="1" d="M140 98C156 96 164 50 182 36S210 70 228 94"/>
+              </svg>
+            </div>
+            <div class="step__text"><span class="step__no" aria-hidden="true">3</span><h3>Writes the model as code</h3><p>Runs it at the paper's own values, in your browser.</p></div>
+          </li>
+          <li class="step">
+            <div class="step__scene" aria-hidden="true">
+              <svg viewBox="0 0 240 120" fill="none">
+                <path class="s-axes" d="M26 12V104H226" />
+                <path class="s-live" pathLength="1" d="M30 94C58 92 76 50 106 30S160 30 186 60 214 90 226 96"/>
+                <g class="s-gaps"><path d="M64 70V77M96 36V28M132 28V37M160 38V30M190 64V72M216 92V87"/></g>
+                <g class="s-pts"><circle cx="64" cy="77" r="3.8"/><circle cx="96" cy="28" r="3.8"/><circle cx="132" cy="37" r="3.8"/><circle cx="160" cy="30" r="3.8"/><circle cx="190" cy="72" r="3.8"/><circle cx="216" cy="87" r="3.8"/></g>
+                <text class="s-big" x="226" y="16" text-anchor="end">2.1%</text>
+              </svg>
+            </div>
+            <div class="step__text"><span class="step__no" aria-hidden="true">4</span><h3>Plain code compares the two</h3><p>Point by point, as an error scaled to the height of the axis. No model grades its own work.</p></div>
+          </li>
         </ol>
       </div>
       <figure class="checks__scene">

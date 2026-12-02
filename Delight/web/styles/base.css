@@ -315,7 +315,7 @@ button.chip:active, a.chip:active { transform: scale(.97); }
   transition: transform var(--d-pop) var(--ease-spring);
 }
 .pill svg { width: 22px; height: 16px; flex: none; }
-.pill[data-status="reproduced"] { --pill-ink: var(--live); outline: 1px solid var(--live); outline-offset: 2px; margin: 3px; }
+.pill[data-status="reproduced"] { --pill-ink: var(--live); outline: 1px solid var(--live); outline-offset: 2px; }
 .pill[data-status="partial"] { --pill-ink: var(--part); border-style: dashed; }
 .pill[data-status="failed"] {
   --pill-ink: var(--fail);

@@ -46,6 +46,13 @@ export function initFlowField(host) {
     let seed = 7;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     marks = Array.from({ length: Math.round(Math.min(14, 6 + W / 160)) }, () => ({ i: Math.floor(rnd() * rows * 0.8), j: 2 + Math.floor(rnd() * (cols - 4)) }));
+    // keep markers off the text block
+    const t = host.querySelector(".hero__text");
+    if (t) {
+      const hr = host.getBoundingClientRect(), tr = t.getBoundingClientRect();
+      const x0 = W * (W < 760 ? 0.04 : 0.22), x1 = W * (W < 760 ? 0.96 : 0.78);
+      marks = marks.filter((m) => { const x = m.j * stepX, y = baseY(m.i, x, 0); return !(y > tr.top - hr.top - 12 && y < tr.bottom - hr.top + 12 && x > x0 && x < x1); });
+    }
     paint();
   }
 
