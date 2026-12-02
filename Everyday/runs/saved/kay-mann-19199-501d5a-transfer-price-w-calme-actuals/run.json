@@ -1,0 +1,506 @@
+{
+ "toolId": "kay-mann-19199-501d5a-transfer-price-w-calme-actuals",
+ "version": 1,
+ "createdAt": "2026-12-02T10:57:48.323Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.098548,
+  "inputTokens": 15446,
+  "outputTokens": 5671,
+  "cacheReadTokens": 0,
+  "cacheWriteTokens": 4378,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 54959,
+  "stages": {
+   "parse": 161,
+   "graph": 70,
+   "understand": 16512,
+   "prepare": 755,
+   "translate": 18697,
+   "prove": 15954,
+   "audit": 59,
+   "explain": 2715
+  },
+  "claudeMs": 37895
+ },
+ "workbookMeta": {
+  "fileName": "kay_mann__19199__501D5A Transfer Price w CALME Actuals.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "New 501D Transfer",
+    "ref": "A1:I70",
+    "cells": 222,
+    "formulas": 85
+   },
+   {
+    "name": "Dates",
+    "ref": "A1:A44",
+    "cells": 37,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 85,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Transfer Price for 501D Turbines",
+  "summary": "Calculates the transfer price of 501D turbines as milestone drawdowns plus accrued interest on the financed balance, at 6.5% before 1/1/01 and 9% after. It also compares the model payoff at 1/29/01 against the CALME calculated payoff, for finance staff.",
+  "inputs": [
+   {
+    "cell": "New 501D Transfer!D2",
+    "name": "interestRateBefore2001",
+    "label": "Projected Interest Rate (Annual) - Prior to 1/1/01",
+    "kind": "percent",
+    "value": 0.065,
+    "unit": "%",
+    "min": 0,
+    "max": 0.15
+   },
+   {
+    "cell": "New 501D Transfer!E2",
+    "name": "interestRateAfter2001",
+    "label": "Projected Interest Rate (Annual) - After 1/1/01",
+    "kind": "percent",
+    "value": 0.09,
+    "unit": "%",
+    "min": 0,
+    "max": 0.15
+   },
+   {
+    "cell": "New 501D Transfer!D5",
+    "name": "dayCountBasis",
+    "label": "Basis",
+    "kind": "integer",
+    "value": 365,
+    "unit": "days",
+    "min": 360,
+    "max": 365
+   },
+   {
+    "cell": "New 501D Transfer!E9",
+    "name": "milestonePayment1",
+    "label": "Milestone Payment (12/14/98)",
+    "kind": "number",
+    "value": 1208942,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E11",
+    "name": "milestonePayment2",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 1328,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E13",
+    "name": "milestonePayment3",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 2418050,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E14",
+    "name": "milestonePayment4",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 2408700,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E16",
+    "name": "milestonePayment5",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 2408700,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E18",
+    "name": "milestonePayment6",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 2408700,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E20",
+    "name": "milestonePayment7",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 1806525,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E22",
+    "name": "milestonePayment8",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 1806525,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E23",
+    "name": "milestonePayment9",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 1204350,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E25",
+    "name": "milestonePayment10",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 1204350,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E26",
+    "name": "milestonePayment11",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 1204350,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E28",
+    "name": "milestonePayment12",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 602175,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E30",
+    "name": "milestonePayment13",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 602175,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E32",
+    "name": "milestonePayment14",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 651854,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E34",
+    "name": "milestonePayment15",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 602175,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E36",
+    "name": "milestonePayment16",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 602175,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E38",
+    "name": "milestonePayment17",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 602175,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!E40",
+    "name": "milestonePayment18",
+    "label": "Milestone Payment",
+    "kind": "number",
+    "value": 1204350,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "New 501D Transfer!F42",
+    "name": "accruedInterestQ42000",
+    "label": "Accrued Interest 10/1/00 - 12/31/00",
+    "kind": "number",
+    "value": 299843.1362555811,
+    "unit": "USD",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "New 501D Transfer!H43",
+    "name": "calmePayoff",
+    "label": "CALME Calculated Payoff Amount as of 1/29/01",
+    "kind": "number",
+    "value": 25175551.73205,
+    "unit": "USD",
+    "min": 0,
+    "max": 40000000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "New 501D Transfer!G48",
+    "name": "totalPerTurbine",
+    "label": "Total per Turbine",
+    "unit": "USD"
+   },
+   {
+    "cell": "New 501D Transfer!F46",
+    "name": "totalAccruedInterest",
+    "label": "Total Accrued Interest",
+    "unit": "USD"
+   },
+   {
+    "cell": "New 501D Transfer!E46",
+    "name": "totalDrawdown",
+    "label": "Total Drawdown Amount",
+    "unit": "USD"
+   },
+   {
+    "cell": "New 501D Transfer!G54",
+    "name": "payoffVariance",
+    "label": "Variance",
+    "unit": "USD"
+   },
+   {
+    "cell": "New 501D Transfer!D46",
+    "name": "totalDrawdownPercent",
+    "label": "Total Drawdown %",
+    "unit": "%"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Interest rates",
+    "cells": [
+     "New 501D Transfer!D3:E3",
+     "New 501D Transfer!D5"
+    ],
+    "explanation": "Converts the annual projected rates (6.5% before 1/1/01, 9% after) to daily rates by dividing by the day-count basis in D5."
+   },
+   {
+    "title": "Facility and drawdown percentages",
+    "cells": [
+     "New 501D Transfer!D4",
+     "New 501D Transfer!D9:D45"
+    ],
+    "explanation": "The total facility is $24,087,000 plus the $419,000 change order (D4). Each milestone payment is shown as a share of that facility."
+   },
+   {
+    "title": "Milestone payments",
+    "cells": [
+     "New 501D Transfer!E9:E45"
+    ],
+    "explanation": "Milestone drawdowns entered by date. The final payment in E45 is the facility less $22,947,599 already drawn."
+   },
+   {
+    "title": "Accrued interest",
+    "cells": [
+     "New 501D Transfer!F10:F44"
+    ],
+    "explanation": "For each period, interest is the prior balance times the days elapsed (from the Dates sheet) times the daily rate. The 10/1/00-12/31/00 amount in F42 is entered directly."
+   },
+   {
+    "title": "Running balance and totals",
+    "cells": [
+     "New 501D Transfer!G9:G45",
+     "New 501D Transfer!D46:F46",
+     "New 501D Transfer!G47:G48"
+    ],
+    "explanation": "The balance accumulates drawdowns and interest. The ending balance in G47/G48 is the total price per turbine."
+   },
+   {
+    "title": "Reconciliation to CALME",
+    "cells": [
+     "New 501D Transfer!G52:G54"
+    ],
+    "explanation": "Compares the model payoff at 1/29/01 with the CALME calculated payoff; G54 shows the variance."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // New 501D Transfer!D3 daily rate before 1/1/01\n  const dailyBefore = input.interestRateBefore2001 / input.dayCountBasis;\n  // New 501D Transfer!E3 daily rate after 1/1/01\n  const dailyAfter = input.interestRateAfter2001 / input.dayCountBasis;\n  // New 501D Transfer!D4 total facility\n  const facility = 24087000 + 419000;\n  const p = [input.milestonePayment1, input.milestonePayment2, input.milestonePayment3, input.milestonePayment4, input.milestonePayment5, input.milestonePayment6, input.milestonePayment7, input.milestonePayment8, input.milestonePayment9, input.milestonePayment10, input.milestonePayment11, input.milestonePayment12, input.milestonePayment13, input.milestonePayment14, input.milestonePayment15, input.milestonePayment16, input.milestonePayment17, input.milestonePayment18];\n  // New 501D Transfer!E45 final payment\n  const finalPayment = facility - 22947599;\n  // Dates sheet serials (A2.. A37)\n  const d = { 2: 36143, 3: 36157, 4: 36158, 5: 36264, 6: 36265, 7: 36293, 8: 36294, 9: 36305, 10: 36306, 11: 36356, 12: 36357, 13: 36385, 14: 36386, 15: 36448, 16: 36449, 17: 36482, 18: 36483, 19: 36514, 20: 36515, 21: 36517, 22: 36518, 23: 36551, 24: 36552, 25: 36587, 26: 36588, 27: 36623, 28: 36624, 29: 36693, 30: 36694, 31: 36799, 34: 36892, 35: 36920, 36: 36921, 37: 37072 };\n  let totalInterest = 0;\n  // interest for a period using the pre-2001 rate (F10..F41)\n  function accrue(bal, a, b) {\n    const f = bal * (d[b] - d[a]) * dailyBefore;\n    totalInterest += f;\n    return bal + f;\n  }\n  // New 501D Transfer!G9\n  let g = p[0];\n  // F10\n  g = accrue(g, 2, 3);\n  // G11\n  g = g + p[1];\n  // F12\n  g = accrue(g, 4, 5);\n  // G13, G14\n  g = g + p[2] + p[3];\n  // F15\n  g = accrue(g, 6, 7);\n  // G16\n  g = g + p[4];\n  // F17\n  g = accrue(g, 8, 9);\n  // G18\n  g = g + p[5];\n  // F19\n  g = accrue(g, 10, 11);\n  // G20\n  g = g + p[6];\n  // F21\n  g = accrue(g, 12, 13);\n  // G22, G23\n  g = g + p[7] + p[8];\n  // F24\n  g = accrue(g, 14, 15);\n  // G25, G26\n  g = g + p[9] + p[10];\n  // F27\n  g = accrue(g, 16, 17);\n  // G28\n  g = g + p[11];\n  // F29\n  g = accrue(g, 18, 19);\n  // G30\n  g = g + p[12];\n  // F31\n  g = accrue(g, 20, 21);\n  // G32\n  g = g + p[13];\n  // F33\n  g = accrue(g, 22, 23);\n  // G34\n  g = g + p[14];\n  // F35\n  g = accrue(g, 24, 25);\n  // G36\n  g = g + p[15];\n  // F37\n  g = accrue(g, 26, 27);\n  // G38\n  g = g + p[16];\n  // F39\n  g = accrue(g, 28, 29);\n  // G40\n  g = g + p[17];\n  // F41\n  g = accrue(g, 30, 31);\n  // F42 entered directly; G42\n  totalInterest += input.accruedInterestQ42000;\n  const g42 = g + input.accruedInterestQ42000;\n  // F43 uses after-2001 rate\n  const f43 = g42 * (d[35] - d[34]) * dailyAfter;\n  totalInterest += f43;\n  // G43 model payoff 1/29/01\n  const g43 = g42 + f43;\n  // F44 quirk: based on G42, not G43\n  const f44 = g42 * (d[37] - d[36]) * dailyAfter;\n  totalInterest += f44;\n  // G44\n  const g44 = g43 + f44;\n  // G45\n  const g45 = g44 + finalPayment;\n  // D46 total drawdown percent\n  let pct = 0;\n  for (const x of p) pct += x / facility;\n  pct += finalPayment / facility;\n  // E46 total drawdown\n  let totalDraw = 0;\n  for (const x of p) totalDraw += x;\n  totalDraw += finalPayment;\n  // G54 variance\n  const variance = g43 - input.calmePayoff;\n  return { totalPerTurbine: g45, totalAccruedInterest: totalInterest, totalDrawdown: totalDraw, payoffVariance: variance, totalDrawdownPercent: pct };\n}",
+ "programNotes": "F44 accrues on G42 (not G43) at the post-2001 rate, so the 1/30-6/30/01 interest ignores the 1/1-1/29/01 interest, and F42 is a hardcoded input; the final payment is facility minus 22,947,599.",
+ "firstDraftProgram": "function calculate(input) {\n  // New 501D Transfer!D3 daily rate before 1/1/01\n  const dailyBefore = input.interestRateBefore2001 / input.dayCountBasis;\n  // New 501D Transfer!E3 daily rate after 1/1/01\n  const dailyAfter = input.interestRateAfter2001 / input.dayCountBasis;\n  // New 501D Transfer!D4 total facility\n  const facility = 24087000 + 419000;\n  const p = [input.milestonePayment1, input.milestonePayment2, input.milestonePayment3, input.milestonePayment4, input.milestonePayment5, input.milestonePayment6, input.milestonePayment7, input.milestonePayment8, input.milestonePayment9, input.milestonePayment10, input.milestonePayment11, input.milestonePayment12, input.milestonePayment13, input.milestonePayment14, input.milestonePayment15, input.milestonePayment16, input.milestonePayment17, input.milestonePayment18];\n  // New 501D Transfer!E45 final payment\n  const finalPayment = facility - 22947599;\n  // Dates sheet serials (A2.. A37)\n  const d = { 2: 36143, 3: 36157, 4: 36158, 5: 36264, 6: 36265, 7: 36293, 8: 36294, 9: 36305, 10: 36306, 11: 36356, 12: 36357, 13: 36385, 14: 36386, 15: 36448, 16: 36449, 17: 36482, 18: 36483, 19: 36514, 20: 36515, 21: 36517, 22: 36518, 23: 36551, 24: 36552, 25: 36587, 26: 36588, 27: 36623, 28: 36624, 29: 36693, 30: 36694, 31: 36799, 34: 36892, 35: 36920, 36: 36921, 37: 37072 };\n  let totalInterest = 0;\n  // interest for a period using the pre-2001 rate (F10..F41)\n  function accrue(bal, a, b) {\n    const f = bal * (d[b] - d[a]) * dailyBefore;\n    totalInterest += f;\n    return bal + f;\n  }\n  // New 501D Transfer!G9\n  let g = p[0];\n  // F10\n  g = accrue(g, 2, 3);\n  // G11\n  g = g + p[1];\n  // F12\n  g = accrue(g, 4, 5);\n  // G13, G14\n  g = g + p[2] + p[3];\n  // F15\n  g = accrue(g, 6, 7);\n  // G16\n  g = g + p[4];\n  // F17\n  g = accrue(g, 8, 9);\n  // G18\n  g = g + p[5];\n  // F19\n  g = accrue(g, 10, 11);\n  // G20\n  g = g + p[6];\n  // F21\n  g = accrue(g, 12, 13);\n  // G22, G23\n  g = g + p[7] + p[8];\n  // F24\n  g = accrue(g, 14, 15);\n  // G25, G26\n  g = g + p[9] + p[10];\n  // F27\n  g = accrue(g, 16, 17);\n  // G28\n  g = g + p[11];\n  // F29\n  g = accrue(g, 18, 19);\n  // G30\n  g = g + p[12];\n  // F31\n  g = accrue(g, 20, 21);\n  // G32\n  g = g + p[13];\n  // F33\n  g = accrue(g, 22, 23);\n  // G34\n  g = g + p[14];\n  // F35\n  g = accrue(g, 24, 25);\n  // G36\n  g = g + p[15];\n  // F37\n  g = accrue(g, 26, 27);\n  // G38\n  g = g + p[16];\n  // F39\n  g = accrue(g, 28, 29);\n  // G40\n  g = g + p[17];\n  // F41\n  g = accrue(g, 30, 31);\n  // F42 entered directly; G42\n  totalInterest += input.accruedInterestQ42000;\n  const g42 = g + input.accruedInterestQ42000;\n  // F43 uses after-2001 rate\n  const f43 = g42 * (d[35] - d[34]) * dailyAfter;\n  totalInterest += f43;\n  // G43 model payoff 1/29/01\n  const g43 = g42 + f43;\n  // F44 quirk: based on G42, not G43\n  const f44 = g42 * (d[37] - d[36]) * dailyAfter;\n  totalInterest += f44;\n  // G44\n  const g44 = g43 + f44;\n  // G45\n  const g45 = g44 + finalPayment;\n  // D46 total drawdown percent\n  let pct = 0;\n  for (const x of p) pct += x / facility;\n  pct += finalPayment / facility;\n  // E46 total drawdown\n  let totalDraw = 0;\n  for (const x of p) totalDraw += x;\n  totalDraw += finalPayment;\n  // G54 variance\n  const variance = g43 - input.calmePayoff;\n  return { totalPerTurbine: g45, totalAccruedInterest: totalInterest, totalDrawdown: totalDraw, payoffVariance: variance, totalDrawdownPercent: pct };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalPerTurbine": 0,
+   "totalAccruedInterest": 0,
+   "totalDrawdown": 0,
+   "payoffVariance": 0,
+   "totalDrawdownPercent": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 91,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9908,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 15542
+ },
+ "issues": [],
+ "intentional": [
+  {
+   "id": "ref-to-blank:New 501D Transfer!G10",
+   "kind": "ref-to-blank",
+   "cell": "New 501D Transfer!G10",
+   "severity": "risk",
+   "evidence": "New 501D Transfer!G10 (=+G9+E10+F10) uses New 501D Transfer!E10, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong. The same pattern repeats in 33 more cell(s): New 501D Transfer!G11, New 501D Transfer!G12, New 501D Transfer!G13, New 501D Transfer!G14, New 501D Transfer!G15, New 501D Transfer!G16, New 501D Transfer!G17, New 501D Transfer!G18 and 25 more.",
+   "cells": [
+    "New 501D Transfer!G10",
+    "New 501D Transfer!G11",
+    "New 501D Transfer!G12",
+    "New 501D Transfer!G13",
+    "New 501D Transfer!G14",
+    "New 501D Transfer!G15",
+    "New 501D Transfer!G16",
+    "New 501D Transfer!G17",
+    "New 501D Transfer!G18",
+    "New 501D Transfer!G19",
+    "New 501D Transfer!G20",
+    "New 501D Transfer!G21",
+    "New 501D Transfer!G22",
+    "New 501D Transfer!G23",
+    "New 501D Transfer!G24",
+    "New 501D Transfer!G25",
+    "New 501D Transfer!G26",
+    "New 501D Transfer!G27",
+    "New 501D Transfer!G28",
+    "New 501D Transfer!G29",
+    "New 501D Transfer!G30",
+    "New 501D Transfer!G31",
+    "New 501D Transfer!G32",
+    "New 501D Transfer!G33",
+    "New 501D Transfer!G34",
+    "New 501D Transfer!G35",
+    "New 501D Transfer!G36",
+    "New 501D Transfer!G37",
+    "New 501D Transfer!G38",
+    "New 501D Transfer!G39",
+    "New 501D Transfer!G40",
+    "New 501D Transfer!G42",
+    "New 501D Transfer!G43",
+    "New 501D Transfer!G45"
+   ],
+   "verdict": "intentional",
+   "title": "Blank drawdown cells in interest rows count as zero",
+   "why": "G10 is a running balance (=+G9+E10+F10) and E10 is empty on interest-only rows, since no milestone payment happens in that period, so treating it as 0 gives the correct balance.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 16503,
+   "usd": 0.042106,
+   "inputTokens": 5774,
+   "outputTokens": 2631,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 18689,
+   "usd": 0.049792,
+   "inputTokens": 8121,
+   "outputTokens": 2906,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 2703,
+   "usd": 0.00665,
+   "inputTokens": 1551,
+   "outputTokens": 134,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:57:48.327Z"
+}

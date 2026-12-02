@@ -109,12 +109,12 @@ function statusText(proof, status) {
   return `Matches on ${fmt(proof.matched)} of ${fmt(proof.total)} inputs`;
 }
 
-function buildCard(tag, { href, art, title, body, label, foot, status, onClick }) {
+function buildCard(tag, { href, art, title, body, tab, foot, status, onClick }) {
   const card = el(tag, 'card home-card');
   if (tag === 'a') { card.href = href; card.setAttribute('data-link', ''); } else card.type = 'button';
   const artEl = el('div', 'card__art'); artEl.dataset.cover = '';
   card.append(artEl);
-  if (label) card.append(el('p', 'home-card__label t-small', label));
+  if (tab) card.append(el('span', 'card__tab', tab));
   card.append(el('p', 'card__title home-card__title', title));
   if (body) card.append(el('p', 'card__body home-card__body', body));
   const f = el('div', 'card__foot');
@@ -123,7 +123,11 @@ function buildCard(tag, { href, art, title, body, label, foot, status, onClick }
   const mark = el('span', 'status__mark'); mark.innerHTML = ICON(status === 'proved' ? 'i-equals' : status === 'partial' ? 'i-differs' : 'i-alert');
   st.append(mark, el('span', null, foot.status));
   f.append(st);
-  if (foot.meta) f.append(el('span', 'home-card__meta', foot.meta));
+  if (foot.facts && foot.facts.length) {
+    const ul = el('ul', 'facts'); ul.setAttribute('role', 'list');
+    foot.facts.forEach((t) => ul.append(el('li', null, t)));
+    f.append(ul);
+  }
   card.append(f);
   if (onClick) card.addEventListener('click', onClick);
   if (art && art.sheet) artEl.append(coverSheet(art.sheet)); else card.__art = { el: artEl, cases: art };
@@ -142,48 +146,109 @@ export function mount(root, { navigate }) {
       <div class="home-hero__field" data-hero-field></div>
       <div class="home-hero__inner container">
         <div class="home-hero__text">
-          <h1 class="t-display home-hero__title" id="home-title">Your <span class="plate">pricing sheet</span> as a form</h1>
-          <p class="t-lead home-hero__lead">Upload the spreadsheet your prices depend on. Tieout gives your team a form and an API for it, proves on 10,000 inputs that it gives the same results as the sheet, and lists the errors it finds in the sheet by cell address.</p>
+          <h1 class="home-hero__title ink-cells" id="home-title" data-ink>Turn the spreadsheet your prices depend on into a form for your team</h1>
+          <p class="home-hero__tag">Proved to match the sheet on 10,000 inputs, with the sheet’s own errors listed by cell address</p>
         </div>
         <div class="home-drop" id="upload" data-drop-host></div>
         <p class="home-hero__more t-ui"><a class="link" href="#examples">Or open a real example</a></p>
       </div>
     </section>
-    <section class="container home-section" id="examples" aria-labelledby="examples-h">
+    <section class="container home-section home-examples" id="examples" aria-labelledby="examples-h">
       <div class="home-section__head">
         <h2 id="examples-h">Open a real example</h2>
         <p class="t-quiet">Saved runs on spreadsheets from the Enron archive. Opening one needs no key and costs nothing.</p>
       </div>
       <div class="card-grid" data-examples aria-live="polite"></div>
     </section>
-    <section class="container home-section" id="how" aria-labelledby="how-h">
-      <div class="home-section__head"><h2 id="how-h">How it is checked</h2></div>
-      <ol class="home-steps" role="list">
-        <li class="home-step"><span class="home-step__n" aria-hidden="true">1</span>
-          <h3>Claude reads the sheet</h3>
-          <p class="t-quiet">It names the inputs and the results, groups the formulas into steps a person can follow and writes the calculation as a short program in plain JavaScript.</p></li>
-        <li class="home-step"><span class="home-step__n" aria-hidden="true">2</span>
-          <h3>Code checks the program</h3>
-          <p class="t-quiet">A spreadsheet engine, HyperFormula, recalculates your original sheet on 10,000 inputs: the values in the file, edge cases and random ones. Each result is compared with the program's. Where they differ, Claude is shown those inputs and tries again.</p></li>
-        <li class="home-step"><span class="home-step__n" aria-hidden="true">3</span>
-          <h3>The sheet is checked too</h3>
-          <p class="t-quiet">Numbers typed inside formulas, sums that miss a row, broken references and inconsistent formulas are listed by cell address, with the formula that would fix each.</p></li>
-      </ol>
-      <p class="home-api t-ui" id="api">Every tool also answers over HTTP. Send the inputs as JSON to <code>POST /api/tools/:id/calculate</code> and get the results back, computed by the proved program.</p>
+    <section class="home-how" id="how" aria-labelledby="how-h">
+      <div class="container home-how__inner">
+        <h2 class="home-how__title" id="how-h">Your sheet and the program tie out, or you see where they don’t</h2>
+        <figure class="tie" data-tie>
+          <div class="tie__objects">
+            <div class="tie__obj tie__obj--sheet" data-col="1">
+              <p class="tie__name">Your sheet</p>
+              <div class="tie__art tie-sheet" aria-hidden="true">
+                <div class="tie-sheet__fx"><span>fx</span><code><span class="tie-sheet__was">=SUM(I9:I33)</span><span class="tie-sheet__fix">=SUM(I8:I33)</span></code></div>
+                <div class="tie-sheet__grid">
+                  <span class="h"></span><span class="h">I</span>
+                  <span class="h">8</span><span class="n tie-sheet__left">3,430</span>
+                  <span class="h">9</span><span class="n"><i style="--w:62%"></i></span>
+                  <span class="h">10</span><span class="n"><i style="--w:80%"></i></span>
+                  <span class="h">11</span><span class="n"><i style="--w:54%"></i></span>
+                  <span class="h">33</span><span class="n"></span>
+                  <span class="h">34</span><span class="n tie-sheet__total"><b>Σ</b></span>
+                </div>
+              </div>
+            </div>
+            <div class="tie__eq" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+            <div class="tie__obj tie__obj--prog" data-col="2">
+              <p class="tie__name">The program Claude writes</p>
+              <pre class="tie__art tie-prog" aria-hidden="true"><code><span class="c">// Sheet1!I8:I31 gas usage = G*H</span>
+gas.push(g * r);
+<span class="c">// Sheet1!I34 =SUM(I8:I33)</span>
+<span class="k">const</span> totalGasUsage = xl.sum(gas);</code></pre>
+            </div>
+            <div class="tie__arrow" aria-hidden="true"></div>
+            <div class="tie__obj tie__obj--proof" data-col="3">
+              <p class="tie__name">The proof</p>
+              <div class="tie__art tie-proof" aria-hidden="true"><div class="tie-proof__field" data-tie-field></div></div>
+            </div>
+          </div>
+          <div class="tie__lanes" role="table" aria-label="Who does what">
+            <div class="tie__lane" role="row">
+              <p class="tie__who" role="rowheader"><span class="tie__who-mark tie__who-mark--claude" aria-hidden="true"></span>Claude</p>
+              <p role="cell" data-col="1">Names the inputs and the results and explains each block of formulas in business words.</p>
+              <p role="cell" data-col="2">Writes the calculation as a short JavaScript program. Where it differs from the sheet, it is shown those inputs and fixes the program, up to three rounds.</p>
+              <p role="cell" data-col="3">Sorts each suspicious cell as an error, one to check by hand, or intentional.</p>
+            </div>
+            <div class="tie__lane" role="row">
+              <p class="tie__who" role="rowheader"><span class="tie__who-mark tie__who-mark--code" aria-hidden="true"></span>Code</p>
+              <p role="cell" data-col="1">Recalculates your original sheet with HyperFormula, a spreadsheet engine, so the sheet itself is the answer key.</p>
+              <p role="cell" data-col="2">Runs the program and the sheet on 10,000 inputs: the values in the file, edge cases, thresholds and random ones, and compares every result.</p>
+              <p role="cell" data-col="3">Finds the suspicious cells, such as a total that misses a row, and measures how many inputs each one changes.</p>
+            </div>
+          </div>
+          <figcaption class="tie__cap t-small">Southpoint Gas Model from the Enron archive: the total in I34 leaves out I8. Tieout flagged it, and the fix changes the total for 99.7% of inputs.</figcaption>
+        </figure>
+        <p class="home-api t-ui" id="api">Every tool also answers over HTTP. Send the inputs as JSON to <code>POST /api/tools/:id/calculate</code> and get the results back, computed by the proved program.</p>
+      </div>
     </section>
-    <section class="container home-section" id="tools" aria-labelledby="tools-h" hidden>
+    <section class="container home-section home-tools" id="tools" aria-labelledby="tools-h" hidden>
       <div class="home-section__head"><h2 id="tools-h">Your tools</h2></div>
-      <div class="card-grid" data-tools></div>
+      <ul class="tool-rows" role="list" data-tools></ul>
     </section>`;
 
   const q = (s) => root.querySelector(s);
 
   /* ---- hero field: full-bleed, behind the text ---- */
   const hero = mountProofField(q('[data-hero-field]'), {
-    cases: 10000, state: 'idle', cell: 13, frame: true, intensity: 0.8, quietFloor: 0.3,
-    quiet: { x: 0.16, y: 0.14, w: 0.68, h: 0.74 }, idleLabels: ['Quote!F14', 'Rates!C5', 'Quote!D22'],
+    cases: 10000, state: 'idle', cell: 13, frame: true, intensity: 0.5, quietFloor: 0.12,
+    quiet: { x: 0.08, y: 0.1, w: 0.84, h: 0.8 }, idleLabels: ['Quote!F14', 'Rates!C5'],
   });
   cleanups.push(() => hero.destroy());
+
+  /* ---- the headline is made of cells: a recalculation wave crosses it once, bright cells follow the pointer ---- */
+  const ink = q('[data-ink]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) requestAnimationFrame(() => ink.classList.add('is-swept'));
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    const heroEl = q('.home-hero');
+    let raf = 0, px = 0, py = 0;
+    const paint = () => { raf = 0; const r = ink.getBoundingClientRect(); ink.style.setProperty('--mx', `${px - r.left}px`); ink.style.setProperty('--my', `${py - r.top}px`); };
+    const onMove = (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(paint); };
+    const onLeave = () => { ink.style.setProperty('--mx', '-999px'); ink.style.setProperty('--my', '-999px'); };
+    heroEl.addEventListener('pointermove', onMove);
+    heroEl.addEventListener('pointerleave', onLeave);
+    cleanups.push(() => { heroEl.removeEventListener('pointermove', onMove); heroEl.removeEventListener('pointerleave', onLeave); if (raf) cancelAnimationFrame(raf); });
+  }
+
+  /* ---- the tie-out: a small proof field that checks while the section is on screen ---- */
+  const tie = mountProofField(q('[data-tie-field]'), { cases: 1200, state: 'idle', cell: 9, frame: true, intensity: 1, idleLabels: ['Sheet1!I34'] });
+  cleanups.push(() => tie.destroy());
+  const tieFig = q('[data-tie]');
+  const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) { tieFig.classList.add('is-in'); io.disconnect(); } }); }, { threshold: 0.35 });
+  io.observe(tieFig);
+  cleanups.push(() => io.disconnect());
 
   /* ---- drop zone ---- */
   const host = q('[data-drop-host]');
@@ -261,7 +326,6 @@ export function mount(root, { navigate }) {
     const more = list.length - shown.length;
     for (const ex of shown) {
       const when = ex.createdAt || ex.savedAt;
-      const label = ['Saved run', when ? shortDate(when) : '', ex.models ? modelName(ex.models.translate || ex.models.understand) : ''].filter(Boolean).join(' · ');
       const bits = [];
       const nErr = ex.errors != null ? ex.errors : null;
       if (nErr != null) bits.push(nErr ? `${fmt(nErr)} ${nErr === 1 ? 'error' : 'errors'} found in the sheet` : 'No errors found in the sheet');
@@ -270,10 +334,10 @@ export function mount(root, { navigate }) {
       if (ex.totalMs) run.push(seconds(ex.totalMs));
       const card = buildCard('button', {
         art: { sheet: { key: ex.slug, inputs: ex.inputs, outputs: ex.outputs, errors: ex.errors || 0, intentional: ex.intentional || 0 } },
-        label,
+        tab: ex.fileName || '',
         title: ex.title,
         body: ex.summary,
-        foot: { status: statusText(ex.proof, ex.status), meta: [...bits, ...run].join(' · ') },
+        foot: { status: statusText(ex.proof, ex.status), facts: [...bits, ...run, when ? `Saved ${shortDate(when)}` : '', ex.models ? modelName(ex.models.translate || ex.models.understand) : ''].filter(Boolean) },
         status: ex.status === 'proved' ? 'proved' : ex.status === 'partial' ? 'partial' : 'failed',
         onClick: async () => {
           if (card.getAttribute('aria-busy') === 'true') return;
@@ -320,20 +384,21 @@ export function mount(root, { navigate }) {
     const g = q('[data-tools]'); g.replaceChildren();
     for (const t of list) {
       const proved = t.status === 'proved';
-      const when = t.updatedAt ? shortDate(t.updatedAt) : '';
-      const card = buildCard('a', {
-        href: `/tool/${encodeURIComponent(t.id)}`,
-        art: { sheet: { key: t.id, inputs: t.inputs, outputs: t.outputs, errors: t.errors || 0, intentional: t.intentional || 0 } },
-        label: t.source === 'saved' ? 'Saved run' : '',
-        title: t.name || t.fileName,
-        body: t.fileName && t.fileName !== t.name ? t.fileName : '',
-        foot: { status: t.pending ? 'Working on a new version' : proved ? 'Proved' : t.status === 'partial' ? 'Partly proved' : t.failed ? 'Could not be checked' : 'Not proved', meta: [`Version ${t.latestVersion || 1}`, when].filter(Boolean).join(', ') },
-        status: proved ? 'proved' : t.status === 'partial' ? 'partial' : 'failed',
-      });
-      g.append(card);
+      const st = proved ? 'proved' : t.status === 'partial' ? 'partial' : 'failed';
+      const li = el('li', 'tool-row');
+      const a = el('a', 'tool-row__link'); a.href = `/tool/${encodeURIComponent(t.id)}`; a.setAttribute('data-link', '');
+      const mark = el('span', 'tool-row__mark'); mark.dataset.status = st;
+      mark.innerHTML = ICON(proved ? 'i-equals' : st === 'partial' ? 'i-differs' : 'i-alert');
+      const name = el('span', 'tool-row__name');
+      name.append(el('strong', null, t.name || t.fileName));
+      if (t.fileName && t.fileName !== t.name) name.append(el('span', 'tool-row__file', t.fileName));
+      const state = el('span', 'tool-row__state', t.pending ? 'Working on a new version' : proved ? 'Proved' : st === 'partial' ? 'Partly proved' : t.failed ? 'Could not be checked' : 'Not proved');
+      const ver = el('span', 'tool-row__ver', `Version ${t.latestVersion || 1}`);
+      const when = el('span', 'tool-row__when', t.updatedAt ? shortDate(t.updatedAt) : '');
+      a.append(mark, name, state, ver, when);
+      li.append(a); g.append(li);
     }
     toolsSec.hidden = false;
-    drawCovers(g);
   }
   if (toolsCache) renderTools(toolsCache);
   getTools({ signal: ac.signal }).then((l) => { toolsCache = l; if (alive) renderTools(l); }).catch(() => { /* the section simply stays hidden */ });
