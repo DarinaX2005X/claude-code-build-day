@@ -1,0 +1,1202 @@
+{
+ "toolId": "tracy-geaccone-40154-2001-q1-negotiated-deals",
+ "version": 1,
+ "createdAt": "2026-12-02T10:51:33.835Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.118652,
+  "inputTokens": 17952,
+  "outputTokens": 8231,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 177175,
+  "stages": {
+   "parse": 15,
+   "graph": 7,
+   "understand": 43067,
+   "prepare": 1561,
+   "translate": 16488,
+   "prove": 86159,
+   "audit": 20622,
+   "explain": 9256
+  },
+  "claudeMs": 68799
+ },
+ "workbookMeta": {
+  "fileName": "tracy_geaccone__40154__2001_Q1_Negotiated Deals.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Summary",
+    "ref": "A1:L60",
+    "cells": 103,
+    "formulas": 20
+   },
+   {
+    "name": "Detail",
+    "ref": "A1:H84",
+    "cells": 198,
+    "formulas": 53
+   }
+  ],
+  "formulaCells": 73,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Q1 2001 Negotiated Deals vs. Max Rates",
+  "summary": "Compares the revenue of negotiated transportation deals in January, February and March 2001 against what the maximum tariff rates (demand plus commodity) would have produced. The difference per month and the Q1 total show the premium earned over max rates.",
+  "inputs": [
+   {
+    "cell": "Detail!F4",
+    "name": "janDealRevenue",
+    "label": "January Reliant deal revenue",
+    "kind": "number",
+    "value": 155000,
+    "unit": "USD",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "Detail!D8",
+    "name": "janDemandVolume",
+    "label": "January demand volume (Reliant, SJ to EOT)",
+    "kind": "number",
+    "value": 310000,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "Detail!E8",
+    "name": "janDemandRate",
+    "label": "January demand rate",
+    "kind": "number",
+    "value": 0.204,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.5
+   },
+   {
+    "cell": "Detail!D11",
+    "name": "janCommodityVolume",
+    "label": "January commodity volume",
+    "kind": "number",
+    "value": 310000,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "Detail!E11",
+    "name": "janCommodityRate",
+    "label": "January commodity rate",
+    "kind": "number",
+    "value": 0.0174,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Detail!F20",
+    "name": "febSempraEotWotRevenue",
+    "label": "Sempra EOT to WOT deal revenue",
+    "kind": "number",
+    "value": 1501076,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "Detail!F21",
+    "name": "febSempraSjWotRevenue",
+    "label": "Sempra SJ to WOT deal revenue",
+    "kind": "number",
+    "value": 2940668,
+    "unit": "USD",
+    "min": 0,
+    "max": 6000000
+   },
+   {
+    "cell": "Detail!F22",
+    "name": "febRichardsonRevenue",
+    "label": "Richardson EOT to WOT deal revenue",
+    "kind": "number",
+    "value": 1480810,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "Detail!E27",
+    "name": "febSempraEotWotDemandRate",
+    "label": "Feb demand rate EOT to WOT (Sempra)",
+    "kind": "number",
+    "value": 0.3453,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.6
+   },
+   {
+    "cell": "Detail!E28",
+    "name": "febSempraSjWotDemandRate",
+    "label": "Feb demand rate SJ to WOT (Sempra)",
+    "kind": "number",
+    "value": 0.3659,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.6
+   },
+   {
+    "cell": "Detail!E29",
+    "name": "febRichardsonDemandRate",
+    "label": "Feb demand rate EOT to WOT (Richardson)",
+    "kind": "number",
+    "value": 0.3453,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.6
+   },
+   {
+    "cell": "Detail!D33",
+    "name": "febSempraEotWotVolume",
+    "label": "Feb commodity volume Sempra EOT to WOT",
+    "kind": "number",
+    "value": 139885,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "Detail!D34",
+    "name": "febSempraSjWotVolume",
+    "label": "Feb commodity volume Sempra SJ to WOT",
+    "kind": "number",
+    "value": 267323,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "Detail!D35",
+    "name": "febRichardsonVolume",
+    "label": "Feb commodity volume Richardson",
+    "kind": "number",
+    "value": 258911,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "Detail!F53",
+    "name": "marAstraRevenue",
+    "label": "Astra deal revenue (CR 27495)",
+    "kind": "number",
+    "value": 355603,
+    "unit": "USD",
+    "min": 0,
+    "max": 700000
+   },
+   {
+    "cell": "Detail!F54",
+    "name": "marBpRevenue",
+    "label": "BP Energy deal revenue",
+    "kind": "number",
+    "value": 489282,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "Detail!F55",
+    "name": "marReliantRevenue",
+    "label": "Reliant deal revenue (CR 27496)",
+    "kind": "number",
+    "value": 495219,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "Detail!F56",
+    "name": "marSempraEotWotRevenue",
+    "label": "Sempra EOT to WOT deal revenue",
+    "kind": "number",
+    "value": 701293,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   },
+   {
+    "cell": "Detail!F57",
+    "name": "marSempraSjWotRevenue",
+    "label": "Sempra SJ to WOT deal revenue",
+    "kind": "number",
+    "value": 1126654,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "Detail!F58",
+    "name": "marRichardsonRevenue",
+    "label": "Richardson deal revenue (CR 27526)",
+    "kind": "number",
+    "value": 1299622,
+    "unit": "USD",
+    "min": 0,
+    "max": 2500000
+   },
+   {
+    "cell": "Detail!G53",
+    "name": "marAstraInvoiced",
+    "label": "Astra invoiced",
+    "kind": "number",
+    "value": 355534,
+    "unit": "USD",
+    "min": 0,
+    "max": 700000
+   },
+   {
+    "cell": "Detail!G55",
+    "name": "marReliantInvoiced",
+    "label": "Reliant invoiced",
+    "kind": "number",
+    "value": 498016,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "Detail!G56",
+    "name": "marSempraInvoiced",
+    "label": "Sempra invoiced",
+    "kind": "number",
+    "value": 1828051,
+    "unit": "USD",
+    "min": 0,
+    "max": 4000000
+   },
+   {
+    "cell": "Detail!G58",
+    "name": "marRichardsonInvoiced",
+    "label": "Richardson invoiced",
+    "kind": "number",
+    "value": 1299638,
+    "unit": "USD",
+    "min": 0,
+    "max": 2500000
+   },
+   {
+    "cell": "Detail!D63",
+    "name": "marAstraDemandVolume",
+    "label": "Astra demand volume",
+    "kind": "number",
+    "value": 1550000,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "Detail!E63",
+    "name": "marAstraDemandRate",
+    "label": "Astra demand rate (EOT to EOT)",
+    "kind": "number",
+    "value": 0.102,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.3
+   },
+   {
+    "cell": "Detail!D64",
+    "name": "marBpDemandVolume",
+    "label": "BP Energy demand volume",
+    "kind": "number",
+    "value": 3100000,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 6000000
+   },
+   {
+    "cell": "Detail!E64",
+    "name": "marBpDemandRate",
+    "label": "BP Energy demand rate",
+    "kind": "number",
+    "value": 0.102,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.3
+   },
+   {
+    "cell": "Detail!D65",
+    "name": "marReliantDemandVolume",
+    "label": "Reliant demand volume",
+    "kind": "number",
+    "value": 930000,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "Detail!E65",
+    "name": "marReliantDemandRate",
+    "label": "Reliant demand rate (SJ to SJ)",
+    "kind": "number",
+    "value": 0.102,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.3
+   },
+   {
+    "cell": "Detail!D66",
+    "name": "marSempraEotWotDemandVolume",
+    "label": "Sempra EOT to WOT demand volume",
+    "kind": "number",
+    "value": 155000,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "Detail!E66",
+    "name": "marSempraEotWotDemandRate",
+    "label": "Sempra EOT to WOT demand rate",
+    "kind": "number",
+    "value": 0.3453,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.6
+   },
+   {
+    "cell": "Detail!D67",
+    "name": "marSempraSjWotDemandVolume",
+    "label": "Sempra SJ to WOT demand volume",
+    "kind": "number",
+    "value": 310000,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 700000
+   },
+   {
+    "cell": "Detail!E67",
+    "name": "marSempraSjWotDemandRate",
+    "label": "Sempra SJ to WOT demand rate",
+    "kind": "number",
+    "value": 0.3659,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.6
+   },
+   {
+    "cell": "Detail!D68",
+    "name": "marRichardsonDemandVolume",
+    "label": "Richardson demand volume",
+    "kind": "number",
+    "value": 310000,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 700000
+   },
+   {
+    "cell": "Detail!E68",
+    "name": "marRichardsonDemandRate",
+    "label": "Richardson demand rate",
+    "kind": "number",
+    "value": 0.3453,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.6
+   },
+   {
+    "cell": "Detail!D72",
+    "name": "marAstraCommodityVolume",
+    "label": "Astra commodity volume",
+    "kind": "number",
+    "value": 195513,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "Detail!D73",
+    "name": "marBpCommodityVolume",
+    "label": "BP Energy commodity volume",
+    "kind": "number",
+    "value": 163003,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "Detail!E73",
+    "name": "marBpCommodityRate",
+    "label": "BP Energy commodity rate",
+    "kind": "number",
+    "value": 0.0246,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Detail!D74",
+    "name": "marReliantCommodityVolume",
+    "label": "Reliant commodity volume",
+    "kind": "number",
+    "value": 375071,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 800000
+   },
+   {
+    "cell": "Detail!D75",
+    "name": "marSempraEotWotCommodityVolume",
+    "label": "Sempra EOT to WOT commodity volume",
+    "kind": "number",
+    "value": 155000,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "Detail!D76",
+    "name": "marSempraSjWotCommodityVolume",
+    "label": "Sempra SJ to WOT commodity volume",
+    "kind": "number",
+    "value": 292164,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 700000
+   },
+   {
+    "cell": "Detail!D77",
+    "name": "marRichardsonCommodityVolume",
+    "label": "Richardson commodity volume",
+    "kind": "number",
+    "value": 300000,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 700000
+   },
+   {
+    "cell": "Summary!F4",
+    "name": "summaryJanDealRevenue",
+    "label": "January Reliant deal revenue (Summary)",
+    "kind": "number",
+    "value": 155000,
+    "unit": "USD",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "Summary!F5",
+    "name": "summaryJanMaxRates",
+    "label": "January Reliant max-rate revenue (Summary)",
+    "kind": "number",
+    "value": 68634,
+    "unit": "USD",
+    "min": 0,
+    "max": 200000
+   },
+   {
+    "cell": "Summary!F13",
+    "name": "summaryFebSempraDeal",
+    "label": "February Sempra deal revenue (Summary)",
+    "kind": "number",
+    "value": 4441744,
+    "unit": "USD",
+    "min": 0,
+    "max": 9000000
+   },
+   {
+    "cell": "Summary!F14",
+    "name": "summaryFebSempraMax",
+    "label": "February Sempra max-rate revenue (Summary)",
+    "kind": "number",
+    "value": 159207,
+    "unit": "USD",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "Summary!F18",
+    "name": "summaryFebRichardsonDeal",
+    "label": "February Richardson deal revenue (Summary)",
+    "kind": "number",
+    "value": 1480810,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "Summary!F19",
+    "name": "summaryFebRichardsonMax",
+    "label": "February Richardson max-rate revenue (Summary)",
+    "kind": "number",
+    "value": 99600,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "Summary!F27",
+    "name": "summaryMarAstraDeal",
+    "label": "March Astra deal revenue (Summary)",
+    "kind": "number",
+    "value": 355603,
+    "unit": "USD",
+    "min": 0,
+    "max": 700000
+   },
+   {
+    "cell": "Summary!F31",
+    "name": "summaryMarBpDeal",
+    "label": "March BP Energy deal revenue (Summary)",
+    "kind": "number",
+    "value": 489282,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "Summary!F35",
+    "name": "summaryMarReliantDeal",
+    "label": "March Reliant deal revenue (Summary)",
+    "kind": "number",
+    "value": 495219,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "Summary!F40",
+    "name": "summaryMarSempraDeal",
+    "label": "March Sempra deal revenue (Summary)",
+    "kind": "number",
+    "value": 1827947,
+    "unit": "USD",
+    "min": 0,
+    "max": 4000000
+   },
+   {
+    "cell": "Summary!F45",
+    "name": "summaryMarRichardsonDeal",
+    "label": "March Richardson deal revenue (Summary)",
+    "kind": "number",
+    "value": 1299622,
+    "unit": "USD",
+    "min": 0,
+    "max": 2500000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Summary!F51",
+    "name": "totalQ1Difference",
+    "label": "TOTAL Q1",
+    "unit": "USD"
+   },
+   {
+    "cell": "Detail!C84",
+    "name": "marchDifference",
+    "label": "March difference (deal vs. max rates)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Detail!C41",
+    "name": "februaryDifference",
+    "label": "February difference (deal vs. max rates)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Detail!C16",
+    "name": "januaryDifference",
+    "label": "January difference (deal vs. max rates)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Detail!G59",
+    "name": "marchInvoicedTotal",
+    "label": "March total invoiced",
+    "unit": "USD"
+   },
+   {
+    "cell": "Detail!H59",
+    "name": "marchVarianceTotal",
+    "label": "March total variance (deal vs. invoiced)",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "January max rates and difference",
+    "cells": [
+     "Detail!F8",
+     "Detail!F11",
+     "Detail!C14:C16"
+    ],
+    "explanation": "Max-rate revenue for the Reliant deal is demand volume times demand rate plus commodity volume times commodity rate. The difference from the original deal (C16) is the January premium."
+   },
+   {
+    "title": "February max rates",
+    "cells": [
+     "Detail!F27:F30",
+     "Detail!E33:F36"
+    ],
+    "explanation": "Demand charges (volume times rate) and commodity charges (volume times 0.0246 or 0.0186) are computed for Sempra and Richardson and summed."
+   },
+   {
+    "title": "February deal total and difference",
+    "cells": [
+     "Detail!F23",
+     "Detail!C39:C41"
+    ],
+    "explanation": "Original deal revenue is totalled and the max-rate revenue subtracted to give the February difference."
+   },
+   {
+    "title": "March deals and invoice variance",
+    "cells": [
+     "Detail!F59:H59",
+     "Detail!H53:H58"
+    ],
+    "explanation": "Totals the March deal revenue and invoiced amounts and shows the variance per deal (deal minus invoiced)."
+   },
+   {
+    "title": "March max rates",
+    "cells": [
+     "Detail!F63:F69",
+     "Detail!F72:F78",
+     "Detail!C81:C84"
+    ],
+    "explanation": "Demand and commodity charges per counterparty at max rates are summed and subtracted from the original deals to give the March difference."
+   },
+   {
+    "title": "Summary by month and Q1 total",
+    "cells": [
+     "Summary!F6",
+     "Summary!F8",
+     "Summary!F15:F22",
+     "Summary!F28:F49",
+     "Summary!F51"
+    ],
+    "explanation": "Per-deal differences between deal and max-rate revenue are rolled up into January, February and March totals, then added into the Q1 total (F51)."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Detail!F8 January demand charge\n  const janDemand = input.janDemandVolume * input.janDemandRate;\n  // Detail!F11 January commodity charge\n  const janCommodity = input.janCommodityVolume * input.janCommodityRate;\n  // Detail!C14 original deal\n  const janDeal = input.janDealRevenue;\n  // Detail!C15 max rates\n  const janMax = janDemand + janCommodity;\n  // Detail!C16 difference\n  const januaryDifference = janDeal - janMax;\n\n  // Detail!F23 February deal total\n  const febDeal = xl.sum(input.febSempraEotWotRevenue, input.febSempraSjWotRevenue, input.febRichardsonRevenue);\n  // Detail!D27:D29 hardcoded volumes, F27:F29 demand charges\n  const febDemand = (5000 * 28) * input.febSempraEotWotDemandRate + (10000 * 28) * input.febSempraSjWotDemandRate + (10000 * 27) * input.febRichardsonDemandRate;\n  // Detail!E33:E35, F33:F35 commodity charges\n  const febCommodity = input.febSempraEotWotVolume * (0.0224 + 0.0022) + input.febSempraSjWotVolume * (0.0164 + 0.0022) + input.febRichardsonVolume * (0.0224 + 0.0022);\n  // Detail!C40 max rates\n  const febMax = febDemand + febCommodity;\n  // Detail!C41 difference\n  const februaryDifference = febDeal - febMax;\n\n  // Detail!F59 March deal total\n  const marDeal = xl.sum(input.marAstraRevenue, input.marBpRevenue, input.marReliantRevenue, input.marSempraEotWotRevenue, input.marSempraSjWotRevenue, input.marRichardsonRevenue);\n  // Detail!G59 invoiced total (G54, G57, G58 blanks except G58 input)\n  const marchInvoicedTotal = xl.sum(input.marAstraInvoiced, input.marReliantInvoiced, input.marSempraInvoiced, input.marRichardsonInvoiced);\n  // Detail!H53:H58 variances\n  const h53 = input.marAstraRevenue - input.marAstraInvoiced;\n  const h54 = 0;\n  const h55 = input.marReliantRevenue - input.marReliantInvoiced;\n  const h56 = (input.marSempraEotWotRevenue + input.marSempraSjWotRevenue) - input.marSempraInvoiced;\n  const h58 = input.marRichardsonRevenue - input.marRichardsonInvoiced;\n  // Detail!H59 variance total\n  const marchVarianceTotal = xl.sum(h53, h54, h55, h56, h58);\n\n  // Detail!F63:F68 demand charges\n  const marDemand = input.marAstraDemandVolume * input.marAstraDemandRate + input.marBpDemandVolume * input.marBpDemandRate + input.marReliantDemandVolume * input.marReliantDemandRate + input.marSempraEotWotDemandVolume * input.marSempraEotWotDemandRate + input.marSempraSjWotDemandVolume * input.marSempraSjWotDemandRate + input.marRichardsonDemandVolume * input.marRichardsonDemandRate;\n  // Detail!F72:F77 commodity charges\n  const marCommodity = input.marAstraCommodityVolume * (0.0224 + 0.0022) + input.marBpCommodityVolume * input.marBpCommodityRate + input.marReliantCommodityVolume * (0.0164 + 0.0022) + input.marSempraEotWotCommodityVolume * (0.0224 + 0.0022) + input.marSempraSjWotCommodityVolume * (0.0164 + 0.0022) + input.marRichardsonCommodityVolume * (0.0224 + 0.0022);\n  // Detail!C84 March difference\n  const marchDifference = marDeal - (marDemand + marCommodity);\n\n  // Summary!F8 January total\n  const sumJan = input.summaryJanDealRevenue - input.summaryJanMaxRates;\n  // Summary!F22 February total\n  const sumFeb = (input.summaryFebSempraDeal - input.summaryFebSempraMax) + (input.summaryFebRichardsonDeal - input.summaryFebRichardsonMax);\n  // Summary!F28 etc. March max rates from Detail\n  const astraMax = input.marAstraDemandVolume * input.marAstraDemandRate + input.marAstraCommodityVolume * (0.0224 + 0.0022);\n  const bpMax = input.marBpDemandVolume * input.marBpDemandRate + input.marBpCommodityVolume * input.marBpCommodityRate;\n  const reliantMax = input.marReliantDemandVolume * input.marReliantDemandRate + input.marReliantCommodityVolume * (0.0164 + 0.0022);\n  const sempraMax = input.marSempraEotWotDemandVolume * input.marSempraEotWotDemandRate + input.marSempraSjWotDemandVolume * input.marSempraSjWotDemandRate + input.marSempraEotWotCommodityVolume * (0.0224 + 0.0022) + input.marSempraSjWotCommodityVolume * (0.0164 + 0.0022);\n  const richMax = input.marRichardsonDemandVolume * input.marRichardsonDemandRate + input.marRichardsonCommodityVolume * (0.0224 + 0.0022);\n  // Summary!F49 March total\n  const sumMar = (input.summaryMarAstraDeal - astraMax) + (input.summaryMarBpDeal - bpMax) + (input.summaryMarReliantDeal - reliantMax) + (input.summaryMarSempraDeal - sempraMax) + (input.summaryMarRichardsonDeal - richMax);\n  // Summary!F51 Q1 total\n  const totalQ1Difference = sumJan + sumFeb + sumMar;\n\n  return { totalQ1Difference, marchDifference, februaryDifference, januaryDifference, marchInvoicedTotal, marchVarianceTotal };\n}",
+ "programNotes": "Detail!H56 compares Sempra EOT+SJ revenue to the Sempra invoice, and the March invoiced total skips blank G cells; Summary uses its own separate deal inputs (e.g. Sempra 1827947 vs Detail 1827947 sum) and Detail rates/volumes, so Q1 total does not tie to the sum of Detail differences.",
+ "firstDraftProgram": "function calculate(input) {\n  // Detail!F8 January demand charge\n  const janDemand = input.janDemandVolume * input.janDemandRate;\n  // Detail!F11 January commodity charge\n  const janCommodity = input.janCommodityVolume * input.janCommodityRate;\n  // Detail!C14 original deal\n  const janDeal = input.janDealRevenue;\n  // Detail!C15 max rates\n  const janMax = janDemand + janCommodity;\n  // Detail!C16 difference\n  const januaryDifference = janDeal - janMax;\n\n  // Detail!F23 February deal total\n  const febDeal = xl.sum(input.febSempraEotWotRevenue, input.febSempraSjWotRevenue, input.febRichardsonRevenue);\n  // Detail!D27:D29 hardcoded volumes, F27:F29 demand charges\n  const febDemand = (5000 * 28) * input.febSempraEotWotDemandRate + (10000 * 28) * input.febSempraSjWotDemandRate + (10000 * 27) * input.febRichardsonDemandRate;\n  // Detail!E33:E35, F33:F35 commodity charges\n  const febCommodity = input.febSempraEotWotVolume * (0.0224 + 0.0022) + input.febSempraSjWotVolume * (0.0164 + 0.0022) + input.febRichardsonVolume * (0.0224 + 0.0022);\n  // Detail!C40 max rates\n  const febMax = febDemand + febCommodity;\n  // Detail!C41 difference\n  const februaryDifference = febDeal - febMax;\n\n  // Detail!F59 March deal total\n  const marDeal = xl.sum(input.marAstraRevenue, input.marBpRevenue, input.marReliantRevenue, input.marSempraEotWotRevenue, input.marSempraSjWotRevenue, input.marRichardsonRevenue);\n  // Detail!G59 invoiced total (G54, G57, G58 blanks except G58 input)\n  const marchInvoicedTotal = xl.sum(input.marAstraInvoiced, input.marReliantInvoiced, input.marSempraInvoiced, input.marRichardsonInvoiced);\n  // Detail!H53:H58 variances\n  const h53 = input.marAstraRevenue - input.marAstraInvoiced;\n  const h54 = 0;\n  const h55 = input.marReliantRevenue - input.marReliantInvoiced;\n  const h56 = (input.marSempraEotWotRevenue + input.marSempraSjWotRevenue) - input.marSempraInvoiced;\n  const h58 = input.marRichardsonRevenue - input.marRichardsonInvoiced;\n  // Detail!H59 variance total\n  const marchVarianceTotal = xl.sum(h53, h54, h55, h56, h58);\n\n  // Detail!F63:F68 demand charges\n  const marDemand = input.marAstraDemandVolume * input.marAstraDemandRate + input.marBpDemandVolume * input.marBpDemandRate + input.marReliantDemandVolume * input.marReliantDemandRate + input.marSempraEotWotDemandVolume * input.marSempraEotWotDemandRate + input.marSempraSjWotDemandVolume * input.marSempraSjWotDemandRate + input.marRichardsonDemandVolume * input.marRichardsonDemandRate;\n  // Detail!F72:F77 commodity charges\n  const marCommodity = input.marAstraCommodityVolume * (0.0224 + 0.0022) + input.marBpCommodityVolume * input.marBpCommodityRate + input.marReliantCommodityVolume * (0.0164 + 0.0022) + input.marSempraEotWotCommodityVolume * (0.0224 + 0.0022) + input.marSempraSjWotCommodityVolume * (0.0164 + 0.0022) + input.marRichardsonCommodityVolume * (0.0224 + 0.0022);\n  // Detail!C84 March difference\n  const marchDifference = marDeal - (marDemand + marCommodity);\n\n  // Summary!F8 January total\n  const sumJan = input.summaryJanDealRevenue - input.summaryJanMaxRates;\n  // Summary!F22 February total\n  const sumFeb = (input.summaryFebSempraDeal - input.summaryFebSempraMax) + (input.summaryFebRichardsonDeal - input.summaryFebRichardsonMax);\n  // Summary!F28 etc. March max rates from Detail\n  const astraMax = input.marAstraDemandVolume * input.marAstraDemandRate + input.marAstraCommodityVolume * (0.0224 + 0.0022);\n  const bpMax = input.marBpDemandVolume * input.marBpDemandRate + input.marBpCommodityVolume * input.marBpCommodityRate;\n  const reliantMax = input.marReliantDemandVolume * input.marReliantDemandRate + input.marReliantCommodityVolume * (0.0164 + 0.0022);\n  const sempraMax = input.marSempraEotWotDemandVolume * input.marSempraEotWotDemandRate + input.marSempraSjWotDemandVolume * input.marSempraSjWotDemandRate + input.marSempraEotWotCommodityVolume * (0.0224 + 0.0022) + input.marSempraSjWotCommodityVolume * (0.0164 + 0.0022);\n  const richMax = input.marRichardsonDemandVolume * input.marRichardsonDemandRate + input.marRichardsonCommodityVolume * (0.0224 + 0.0022);\n  // Summary!F49 March total\n  const sumMar = (input.summaryMarAstraDeal - astraMax) + (input.summaryMarBpDeal - bpMax) + (input.summaryMarReliantDeal - reliantMax) + (input.summaryMarSempraDeal - sempraMax) + (input.summaryMarRichardsonDeal - richMax);\n  // Summary!F51 Q1 total\n  const totalQ1Difference = sumJan + sumFeb + sumMar;\n\n  return { totalQ1Difference, marchDifference, februaryDifference, januaryDifference, marchInvoicedTotal, marchVarianceTotal };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalQ1Difference": 0,
+   "marchDifference": 0,
+   "februaryDifference": 0,
+   "januaryDifference": 0,
+   "marchInvoicedTotal": 0,
+   "marchVarianceTotal": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 206,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9793,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [
+   {
+    "cell": "Summary!A54",
+    "fn": "CELL"
+   },
+   {
+    "cell": "Detail!B50",
+    "fn": "CELL"
+   }
+  ],
+  "ms": 86155
+ },
+ "issues": [
+  {
+   "id": "inconsistent-formula:Detail!H56",
+   "kind": "inconsistent-formula",
+   "cell": "Detail!H56",
+   "severity": "money",
+   "evidence": "Detail!H56 has =SUM(F56+F57)-G56, but the cells above and below (H55, H57) follow the pattern =SUM(F56-G56). Today it gives -104; with the pattern it would give -1126758.",
+   "fix": {
+    "cell": "Detail!H56",
+    "formula": "SUM(F56-G56)"
+   },
+   "cells": [
+    "Detail!H56"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalQ1Difference": 0,
+     "marchDifference": 0,
+     "februaryDifference": 0,
+     "januaryDifference": 0,
+     "marchInvoicedTotal": 0,
+     "marchVarianceTotal": 0.998
+    },
+    "example": {
+     "inputs": {
+      "janDealRevenue": 155000,
+      "janDemandVolume": 310000,
+      "janDemandRate": 0.204,
+      "janCommodityVolume": 310000,
+      "janCommodityRate": 0.0174,
+      "febSempraEotWotRevenue": 1501076,
+      "febSempraSjWotRevenue": 2940668,
+      "febRichardsonRevenue": 1480810,
+      "febSempraEotWotDemandRate": 0.3453,
+      "febSempraSjWotDemandRate": 0.3659,
+      "febRichardsonDemandRate": 0.3453,
+      "febSempraEotWotVolume": 139885,
+      "febSempraSjWotVolume": 267323,
+      "febRichardsonVolume": 258911,
+      "marAstraRevenue": 355603,
+      "marBpRevenue": 489282,
+      "marReliantRevenue": 495219,
+      "marSempraEotWotRevenue": 701293,
+      "marSempraSjWotRevenue": 1126654,
+      "marRichardsonRevenue": 1299622,
+      "marAstraInvoiced": 355534,
+      "marReliantInvoiced": 498016,
+      "marSempraInvoiced": 1828051,
+      "marRichardsonInvoiced": 1299638,
+      "marAstraDemandVolume": 1550000,
+      "marAstraDemandRate": 0.102,
+      "marBpDemandVolume": 3100000,
+      "marBpDemandRate": 0.102,
+      "marReliantDemandVolume": 930000,
+      "marReliantDemandRate": 0.102,
+      "marSempraEotWotDemandVolume": 155000,
+      "marSempraEotWotDemandRate": 0.3453,
+      "marSempraSjWotDemandVolume": 310000,
+      "marSempraSjWotDemandRate": 0.3659,
+      "marRichardsonDemandVolume": 310000,
+      "marRichardsonDemandRate": 0.3453,
+      "marAstraCommodityVolume": 195513,
+      "marBpCommodityVolume": 163003,
+      "marBpCommodityRate": 0.0246,
+      "marReliantCommodityVolume": 375071,
+      "marSempraEotWotCommodityVolume": 155000,
+      "marSempraSjWotCommodityVolume": 292164,
+      "marRichardsonCommodityVolume": 300000,
+      "summaryJanDealRevenue": 155000,
+      "summaryJanMaxRates": 68634,
+      "summaryFebSempraDeal": 4441744,
+      "summaryFebSempraMax": 159207,
+      "summaryFebRichardsonDeal": 1480810,
+      "summaryFebRichardsonMax": 99600,
+      "summaryMarAstraDeal": 355603,
+      "summaryMarBpDeal": 489282,
+      "summaryMarReliantDeal": 495219,
+      "summaryMarSempraDeal": 1827947,
+      "summaryMarRichardsonDeal": 1299622
+     },
+     "output": "marchVarianceTotal",
+     "before": -2848,
+     "after": -1129502
+    },
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Variance formula adds an unrelated row",
+   "why": "Detail!H56 is =SUM(F56+F57)-G56, which adds the SJ to WOT amount from F57 into the EOT to WOT variance and shows -104 instead of the F56-G56 difference, so the March total variance (H59) is distorted.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Detail!E74",
+   "kind": "inconsistent-formula",
+   "cell": "Detail!E74",
+   "severity": "money",
+   "evidence": "Detail!E74 has =0.0164+0.0022, but the cells above and below (E73, E75) follow the pattern =0.0224+0.0022. Today it gives 0.0186; with the pattern it would give 0.0246.",
+   "fix": {
+    "cell": "Detail!E74",
+    "formula": "0.0224+0.0022"
+   },
+   "cells": [
+    "Detail!E74"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalQ1Difference": 0.997,
+     "marchDifference": 0.998,
+     "februaryDifference": 0,
+     "januaryDifference": 0,
+     "marchInvoicedTotal": 0,
+     "marchVarianceTotal": 0
+    },
+    "example": {
+     "inputs": {
+      "janDealRevenue": 155000,
+      "janDemandVolume": 310000,
+      "janDemandRate": 0.204,
+      "janCommodityVolume": 310000,
+      "janCommodityRate": 0.0174,
+      "febSempraEotWotRevenue": 1501076,
+      "febSempraSjWotRevenue": 2940668,
+      "febRichardsonRevenue": 1480810,
+      "febSempraEotWotDemandRate": 0.3453,
+      "febSempraSjWotDemandRate": 0.3659,
+      "febRichardsonDemandRate": 0.3453,
+      "febSempraEotWotVolume": 139885,
+      "febSempraSjWotVolume": 267323,
+      "febRichardsonVolume": 258911,
+      "marAstraRevenue": 355603,
+      "marBpRevenue": 489282,
+      "marReliantRevenue": 495219,
+      "marSempraEotWotRevenue": 701293,
+      "marSempraSjWotRevenue": 1126654,
+      "marRichardsonRevenue": 1299622,
+      "marAstraInvoiced": 355534,
+      "marReliantInvoiced": 498016,
+      "marSempraInvoiced": 1828051,
+      "marRichardsonInvoiced": 1299638,
+      "marAstraDemandVolume": 1550000,
+      "marAstraDemandRate": 0.102,
+      "marBpDemandVolume": 3100000,
+      "marBpDemandRate": 0.102,
+      "marReliantDemandVolume": 930000,
+      "marReliantDemandRate": 0.102,
+      "marSempraEotWotDemandVolume": 155000,
+      "marSempraEotWotDemandRate": 0.3453,
+      "marSempraSjWotDemandVolume": 310000,
+      "marSempraSjWotDemandRate": 0.3659,
+      "marRichardsonDemandVolume": 310000,
+      "marRichardsonDemandRate": 0.3453,
+      "marAstraCommodityVolume": 195513,
+      "marBpCommodityVolume": 163003,
+      "marBpCommodityRate": 0.0246,
+      "marReliantCommodityVolume": 375071,
+      "marSempraEotWotCommodityVolume": 155000,
+      "marSempraSjWotCommodityVolume": 292164,
+      "marRichardsonCommodityVolume": 300000,
+      "summaryJanDealRevenue": 155000,
+      "summaryJanMaxRates": 68634,
+      "summaryFebSempraDeal": 4441744,
+      "summaryFebSempraMax": 159207,
+      "summaryFebRichardsonDeal": 1480810,
+      "summaryFebRichardsonMax": 99600,
+      "summaryMarAstraDeal": 355603,
+      "summaryMarBpDeal": 489282,
+      "summaryMarReliantDeal": 495219,
+      "summaryMarSempraDeal": 1827947,
+      "summaryMarRichardsonDeal": 1299622
+     },
+     "output": "totalQ1Difference",
+     "before": 9342209.4354,
+     "after": 9339959.0094
+    },
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Rate differs from neighbouring rows",
+   "why": "Detail!E74 uses 0.0164+0.0022 (0.0186) while E73 and E75 use 0.0246, which may be a genuine different rate for SJ to WOT (E76 uses 0.0186 as well) but it changes the March result, so confirm the rate.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "inconsistent-formula:Detail!F30",
+   "kind": "inconsistent-formula",
+   "cell": "Detail!F30",
+   "severity": "money",
+   "evidence": "Detail!F30 has =SUM(F27:F29), but the cells above and below (F29, F31) follow the pattern =SUM(D30*E30). Today it gives 244025; with the pattern it would give 0.",
+   "fix": {
+    "cell": "Detail!F30",
+    "formula": "SUM(D30*E30)"
+   },
+   "cells": [
+    "Detail!F30"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalQ1Difference": 0,
+     "marchDifference": 0,
+     "februaryDifference": 0.998,
+     "januaryDifference": 0,
+     "marchInvoicedTotal": 0,
+     "marchVarianceTotal": 0
+    },
+    "example": {
+     "inputs": {
+      "janDealRevenue": 155000,
+      "janDemandVolume": 310000,
+      "janDemandRate": 0.204,
+      "janCommodityVolume": 310000,
+      "janCommodityRate": 0.0174,
+      "febSempraEotWotRevenue": 1501076,
+      "febSempraSjWotRevenue": 2940668,
+      "febRichardsonRevenue": 1480810,
+      "febSempraEotWotDemandRate": 0.3453,
+      "febSempraSjWotDemandRate": 0.3659,
+      "febRichardsonDemandRate": 0.3453,
+      "febSempraEotWotVolume": 139885,
+      "febSempraSjWotVolume": 267323,
+      "febRichardsonVolume": 258911,
+      "marAstraRevenue": 355603,
+      "marBpRevenue": 489282,
+      "marReliantRevenue": 495219,
+      "marSempraEotWotRevenue": 701293,
+      "marSempraSjWotRevenue": 1126654,
+      "marRichardsonRevenue": 1299622,
+      "marAstraInvoiced": 355534,
+      "marReliantInvoiced": 498016,
+      "marSempraInvoiced": 1828051,
+      "marRichardsonInvoiced": 1299638,
+      "marAstraDemandVolume": 1550000,
+      "marAstraDemandRate": 0.102,
+      "marBpDemandVolume": 3100000,
+      "marBpDemandRate": 0.102,
+      "marReliantDemandVolume": 930000,
+      "marReliantDemandRate": 0.102,
+      "marSempraEotWotDemandVolume": 155000,
+      "marSempraEotWotDemandRate": 0.3453,
+      "marSempraSjWotDemandVolume": 310000,
+      "marSempraSjWotDemandRate": 0.3659,
+      "marRichardsonDemandVolume": 310000,
+      "marRichardsonDemandRate": 0.3453,
+      "marAstraCommodityVolume": 195513,
+      "marBpCommodityVolume": 163003,
+      "marBpCommodityRate": 0.0246,
+      "marReliantCommodityVolume": 375071,
+      "marSempraEotWotCommodityVolume": 155000,
+      "marSempraSjWotCommodityVolume": 292164,
+      "marRichardsonCommodityVolume": 300000,
+      "summaryJanDealRevenue": 155000,
+      "summaryJanMaxRates": 68634,
+      "summaryFebSempraDeal": 4441744,
+      "summaryFebSempraMax": 159207,
+      "summaryFebRichardsonDeal": 1480810,
+      "summaryFebRichardsonMax": 99600,
+      "summaryMarAstraDeal": 355603,
+      "summaryMarBpDeal": 489282,
+      "summaryMarReliantDeal": 495219,
+      "summaryMarSempraDeal": 1827947,
+      "summaryMarRichardsonDeal": 1299622
+     },
+     "output": "februaryDifference",
+     "before": 5663746.4106,
+     "after": 5907771.4106
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Subtotal row sums the lines above",
+   "why": "Detail!F30 is =SUM(F27:F29), a section total of the rows above it, so replacing it with the row pattern would give 0 and wipe out the subtotal.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Detail!F69",
+   "kind": "inconsistent-formula",
+   "cell": "Detail!F69",
+   "severity": "money",
+   "evidence": "Detail!F69 has =SUM(F63:F68), but the cells above and below (F68, F70) follow the pattern =SUM(D69*E69). Today it gives 843153.5; with the pattern it would give 0.",
+   "fix": {
+    "cell": "Detail!F69",
+    "formula": "SUM(D69*E69)"
+   },
+   "cells": [
+    "Detail!F69"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalQ1Difference": 0,
+     "marchDifference": 0.999,
+     "februaryDifference": 0,
+     "januaryDifference": 0,
+     "marchInvoicedTotal": 0,
+     "marchVarianceTotal": 0
+    },
+    "example": {
+     "inputs": {
+      "janDealRevenue": 155000,
+      "janDemandVolume": 310000,
+      "janDemandRate": 0.204,
+      "janCommodityVolume": 310000,
+      "janCommodityRate": 0.0174,
+      "febSempraEotWotRevenue": 1501076,
+      "febSempraSjWotRevenue": 2940668,
+      "febRichardsonRevenue": 1480810,
+      "febSempraEotWotDemandRate": 0.3453,
+      "febSempraSjWotDemandRate": 0.3659,
+      "febRichardsonDemandRate": 0.3453,
+      "febSempraEotWotVolume": 139885,
+      "febSempraSjWotVolume": 267323,
+      "febRichardsonVolume": 258911,
+      "marAstraRevenue": 355603,
+      "marBpRevenue": 489282,
+      "marReliantRevenue": 495219,
+      "marSempraEotWotRevenue": 701293,
+      "marSempraSjWotRevenue": 1126654,
+      "marRichardsonRevenue": 1299622,
+      "marAstraInvoiced": 355534,
+      "marReliantInvoiced": 498016,
+      "marSempraInvoiced": 1828051,
+      "marRichardsonInvoiced": 1299638,
+      "marAstraDemandVolume": 1550000,
+      "marAstraDemandRate": 0.102,
+      "marBpDemandVolume": 3100000,
+      "marBpDemandRate": 0.102,
+      "marReliantDemandVolume": 930000,
+      "marReliantDemandRate": 0.102,
+      "marSempraEotWotDemandVolume": 155000,
+      "marSempraEotWotDemandRate": 0.3453,
+      "marSempraSjWotDemandVolume": 310000,
+      "marSempraSjWotDemandRate": 0.3659,
+      "marRichardsonDemandVolume": 310000,
+      "marRichardsonDemandRate": 0.3453,
+      "marAstraCommodityVolume": 195513,
+      "marBpCommodityVolume": 163003,
+      "marBpCommodityRate": 0.0246,
+      "marReliantCommodityVolume": 375071,
+      "marSempraEotWotCommodityVolume": 155000,
+      "marSempraSjWotCommodityVolume": 292164,
+      "marRichardsonCommodityVolume": 300000,
+      "summaryJanDealRevenue": 155000,
+      "summaryJanMaxRates": 68634,
+      "summaryFebSempraDeal": 4441744,
+      "summaryFebSempraMax": 159207,
+      "summaryFebRichardsonDeal": 1480810,
+      "summaryFebRichardsonMax": 99600,
+      "summaryMarAstraDeal": 355603,
+      "summaryMarBpDeal": 489282,
+      "summaryMarReliantDeal": 495219,
+      "summaryMarSempraDeal": 1827947,
+      "summaryMarRichardsonDeal": 1299622
+     },
+     "output": "marchDifference",
+     "before": 3592096.4354,
+     "after": 4435249.9354
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Subtotal row sums the lines above",
+   "why": "Detail!F69 is =SUM(F63:F68), a subtotal of the rows above it, so the pattern formula would give 0 and break the total.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "ref-to-blank:Summary!F8",
+   "kind": "ref-to-blank",
+   "cell": "Summary!F8",
+   "severity": "risk",
+   "evidence": "Summary!F8 (=F6-F7) uses Summary!F7, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
+   "cells": [
+    "Summary!F8"
+   ],
+   "verdict": "intentional",
+   "title": "Empty cell is an optional line",
+   "why": "Summary!F8 subtracts the empty F7, which acts as an unused optional line equal to 0, so JANUARY TOTAL equals F6 at 86366.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "circular:Summary!A54",
+   "kind": "circular",
+   "cell": "Summary!A54",
+   "severity": "risk",
+   "evidence": "Summary!A54 (=CELL(\"filename\",A54:A54)) depends on itself through a loop of references, so its value is undefined. The same pattern repeats in 1 more cell(s): Detail!B50.",
+   "cells": [
+    "Summary!A54",
+    "Detail!B50"
+   ],
+   "verdict": "intentional",
+   "title": "Filename label, not a real loop",
+   "why": "Summary!A54 is =CELL(\"filename\") that only displays the file path and does not feed any money figure.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "unsupported-function:Summary!A54",
+   "kind": "unsupported-function",
+   "cell": "Summary!A54",
+   "severity": "info",
+   "evidence": "Summary!A54 uses CELL(), which our checker cannot compute, so results that depend on it are not proved.",
+   "cells": [
+    "Summary!A54"
+   ],
+   "verdict": "intentional",
+   "title": "Filename label not used in totals",
+   "why": "Summary!A54 uses CELL(\"filename\") only to show the file name, so it does not affect any totals.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 43064,
+   "usd": 0.063846,
+   "inputTokens": 6218,
+   "outputTokens": 5124,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 16481,
+   "usd": 0.04036,
+   "inputTokens": 8290,
+   "outputTokens": 2360,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 9254,
+   "usd": 0.014446,
+   "inputTokens": 3444,
+   "outputTokens": 747,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:51:33.836Z"
+}

@@ -1,0 +1,594 @@
+{
+ "toolId": "phillip-allen-29936-leandercf0723",
+ "version": 1,
+ "createdAt": "2026-12-02T10:48:33.195Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.075334,
+  "inputTokens": 12993,
+  "outputTokens": 4891,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 88411,
+  "stages": {
+   "parse": 17,
+   "graph": 10,
+   "understand": 16378,
+   "prepare": 566,
+   "translate": 52967,
+   "prove": 6046,
+   "audit": 1019,
+   "explain": 11408
+  },
+  "claudeMs": 80732
+ },
+ "workbookMeta": {
+  "fileName": "phillip_allen__29936__LeanderCF0723.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Sheet1",
+    "ref": "A1:M69",
+    "cells": 260,
+    "formulas": 70
+   },
+   {
+    "name": "Sheet2",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 70,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Leander Land Deal Cash Flow (Projections vs. Actuals)",
+  "summary": "Projects and tracks the revenues, expenses and net income of a land purchase and resale in Leander, split 90% P.Allen and 10% K.Holst. It compares projected figures with actuals and keeps a ledger of payments made and of payments from K.Holst to P.Allen.",
+  "inputs": [
+   {
+    "cell": "Sheet1!B4",
+    "name": "projectedSalesPrice",
+    "label": "Projected Sales Price (Projection)",
+    "kind": "number",
+    "value": 1856250,
+    "unit": "USD",
+    "min": 1000000,
+    "max": 3000000
+   },
+   {
+    "cell": "Sheet1!F4",
+    "name": "actualSalesPrice",
+    "label": "Projected Sales Price (Actuals)",
+    "kind": "number",
+    "value": 1900000,
+    "unit": "USD",
+    "min": 1000000,
+    "max": 3000000
+   },
+   {
+    "cell": "Sheet1!F5",
+    "name": "carryingCostPayments",
+    "label": "Carrying Cost Payments",
+    "kind": "number",
+    "value": 12500,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Sheet1!B9",
+    "name": "projLandPurchasePrice",
+    "label": "Land Purchase Price (Projection)",
+    "kind": "number",
+    "value": 1250000,
+    "unit": "USD",
+    "min": 500000,
+    "max": 2500000
+   },
+   {
+    "cell": "Sheet1!F9",
+    "name": "actualLandPurchasePrice",
+    "label": "Land Purchase Price (Actuals)",
+    "kind": "number",
+    "value": 1250000,
+    "unit": "USD",
+    "min": 500000,
+    "max": 2500000
+   },
+   {
+    "cell": "Sheet1!B10",
+    "name": "projPurchaseCommissions",
+    "label": "Purchase Commissions (Projection)",
+    "kind": "number",
+    "value": 75000,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "Sheet1!F10",
+    "name": "actualPurchaseCommissions",
+    "label": "Purchase Commissions (Actuals)",
+    "kind": "number",
+    "value": 75000,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "Sheet1!B11",
+    "name": "projResaleCommissions",
+    "label": "Resale Commissions (Projection)",
+    "kind": "number",
+    "value": 70000,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "Sheet1!F11",
+    "name": "actualResaleCommissions",
+    "label": "Resale Commissions (Actuals)",
+    "kind": "number",
+    "value": 70000,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "Sheet1!B12",
+    "name": "projMiscClosing",
+    "label": "Purchase Misc. Closing (Projection)",
+    "kind": "number",
+    "value": 621,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000
+   },
+   {
+    "cell": "Sheet1!F12",
+    "name": "actualMiscClosing",
+    "label": "Purchase Misc. Closing (Actuals)",
+    "kind": "number",
+    "value": 621,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000
+   },
+   {
+    "cell": "Sheet1!B13",
+    "name": "projPropertyTax2000",
+    "label": "Property Tax (2000) (Projection)",
+    "kind": "number",
+    "value": 53.4,
+    "unit": "USD",
+    "min": 0,
+    "max": 500
+   },
+   {
+    "cell": "Sheet1!F13",
+    "name": "actualPropertyTax2000",
+    "label": "Property Tax (2000) (Actuals)",
+    "kind": "number",
+    "value": 53.4,
+    "unit": "USD",
+    "min": 0,
+    "max": 500
+   },
+   {
+    "cell": "Sheet1!B15",
+    "name": "projPermits",
+    "label": "Permits (City of Leander) (Projection)",
+    "kind": "number",
+    "value": 605,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000
+   },
+   {
+    "cell": "Sheet1!F15",
+    "name": "actualPermits",
+    "label": "Permits (City of Leander) (Actuals)",
+    "kind": "number",
+    "value": 605,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000
+   },
+   {
+    "cell": "Sheet1!B16",
+    "name": "projAppraisal",
+    "label": "Appraisal (Projection)",
+    "kind": "number",
+    "value": 1500,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Sheet1!F16",
+    "name": "actualAppraisal",
+    "label": "Appraisal (Actuals)",
+    "kind": "number",
+    "value": 1500,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Sheet1!B17",
+    "name": "projRezoningCosts",
+    "label": "Rezoning Costs (Projection)",
+    "kind": "number",
+    "value": 15000,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Sheet1!F18",
+    "name": "platPreparation",
+    "label": "Plat Preparation",
+    "kind": "number",
+    "value": 11960,
+    "unit": "USD",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "Sheet1!F19",
+    "name": "platCityPermit",
+    "label": "City permit for Plat application",
+    "kind": "number",
+    "value": 455,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000
+   },
+   {
+    "cell": "Sheet1!F20",
+    "name": "subsurfaceAnalysis",
+    "label": "Subsurface expl. & pave analysis",
+    "kind": "number",
+    "value": 1275,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Sheet1!B21",
+    "name": "projSellersTitlePolicy",
+    "label": "Seller's Title Policy (Projection)",
+    "kind": "number",
+    "value": 15000,
+    "unit": "USD",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "Sheet1!F21",
+    "name": "actualSellersTitlePolicy",
+    "label": "Seller's Title Policy (Actuals)",
+    "kind": "number",
+    "value": 15000,
+    "unit": "USD",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "Sheet1!B22",
+    "name": "projLoanOrigination",
+    "label": "Loan Origination (Projection)",
+    "kind": "number",
+    "value": 8750,
+    "unit": "USD",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "Sheet1!F22",
+    "name": "actualLoanOrigination",
+    "label": "Loan Origination (Actuals)",
+    "kind": "number",
+    "value": 8750,
+    "unit": "USD",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "Sheet1!B23",
+    "name": "projLoanCarryingCost",
+    "label": "Loan Carrying Cost (Projection)",
+    "kind": "number",
+    "value": 50000,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "Sheet1!F23",
+    "name": "actualLoanCarryingCost",
+    "label": "Loan Carrying Cost (Actuals)",
+    "kind": "number",
+    "value": 50000,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Sheet1!F28",
+    "name": "actualNetIncome",
+    "label": "Net Income (Actuals, project)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!B28",
+    "name": "projectedNetIncome",
+    "label": "Net Income (Projection, project)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!G28",
+    "name": "actualNetIncomeAllen",
+    "label": "Net Income (Actuals, P.Allen)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!H28",
+    "name": "actualNetIncomeHolst",
+    "label": "Net Income (Actuals, K.Holst)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!C28",
+    "name": "projectedNetIncomeAllen",
+    "label": "Net Income (Projection, P.Allen)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!D28",
+    "name": "projectedNetIncomeHolst",
+    "label": "Net Income (Projection, K.Holst)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!G54",
+    "name": "ledgerTotal",
+    "label": "Total Ledger Payments",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!G68",
+    "name": "holstPaymentsTotal",
+    "label": "Total Payments from K.Holst to P.Allen",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Revenues",
+    "cells": [
+     "Sheet1!B4:D4",
+     "Sheet1!F4:H5"
+    ],
+    "explanation": "Sales price and carrying cost payments, split 90% to P.Allen and 10% to K.Holst."
+   },
+   {
+    "title": "Expenses",
+    "cells": [
+     "Sheet1!B9:D23",
+     "Sheet1!F9:H23"
+    ],
+    "explanation": "Purchase, commission, tax, permit, rezoning, title and loan costs, with each partner's 90%/10% share. Property tax 2001 is computed as a prorated fixed amount (B14, F14)."
+   },
+   {
+    "title": "Total expenses",
+    "cells": [
+     "Sheet1!B25:D25",
+     "Sheet1!F25:H25"
+    ],
+    "explanation": "Sums all expense lines for the project and for each partner."
+   },
+   {
+    "title": "Net income",
+    "cells": [
+     "Sheet1!B28:D28",
+     "Sheet1!F28:H28"
+    ],
+    "explanation": "Revenue minus total expenses; actuals include carrying cost payments."
+   },
+   {
+    "title": "Ledger",
+    "cells": [
+     "Sheet1!G36:G52",
+     "Sheet1!G54"
+    ],
+    "explanation": "Itemised payments made on the project and their total."
+   },
+   {
+    "title": "Payments from K.Holst to P.Allen",
+    "cells": [
+     "Sheet1!G65:G67",
+     "Sheet1!G68"
+    ],
+    "explanation": "Investment payments from K.Holst to P.Allen and their total."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Sheet1!B4:D4 projected revenue and split\n  const B4 = input.projectedSalesPrice;\n  const C4 = B4 * 0.9;\n  const D4 = B4 * 0.1;\n  // Sheet1!F4:H5 actual revenue and carrying cost payments with split\n  const F4 = input.actualSalesPrice;\n  const G4 = F4 * 0.9;\n  const H4 = F4 * 0.1;\n  const F5 = input.carryingCostPayments;\n  const G5 = F5 * 0.9;\n  const H5 = F5 * 0.1;\n\n  // Sheet1!B14 / F14 prorated property tax 2001 (hardcoded)\n  const B14 = 13059.59 * 6 / 12;\n  const F14 = 10429.62 * 10 / 12;\n\n  // Sheet1!B9:B23 projected expenses (B18:B20 are blank = 0)\n  const projLines = [\n    input.projLandPurchasePrice, input.projPurchaseCommissions, input.projResaleCommissions,\n    input.projMiscClosing, input.projPropertyTax2000, B14, input.projPermits, input.projAppraisal,\n    input.projRezoningCosts, 0, 0, 0, input.projSellersTitlePolicy\n  ];\n  // Sheet1!B22:B23 loan lines are not split: all to P.Allen (C22,C23 =B; D = 0)\n  const projLoanOrig = input.projLoanOrigination;\n  const projLoanCarry = input.projLoanCarryingCost;\n  // Sheet1!B25 total projected expenses\n  const B25 = xl.sum(projLines) + projLoanOrig + projLoanCarry;\n  // Sheet1!C25 Allen: 90% of lines, loans 100%\n  const C25 = xl.sum(projLines.map(v => v * 0.9)) + projLoanOrig + projLoanCarry;\n  // Sheet1!D25 Holst: 10% of lines, loans 0\n  const D25 = xl.sum(projLines.map(v => v * 0.1));\n\n  // Sheet1!F9:F23 actual expenses\n  const actLines = [\n    input.actualLandPurchasePrice, input.actualPurchaseCommissions, input.actualResaleCommissions,\n    input.actualMiscClosing, input.actualPropertyTax2000, F14, input.actualPermits, input.actualAppraisal,\n    0, input.platPreparation, input.platCityPermit, input.subsurfaceAnalysis, input.actualSellersTitlePolicy\n  ];\n  const actLoanOrig = input.actualLoanOrigination;\n  const actLoanCarry = input.actualLoanCarryingCost;\n  // Sheet1!F25\n  const F25 = xl.sum(actLines) + actLoanOrig + actLoanCarry;\n  // Sheet1!G25\n  const G25 = xl.sum(actLines.map(v => v * 0.9)) + actLoanOrig + actLoanCarry;\n  // Sheet1!H25\n  const H25 = xl.sum(actLines.map(v => v * 0.1));\n\n  // Sheet1!B28:D28 projected net income\n  const projectedNetIncome = B4 - B25;\n  const projectedNetIncomeAllen = C4 - C25;\n  const projectedNetIncomeHolst = D4 - D25;\n  // Sheet1!F28:H28 actual net income incl. carrying cost payments\n  const actualNetIncome = F4 + F5 - F25;\n  const actualNetIncomeAllen = G4 + G5 - G25;\n  const actualNetIncomeHolst = H4 + H5 - H25;\n\n  // Sheet1!G36:G52 ledger, G54 total\n  const ledger = [1250000, 75000, 8750, 621, 53.4, 1500, 355, 162, 250, 4500, 455, 1275, 1700, 5760, 4940, 5400.5, 8972.5];\n  const ledgerTotal = xl.sum(ledger);\n  // Sheet1!G65:G68 Holst payments\n  const holstPaymentsTotal = xl.sum([127000, 18000, 4500]);\n\n  return { actualNetIncome, projectedNetIncome, actualNetIncomeAllen, actualNetIncomeHolst, projectedNetIncomeAllen, projectedNetIncomeHolst, ledgerTotal, holstPaymentsTotal };\n}",
+ "programNotes": "Loan origination and loan carrying cost are assigned 100% to P.Allen and 0 to K.Holst (not 90/10); property tax 2001 is hardcoded in B14/F14; projected net income excludes carrying cost payments; ledger and Holst payments are hardcoded literals.",
+ "firstDraftProgram": "function calculate(input) {\n  // Sheet1!B4:D4 projected revenue and split\n  const B4 = input.projectedSalesPrice;\n  const C4 = B4 * 0.9;\n  const D4 = B4 * 0.1;\n  // Sheet1!F4:H5 actual revenue and carrying cost payments with split\n  const F4 = input.actualSalesPrice;\n  const G4 = F4 * 0.9;\n  const H4 = F4 * 0.1;\n  const F5 = input.carryingCostPayments;\n  const G5 = F5 * 0.9;\n  const H5 = F5 * 0.1;\n\n  // Sheet1!B14 / F14 prorated property tax 2001 (hardcoded)\n  const B14 = 13059.59 * 6 / 12;\n  const F14 = 10429.62 * 10 / 12;\n\n  // Sheet1!B9:B23 projected expenses (B18:B20 are blank = 0)\n  const projLines = [\n    input.projLandPurchasePrice, input.projPurchaseCommissions, input.projResaleCommissions,\n    input.projMiscClosing, input.projPropertyTax2000, B14, input.projPermits, input.projAppraisal,\n    input.projRezoningCosts, 0, 0, 0, input.projSellersTitlePolicy\n  ];\n  // Sheet1!B22:B23 loan lines are not split: all to P.Allen (C22,C23 =B; D = 0)\n  const projLoanOrig = input.projLoanOrigination;\n  const projLoanCarry = input.projLoanCarryingCost;\n  // Sheet1!B25 total projected expenses\n  const B25 = xl.sum(projLines) + projLoanOrig + projLoanCarry;\n  // Sheet1!C25 Allen: 90% of lines, loans 100%\n  const C25 = xl.sum(projLines.map(v => v * 0.9)) + projLoanOrig + projLoanCarry;\n  // Sheet1!D25 Holst: 10% of lines, loans 0\n  const D25 = xl.sum(projLines.map(v => v * 0.1));\n\n  // Sheet1!F9:F23 actual expenses\n  const actLines = [\n    input.actualLandPurchasePrice, input.actualPurchaseCommissions, input.actualResaleCommissions,\n    input.actualMiscClosing, input.actualPropertyTax2000, F14, input.actualPermits, input.actualAppraisal,\n    0, input.platPreparation, input.platCityPermit, input.subsurfaceAnalysis, input.actualSellersTitlePolicy\n  ];\n  const actLoanOrig = input.actualLoanOrigination;\n  const actLoanCarry = input.actualLoanCarryingCost;\n  // Sheet1!F25\n  const F25 = xl.sum(actLines) + actLoanOrig + actLoanCarry;\n  // Sheet1!G25\n  const G25 = xl.sum(actLines.map(v => v * 0.9)) + actLoanOrig + actLoanCarry;\n  // Sheet1!H25\n  const H25 = xl.sum(actLines.map(v => v * 0.1));\n\n  // Sheet1!B28:D28 projected net income\n  const projectedNetIncome = B4 - B25;\n  const projectedNetIncomeAllen = C4 - C25;\n  const projectedNetIncomeHolst = D4 - D25;\n  // Sheet1!F28:H28 actual net income incl. carrying cost payments\n  const actualNetIncome = F4 + F5 - F25;\n  const actualNetIncomeAllen = G4 + G5 - G25;\n  const actualNetIncomeHolst = H4 + H5 - H25;\n\n  // Sheet1!G36:G52 ledger, G54 total\n  const ledger = [1250000, 75000, 8750, 621, 53.4, 1500, 355, 162, 250, 4500, 455, 1275, 1700, 5760, 4940, 5400.5, 8972.5];\n  const ledgerTotal = xl.sum(ledger);\n  // Sheet1!G65:G68 Holst payments\n  const holstPaymentsTotal = xl.sum([127000, 18000, 4500]);\n\n  return { actualNetIncome, projectedNetIncome, actualNetIncomeAllen, actualNetIncomeHolst, projectedNetIncomeAllen, projectedNetIncomeHolst, ledgerTotal, holstPaymentsTotal };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "actualNetIncome": 0,
+   "projectedNetIncome": 0,
+   "actualNetIncomeAllen": 0,
+   "actualNetIncomeHolst": 0,
+   "projectedNetIncomeAllen": 0,
+   "projectedNetIncomeHolst": 0,
+   "ledgerTotal": 0,
+   "holstPaymentsTotal": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 103,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9896,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 6040
+ },
+ "issues": [
+  {
+   "id": "hardcoded-in-formula-run:Sheet1!H22",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Sheet1!H22",
+   "severity": "money",
+   "evidence": "Sheet1!H22 holds the typed number 0, while the cells before it in the column calculate it with a formula. The same formula here (=F22*0.1) would give 875. The same pattern repeats in 1 more cell(s): Sheet1!H23.",
+   "fix": {
+    "cell": "Sheet1!H22",
+    "formula": "F22*0.1"
+   },
+   "cells": [
+    "Sheet1!H22",
+    "Sheet1!H23"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "actualNetIncome": 0,
+     "projectedNetIncome": 0,
+     "actualNetIncomeAllen": 0,
+     "actualNetIncomeHolst": 0.997,
+     "projectedNetIncomeAllen": 0,
+     "projectedNetIncomeHolst": 0,
+     "ledgerTotal": 0,
+     "holstPaymentsTotal": 0
+    },
+    "example": {
+     "inputs": {
+      "projectedSalesPrice": 1856250,
+      "actualSalesPrice": 1900000,
+      "carryingCostPayments": 12500,
+      "projLandPurchasePrice": 1250000,
+      "actualLandPurchasePrice": 1250000,
+      "projPurchaseCommissions": 75000,
+      "actualPurchaseCommissions": 75000,
+      "projResaleCommissions": 70000,
+      "actualResaleCommissions": 70000,
+      "projMiscClosing": 621,
+      "actualMiscClosing": 621,
+      "projPropertyTax2000": 53.4,
+      "actualPropertyTax2000": 53.4,
+      "projPermits": 605,
+      "actualPermits": 605,
+      "projAppraisal": 1500,
+      "actualAppraisal": 1500,
+      "projRezoningCosts": 15000,
+      "platPreparation": 11960,
+      "platCityPermit": 455,
+      "subsurfaceAnalysis": 1275,
+      "projSellersTitlePolicy": 15000,
+      "actualSellersTitlePolicy": 15000,
+      "projLoanOrigination": 8750,
+      "actualLoanOrigination": 8750,
+      "projLoanCarryingCost": 50000,
+      "actualLoanCarryingCost": 50000
+     },
+     "output": "actualNetIncomeHolst",
+     "before": 47733.925,
+     "after": 46858.925
+    },
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "K.Holst's share of Loan Origination typed as 0",
+   "why": "H22 is a typed 0 although G22 gives P.Allen the full F22 (8750) and the rows above take 10% of F, so K.Holst's cost share is missing and his actual net income is overstated.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 16376,
+   "usd": 0.04198,
+   "inputTokens": 5685,
+   "outputTokens": 3044,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 52949,
+   "usd": 0.029908,
+   "inputTokens": 6314,
+   "outputTokens": 1710,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 11407,
+   "usd": 0.003446,
+   "inputTokens": 994,
+   "outputTokens": 137,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:48:33.206Z"
+}

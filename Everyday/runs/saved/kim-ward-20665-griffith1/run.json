@@ -1,0 +1,481 @@
+{
+ "toolId": "kim-ward-20665-griffith1",
+ "version": 1,
+ "createdAt": "2026-12-02T10:43:09.455Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.143804,
+  "inputTokens": 27553,
+  "outputTokens": 8817,
+  "cacheReadTokens": 5278,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 156306,
+  "stages": {
+   "parse": 30,
+   "graph": 22,
+   "understand": 49017,
+   "prepare": 253,
+   "translate": 24713,
+   "prove": 34581,
+   "repair": 47541,
+   "audit": 149
+  },
+  "claudeMs": 121266
+ },
+ "workbookMeta": {
+  "fileName": "kim_ward__20665__griffith1.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Sheet1",
+    "ref": "A1:I71",
+    "cells": 190,
+    "formulas": 81
+   },
+   {
+    "name": "Sheet2",
+    "ref": "A1:I79",
+    "cells": 207,
+    "formulas": 90
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 171,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Griffith Power Plant Gas Supply Proposal #1 – Capacity Economics",
+  "summary": "Compares three price cases for supplying gas to the Griffith Power Plant over the Transwestern pipeline. Shows the delivered price to Citizens, Enron's cost and the resulting profit per MMBtu and in total. Meant for deal analysts evaluating the proposal.",
+  "inputs": [
+   {
+    "cell": "Sheet1!D8",
+    "name": "socalBorderIndexCase1",
+    "label": "SoCal Border Gas Daily Index (Case 1)",
+    "kind": "number",
+    "value": 10,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "Sheet1!E8",
+    "name": "socalBorderIndexCase2",
+    "label": "SoCal Border Gas Daily Index (Case 2)",
+    "kind": "number",
+    "value": 6,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "Sheet1!F8",
+    "name": "socalBorderIndexCase3",
+    "label": "SoCal Border Gas Daily Index (Case 3)",
+    "kind": "number",
+    "value": 38,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "Sheet1!D9",
+    "name": "sanJuanMidpointCase1",
+    "label": "San Juan Gas Daily Mid-Point (Case 1)",
+    "kind": "number",
+    "value": 5,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "Sheet1!E9",
+    "name": "sanJuanMidpointCase2",
+    "label": "San Juan Gas Daily Mid-Point (Case 2)",
+    "kind": "number",
+    "value": 5,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "Sheet1!F9",
+    "name": "sanJuanMidpointCase3",
+    "label": "San Juan Gas Daily Mid-Point (Case 3)",
+    "kind": "number",
+    "value": 5,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "Sheet1!D12",
+    "name": "spreadCap",
+    "label": "Cap",
+    "kind": "number",
+    "value": 20,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 40
+   },
+   {
+    "cell": "Sheet1!D13",
+    "name": "spreadFloor",
+    "label": "Floor",
+    "kind": "number",
+    "value": 3,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "Sheet1!D18",
+    "name": "quantityAtCitygate",
+    "label": "Quantity at Citygate",
+    "kind": "number",
+    "value": 20000,
+    "unit": "MMBtu/day",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Sheet1!D20",
+    "name": "indexDiscount",
+    "label": "Index Discount",
+    "kind": "number",
+    "value": -0.1,
+    "unit": "USD/MMBtu",
+    "min": -1,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!D23",
+    "name": "sanJuanLateralCommodity",
+    "label": "San Juan Lateral Commodity",
+    "kind": "number",
+    "value": 0.0011,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!D24",
+    "name": "mainlineCommodity",
+    "label": "Mainline Commodity",
+    "kind": "number",
+    "value": 0.0253,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!D25",
+    "name": "citizensDemandCharge",
+    "label": "Citizens Demand Charge",
+    "kind": "number",
+    "value": 3,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "Sheet1!D38",
+    "name": "basinDemandCharge",
+    "label": "Basin Demand Charge",
+    "kind": "number",
+    "value": 0.07,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Sheet1!D46",
+    "name": "sanJuanThoreauFixed",
+    "label": "San Juan - Thoreau Fixed",
+    "kind": "number",
+    "value": 0.1031,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Sheet1!D49",
+    "name": "thoreauGriffithFixed",
+    "label": "Thoreau - Griffith Fixed",
+    "kind": "number",
+    "value": 0.2082,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Sheet1!D54",
+    "name": "transwesternServices",
+    "label": "Transwestern Services",
+    "kind": "number",
+    "value": 0.02,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.5
+   },
+   {
+    "cell": "Sheet1!D55",
+    "name": "profitToENA",
+    "label": "Profit to ENA",
+    "kind": "number",
+    "value": 0.13,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Sheet2!D21",
+    "name": "baseRate",
+    "label": "Base Rate",
+    "kind": "number",
+    "value": 3,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "Sheet2!D26",
+    "name": "daysInMonth",
+    "label": "Days in Month",
+    "kind": "integer",
+    "value": 31,
+    "unit": "days",
+    "min": 28,
+    "max": 31
+   },
+   {
+    "cell": "Sheet2!D31",
+    "name": "indexDiscountMonthly",
+    "label": "Discount",
+    "kind": "number",
+    "value": -0.1,
+    "unit": "USD/MMBtu",
+    "min": -1,
+    "max": 0
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Sheet1!D60",
+    "name": "grandTotalCostPerUnitCase1",
+    "label": "Grand Total Cost per MMBtu (Case 1)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet1!D67",
+    "name": "profitPerUnitCase1",
+    "label": "Profit per MMBtu (Case 1)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet1!D33",
+    "name": "totalBasinCostCase1",
+    "label": "Total Basin Cost (Case 1)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet2!D44",
+    "name": "revenuePerUnitCase1",
+    "label": "Total Demand and Commodity Charge to Griffith (Case 1)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet2!D68",
+    "name": "enronCostPerUnitCase1",
+    "label": "Enron Total Demand and Commodity Charge (Case 1)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet2!D75",
+    "name": "monthlyProfitPerUnitCase1",
+    "label": "Profit per MMBtu, monthly view (Case 1)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet2!D78",
+    "name": "spreadProfitCase1",
+    "label": "Profit (spread less Enron cost) (Case 1)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet2!D40",
+    "name": "totalCommodityChargeCase1",
+    "label": "Total Commodity Charge (Case 1)",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Index spread with cap and floor",
+    "cells": [
+     "Sheet1!D10:F10",
+     "Sheet1!D14:F14"
+    ],
+    "explanation": "The spread between SoCal Border and San Juan indexes is limited to the floor and cap, giving the effective spread used in pricing."
+   },
+   {
+    "title": "Delivered price to Griffith",
+    "cells": [
+     "Sheet1!D17:F27"
+    ],
+    "explanation": "Basin cost (San Juan index plus discount) is added to pipeline variable costs, the demand charge and the transport spread premium to give the delivered cost per unit."
+   },
+   {
+    "title": "Total basin cost breakdown",
+    "cells": [
+     "Sheet1!D29:F33"
+    ],
+    "explanation": "Splits the delivered cost into demand, gas commodity, commodity charge and an interstate transport adder."
+   },
+   {
+    "title": "Enron gas and pipeline costs",
+    "cells": [
+     "Sheet1!D37:F51"
+    ],
+    "explanation": "Gas purchased in basin is grossed up for 4.75% fuel loss and added to pipeline variable and fixed charges."
+   },
+   {
+    "title": "Other costs and grand total",
+    "cells": [
+     "Sheet1!D54:F61"
+    ],
+    "explanation": "Adds Transwestern services and ENA profit to give the grand total cost in dollars and per unit."
+   },
+   {
+    "title": "Profit to Citizens",
+    "cells": [
+     "Sheet1!D64:F67"
+    ],
+    "explanation": "Revenue from Griffith less Enron's cost gives profit in total and per unit."
+   },
+   {
+    "title": "Monthly demand and commodity charges to Griffith",
+    "cells": [
+     "Sheet2!D17:F44"
+    ],
+    "explanation": "Builds the monthly charge from the demand charge, a billing index bounded by the San Juan price and cap, and commodity charges."
+   },
+   {
+    "title": "Enron price and monthly profit",
+    "cells": [
+     "Sheet2!D48:F78"
+    ],
+    "explanation": "Totals Enron's demand and commodity costs over the month and compares them with revenue to get profit."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Per-output error isolation: a #DIV/0! in one output must not blank the others\n  function safeDiv(a, b) {\n    try {\n      return xl.div(a, b);\n    } catch (e) {\n      return { error: \"#DIV/0!\", type: \"DIV_BY_ZERO\" };\n    }\n  }\n  // Sheet1!D8:D9 inputs, D10 spread\n  const socal = input.socalBorderIndexCase1;\n  const sanJuan = input.sanJuanMidpointCase1;\n  const spread = socal - sanJuan;\n  // Sheet1!D14 effective spread (floor/cap)\n  const effSpread = spread < input.spreadFloor ? input.spreadFloor : (spread > input.spreadCap ? input.spreadCap : spread);\n  // Sheet1!D17 quantity in basin (hardcoded 20000, rounded)\n  const qtyBasin = xl.round(20000 / (1 - 0.0475), 0);\n  const qtyCity = input.quantityAtCitygate;\n  // Sheet1!D21 basin cost\n  const basinCost = sanJuan + input.indexDiscount;\n  // Sheet1!D26 transport spread premium\n  const premium = effSpread - input.spreadFloor;\n  // Sheet1!D27 delivered cost\n  const delivered = basinCost + input.sanJuanLateralCommodity + input.mainlineCommodity + input.citizensDemandCharge + premium;\n  // Sheet1!D29 demand charge (hardcoded 3)\n  const demand = 3 + input.sanJuanThoreauFixed + input.thoreauGriffithFixed;\n  // Sheet1!D31 commodity charge\n  const commodity = input.sanJuanLateralCommodity + input.mainlineCommodity;\n  // Sheet1!D32 interstate adder\n  const adder = effSpread - demand;\n  // Sheet1!D33 total basin cost\n  const totalBasinCost = demand + sanJuan + commodity + adder;\n  // Sheet1!D39:D40 basin cost total\n  const basinTotal = xl.round((sanJuan + input.basinDemandCharge) * qtyBasin, 0);\n  // Sheet1!D50:D51 pipeline costs (variable hardcoded 0.0011 and 0.0253)\n  const pipeUnit = 0.0011 + input.sanJuanThoreauFixed + 0.0253 + input.thoreauGriffithFixed;\n  const pipeTotal = pipeUnit * qtyCity;\n  // Sheet1!D56:D57 other costs\n  const otherTotal = (input.transwesternServices + input.profitToENA) * qtyCity;\n  // Sheet1!D59:D60 grand total\n  const grandTotal = basinTotal + pipeTotal + otherTotal;\n  const grandPerUnit = safeDiv(grandTotal, qtyCity);\n  // Sheet1!D64:D67 profit\n  const revenue = delivered * qtyCity;\n  const profit = revenue - grandTotal;\n  const profitPerUnit = safeDiv(profit, qtyCity);\n\n  // Sheet2 (uses its own hardcoded constants: socal 10, SJ 5, cap 20, floor 3, qty 20000)\n  const s2Spread = 10 - 5;\n  const s2Eff = s2Spread < 3 ? 3 : (s2Spread > 20 ? 20 : s2Spread);\n  const s2QtyBasin = 20000 / (1 - 0.0475);\n  const s2Qty = 20000;\n  // Sheet2!D25 total demand charge\n  const s2Demand = input.baseRate + 0.1031 + 0.2082;\n  // Sheet2!D27\n  const s2DemandTotal = s2Qty * s2Demand * input.daysInMonth;\n  // Sheet2!D33:D34 billing index\n  const s2Index = 10 + input.indexDiscountMonthly - s2Demand;\n  const billing = s2Index < 5 ? 5 : (s2Index > 20 ? 20 : s2Index);\n  // Sheet2!D39:D40 commodity charge\n  const s2Comm = 0.0011 + 0.0253;\n  const totalCommodity = s2Comm * s2Qty * input.daysInMonth;\n  // Sheet2!D41 hardcoded 31 days\n  const s2CommTotal = ((s2QtyBasin * billing) + (0.0011 + 0.0253) * s2Qty) * 31;\n  // Sheet2!D43:D44\n  const s2Total = s2DemandTotal + s2CommTotal;\n  const revenuePerUnit = s2Total / (20000 * 31);\n  // Sheet2!D54:D55 Enron demand\n  const enronDemandUnit = 0.07 + 0.02 + 0.13 + 0.1031 + 0.2082;\n  const enronDemand = enronDemandUnit * s2Qty * input.daysInMonth;\n  // Sheet2!D65 Enron commodity\n  const enronComm = ((5 * s2QtyBasin) + (0.0011 + 0.0253) * s2Qty) * 31;\n  // Sheet2!D67:D68\n  const enronTotal = enronDemand + enronComm;\n  const enronPerUnit = enronTotal / (20000 * 31);\n  // Sheet2!D74:D75 monthly profit\n  const monthlyProfit = s2Total - enronTotal;\n  const monthlyProfitPerUnit = monthlyProfit / s2Qty / 31;\n  // Sheet2!D77:D78\n  const enronCostSpread = enronDemandUnit + 0.0011 + 0.0253;\n  const spreadProfit = s2Eff - enronCostSpread;\n\n  return {\n    grandTotalCostPerUnitCase1: grandPerUnit,\n    profitPerUnitCase1: profitPerUnit,\n    totalBasinCostCase1: totalBasinCost,\n    revenuePerUnitCase1: revenuePerUnit,\n    enronCostPerUnitCase1: enronPerUnit,\n    monthlyProfitPerUnitCase1: monthlyProfitPerUnit,\n    spreadProfitCase1: spreadProfit,\n    totalCommodityChargeCase1: totalCommodity\n  };\n}",
+ "programNotes": "A zero citygate quantity made the Sheet1 per-unit divisions throw and blank every output; now only grandTotalCost and profit per unit return #DIV/0! and the other outputs still compute.",
+ "firstDraftProgram": "function calculate(input) {\n  // Sheet1!D8:D9 inputs, D10 spread\n  const socal = input.socalBorderIndexCase1;\n  const sanJuan = input.sanJuanMidpointCase1;\n  const spread = socal - sanJuan;\n  // Sheet1!D14 effective spread (floor/cap)\n  const effSpread = spread < input.spreadFloor ? input.spreadFloor : (spread > input.spreadCap ? input.spreadCap : spread);\n  // Sheet1!D17 quantity in basin (hardcoded 20000, rounded)\n  const qtyBasin = xl.round(20000 / (1 - 0.0475), 0);\n  const qtyCity = input.quantityAtCitygate;\n  // Sheet1!D21 basin cost\n  const basinCost = sanJuan + input.indexDiscount;\n  // Sheet1!D26 transport spread premium\n  const premium = effSpread - input.spreadFloor;\n  // Sheet1!D27 delivered cost\n  const delivered = basinCost + input.sanJuanLateralCommodity + input.mainlineCommodity + input.citizensDemandCharge + premium;\n  // Sheet1!D29 demand charge (hardcoded 3)\n  const demand = 3 + input.sanJuanThoreauFixed + input.thoreauGriffithFixed;\n  // Sheet1!D31 commodity charge\n  const commodity = input.sanJuanLateralCommodity + input.mainlineCommodity;\n  // Sheet1!D32 interstate adder\n  const adder = effSpread - demand;\n  // Sheet1!D33 total basin cost\n  const totalBasinCost = demand + sanJuan + commodity + adder;\n  // Sheet1!D39:D40 basin cost total\n  const basinTotal = xl.round((sanJuan + input.basinDemandCharge) * qtyBasin, 0);\n  // Sheet1!D50:D51 pipeline costs (variable hardcoded 0.0011 and 0.0253)\n  const pipeUnit = 0.0011 + input.sanJuanThoreauFixed + 0.0253 + input.thoreauGriffithFixed;\n  const pipeTotal = pipeUnit * qtyCity;\n  // Sheet1!D56:D57 other costs\n  const otherTotal = (input.transwesternServices + input.profitToENA) * qtyCity;\n  // Sheet1!D59:D60 grand total\n  const grandTotal = basinTotal + pipeTotal + otherTotal;\n  const grandPerUnit = xl.div(grandTotal, qtyCity);\n  // Sheet1!D64:D67 profit\n  const revenue = delivered * qtyCity;\n  const profit = revenue - grandTotal;\n  const profitPerUnit = xl.div(profit, qtyCity);\n\n  // Sheet2 (uses its own hardcoded constants: socal 10, SJ 5, cap 20, floor 3, qty 20000)\n  const s2Spread = 10 - 5;\n  const s2Eff = s2Spread < 3 ? 3 : (s2Spread > 20 ? 20 : s2Spread);\n  const s2QtyBasin = 20000 / (1 - 0.0475);\n  const s2Qty = 20000;\n  // Sheet2!D25 total demand charge\n  const s2Demand = input.baseRate + 0.1031 + 0.2082;\n  // Sheet2!D27\n  const s2DemandTotal = s2Qty * s2Demand * input.daysInMonth;\n  // Sheet2!D33:D34 billing index\n  const s2Index = 10 + input.indexDiscountMonthly - s2Demand;\n  const billing = s2Index < 5 ? 5 : (s2Index > 20 ? 20 : s2Index);\n  // Sheet2!D39:D40 commodity charge\n  const s2Comm = 0.0011 + 0.0253;\n  const totalCommodity = s2Comm * s2Qty * input.daysInMonth;\n  // Sheet2!D41 hardcoded 31 days\n  const s2CommTotal = ((s2QtyBasin * billing) + (0.0011 + 0.0253) * s2Qty) * 31;\n  // Sheet2!D43:D44\n  const s2Total = s2DemandTotal + s2CommTotal;\n  const revenuePerUnit = s2Total / (20000 * 31);\n  // Sheet2!D54:D55 Enron demand\n  const enronDemandUnit = 0.07 + 0.02 + 0.13 + 0.1031 + 0.2082;\n  const enronDemand = enronDemandUnit * s2Qty * input.daysInMonth;\n  // Sheet2!D65 Enron commodity\n  const enronComm = ((5 * s2QtyBasin) + (0.0011 + 0.0253) * s2Qty) * 31;\n  // Sheet2!D67:D68\n  const enronTotal = enronDemand + enronComm;\n  const enronPerUnit = enronTotal / (20000 * 31);\n  // Sheet2!D74:D75 monthly profit\n  const monthlyProfit = s2Total - enronTotal;\n  const monthlyProfitPerUnit = monthlyProfit / s2Qty / 31;\n  // Sheet2!D77:D78\n  const enronCostSpread = enronDemandUnit + 0.0011 + 0.0253;\n  const spreadProfit = s2Eff - enronCostSpread;\n\n  return {\n    grandTotalCostPerUnitCase1: grandPerUnit,\n    profitPerUnitCase1: profitPerUnit,\n    totalBasinCostCase1: totalBasinCost,\n    revenuePerUnitCase1: revenuePerUnit,\n    enronCostPerUnitCase1: enronPerUnit,\n    monthlyProfitPerUnitCase1: monthlyProfitPerUnit,\n    spreadProfitCase1: spreadProfit,\n    totalCommodityChargeCase1: totalCommodity\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 9997,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 10000,
+   "total": 10000,
+   "note": "A zero citygate quantity made the Sheet1 per-unit divisions throw and blank every output; now only grandTotalCost and profit per unit return #DIV/0! and the other outputs still compute."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "grandTotalCostPerUnitCase1": 0,
+   "profitPerUnitCase1": 0,
+   "totalBasinCostCase1": 0,
+   "revenuePerUnitCase1": 0,
+   "enronCostPerUnitCase1": 0,
+   "monthlyProfitPerUnitCase1": 0,
+   "spreadProfitCase1": 0,
+   "totalCommodityChargeCase1": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 129,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9870,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 25445
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 49015,
+   "usd": 0.053002,
+   "inputTokens": 11661,
+   "outputTokens": 2951,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 24711,
+   "usd": 0.039408,
+   "inputTokens": 5479,
+   "outputTokens": 2827,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 47540,
+   "usd": 0.051394,
+   "inputTokens": 10413,
+   "outputTokens": 3039,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:43:09.457Z"
+}

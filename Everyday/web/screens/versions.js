@@ -91,10 +91,20 @@ export function mount(root, { params, navigate }) {
       if (!d) {
         s.append(h('p', 't-body tr-lead', `No behaviour comparison was saved for version ${versions[0].version}.`));
       } else {
-        const hl = h('p', 'vr-headline'); hl.append(h('span', 'plate', clean(d.headline || 'No change in the results')));
+        const vs = (v) => { const r = (versions.find((x) => x.version === v) || {}); return r; };
+        const nCmp = Object.keys(d.perOutput || {}).length;
+        const wasIds = new Set(((prev && prev.issues) || []).filter((i) => i.verdict !== 'intentional').map((i) => i.id));
+        const nowIds = new Set((latest.issues || []).map((i) => i.id));
+        const nFixed = [...wasIds].filter((x) => !nowIds.has(x)).length;
+        const headText = !nCmp && nFixed ? `Version ${versions[0].version} fixes ${nFixed === 1 ? 'an error' : `${nFixed} errors`} in the sheet` : clean(d.headline || 'No change in the results');
+        const hl = h('p', 'vr-headline'); hl.append(h('span', 'plate', headText));
         s.append(hl);
-        s.append(h('p', 'tr-note', `Both versions were run on the same ${nf(d.total)} inputs.${d.changedShare != null ? ` ${pct(d.changedShare)} of them gave a different result.` : ''}`));
-
+        const strip = h('div', 'vr-strip');
+        const fig = (num, lab) => { const f = h('div', 'vr-fig'); f.append(h('span', 'vr-fig__n', num), h('span', 'vr-fig__l', lab)); return f; };
+        strip.append(fig(nf(d.total), 'same inputs run through both versions'));
+        if (nCmp) strip.append(fig(d.changedShare != null ? pct(d.changedShare) : '—', 'of them gave a different result'));
+        strip.append(fig(`${nf(vs(versions[0].version).proof?.matched ?? 0)} of ${nf(vs(versions[0].version).proof?.total ?? 0)}`, `inputs where version ${versions[0].version} matches the sheet`));
+        s.append(strip);
         const entries = Object.entries(d.perOutput || {});
         if (entries.length) {
           const tw = h('div', 'table-wrap'); const tb = h('table', 'cells cells--stack');
@@ -123,9 +133,24 @@ export function mount(root, { params, navigate }) {
           });
           s.append(ul);
         }
-        const added = [...(d.inputsAdded || []), ...(d.outputsAdded || [])], removed = [...(d.inputsRemoved || []), ...(d.outputsRemoved || [])];
-        if (added.length || removed.length) {
-          s.append(h('p', 'tr-note', [added.length && `New: ${added.map(clean).join(', ')}.`, removed.length && `Removed: ${removed.map(clean).join(', ')}.`].filter(Boolean).join(' ')));
+        const specPrev = prev && prev.spec ? prev.spec : { inputs: [], outputs: [] };
+        const names = (list, from) => (list || []).map((n) => labelOf(from.inputs.concat(from.outputs), n));
+        const lists = [
+          ['Results only in version ' + versions[0].version, names(d.outputsAdded, spec)],
+          ['Results only in version ' + versions[1].version, names(d.outputsRemoved, specPrev)],
+          ['Inputs only in version ' + versions[0].version, names(d.inputsAdded, spec)],
+          ['Inputs only in version ' + versions[1].version, names(d.inputsRemoved, specPrev)],
+        ].filter(([, l]) => l.length);
+        if (lists.length) {
+          if (!nCmp) s.append(h('p', 't-body tr-lead', 'The two versions name their results differently, so Tieout cannot compare them one by one. Open each report to read what it calculates.'));
+          const grid = h('div', 'vr-names');
+          lists.forEach(([t, l]) => {
+            const box = h('div', 'vr-names__box'); box.append(h('h3', 't-small vr-names__t', t));
+            const ul = h('ul', 'vr-names__list'); l.slice(0, 8).forEach((x) => ul.append(h('li', null, x)));
+            if (l.length > 8) ul.append(h('li', 'tr-note', `and ${nf(l.length - 8)} more`));
+            box.append(ul); grid.append(box);
+          });
+          s.append(grid);
         }
       }
 
@@ -141,7 +166,9 @@ export function mount(root, { params, navigate }) {
           const ul = h('ul', 'vr-issue-list');
           list.slice(0, 8).forEach((i) => {
             const li = h('li', 'vr-issue'); li.dataset.kind = kind;
-            li.append(cellRef(i.cell, { miss: kind === 'new' }), h('span', null, clean(i.title || i.why || i.evidence)));
+            const top = h('span', 'vr-issue__top'); top.append(icon(kind === 'fixed' ? 'i-check' : 'i-alert'), cellRef(i.cell, { miss: kind === 'new' }));
+            li.append(top, h('span', 'vr-issue__title', clean(i.title || i.why || i.evidence)));
+            if (i.why && i.title) li.append(h('span', 'tr-note', clean(i.why)));
             ul.append(li);
           });
           w.append(ul);
@@ -149,7 +176,7 @@ export function mount(root, { params, navigate }) {
           return w;
         };
         const two = h('div', 'tr-two vr-issues-row');
-        two.append(grp('Fixed', fixed, 'fixed'), grp('New', fresh, 'new'));
+        two.append(grp('Fixed in this version', fixed, 'fixed'), grp('New in this version', fresh, 'new'));
         s.append(two);
       }
       page.append(s);

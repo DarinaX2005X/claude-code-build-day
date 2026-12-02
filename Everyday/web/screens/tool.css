@@ -84,3 +84,5 @@
 .tr-facts dd { margin: 2px 0 0; font-size: var(--t-ui); font-weight: 500; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .tr-state { padding-block: var(--sp-7); }
 .tr-skel { display: grid; gap: var(--sp-4); }
+
+.issue__title { font-weight: 650; font-size: var(--t-ui); line-height: 1.35; overflow-wrap: anywhere; }

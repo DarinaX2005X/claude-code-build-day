@@ -1,0 +1,415 @@
+{
+ "toolId": "shelley-corman-38752-price-imbalqtytableaug2000-sep2001-ver3",
+ "version": 1,
+ "createdAt": "2026-12-02T10:49:09.508Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.060702,
+  "inputTokens": 12686,
+  "outputTokens": 3498,
+  "cacheReadTokens": 3495,
+  "cacheWriteTokens": 0,
+  "calls": 2
+ },
+ "timing": {
+  "totalMs": 35593,
+  "stages": {
+   "parse": 31,
+   "graph": 13,
+   "understand": 14630,
+   "prepare": 284,
+   "translate": 15126,
+   "prove": 5492,
+   "audit": 15
+  },
+  "claudeMs": 29754
+ },
+ "workbookMeta": {
+  "fileName": "shelley_corman__38752__Price-ImbalQtyTableAug2000-Sep2001-Ver3.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Sheet1",
+    "ref": "A1:Z141",
+    "cells": 803,
+    "formulas": 26
+   },
+   {
+    "name": "Sheet2",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 26,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Comparison of Various Prices with Monthly Imbalances (Aug 2000 – Sep 2001)",
+  "summary": "Florida Gas Transmission sheet comparing weekly, spot, bid-week and monthly weighted average gas prices with monthly imbalance quantities. It nets majority and minority imbalance quantities for each month; positive means due FGT, negative means due to customers.",
+  "inputs": [
+   {
+    "cell": "Sheet1!X20",
+    "name": "aug2000MajorityQtyRow20",
+    "label": "Aug 2000 Majority Quantity (row 20)",
+    "kind": "number",
+    "value": -396921,
+    "unit": "Dth",
+    "min": -2000000,
+    "max": 2000000
+   },
+   {
+    "cell": "Sheet1!Y20",
+    "name": "aug2000MinorityQtyRow20",
+    "label": "Aug 2000 Minority Quantity (row 20)",
+    "kind": "number",
+    "value": 35275,
+    "unit": "Dth",
+    "min": -2000000,
+    "max": 2000000
+   },
+   {
+    "cell": "Sheet1!X21",
+    "name": "aug2000MajorityAmtRow21",
+    "label": "Aug 2000 Majority Dollar Amount (row 21)",
+    "kind": "number",
+    "value": -1647222,
+    "unit": "USD",
+    "min": -10000000,
+    "max": 10000000
+   },
+   {
+    "cell": "Sheet1!Y21",
+    "name": "aug2000MinorityAmtRow21",
+    "label": "Aug 2000 Minority Dollar Amount (row 21)",
+    "kind": "number",
+    "value": 148861,
+    "unit": "USD",
+    "min": -10000000,
+    "max": 10000000
+   },
+   {
+    "cell": "Sheet1!X29",
+    "name": "sep2000MajorityQty",
+    "label": "Sep 2000 Majority Quantity",
+    "kind": "number",
+    "value": -493134,
+    "unit": "Dth",
+    "min": -2000000,
+    "max": 2000000
+   },
+   {
+    "cell": "Sheet1!Y29",
+    "name": "sep2000MinorityQty",
+    "label": "Sep 2000 Minority Quantity",
+    "kind": "number",
+    "value": 4251,
+    "unit": "Dth",
+    "min": -2000000,
+    "max": 2000000
+   },
+   {
+    "cell": "Sheet1!X30",
+    "name": "sep2000MajorityAmt",
+    "label": "Sep 2000 Majority Dollar Amount",
+    "kind": "number",
+    "value": -2416357,
+    "unit": "USD",
+    "min": -10000000,
+    "max": 10000000
+   },
+   {
+    "cell": "Sheet1!Y30",
+    "name": "sep2000MinorityAmt",
+    "label": "Sep 2000 Minority Dollar Amount",
+    "kind": "number",
+    "value": 21085,
+    "unit": "USD",
+    "min": -10000000,
+    "max": 10000000
+   },
+   {
+    "cell": "Sheet1!X39",
+    "name": "oct2000MajorityQty",
+    "label": "Oct 2000 Majority Quantity",
+    "kind": "number",
+    "value": -356503,
+    "unit": "Dth",
+    "min": -2000000,
+    "max": 2000000
+   },
+   {
+    "cell": "Sheet1!Y39",
+    "name": "oct2000MinorityQty",
+    "label": "Oct 2000 Minority Quantity",
+    "kind": "number",
+    "value": 107551,
+    "unit": "Dth",
+    "min": -2000000,
+    "max": 2000000
+   },
+   {
+    "cell": "Sheet1!X40",
+    "name": "oct2000MajorityAmt",
+    "label": "Oct 2000 Majority Dollar Amount",
+    "kind": "number",
+    "value": -1803905,
+    "unit": "USD",
+    "min": -10000000,
+    "max": 10000000
+   },
+   {
+    "cell": "Sheet1!Y40",
+    "name": "oct2000MinorityAmt",
+    "label": "Oct 2000 Minority Dollar Amount",
+    "kind": "number",
+    "value": 551737,
+    "unit": "USD",
+    "min": -10000000,
+    "max": 10000000
+   },
+   {
+    "cell": "Sheet1!X67",
+    "name": "jan2001MajorityQty",
+    "label": "Jan 2001 Majority Quantity",
+    "kind": "number",
+    "value": -888042,
+    "unit": "Dth",
+    "min": -2000000,
+    "max": 2000000
+   },
+   {
+    "cell": "Sheet1!Y67",
+    "name": "jan2001MinorityQty",
+    "label": "Jan 2001 Minority Quantity",
+    "kind": "number",
+    "value": 942,
+    "unit": "Dth",
+    "min": -2000000,
+    "max": 2000000
+   },
+   {
+    "cell": "Sheet1!X68",
+    "name": "jan2001MajorityAmt",
+    "label": "Jan 2001 Majority Dollar Amount",
+    "kind": "number",
+    "value": -8054541,
+    "unit": "USD",
+    "min": -10000000,
+    "max": 10000000
+   },
+   {
+    "cell": "Sheet1!Y68",
+    "name": "jan2001MinorityAmt",
+    "label": "Jan 2001 Minority Dollar Amount",
+    "kind": "number",
+    "value": 8657,
+    "unit": "USD",
+    "min": -10000000,
+    "max": 10000000
+   },
+   {
+    "cell": "Sheet1!X85",
+    "name": "mar2001MajorityQty",
+    "label": "Mar 2001 Majority Quantity",
+    "kind": "number",
+    "value": 307752,
+    "unit": "Dth",
+    "min": -2000000,
+    "max": 2000000
+   },
+   {
+    "cell": "Sheet1!Y85",
+    "name": "mar2001MinorityQty",
+    "label": "Mar 2001 Minority Quantity",
+    "kind": "number",
+    "value": -42641,
+    "unit": "Dth",
+    "min": -2000000,
+    "max": 2000000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Sheet1!Z20",
+    "name": "aug2000NetQty",
+    "label": "Aug 2000 Net Imbalance Quantity",
+    "unit": "Dth"
+   },
+   {
+    "cell": "Sheet1!Z21",
+    "name": "aug2000NetAmt",
+    "label": "Aug 2000 Net Imbalance Dollar Amount",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!Z29",
+    "name": "sep2000NetQty",
+    "label": "Sep 2000 Net Imbalance Quantity",
+    "unit": "Dth"
+   },
+   {
+    "cell": "Sheet1!Z30",
+    "name": "sep2000NetAmt",
+    "label": "Sep 2000 Net Imbalance Dollar Amount",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!Z68",
+    "name": "jan2001NetAmt",
+    "label": "Jan 2001 Net Imbalance Dollar Amount",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!Z96",
+    "name": "apr2001NetAmt",
+    "label": "Apr 2001 Net Imbalance Dollar Amount",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!Z86",
+    "name": "mar2001NetAmt",
+    "label": "Mar 2001 Net Imbalance Dollar Amount",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!Z133",
+    "name": "aug2001NetAmt",
+    "label": "Aug 2001 Net Imbalance Dollar Amount",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Net imbalances Aug–Oct 2000",
+    "cells": [
+     "Sheet1!Z20:Z21",
+     "Sheet1!Z29:Z30",
+     "Sheet1!Z39:Z40"
+    ],
+    "explanation": "For each month the net imbalance quantity and dollar amount is the sum of the majority (column X) and minority (column Y) figures, e.g. Z20 = X20+Y20."
+   },
+   {
+    "title": "Net imbalances Nov 2000–Feb 2001",
+    "cells": [
+     "Sheet1!Z48:Z49",
+     "Sheet1!Z58:Z59",
+     "Sheet1!Z67:Z68",
+     "Sheet1!Z76:Z77"
+    ],
+    "explanation": "Same netting of majority and minority quantities and dollar amounts for winter months."
+   },
+   {
+    "title": "Net imbalances Mar–Jun 2001",
+    "cells": [
+     "Sheet1!Z85:Z86",
+     "Sheet1!Z95:Z96",
+     "Sheet1!Z104:Z105",
+     "Sheet1!Z113:Z114"
+    ],
+    "explanation": "Monthly net imbalance quantity and dollar amount from majority plus minority figures; March is positive (due FGT)."
+   },
+   {
+    "title": "Net imbalances Jul–Aug 2001",
+    "cells": [
+     "Sheet1!Z123:Z124",
+     "Sheet1!Z132:Z133"
+    ],
+    "explanation": "Net imbalance quantity and dollar amount for the final months, as the sum of columns X and Y."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Sheet1!Z20 =SUM(X20:Y20) Aug 2000 net quantity\n  const aug2000NetQty = xl.sum(input.aug2000MajorityQtyRow20, input.aug2000MinorityQtyRow20);\n  // Sheet1!Z21 =SUM(X21:Y21) Aug 2000 net dollar amount\n  const aug2000NetAmt = xl.sum(input.aug2000MajorityAmtRow21, input.aug2000MinorityAmtRow21);\n  // Sheet1!Z29 =SUM(X29:Y29) Sep 2000 net quantity\n  const sep2000NetQty = xl.sum(input.sep2000MajorityQty, input.sep2000MinorityQty);\n  // Sheet1!Z30 =SUM(X30:Y30) Sep 2000 net dollar amount\n  const sep2000NetAmt = xl.sum(input.sep2000MajorityAmt, input.sep2000MinorityAmt);\n  // Sheet1!Z68 =SUM(X68:Y68) Jan 2001 net dollar amount\n  const jan2001NetAmt = xl.sum(input.jan2001MajorityAmt, input.jan2001MinorityAmt);\n  // Sheet1!Z86 =SUM(X86:Y86) Mar 2001 net dollar amount, X86 and Y86 are constants\n  const mar2001NetAmt = xl.sum(1584923, -216616);\n  // Sheet1!Z96 =SUM(X96:Y96) Apr 2001 net dollar amount, constants\n  const apr2001NetAmt = xl.sum(-5103108, 181039);\n  // Sheet1!Z133 =SUM(X133:Y133) Aug 2001 net dollar amount, constants\n  const aug2001NetAmt = xl.sum(-1575451, 56572);\n  return { aug2000NetQty, aug2000NetAmt, sep2000NetQty, sep2000NetAmt, jan2001NetAmt, apr2001NetAmt, mar2001NetAmt, aug2001NetAmt };\n}",
+ "programNotes": "Each net figure is SUM of majority (col X) and minority (col Y). Mar, Apr and Aug 2001 amounts use hardcoded constants rather than inputs, and the Mar 2001 input cells (X85/Y85) do not feed any requested output.",
+ "firstDraftProgram": "function calculate(input) {\n  // Sheet1!Z20 =SUM(X20:Y20) Aug 2000 net quantity\n  const aug2000NetQty = xl.sum(input.aug2000MajorityQtyRow20, input.aug2000MinorityQtyRow20);\n  // Sheet1!Z21 =SUM(X21:Y21) Aug 2000 net dollar amount\n  const aug2000NetAmt = xl.sum(input.aug2000MajorityAmtRow21, input.aug2000MinorityAmtRow21);\n  // Sheet1!Z29 =SUM(X29:Y29) Sep 2000 net quantity\n  const sep2000NetQty = xl.sum(input.sep2000MajorityQty, input.sep2000MinorityQty);\n  // Sheet1!Z30 =SUM(X30:Y30) Sep 2000 net dollar amount\n  const sep2000NetAmt = xl.sum(input.sep2000MajorityAmt, input.sep2000MinorityAmt);\n  // Sheet1!Z68 =SUM(X68:Y68) Jan 2001 net dollar amount\n  const jan2001NetAmt = xl.sum(input.jan2001MajorityAmt, input.jan2001MinorityAmt);\n  // Sheet1!Z86 =SUM(X86:Y86) Mar 2001 net dollar amount, X86 and Y86 are constants\n  const mar2001NetAmt = xl.sum(1584923, -216616);\n  // Sheet1!Z96 =SUM(X96:Y96) Apr 2001 net dollar amount, constants\n  const apr2001NetAmt = xl.sum(-5103108, 181039);\n  // Sheet1!Z133 =SUM(X133:Y133) Aug 2001 net dollar amount, constants\n  const aug2001NetAmt = xl.sum(-1575451, 56572);\n  return { aug2000NetQty, aug2000NetAmt, sep2000NetQty, sep2000NetAmt, jan2001NetAmt, apr2001NetAmt, mar2001NetAmt, aug2001NetAmt };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "aug2000NetQty": 0,
+   "aug2000NetAmt": 0,
+   "sep2000NetQty": 0,
+   "sep2000NetAmt": 0,
+   "jan2001NetAmt": 0,
+   "apr2001NetAmt": 0,
+   "mar2001NetAmt": 0,
+   "aug2001NetAmt": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 93,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9906,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 5461
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 14629,
+   "usd": 0.04627,
+   "inputTokens": 9825,
+   "outputTokens": 2645,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 15125,
+   "usd": 0.014432,
+   "inputTokens": 2861,
+   "outputTokens": 853,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:49:09.510Z"
+}

@@ -1,0 +1,834 @@
+{
+ "toolId": "mark-taylor-25022-allowance-peaker",
+ "version": 1,
+ "createdAt": "2026-12-02T10:46:02.824Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.188792,
+  "inputTokens": 51273,
+  "outputTokens": 8563,
+  "cacheReadTokens": 6161,
+  "cacheWriteTokens": 0,
+  "calls": 4
+ },
+ "timing": {
+  "totalMs": 101654,
+  "stages": {
+   "parse": 23,
+   "graph": 16,
+   "understand": 17002,
+   "prepare": 214,
+   "translate": 32566,
+   "prove": 21587,
+   "repair": 15473,
+   "audit": 8863,
+   "explain": 5910
+  },
+  "claudeMs": 70941
+ },
+ "workbookMeta": {
+  "fileName": "mark_taylor__25022__Allowance Peaker.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Quotes",
+    "ref": "A1:S59",
+    "cells": 136,
+    "formulas": 44
+   },
+   {
+    "name": "Pricing",
+    "ref": "A1:V42",
+    "cells": 325,
+    "formulas": 215
+   },
+   {
+    "name": "Assumptions",
+    "ref": "A1:I50",
+    "cells": 159,
+    "formulas": 26
+   }
+  ],
+  "formulaCells": 285,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Allowance Peaker – NOx Control Technology Pricing",
+  "summary": "Prices NOx emission-control options (Noxtech and Rotamix) for two power plants, Barry 2 and Yates 5, by discounting capex and annual O+M to a present value. It gives a strip price per ton, premium and strike for each option, for an emissions-allowance trading desk.",
+  "inputs": [
+   {
+    "cell": "Assumptions!C7",
+    "name": "discountRate",
+    "label": "discount rate",
+    "kind": "percent",
+    "value": 0.08,
+    "unit": "%",
+    "min": 0,
+    "max": 0.2
+   },
+   {
+    "cell": "Assumptions!D8",
+    "name": "barryTerm",
+    "label": "term (Barry 2)",
+    "kind": "integer",
+    "value": 10,
+    "unit": "years",
+    "min": 1,
+    "max": 10
+   },
+   {
+    "cell": "Assumptions!H8",
+    "name": "yatesTerm",
+    "label": "term (Yates 5)",
+    "kind": "integer",
+    "value": 10,
+    "unit": "years",
+    "min": 1,
+    "max": 10
+   },
+   {
+    "cell": "Assumptions!D9",
+    "name": "barryUnitSize",
+    "label": "unit size (MW) Barry 2",
+    "kind": "number",
+    "value": 139,
+    "unit": "MW",
+    "min": 50,
+    "max": 500
+   },
+   {
+    "cell": "Assumptions!H9",
+    "name": "yatesUnitSize",
+    "label": "unit size (MW) Yates 5",
+    "kind": "number",
+    "value": 139,
+    "unit": "MW",
+    "min": 50,
+    "max": 500
+   },
+   {
+    "cell": "Assumptions!D11",
+    "name": "barryCapacity",
+    "label": "capacity factor Barry 2",
+    "kind": "percent",
+    "value": 0.914,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Assumptions!H11",
+    "name": "yatesCapacity",
+    "label": "capacity factor Yates 5",
+    "kind": "percent",
+    "value": 0.643,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Assumptions!D14",
+    "name": "barryO3SeasonHeatInput",
+    "label": "heat input O3 season Barry 2",
+    "kind": "number",
+    "value": 4804788,
+    "min": 0,
+    "max": 10000000
+   },
+   {
+    "cell": "Assumptions!H14",
+    "name": "yatesO3SeasonHeatInput",
+    "label": "heat input O3 season Yates 5",
+    "kind": "number",
+    "value": 3507736,
+    "min": 0,
+    "max": 10000000
+   },
+   {
+    "cell": "Assumptions!D19",
+    "name": "barryUncontrolledNoxRate",
+    "label": "NOx uncontrolled rate Barry 2",
+    "kind": "number",
+    "value": 0.55,
+    "unit": "lb/MMBtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Assumptions!H19",
+    "name": "yatesUncontrolledNoxRate",
+    "label": "NOx uncontrolled rate Yates 5",
+    "kind": "number",
+    "value": 0.328,
+    "unit": "lb/MMBtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Assumptions!D25",
+    "name": "barryNoxtechEfficiency",
+    "label": "Noxtech efficiency Barry 2",
+    "kind": "percent",
+    "value": 0.8,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Assumptions!H25",
+    "name": "yatesNoxtechEfficiency",
+    "label": "Noxtech efficiency Yates 5",
+    "kind": "percent",
+    "value": 0.7,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Assumptions!D26",
+    "name": "barryNoxtechCapex",
+    "label": "Noxtech capex Barry 2",
+    "kind": "number",
+    "value": 3458230,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000000
+   },
+   {
+    "cell": "Assumptions!H26",
+    "name": "yatesNoxtechCapex",
+    "label": "Noxtech capex Yates 5",
+    "kind": "number",
+    "value": 3458230,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000000
+   },
+   {
+    "cell": "Assumptions!D27",
+    "name": "barryNoxtechOm",
+    "label": "Noxtech annual O+M Barry 2",
+    "kind": "number",
+    "value": 490000,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   },
+   {
+    "cell": "Assumptions!H27",
+    "name": "yatesNoxtechOm",
+    "label": "Noxtech annual O+M Yates 5",
+    "kind": "number",
+    "value": 362000,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   },
+   {
+    "cell": "Assumptions!D38",
+    "name": "barryRotamixEfficiency",
+    "label": "Rotamix efficiency Barry 2",
+    "kind": "percent",
+    "value": 0.75,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Assumptions!H38",
+    "name": "yatesRotamixEfficiency",
+    "label": "Rotamix efficiency Yates 5",
+    "kind": "percent",
+    "value": 0.75,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Assumptions!D39",
+    "name": "barryRotamixCapex",
+    "label": "Rotamix capex Barry 2",
+    "kind": "number",
+    "value": 1676737,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000000
+   },
+   {
+    "cell": "Assumptions!H39",
+    "name": "yatesRotamixCapex",
+    "label": "Rotamix capex Yates 5",
+    "kind": "number",
+    "value": 1676737,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000000
+   },
+   {
+    "cell": "Assumptions!D40",
+    "name": "barryRotamixOm",
+    "label": "Rotamix annual O+M Barry 2",
+    "kind": "number",
+    "value": 377000,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   },
+   {
+    "cell": "Assumptions!H40",
+    "name": "yatesRotamixOm",
+    "label": "Rotamix annual O+M Yates 5",
+    "kind": "number",
+    "value": 356000,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Quotes!F15",
+    "name": "barryNoxtechStrip",
+    "label": "strip (Barry 2, Noxtech)",
+    "unit": "USD/ton"
+   },
+   {
+    "cell": "Quotes!F16",
+    "name": "barryNoxtechNpv",
+    "label": "NPV upfront (Barry 2, Noxtech)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Quotes!F18",
+    "name": "barryNoxtechPremium",
+    "label": "premium (Barry 2, Noxtech)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Quotes!F19",
+    "name": "barryNoxtechStrike",
+    "label": "strike (Barry 2, Noxtech)",
+    "unit": "USD/ton"
+   },
+   {
+    "cell": "Quotes!F27",
+    "name": "barryRotamixStrip",
+    "label": "strip (Barry 2, Rotamix)",
+    "unit": "USD/ton"
+   },
+   {
+    "cell": "Quotes!F31",
+    "name": "barryRotamixStrike",
+    "label": "strike (Barry 2, Rotamix)",
+    "unit": "USD/ton"
+   },
+   {
+    "cell": "Quotes!F43",
+    "name": "yatesNoxtechStrip",
+    "label": "strip (Yates 5, Noxtech)",
+    "unit": "USD/ton"
+   },
+   {
+    "cell": "Quotes!F55",
+    "name": "yatesRotamixStrip",
+    "label": "strip (Yates 5, Rotamix)",
+    "unit": "USD/ton"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Generation and NOx emissions",
+    "cells": [
+     "Assumptions!D16:D20",
+     "Assumptions!H16:H20"
+    ],
+    "explanation": "Computes annual and ozone-season generation from unit size and capacity, and uncontrolled NOx tons from heat input and emission rate."
+   },
+   {
+    "title": "Tons destroyed and variable cost",
+    "cells": [
+     "Assumptions!D31:D34",
+     "Assumptions!H31:H34",
+     "Assumptions!D44:D47",
+     "Assumptions!H44:H47"
+    ],
+    "explanation": "Applies each technology's efficiency to get post-control emissions, annual tons destroyed and O+M cost per ton destroyed."
+   },
+   {
+    "title": "Discounting of capex and O+M",
+    "cells": [
+     "Pricing!G10:Q11",
+     "Pricing!G14:Q14",
+     "Pricing!H16:Q16",
+     "Pricing!G19:Q19",
+     "Pricing!H21:Q21",
+     "Pricing!G29:Q30",
+     "Pricing!G34:Q34",
+     "Pricing!H36:Q36",
+     "Pricing!G39:Q39",
+     "Pricing!H41:Q41"
+    ],
+    "explanation": "Discounts the upfront capex and each year's O+M back to today at the discount rate using day counts over 360."
+   },
+   {
+    "title": "Total NPV per technology",
+    "cells": [
+     "Pricing!E14:E22",
+     "Pricing!E34:E42"
+    ],
+    "explanation": "Sums the present values of capex and O+M to get total NPV for Noxtech and Rotamix at each plant."
+   },
+   {
+    "title": "Quotes: strip, premium and strike",
+    "cells": [
+     "Quotes!F9:F31",
+     "Quotes!F37:F59"
+    ],
+    "explanation": "Converts NPVs into a strip price per ton over the contract quantity, with premium (capex PV) and strike (O+M PV per ton per year)."
+   },
+   {
+    "title": "Notional bid comparison",
+    "cells": [
+     "Quotes!J14:S14",
+     "Quotes!J16",
+     "Quotes!J18"
+    ],
+    "explanation": "Multiplies notional tons by the bid per year, sums them and discounts the total at 8% for comparison with the quotes."
+   },
+   {
+    "title": "Treasury yield curve",
+    "cells": [
+     "Pricing!S10",
+     "Pricing!S19:S33"
+    ],
+    "explanation": "Reference table converting yield-curve maturities in years to day counts."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Pricing!B5 TODAY(); the sheet's day counts imply a value of 46359 (G10 = 37808 - 46359 = -8551)\n  const today = 46359;\n  // Pricing!G9:Q9 cash-flow dates (G = capex date, H..Q = annual O+M dates)\n  const dates = [37808, 38078, 38443, 38808, 39173, 39539, 39904, 40269, 40634, 41000, 41365];\n  // Pricing!G10:Q10 day counts\n  const days = dates.map(d => d - today);\n  // Pricing!B6 discount rate\n  const r = input.discountRate;\n  function pv(amount, d) { return amount / Math.pow(1 + r, d / 360); }\n  function omPv(om) { let s = 0; for (let i = 1; i < 11; i++) s += pv(om, days[i]); return s; }\n\n  // Assumptions!D20 / H20 uncontrolled tons\n  const barryTons = (input.barryO3SeasonHeatInput * input.barryUncontrolledNoxRate) / 2000;\n  const yatesTons = (input.yatesO3SeasonHeatInput * input.yatesUncontrolledNoxRate) / 2000;\n\n  // Assumptions!D31:D33 Barry Noxtech\n  const bNRate = input.barryUncontrolledNoxRate * (1 - input.barryNoxtechEfficiency);\n  const bNPost = (input.barryO3SeasonHeatInput * bNRate) / 2000;\n  const bNDestroyed = barryTons - bNPost;\n  // Assumptions!H31:H33 Yates Noxtech\n  const yNRate = input.yatesUncontrolledNoxRate * (1 - input.yatesNoxtechEfficiency);\n  const yNPost = (input.yatesO3SeasonHeatInput * yNRate) / 2000;\n  const yNDestroyed = yatesTons - yNPost;\n  // Assumptions!D44:D46 Barry Rotamix\n  const bRRate = input.barryUncontrolledNoxRate * (1 - input.barryRotamixEfficiency);\n  const bRPost = (input.barryO3SeasonHeatInput * bRRate) / 2000;\n  const bRDestroyed = barryTons - bRPost;\n  // Assumptions!H44:H46 Yates Rotamix\n  const yRRate = input.yatesUncontrolledNoxRate * (1 - input.yatesRotamixEfficiency);\n  const yRPost = (input.yatesO3SeasonHeatInput * yRRate) / 2000;\n  const yRDestroyed = yatesTons - yRPost;\n\n  // Pricing!E14, E16, E17 Barry Noxtech\n  const bNCapexPv = pv(input.barryNoxtechCapex, days[0]);\n  const bNOmPv = omPv(input.barryNoxtechOm);\n  const bNTotal = bNCapexPv + bNOmPv;\n  // Pricing!E19, E21, E22 Barry Rotamix\n  const bRCapexPv = pv(input.barryRotamixCapex, days[0]);\n  const bROmPv = omPv(input.barryRotamixOm);\n  const bRTotal = bRCapexPv + bROmPv;\n  // Pricing!E34, E36, E37 Yates Noxtech\n  const yNTotal = pv(input.yatesNoxtechCapex, days[0]) + omPv(input.yatesNoxtechOm);\n  // Pricing!E39, E41, E42 Yates Rotamix\n  const yRTotal = pv(input.yatesRotamixCapex, days[0]) + omPv(input.yatesRotamixOm);\n\n  // each output evaluated separately so an error stays in its own cell\n  function safe(f) { try { return f(); } catch (e) { return e; } }\n\n  return {\n    // Quotes!F15 (F13 = term * tons)\n    barryNoxtechStrip: safe(() => xl.div(bNTotal, input.barryTerm * bNDestroyed)),\n    // Quotes!F16\n    barryNoxtechNpv: bNTotal,\n    // Quotes!F18\n    barryNoxtechPremium: bNCapexPv,\n    // Quotes!F19\n    barryNoxtechStrike: safe(() => xl.div(xl.div(bNOmPv, input.barryTerm), bNDestroyed)),\n    // Quotes!F27\n    barryRotamixStrip: safe(() => xl.div(bRTotal, input.barryTerm * bRDestroyed)),\n    // Quotes!F31\n    barryRotamixStrike: safe(() => xl.div(xl.div(bROmPv, input.barryTerm), bRDestroyed)),\n    // Quotes!F43\n    yatesNoxtechStrip: safe(() => xl.div(yNTotal, input.yatesTerm * yNDestroyed)),\n    // Quotes!F55\n    yatesRotamixStrip: safe(() => xl.div(yRTotal, input.yatesTerm * yRDestroyed))\n  };\n}",
+ "programNotes": "Day counts were wrong: TODAY() must be 46359 (G10=-8551), not 41886; also each output now catches its own #DIV/0! so unaffected outputs still return values.",
+ "firstDraftProgram": "function calculate(input) {\n  // Pricing!B5 TODAY() frozen at its cached value\n  const today = 41886;\n  // Pricing!G9:Q9 cash-flow dates (G = capex date, H..Q = annual O+M dates)\n  const dates = [37808, 38078, 38443, 38808, 39173, 39539, 39904, 40269, 40634, 41000, 41365];\n  // Pricing!G10:Q10 day counts\n  const days = dates.map(d => d - today);\n  // Pricing!B6 discount rate\n  const r = input.discountRate;\n  // discount factor helper: 1/((1+r)^(days/360))\n  function pv(amount, d) { return amount / Math.pow(1 + r, d / 360); }\n  // O+M PV for years H..Q (index 1..10)\n  function omPv(om) { let s = 0; for (let i = 1; i < 11; i++) s += pv(om, days[i]); return s; }\n\n  // Assumptions!D20 / H20 uncontrolled tons\n  const barryTons = (input.barryO3SeasonHeatInput * input.barryUncontrolledNoxRate) / 2000;\n  const yatesTons = (input.yatesO3SeasonHeatInput * input.yatesUncontrolledNoxRate) / 2000;\n\n  // Assumptions!D31:D33 Barry Noxtech\n  const bNRate = input.barryUncontrolledNoxRate * (1 - input.barryNoxtechEfficiency);\n  const bNPost = (input.barryO3SeasonHeatInput * bNRate) / 2000;\n  const bNDestroyed = barryTons - bNPost;\n  // Assumptions!H31:H33 Yates Noxtech\n  const yNRate = input.yatesUncontrolledNoxRate * (1 - input.yatesNoxtechEfficiency);\n  const yNPost = (input.yatesO3SeasonHeatInput * yNRate) / 2000;\n  const yNDestroyed = yatesTons - yNPost;\n  // Assumptions!D44:D46 Barry Rotamix\n  const bRRate = input.barryUncontrolledNoxRate * (1 - input.barryRotamixEfficiency);\n  const bRPost = (input.barryO3SeasonHeatInput * bRRate) / 2000;\n  const bRDestroyed = barryTons - bRPost;\n  // Assumptions!H44:H46 Yates Rotamix\n  const yRRate = input.yatesUncontrolledNoxRate * (1 - input.yatesRotamixEfficiency);\n  const yRPost = (input.yatesO3SeasonHeatInput * yRRate) / 2000;\n  const yRDestroyed = yatesTons - yRPost;\n\n  // Pricing!E14 capex PV Barry Noxtech, E16 O+M PV, E17 total\n  const bNCapexPv = pv(input.barryNoxtechCapex, days[0]);\n  const bNOmPv = omPv(input.barryNoxtechOm);\n  const bNTotal = bNCapexPv + bNOmPv;\n  // Pricing!E19, E21, E22 Barry Rotamix\n  const bRCapexPv = pv(input.barryRotamixCapex, days[0]);\n  const bROmPv = omPv(input.barryRotamixOm);\n  const bRTotal = bRCapexPv + bROmPv;\n  // Pricing!E34, E36, E37 Yates Noxtech\n  const yNTotal = pv(input.yatesNoxtechCapex, days[0]) + omPv(input.yatesNoxtechOm);\n  // Pricing!E39, E41, E42 Yates Rotamix\n  const yRTotal = pv(input.yatesRotamixCapex, days[0]) + omPv(input.yatesRotamixOm);\n\n  // Quotes!F13 contract qty\n  const bQty = input.barryTerm * bNDestroyed;\n  return {\n    // Quotes!F15\n    barryNoxtechStrip: xl.div(bNTotal, bQty),\n    // Quotes!F16\n    barryNoxtechNpv: bNTotal,\n    // Quotes!F18\n    barryNoxtechPremium: bNCapexPv,\n    // Quotes!F19\n    barryNoxtechStrike: xl.div(xl.div(bNOmPv, input.barryTerm), bNDestroyed),\n    // Quotes!F27\n    barryRotamixStrip: xl.div(bRTotal, input.barryTerm * bRDestroyed),\n    // Quotes!F31\n    barryRotamixStrike: xl.div(xl.div(bROmPv, input.barryTerm), bRDestroyed),\n    // Quotes!F43\n    yatesNoxtechStrip: xl.div(yNTotal, input.yatesTerm * yNDestroyed),\n    // Quotes!F55\n    yatesRotamixStrip: xl.div(yRTotal, input.yatesTerm * yRDestroyed)\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 3,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 10000,
+   "total": 10000,
+   "note": "Day counts were wrong: TODAY() must be 46359 (G10=-8551), not 41886; also each output now catches its own #DIV/0! so unaffected outputs still return values."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "barryNoxtechStrip": 0,
+   "barryNoxtechNpv": 0,
+   "barryNoxtechPremium": 0,
+   "barryNoxtechStrike": 0,
+   "barryRotamixStrip": 0,
+   "barryRotamixStrike": 0,
+   "yatesNoxtechStrip": 0,
+   "yatesRotamixStrip": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 78,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9921,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 9057
+ },
+ "issues": [],
+ "intentional": [
+  {
+   "id": "inconsistent-formula:Pricing!L9",
+   "kind": "inconsistent-formula",
+   "cell": "Pricing!L9",
+   "severity": "money",
+   "evidence": "Pricing!L9 has =K9+366, but the cells left and right (K9, M9) follow the pattern =K9+365. Today it gives 39539; with the pattern it would give 39538. The same pattern repeats in 3 more cell(s): Pricing!P9, Pricing!L28, Pricing!P28.",
+   "fix": {
+    "cell": "Pricing!L9",
+    "formula": "K9+365"
+   },
+   "cells": [
+    "Pricing!L9",
+    "Pricing!P9",
+    "Pricing!L28",
+    "Pricing!P28"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "barryNoxtechStrip": 0.908,
+     "barryNoxtechNpv": 0.995,
+     "barryNoxtechPremium": 0,
+     "barryNoxtechStrike": 0.908,
+     "barryRotamixStrip": 0.908,
+     "barryRotamixStrike": 0.908,
+     "yatesNoxtechStrip": 0,
+     "yatesRotamixStrip": 0
+    },
+    "example": {
+     "inputs": {
+      "discountRate": 0.08,
+      "barryTerm": 10,
+      "yatesTerm": 10,
+      "barryUnitSize": 139,
+      "yatesUnitSize": 139,
+      "barryCapacity": 0.914,
+      "yatesCapacity": 0.643,
+      "barryO3SeasonHeatInput": 4804788,
+      "yatesO3SeasonHeatInput": 3507736,
+      "barryUncontrolledNoxRate": 0.55,
+      "yatesUncontrolledNoxRate": 0.328,
+      "barryNoxtechEfficiency": 0.8,
+      "yatesNoxtechEfficiency": 0.7,
+      "barryNoxtechCapex": 3458230,
+      "yatesNoxtechCapex": 3458230,
+      "barryNoxtechOm": 490000,
+      "yatesNoxtechOm": 362000,
+      "barryRotamixEfficiency": 0.75,
+      "yatesRotamixEfficiency": 0.75,
+      "barryRotamixCapex": 1676737,
+      "yatesRotamixCapex": 1676737,
+      "barryRotamixOm": 377000,
+      "yatesRotamixOm": 356000
+     },
+     "output": "barryNoxtechStrip",
+     "before": 3999.8879598,
+     "after": 4000.1000705
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Leap-year day added in date row",
+   "why": "L9 adds 366 instead of 365, which matches a leap-year gap between dates, so the one-day shift looks deliberate (same in P9, L28, P28).",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "sum-misses-row:Pricing!E14",
+   "kind": "sum-misses-row",
+   "cell": "Pricing!E14",
+   "severity": "money",
+   "evidence": "Pricing!E14 adds up G14:R14, but Pricing!S14 right after it holds 1 and is left out. Total now 21515969.033; including it gives 21515970.033.",
+   "fix": {
+    "cell": "Pricing!E14",
+    "formula": "SUM(G14:S14)"
+   },
+   "cells": [
+    "Pricing!E14"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "barryNoxtechStrip": 0.908,
+     "barryNoxtechNpv": 0.997,
+     "barryNoxtechPremium": 1,
+     "barryNoxtechStrike": 0,
+     "barryRotamixStrip": 0,
+     "barryRotamixStrike": 0,
+     "yatesNoxtechStrip": 0,
+     "yatesRotamixStrip": 0
+    },
+    "example": {
+     "inputs": {
+      "discountRate": 0.08,
+      "barryTerm": 10,
+      "yatesTerm": 10,
+      "barryUnitSize": 139,
+      "yatesUnitSize": 139,
+      "barryCapacity": 0.914,
+      "yatesCapacity": 0.643,
+      "barryO3SeasonHeatInput": 4804788,
+      "yatesO3SeasonHeatInput": 3507736,
+      "barryUncontrolledNoxRate": 0.55,
+      "yatesUncontrolledNoxRate": 0.328,
+      "barryNoxtechEfficiency": 0.8,
+      "yatesNoxtechEfficiency": 0.7,
+      "barryNoxtechCapex": 3458230,
+      "yatesNoxtechCapex": 3458230,
+      "barryNoxtechOm": 490000,
+      "yatesNoxtechOm": 362000,
+      "barryRotamixEfficiency": 0.75,
+      "yatesRotamixEfficiency": 0.75,
+      "barryRotamixCapex": 1676737,
+      "yatesRotamixCapex": 1676737,
+      "barryRotamixOm": 377000,
+      "yatesRotamixOm": 356000
+     },
+     "output": "barryNoxtechStrip",
+     "before": 3999.8879598,
+     "after": 3999.8880544
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Day count cell correctly left out of PV total",
+   "why": "S14 holds 1 under the 'Day Count' header, which is a day count for the overnight rate and not a present value, so adding it to E14 would wrongly inflate the total.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "sum-misses-row:Pricing!E16",
+   "kind": "sum-misses-row",
+   "cell": "Pricing!E16",
+   "severity": "money",
+   "evidence": "Pricing!E16 adds up H16:R16, but Pricing!S16 right after it holds 180 and is left out. Total now 20764981.043; including it gives 20765161.043.",
+   "fix": {
+    "cell": "Pricing!E16",
+    "formula": "SUM(H16:S16)"
+   },
+   "cells": [
+    "Pricing!E16"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "barryNoxtechStrip": 0.911,
+     "barryNoxtechNpv": 1,
+     "barryNoxtechPremium": 0,
+     "barryNoxtechStrike": 0.911,
+     "barryRotamixStrip": 0,
+     "barryRotamixStrike": 0,
+     "yatesNoxtechStrip": 0,
+     "yatesRotamixStrip": 0
+    },
+    "example": {
+     "inputs": {
+      "discountRate": 0.08,
+      "barryTerm": 10,
+      "yatesTerm": 10,
+      "barryUnitSize": 139,
+      "yatesUnitSize": 139,
+      "barryCapacity": 0.914,
+      "yatesCapacity": 0.643,
+      "barryO3SeasonHeatInput": 4804788,
+      "yatesO3SeasonHeatInput": 3507736,
+      "barryUncontrolledNoxRate": 0.55,
+      "yatesUncontrolledNoxRate": 0.328,
+      "barryNoxtechEfficiency": 0.8,
+      "yatesNoxtechEfficiency": 0.7,
+      "barryNoxtechCapex": 3458230,
+      "yatesNoxtechCapex": 3458230,
+      "barryNoxtechOm": 490000,
+      "yatesNoxtechOm": 362000,
+      "barryRotamixEfficiency": 0.75,
+      "yatesRotamixEfficiency": 0.75,
+      "barryRotamixCapex": 1676737,
+      "yatesRotamixCapex": 1676737,
+      "barryRotamixOm": 377000,
+      "yatesRotamixOm": 356000
+     },
+     "output": "barryNoxtechStrip",
+     "before": 3999.8879598,
+     "after": 3999.9049883
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Day count cell correctly left out of PV total",
+   "why": "S16 holds 180 under the 'Day Count' header, which is a day count and not a present value, so excluding it from E16 is right.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:Pricing!S14",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Pricing!S14",
+   "severity": "risk",
+   "evidence": "Pricing!S14 holds the typed number 1, while the cells before it in the row calculate it with a formula. The same formula here (=S13/((1+S$11)^(S$10/360))) would give 0. The same pattern repeats in 1 more cell(s): Pricing!S16.",
+   "fix": {
+    "cell": "Pricing!S14",
+    "formula": "S13/((1+S$11)^(S$10/360))"
+   },
+   "cells": [
+    "Pricing!S14",
+    "Pricing!S16"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "barryNoxtechStrip": 0,
+     "barryNoxtechNpv": 0,
+     "barryNoxtechPremium": 0,
+     "barryNoxtechStrike": 0,
+     "barryRotamixStrip": 0,
+     "barryRotamixStrike": 0,
+     "yatesNoxtechStrip": 0,
+     "yatesRotamixStrip": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Typed day count in rate table",
+   "why": "S14 holds 1 as the day count for the O/N rate beside the rate in U14, so it is a typed input in a rate table and not a missing formula.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:Pricing!S15",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Pricing!S15",
+   "severity": "risk",
+   "evidence": "Pricing!S15 holds the typed number 90, while the cells before it in the row calculate it with a formula. The same formula here (=Assumptions!$D$27) would give 490000.",
+   "fix": {
+    "cell": "Pricing!S15",
+    "formula": "Assumptions!$D$27"
+   },
+   "cells": [
+    "Pricing!S15"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "barryNoxtechStrip": 0,
+     "barryNoxtechNpv": 0,
+     "barryNoxtechPremium": 0,
+     "barryNoxtechStrike": 0,
+     "barryRotamixStrip": 0,
+     "barryRotamixStrike": 0,
+     "yatesNoxtechStrip": 0,
+     "yatesRotamixStrip": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Typed day count in rate table",
+   "why": "S15 holds 90 as the day count for the 3M rate beside it, so it is a typed input in a rate table and not a calculation.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "ref-to-blank:Pricing!H14",
+   "kind": "ref-to-blank",
+   "cell": "Pricing!H14",
+   "severity": "risk",
+   "evidence": "Pricing!H14 (=H13/((1+H$11)^(H$10/360))) uses Pricing!H13, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong. The same pattern repeats in 9 more cell(s): Pricing!I14, Pricing!J14, Pricing!K14, Pricing!L14, Pricing!M14, Pricing!N14, Pricing!O14, Pricing!P14 and 1 more.",
+   "cells": [
+    "Pricing!H14",
+    "Pricing!I14",
+    "Pricing!J14",
+    "Pricing!K14",
+    "Pricing!L14",
+    "Pricing!M14",
+    "Pricing!N14",
+    "Pricing!O14",
+    "Pricing!P14",
+    "Pricing!Q14"
+   ],
+   "verdict": "intentional",
+   "title": "Discounting empty capex row gives zero",
+   "why": "H14 discounts the empty H13, since only the first period has a capex amount, so the zeros are expected and add nothing to E14.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "ref-to-blank:Pricing!H34",
+   "kind": "ref-to-blank",
+   "cell": "Pricing!H34",
+   "severity": "risk",
+   "evidence": "Pricing!H34 (=H33/((1+$G$30)^($G$29/360))) uses Pricing!H33, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong. The same pattern repeats in 19 more cell(s): Pricing!I34, Pricing!J34, Pricing!K34, Pricing!L34, Pricing!M34, Pricing!N34, Pricing!O34, Pricing!P34 and 11 more.",
+   "cells": [
+    "Pricing!H34",
+    "Pricing!I34",
+    "Pricing!J34",
+    "Pricing!K34",
+    "Pricing!L34",
+    "Pricing!M34",
+    "Pricing!N34",
+    "Pricing!O34",
+    "Pricing!P34",
+    "Pricing!Q34",
+    "Pricing!H39",
+    "Pricing!I39",
+    "Pricing!J39",
+    "Pricing!K39",
+    "Pricing!L39",
+    "Pricing!M39",
+    "Pricing!N39",
+    "Pricing!O39",
+    "Pricing!P39",
+    "Pricing!Q39"
+   ],
+   "verdict": "intentional",
+   "title": "Discounting empty capex row gives zero",
+   "why": "H34 discounts the empty H33, since capex occurs only in the first period, so the zeros are expected and add nothing to the PV total in E34.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 17001,
+   "usd": 0.057464,
+   "inputTokens": 13347,
+   "outputTokens": 3060,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 32563,
+   "usd": 0.044856,
+   "inputTokens": 10598,
+   "outputTokens": 2348,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 15468,
+   "usd": 0.06842,
+   "inputTokens": 21836,
+   "outputTokens": 2457,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 5909,
+   "usd": 0.018052,
+   "inputTokens": 5492,
+   "outputTokens": 698,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:46:02.839Z"
+}

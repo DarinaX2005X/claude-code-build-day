@@ -1,0 +1,595 @@
+{
+ "toolId": "paul-y-barbo-28502-margin-projections",
+ "version": 1,
+ "createdAt": "2026-12-02T10:47:15.255Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.120396,
+  "inputTokens": 19959,
+  "outputTokens": 7995,
+  "cacheReadTokens": 5278,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 73095,
+  "stages": {
+   "parse": 8,
+   "graph": 3,
+   "understand": 28001,
+   "prepare": 398,
+   "translate": 10655,
+   "prove": 8147,
+   "repair": 25880,
+   "audit": 3
+  },
+  "claudeMs": 64533
+ },
+ "workbookMeta": {
+  "fileName": "paul_y'barbo__28502__Margin Projections.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "FLASH99",
+    "ref": "A1:H105",
+    "cells": 157,
+    "formulas": 56
+   }
+  ],
+  "formulaCells": 56,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Margin Projections – LPG/C Victoire Pricing Calculation",
+  "summary": "Projects monthly (May, June, July) LPG revenue, cost of sales, gross margin and per-gallon selling price and margin for ProCaribe, based on customer volumes, Mont Belvieu price, premiums, import tax and the average cost of the vessel cargo.",
+  "inputs": [
+   {
+    "cell": "FLASH99!D15",
+    "name": "progasVolumeMay",
+    "label": "ProGas Co. volume (May)",
+    "kind": "number",
+    "value": 1100,
+    "unit": "gallons",
+    "min": 0,
+    "max": 3000
+   },
+   {
+    "cell": "FLASH99!E15",
+    "name": "progasVolumeJune",
+    "label": "ProGas Co. volume (June)",
+    "kind": "number",
+    "value": 1100,
+    "unit": "gallons",
+    "min": 0,
+    "max": 3000
+   },
+   {
+    "cell": "FLASH99!F15",
+    "name": "progasVolumeJuly",
+    "label": "ProGas Co. volume (July)",
+    "kind": "number",
+    "value": 1100,
+    "unit": "gallons",
+    "min": 0,
+    "max": 3000
+   },
+   {
+    "cell": "FLASH99!D16",
+    "name": "sanJuanVolumeMay",
+    "label": "San Juan Gas volume (May)",
+    "kind": "number",
+    "value": 210,
+    "unit": "gallons",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "FLASH99!E16",
+    "name": "sanJuanVolumeJune",
+    "label": "San Juan Gas volume (June)",
+    "kind": "number",
+    "value": 210,
+    "unit": "gallons",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "FLASH99!F16",
+    "name": "sanJuanVolumeJuly",
+    "label": "San Juan Gas volume (July)",
+    "kind": "number",
+    "value": 210,
+    "unit": "gallons",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "FLASH99!D17",
+    "name": "empireVolumeMay",
+    "label": "Empire Gas volume (May)",
+    "kind": "number",
+    "value": 0,
+    "unit": "gallons",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "FLASH99!E17",
+    "name": "empireVolumeJune",
+    "label": "Empire Gas volume (June)",
+    "kind": "number",
+    "value": 0,
+    "unit": "gallons",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "FLASH99!F17",
+    "name": "empireVolumeJuly",
+    "label": "Empire Gas volume (July)",
+    "kind": "number",
+    "value": 0,
+    "unit": "gallons",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "FLASH99!D18",
+    "name": "centroVolumeMay",
+    "label": "Centro Gas volume (May)",
+    "kind": "number",
+    "value": 130,
+    "unit": "gallons",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "FLASH99!E18",
+    "name": "centroVolumeJune",
+    "label": "Centro Gas volume (June)",
+    "kind": "number",
+    "value": 130,
+    "unit": "gallons",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "FLASH99!F18",
+    "name": "centroVolumeJuly",
+    "label": "Centro Gas volume (July)",
+    "kind": "number",
+    "value": 130,
+    "unit": "gallons",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "FLASH99!D27",
+    "name": "montBelvieuMay",
+    "label": "Mont Belvieu price (May)",
+    "kind": "number",
+    "value": 0.515,
+    "unit": "USD/gallon",
+    "min": 0.2,
+    "max": 1.2
+   },
+   {
+    "cell": "FLASH99!E27",
+    "name": "montBelvieuJune",
+    "label": "Mont Belvieu price (June)",
+    "kind": "number",
+    "value": 0.515,
+    "unit": "USD/gallon",
+    "min": 0.2,
+    "max": 1.2
+   },
+   {
+    "cell": "FLASH99!F27",
+    "name": "montBelvieuJuly",
+    "label": "Mont Belvieu price (July)",
+    "kind": "number",
+    "value": 0.5175,
+    "unit": "USD/gallon",
+    "min": 0.2,
+    "max": 1.2
+   },
+   {
+    "cell": "FLASH99!D30",
+    "name": "progasPremiumMay",
+    "label": "ProGas Co. premium (May)",
+    "kind": "number",
+    "value": 0.12,
+    "unit": "USD/gallon",
+    "min": 0,
+    "max": 0.5
+   },
+   {
+    "cell": "FLASH99!E30",
+    "name": "progasPremiumJune",
+    "label": "ProGas Co. premium (June)",
+    "kind": "number",
+    "value": 0.12,
+    "unit": "USD/gallon",
+    "min": 0,
+    "max": 0.5
+   },
+   {
+    "cell": "FLASH99!F30",
+    "name": "progasPremiumJuly",
+    "label": "ProGas Co. premium (July)",
+    "kind": "number",
+    "value": 0.12,
+    "unit": "USD/gallon",
+    "min": 0,
+    "max": 0.5
+   },
+   {
+    "cell": "FLASH99!D31",
+    "name": "sanJuanPremiumMay",
+    "label": "San Juan Gas premium (May)",
+    "kind": "number",
+    "value": 0.13,
+    "unit": "USD/gallon",
+    "min": 0,
+    "max": 0.5
+   },
+   {
+    "cell": "FLASH99!E31",
+    "name": "sanJuanPremiumJune",
+    "label": "San Juan Gas premium (June)",
+    "kind": "number",
+    "value": 0.13,
+    "unit": "USD/gallon",
+    "min": 0,
+    "max": 0.5
+   },
+   {
+    "cell": "FLASH99!F31",
+    "name": "sanJuanPremiumJuly",
+    "label": "San Juan Gas premium (July)",
+    "kind": "number",
+    "value": 0.13,
+    "unit": "USD/gallon",
+    "min": 0,
+    "max": 0.5
+   },
+   {
+    "cell": "FLASH99!D33",
+    "name": "centroPremiumMay",
+    "label": "Centro Gas premium (May)",
+    "kind": "number",
+    "value": 0.18,
+    "unit": "USD/gallon",
+    "min": 0,
+    "max": 0.5
+   },
+   {
+    "cell": "FLASH99!E33",
+    "name": "centroPremiumJune",
+    "label": "Centro Gas premium (June)",
+    "kind": "number",
+    "value": 0.18,
+    "unit": "USD/gallon",
+    "min": 0,
+    "max": 0.5
+   },
+   {
+    "cell": "FLASH99!F33",
+    "name": "centroPremiumJuly",
+    "label": "Centro Gas premium (July)",
+    "kind": "number",
+    "value": 0.18,
+    "unit": "USD/gallon",
+    "min": 0,
+    "max": 0.5
+   },
+   {
+    "cell": "FLASH99!D35",
+    "name": "importTaxMay",
+    "label": "Import Tax ($4.00/barrel) (May)",
+    "kind": "number",
+    "value": 0.09523809523809523,
+    "unit": "USD/gallon",
+    "min": 0,
+    "max": 0.3
+   },
+   {
+    "cell": "FLASH99!E35",
+    "name": "importTaxJune",
+    "label": "Import Tax ($4.00/barrel) (June)",
+    "kind": "number",
+    "value": 0.09523809523809523,
+    "unit": "USD/gallon",
+    "min": 0,
+    "max": 0.3
+   },
+   {
+    "cell": "FLASH99!F35",
+    "name": "importTaxJuly",
+    "label": "Import Tax ($4.00/barrel) (July)",
+    "kind": "number",
+    "value": 0.09523809523809523,
+    "unit": "USD/gallon",
+    "min": 0,
+    "max": 0.3
+   },
+   {
+    "cell": "FLASH99!D60",
+    "name": "beginningBalanceGallons",
+    "label": "Beginning Balance as of 4-27-01 (gallons)",
+    "kind": "number",
+    "value": 795789,
+    "unit": "gallons",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "FLASH99!F60",
+    "name": "beginningBalanceAmount",
+    "label": "Beginning Balance as of 4-27-01 (amount)",
+    "kind": "number",
+    "value": 566934,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "FLASH99!D62",
+    "name": "reversingGallons",
+    "label": "Reversing (April/01) gallons",
+    "kind": "number",
+    "value": -1045120,
+    "unit": "gallons",
+    "min": -3000000,
+    "max": 0
+   },
+   {
+    "cell": "FLASH99!F62",
+    "name": "reversingAmount",
+    "label": "Reversing (April/01) amount",
+    "kind": "number",
+    "value": -737060,
+    "unit": "USD",
+    "min": -2000000,
+    "max": 0
+   },
+   {
+    "cell": "FLASH99!D63",
+    "name": "returnGallons",
+    "label": "Return gallons",
+    "kind": "number",
+    "value": 1045120,
+    "unit": "gallons",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "FLASH99!E63",
+    "name": "returnCost",
+    "label": "Return cost",
+    "kind": "number",
+    "value": 0.67127,
+    "unit": "USD/gallon",
+    "min": 0.3,
+    "max": 1.2
+   },
+   {
+    "cell": "FLASH99!D66",
+    "name": "vesselGallons",
+    "label": "LPG/C Victoire gallons received",
+    "kind": "number",
+    "value": 5291620,
+    "unit": "gallons",
+    "min": 0,
+    "max": 10000000
+   },
+   {
+    "cell": "FLASH99!F66",
+    "name": "vesselAmount",
+    "label": "LPG/C Victoire amount",
+    "kind": "number",
+    "value": 3552123.99,
+    "unit": "USD",
+    "min": 0,
+    "max": 7000000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "FLASH99!D9",
+    "name": "sellingPriceMay",
+    "label": "LPG - Selling Price (May)",
+    "unit": "USD/gallon"
+   },
+   {
+    "cell": "FLASH99!E9",
+    "name": "sellingPriceJune",
+    "label": "LPG - Selling Price (June)",
+    "unit": "USD/gallon"
+   },
+   {
+    "cell": "FLASH99!F9",
+    "name": "sellingPriceJuly",
+    "label": "LPG - Selling Price (July)",
+    "unit": "USD/gallon"
+   },
+   {
+    "cell": "FLASH99!D10",
+    "name": "marginMay",
+    "label": "LPG - Margin (May)",
+    "unit": "USD/gallon"
+   },
+   {
+    "cell": "FLASH99!E10",
+    "name": "marginJune",
+    "label": "LPG - Margin (June)",
+    "unit": "USD/gallon"
+   },
+   {
+    "cell": "FLASH99!F10",
+    "name": "marginJuly",
+    "label": "LPG - Margin (July)",
+    "unit": "USD/gallon"
+   },
+   {
+    "cell": "FLASH99!F7",
+    "name": "grossMarginJuly",
+    "label": "Gross Margin (July)",
+    "unit": "USD"
+   },
+   {
+    "cell": "FLASH99!E68",
+    "name": "averageCostOfSales",
+    "label": "Average Cost of Sales",
+    "unit": "USD/gallon"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Summary of results",
+    "cells": [
+     "FLASH99!D5:F10"
+    ],
+    "explanation": "For each month, revenue and cost of sales give gross margin; dividing by total LPG volume gives selling price and margin per gallon."
+   },
+   {
+    "title": "Volumes",
+    "cells": [
+     "FLASH99!D15:F19"
+    ],
+    "explanation": "Gallons sold to each customer per month, summed in row 19 into total LPG volume."
+   },
+   {
+    "title": "Selling price per customer",
+    "cells": [
+     "FLASH99!D22:F25",
+     "FLASH99!D27:F35"
+    ],
+    "explanation": "Each customer's price is the Mont Belvieu base price plus the customer's premium plus the import tax per gallon (rows 22, 23, 25)."
+   },
+   {
+    "title": "Revenue calculation",
+    "cells": [
+     "FLASH99!D38:F42"
+    ],
+    "explanation": "Revenue is volume times selling price, totalled in row 42. Only the ProGas Co. row (38) is calculated; the other customer rows are empty, so the other customers' volumes add no revenue."
+   },
+   {
+    "title": "Average cost of sales",
+    "cells": [
+     "FLASH99!D60:F68"
+    ],
+    "explanation": "Combines beginning inventory, April reversal, return and the vessel cargo into a weighted average cost per gallon (E68)."
+   },
+   {
+    "title": "Total cost of sales",
+    "cells": [
+     "FLASH99!D70:F70"
+    ],
+    "explanation": "Monthly cost of sales is total volume times the average cost per gallon in E68."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  function attempt(fn) {\n    try { return fn(); } catch (e) { return e; }\n  }\n  // FLASH99!D19:F19 total LPG volume\n  const volMay = xl.sum(input.progasVolumeMay, input.sanJuanVolumeMay, input.empireVolumeMay, input.centroVolumeMay);\n  const volJune = xl.sum(input.progasVolumeJune, input.sanJuanVolumeJune, input.empireVolumeJune, input.centroVolumeJune);\n  const volJuly = xl.sum(input.progasVolumeJuly, input.sanJuanVolumeJuly, input.empireVolumeJuly, input.centroVolumeJuly);\n\n  // FLASH99!D22:F22 ProGas price\n  const progasPriceMay = input.montBelvieuMay + input.progasPremiumMay + input.importTaxMay;\n  const progasPriceJune = input.montBelvieuJune + input.progasPremiumJune + input.importTaxJune;\n  const progasPriceJuly = input.montBelvieuJuly + input.progasPremiumJuly + input.importTaxJuly;\n  // FLASH99!D23:F23 San Juan price\n  const sjPriceMay = input.montBelvieuMay + input.sanJuanPremiumMay + input.importTaxMay;\n  const sjPriceJune = input.montBelvieuJune + input.sanJuanPremiumJune + input.importTaxJune;\n  const sjPriceJuly = input.montBelvieuJuly + input.sanJuanPremiumJuly + input.importTaxJuly;\n  // FLASH99!D25:F25 Centro price\n  const cPriceMay = input.montBelvieuMay + input.centroPremiumMay + input.importTaxMay;\n  const cPriceJune = input.montBelvieuJune + input.centroPremiumJune + input.importTaxJune;\n  const cPriceJuly = input.montBelvieuJuly + input.centroPremiumJuly + input.importTaxJuly;\n\n  // FLASH99!D42:F42 total revenue; Empire price row 24 is 0\n  const revMay = xl.sum(input.progasVolumeMay * progasPriceMay, input.sanJuanVolumeMay * sjPriceMay, input.empireVolumeMay * 0, input.centroVolumeMay * cPriceMay);\n  const revJune = xl.sum(input.progasVolumeJune * progasPriceJune, input.sanJuanVolumeJune * sjPriceJune, input.empireVolumeJune * 0, input.centroVolumeJune * cPriceJune);\n  const revJuly = xl.sum(input.progasVolumeJuly * progasPriceJuly, input.sanJuanVolumeJuly * sjPriceJuly, input.empireVolumeJuly * 0, input.centroVolumeJuly * cPriceJuly);\n\n  // FLASH99!F63 return amount\n  const returnAmount = input.returnGallons * input.returnCost;\n  // FLASH99!D68 total gallons\n  const totalGallons = xl.sum(input.beginningBalanceGallons, input.reversingGallons, input.returnGallons, input.vesselGallons);\n  // FLASH99!F68 total amount\n  const totalAmount = xl.sum(input.beginningBalanceAmount, input.reversingAmount, returnAmount, input.vesselAmount);\n  // FLASH99!E68 average cost of sales\n  const avg = () => xl.div(totalAmount, totalGallons);\n\n  // FLASH99!D7:F7 gross margin (D70:F70 COS = volume * E68)\n  const gm = (rev, vol) => rev - vol * avg();\n\n  // FLASH99!D9:F10 per-gallon price and margin, each output isolated so errors stay per-cell\n  return {\n    sellingPriceMay: attempt(() => xl.div(revMay, volMay)),\n    sellingPriceJune: attempt(() => xl.div(revJune, volJune)),\n    sellingPriceJuly: attempt(() => xl.div(revJuly, volJuly)),\n    marginMay: attempt(() => xl.div(gm(revMay, volMay), volMay)),\n    marginJune: attempt(() => xl.div(gm(revJune, volJune), volJune)),\n    marginJuly: attempt(() => xl.div(gm(revJuly, volJuly), volJuly)),\n    grossMarginJuly: attempt(() => gm(revJuly, volJuly)),\n    averageCostOfSales: attempt(avg)\n  };\n}",
+ "programNotes": "A divide-by-zero in one output (zero total volume) aborted the whole result, so valid outputs like grossMarginJuly and averageCostOfSales were lost; each output is now evaluated in isolation so errors stay per-cell.",
+ "firstDraftProgram": "function calculate(input) {\n  // FLASH99!D19:F19 total LPG volume\n  const volMay = xl.sum(input.progasVolumeMay, input.sanJuanVolumeMay, input.empireVolumeMay, input.centroVolumeMay);\n  const volJune = xl.sum(input.progasVolumeJune, input.sanJuanVolumeJune, input.empireVolumeJune, input.centroVolumeJune);\n  const volJuly = xl.sum(input.progasVolumeJuly, input.sanJuanVolumeJuly, input.empireVolumeJuly, input.centroVolumeJuly);\n\n  // FLASH99!D22:F22 ProGas price = Mont Belvieu + premium + import tax\n  const progasPriceMay = input.montBelvieuMay + input.progasPremiumMay + input.importTaxMay;\n  const progasPriceJune = input.montBelvieuJune + input.progasPremiumJune + input.importTaxJune;\n  const progasPriceJuly = input.montBelvieuJuly + input.progasPremiumJuly + input.importTaxJuly;\n\n  // FLASH99!D38:F38 revenue, only the ProGas row is calculated (rows 39-41 per spec of sheet are summed in row 42)\n  // FLASH99!D39:F39 San Juan revenue\n  const sjPriceMay = input.montBelvieuMay + input.sanJuanPremiumMay + input.importTaxMay;\n  const sjPriceJune = input.montBelvieuJune + input.sanJuanPremiumJune + input.importTaxJune;\n  const sjPriceJuly = input.montBelvieuJuly + input.sanJuanPremiumJuly + input.importTaxJuly;\n  // FLASH99!D25:F25 Centro price\n  const cPriceMay = input.montBelvieuMay + input.centroPremiumMay + input.importTaxMay;\n  const cPriceJune = input.montBelvieuJune + input.centroPremiumJune + input.importTaxJune;\n  const cPriceJuly = input.montBelvieuJuly + input.centroPremiumJuly + input.importTaxJuly;\n\n  // FLASH99!D42:F42 total revenue; Empire price row 24 is 0\n  const revMay = xl.sum(input.progasVolumeMay * progasPriceMay, input.sanJuanVolumeMay * sjPriceMay, input.empireVolumeMay * 0, input.centroVolumeMay * cPriceMay);\n  const revJune = xl.sum(input.progasVolumeJune * progasPriceJune, input.sanJuanVolumeJune * sjPriceJune, input.empireVolumeJune * 0, input.centroVolumeJune * cPriceJune);\n  const revJuly = xl.sum(input.progasVolumeJuly * progasPriceJuly, input.sanJuanVolumeJuly * sjPriceJuly, input.empireVolumeJuly * 0, input.centroVolumeJuly * cPriceJuly);\n\n  // FLASH99!F63 return amount\n  const returnAmount = input.returnGallons * input.returnCost;\n  // FLASH99!D68 total gallons\n  const totalGallons = xl.sum(input.beginningBalanceGallons, input.reversingGallons, input.returnGallons, input.vesselGallons);\n  // FLASH99!F68 total amount\n  const totalAmount = xl.sum(input.beginningBalanceAmount, input.reversingAmount, returnAmount, input.vesselAmount);\n  // FLASH99!E68 average cost of sales\n  const averageCostOfSales = xl.div(totalAmount, totalGallons);\n\n  // FLASH99!D70:F70 total COS\n  const cosMay = volMay * averageCostOfSales;\n  const cosJune = volJune * averageCostOfSales;\n  const cosJuly = volJuly * averageCostOfSales;\n\n  // FLASH99!D7:F7 gross margin\n  const gmMay = revMay - cosMay;\n  const gmJune = revJune - cosJune;\n  const gmJuly = revJuly - cosJuly;\n\n  // FLASH99!D9:F10 per-gallon price and margin\n  return {\n    sellingPriceMay: xl.div(revMay, volMay),\n    sellingPriceJune: xl.div(revJune, volJune),\n    sellingPriceJuly: xl.div(revJuly, volJuly),\n    marginMay: xl.div(gmMay, volMay),\n    marginJune: xl.div(gmJune, volJune),\n    marginJuly: xl.div(gmJuly, volJuly),\n    grossMarginJuly: gmJuly,\n    averageCostOfSales: averageCostOfSales\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 9999,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 10000,
+   "total": 10000,
+   "note": "A divide-by-zero in one output (zero total volume) aborted the whole result, so valid outputs like grossMarginJuly and averageCostOfSales were lost; each output is now evaluated in isolation so errors stay per-cell."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "sellingPriceMay": 0,
+   "sellingPriceJune": 0,
+   "sellingPriceJuly": 0,
+   "marginMay": 0,
+   "marginJune": 0,
+   "marginJuly": 0,
+   "grossMarginJuly": 0,
+   "averageCostOfSales": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 131,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9868,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 3730
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 28000,
+   "usd": 0.04592,
+   "inputTokens": 4455,
+   "outputTokens": 3684,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 10655,
+   "usd": 0.030416,
+   "inputTokens": 6193,
+   "outputTokens": 1785,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 25878,
+   "usd": 0.04406,
+   "inputTokens": 9311,
+   "outputTokens": 2526,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:47:15.256Z"
+}

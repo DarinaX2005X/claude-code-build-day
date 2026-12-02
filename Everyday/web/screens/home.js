@@ -20,11 +20,13 @@ function el(tag, cls, text) {
 
 function modelName(id) {
   const m = /^claude-([a-z]+)-(\d+)-(\d+)/.exec(id || '');
-  return m ? `Claude ${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}.${m[3]}` : (id || '');
+  return m ? `${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}.${m[3]}` : (id || '');
 }
 function shortDate(iso) {
   const d = new Date(iso);
-  return Number.isNaN(+d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  if (Number.isNaN(+d)) return '';
+  const sameYear = d.getFullYear() === new Date().getFullYear();
+  return d.toLocaleDateString('en-GB', sameYear ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' });
 }
 const seconds = (ms) => (ms >= 60000 ? `${Math.floor(ms / 60000)} min ${Math.round((ms % 60000) / 1000)} s` : `${Math.round(ms / 1000)} s`);
 
@@ -34,6 +36,71 @@ function coverCases(proof) {
   if (!proof || !proof.total) return casesFromProof({ total, mismatched: 0, cases: [] });
   const miss = proof.matched >= proof.total ? 0 : Math.max(1, Math.round(total * (1 - proof.matched / proof.total)));
   return casesFromProof({ total, mismatched: miss, cases: [] });
+}
+
+
+/* ---- covers: a miniature of this run's sheet, built from its own counts ---- */
+const SVGNS = 'http://www.w3.org/2000/svg';
+const CV = { cols: 10, rows: 7, cw: 33, ch: 14, hw: 24, hh: 14 };
+function hashStr(str) { let x = 2166136261; for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; }
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const svgEl = (name, attrs, cls) => { const n = document.createElementNS(SVGNS, name); if (cls) n.setAttribute('class', cls); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+
+/** { key, inputs, outputs, errors, intentional } -> an SVG sheet: inputs (tinted), formulas, results (solid), errors (red). */
+function coverSheet({ key, inputs = 6, outputs = 3, errors = 0, intentional = 0 }) {
+  const { cols, rows, cw, ch, hw, hh } = CV;
+  const rnd = rng(hashStr(String(key)));
+  const svg = svgEl('svg', { viewBox: `0 0 ${hw + cols * cw} ${hh + rows * ch}`, preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', focusable: 'false' }, 'cv');
+  const kind = Array.from({ length: rows }, () => Array(cols).fill(''));
+  const free = (c, r) => c >= 0 && c < cols && r >= 0 && r < rows && !kind[r][c];
+  const put = (c, r, k) => { if (free(c, r)) { kind[r][c] = k; return true; } return false; };
+  // inputs: an assumptions block in the left columns, filled column by column from a random start row
+  const nIn = Math.max(2, Math.min(14, Math.round(inputs / 2.6)));
+  const inCols = nIn > 7 ? 2 : 1;
+  const c0 = Math.floor(rnd() * 2);
+  let placed = 0;
+  for (let c = 0; c < inCols && placed < nIn; c++) {
+    const r0 = Math.floor(rnd() * 2);
+    for (let r = r0; r < rows && placed < nIn; r++) if (put(c0 + c, r, 'in')) placed++;
+  }
+  // results: the right-most columns
+  const nOut = Math.max(1, Math.min(8, Math.round(outputs * 0.9)));
+  const oc = cols - 1 - Math.floor(rnd() * 2);
+  const orow = Math.floor(rnd() * 3);
+  placed = 0;
+  for (let k = 0; k < rows * 2 && placed < nOut; k++) {
+    const r = (orow + k) % rows;
+    if (put(oc - (k >= rows ? 1 : 0), r, 'out')) placed++;
+  }
+  // formulas between them, denser for sheets with more inputs
+  const density = Math.min(0.72, 0.3 + inputs / 90);
+  const fx = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (!kind[r][c] && c > c0 + inCols - 1 && rnd() < density) { kind[r][c] = 'fx'; fx.push([c, r]); }
+  // errors and intentional marks sit on formula cells; fall back to any free cell
+  const take = (k, n) => {
+    for (let i = 0; i < n; i++) {
+      const pool = fx.filter(([c, r]) => kind[r][c] === 'fx');
+      const pick = pool.length ? pool[Math.floor(rnd() * pool.length)] : null;
+      if (pick) kind[pick[1]][pick[0]] = k;
+    }
+  };
+  take('err', Math.min(errors, 6));
+  take('ok', Math.min(intentional, 4));
+
+  const g = svgEl('g');
+  svg.append(svgEl('rect', { x: 0, y: 0, width: hw + cols * cw, height: hh, }, 'cv-head'), svgEl('rect', { x: 0, y: 0, width: hw, height: hh + rows * ch }, 'cv-head'));
+  for (let c = 0; c < cols; c++) svg.append(svgEl('rect', { x: hw + c * cw + cw / 2 - 4, y: 5, width: 8, height: 3, rx: 1 }, 'cv-tick'));
+  for (let r = 0; r < rows; r++) svg.append(svgEl('rect', { x: hw / 2 - 4, y: hh + r * ch + ch / 2 - 1.5, width: 8, height: 3, rx: 1 }, 'cv-tick'));
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const x = hw + c * cw, y = hh + r * ch, k = kind[r][c] || 'blank';
+    g.append(svgEl('rect', { x: x + 0.5, y: y + 0.5, width: cw - 1, height: ch - 1, rx: k === 'blank' ? 0 : 2 }, `cv-cell cv-${k}`));
+    if (k === 'in') g.append(svgEl('rect', { x: x + cw - 14, y: y + ch / 2 - 1.5, width: 9, height: 3, rx: 1 }, 'cv-mark cv-mark--in'));
+    if (k === 'fx') g.append(svgEl('rect', { x: x + 6, y: y + ch / 2 - 1.5, width: 6 + ((c * 7 + r * 3) % 4) * 4, height: 3, rx: 1 }, 'cv-mark'));
+    if (k === 'out') g.append(svgEl('rect', { x: x + 7, y: y + ch / 2 - 1.5, width: cw - 14, height: 3, rx: 1 }, 'cv-mark cv-mark--out'));
+    if (k === 'err') g.append(svgEl('rect', { x: x + 6, y: y + ch / 2 - 1.5, width: cw - 12, height: 3, rx: 1 }, 'cv-mark cv-mark--err'));
+  }
+  svg.append(g);
+  return svg;
 }
 
 function statusText(proof, status) {
@@ -59,7 +126,7 @@ function buildCard(tag, { href, art, title, body, label, foot, status, onClick }
   if (foot.meta) f.append(el('span', 'home-card__meta', foot.meta));
   card.append(f);
   if (onClick) card.addEventListener('click', onClick);
-  card.__art = { el: artEl, cases: art };
+  if (art && art.sheet) artEl.append(coverSheet(art.sheet)); else card.__art = { el: artEl, cases: art };
   return card;
 }
 
@@ -196,12 +263,13 @@ export function mount(root, { navigate }) {
       const when = ex.createdAt || ex.savedAt;
       const label = ['Saved run', when ? shortDate(when) : '', ex.models ? modelName(ex.models.translate || ex.models.understand) : ''].filter(Boolean).join(' · ');
       const bits = [];
-      if (ex.issues != null) bits.push(`${fmt(ex.issues)} ${ex.issues === 1 ? 'error' : 'errors'} found in the sheet`);
+      const nErr = ex.errors != null ? ex.errors : null;
+      if (nErr != null) bits.push(nErr ? `${fmt(nErr)} ${nErr === 1 ? 'error' : 'errors'} found in the sheet` : 'No errors found in the sheet');
       const run = [];
       if (ex.cost && ex.cost.usd != null) run.push(`$${ex.cost.usd.toFixed(2)}`);
       if (ex.totalMs) run.push(seconds(ex.totalMs));
       const card = buildCard('button', {
-        art: coverCases(ex.proof),
+        art: { sheet: { key: ex.slug, inputs: ex.inputs, outputs: ex.outputs, errors: ex.errors || 0, intentional: ex.intentional || 0 } },
         label,
         title: ex.title,
         body: ex.summary,
@@ -255,7 +323,7 @@ export function mount(root, { navigate }) {
       const when = t.updatedAt ? shortDate(t.updatedAt) : '';
       const card = buildCard('a', {
         href: `/tool/${encodeURIComponent(t.id)}`,
-        art: casesFromProof({ total: 600, mismatched: proved ? 0 : t.status === 'partial' ? 4 : 0, cases: [] }),
+        art: { sheet: { key: t.id, inputs: t.inputs, outputs: t.outputs, errors: t.errors || 0, intentional: t.intentional || 0 } },
         label: t.source === 'saved' ? 'Saved run' : '',
         title: t.name || t.fileName,
         body: t.fileName && t.fileName !== t.name ? t.fileName : '',

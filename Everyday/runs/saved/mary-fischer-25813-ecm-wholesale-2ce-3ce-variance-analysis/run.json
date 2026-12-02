@@ -1,0 +1,617 @@
+{
+ "toolId": "mary-fischer-25813-ecm-wholesale-2ce-3ce-variance-analysis",
+ "version": 1,
+ "createdAt": "2026-12-02T10:47:04.765Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.192472,
+  "inputTokens": 42143,
+  "outputTokens": 10757,
+  "cacheReadTokens": 6161,
+  "cacheWriteTokens": 0,
+  "calls": 4
+ },
+ "timing": {
+  "totalMs": 101194,
+  "stages": {
+   "parse": 33,
+   "graph": 14,
+   "understand": 33347,
+   "prepare": 238,
+   "translate": 20599,
+   "prove": 13143,
+   "repair": 21740,
+   "audit": 1542,
+   "explain": 10538
+  },
+  "claudeMs": 86217
+ },
+ "workbookMeta": {
+  "fileName": "mary_fischer__25813__ECM Wholesale 2CE 3CE variance analysis.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Business Unit",
+    "ref": "A1:F72",
+    "cells": 162,
+    "formulas": 58
+   },
+   {
+    "name": "ENA",
+    "ref": "A1:F91",
+    "cells": 201,
+    "formulas": 62
+   },
+   {
+    "name": "CRP",
+    "ref": "A1:F75",
+    "cells": 187,
+    "formulas": 59
+   }
+  ],
+  "formulaCells": 179,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Analysis of 2nd CE to 3rd CE Variances – ECM Wholesale (tax year 2000)",
+  "summary": "Compares the 2nd and 3rd current estimates of pre-tax income, permanent and temporary tax differences, and current and deferred tax expense for ECM Wholesale entities (ENA, CRP and the Business Unit rollup), in millions. Used by tax staff to explain variances in taxable income, tax expense and effective rate.",
+  "inputs": [
+   {
+    "cell": "ENA!C10",
+    "name": "enaNibt3ce",
+    "label": "Net Income Before Tax 3CE",
+    "kind": "number",
+    "value": -369,
+    "unit": "USD millions",
+    "min": -600,
+    "max": 0
+   },
+   {
+    "cell": "ENA!B14",
+    "name": "enaEquityEarnings2ce",
+    "label": "Equity Earnings 2CE",
+    "kind": "number",
+    "value": -1,
+    "unit": "USD millions",
+    "min": -50,
+    "max": 50
+   },
+   {
+    "cell": "ENA!C14",
+    "name": "enaEquityEarnings3ce",
+    "label": "Equity Earnings 3CE",
+    "kind": "number",
+    "value": -12,
+    "unit": "USD millions",
+    "min": -50,
+    "max": 50
+   },
+   {
+    "cell": "ENA!B18",
+    "name": "enaOtherNibtTransfer2ce",
+    "label": "Other - NIBT Transfer 2CE",
+    "kind": "number",
+    "value": 77,
+    "unit": "USD millions",
+    "min": -100,
+    "max": 150
+   },
+   {
+    "cell": "ENA!C18",
+    "name": "enaOtherNibtTransfer3ce",
+    "label": "Other - NIBT Transfer 3CE",
+    "kind": "number",
+    "value": 24,
+    "unit": "USD millions",
+    "min": -100,
+    "max": 150
+   },
+   {
+    "cell": "ENA!B22",
+    "name": "enaDepreciation2ce",
+    "label": "Depreciation, Depletion, & Amort. 2CE",
+    "kind": "number",
+    "value": -5,
+    "unit": "USD millions",
+    "min": -20,
+    "max": 20
+   },
+   {
+    "cell": "ENA!C22",
+    "name": "enaDepreciation3ce",
+    "label": "Depreciation, Depletion, & Amort. 3CE",
+    "kind": "number",
+    "value": -3,
+    "unit": "USD millions",
+    "min": -20,
+    "max": 20
+   },
+   {
+    "cell": "ENA!B25",
+    "name": "enaPriceRisk2ce",
+    "label": "Price Risk Management 2CE",
+    "kind": "number",
+    "value": 95,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 500
+   },
+   {
+    "cell": "ENA!C25",
+    "name": "enaPriceRisk3ce",
+    "label": "Price Risk Management 3CE",
+    "kind": "number",
+    "value": 347,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "ENA!C37",
+    "name": "enaCurrentState3ce",
+    "label": "Current State Tax 3CE",
+    "kind": "number",
+    "value": -2,
+    "unit": "USD millions",
+    "min": -10,
+    "max": 10
+   },
+   {
+    "cell": "ENA!C40",
+    "name": "enaCurrentOtherFederal3ce",
+    "label": "Other Federal - Return to Accrual (current) 3CE",
+    "kind": "number",
+    "value": 5,
+    "unit": "USD millions",
+    "min": -20,
+    "max": 20
+   },
+   {
+    "cell": "ENA!B46",
+    "name": "enaDeferredFederal2ce",
+    "label": "Deferred Federal 2CE",
+    "kind": "number",
+    "value": 33,
+    "unit": "USD millions",
+    "min": -50,
+    "max": 100
+   },
+   {
+    "cell": "ENA!C46",
+    "name": "enaDeferredFederal3ce",
+    "label": "Deferred Federal 3CE",
+    "kind": "number",
+    "value": 117,
+    "unit": "USD millions",
+    "min": -50,
+    "max": 250
+   },
+   {
+    "cell": "ENA!C47",
+    "name": "enaDeferredState3ce",
+    "label": "Deferred State 3CE",
+    "kind": "number",
+    "value": 10,
+    "unit": "USD millions",
+    "min": -20,
+    "max": 30
+   },
+   {
+    "cell": "ENA!C50",
+    "name": "enaDeferredOtherFederal3ce",
+    "label": "Other Federal - Return to Accrual (deferred) 3CE",
+    "kind": "number",
+    "value": 6,
+    "unit": "USD millions",
+    "min": -20,
+    "max": 20
+   },
+   {
+    "cell": "CRP!B10",
+    "name": "crpNibt2ce",
+    "label": "Net Income Before Tax 2CE",
+    "kind": "number",
+    "value": -6,
+    "unit": "USD millions",
+    "min": -100,
+    "max": 0
+   },
+   {
+    "cell": "CRP!C10",
+    "name": "crpNibt3ce",
+    "label": "Net Income Before Tax 3CE",
+    "kind": "number",
+    "value": -50,
+    "unit": "USD millions",
+    "min": -150,
+    "max": 0
+   },
+   {
+    "cell": "CRP!C18",
+    "name": "crpOtherMtm3ce",
+    "label": "Other - MTM not on books 3CE",
+    "kind": "number",
+    "value": -32,
+    "unit": "USD millions",
+    "min": -100,
+    "max": 50
+   },
+   {
+    "cell": "CRP!C19",
+    "name": "crpOtherNibtTransfer3ce",
+    "label": "Other - NIBT Transfer 3CE",
+    "kind": "number",
+    "value": -27,
+    "unit": "USD millions",
+    "min": -100,
+    "max": 50
+   },
+   {
+    "cell": "CRP!C24",
+    "name": "crpPartnershipEquity3ce",
+    "label": "Partnership Equity 3CE",
+    "kind": "number",
+    "value": -84,
+    "unit": "USD millions",
+    "min": -200,
+    "max": 50
+   },
+   {
+    "cell": "CRP!C26",
+    "name": "crpPriceRisk3ce",
+    "label": "Price Risk Management 3CE",
+    "kind": "number",
+    "value": 60,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Business Unit!B10",
+    "name": "buNibt2ce",
+    "label": "Net Income Before Tax 2CE",
+    "kind": "number",
+    "value": -208,
+    "unit": "USD millions",
+    "min": -400,
+    "max": 0
+   },
+   {
+    "cell": "Business Unit!C10",
+    "name": "buNibt3ce",
+    "label": "Net Income Before Tax 3CE",
+    "kind": "number",
+    "value": -419,
+    "unit": "USD millions",
+    "min": -700,
+    "max": 0
+   },
+   {
+    "cell": "Business Unit!C25",
+    "name": "buPriceRisk3ce",
+    "label": "Price Risk Management 3CE",
+    "kind": "number",
+    "value": 407,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Business Unit!C46",
+    "name": "buDeferredFederal3ce",
+    "label": "Deferred Federal 3CE",
+    "kind": "number",
+    "value": 108,
+    "unit": "USD millions",
+    "min": -50,
+    "max": 250
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "ENA!D55",
+    "name": "enaTaxExpenseVariance",
+    "label": "Total Tax Expense (Benefit) variance",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "ENA!D33",
+    "name": "enaFederalTaxableVariance",
+    "label": "Total Federal Taxable (Income)/Loss variance",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "ENA!D57",
+    "name": "enaNetIncomeVariance",
+    "label": "Net (Income) / Loss variance",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "ENA!D59",
+    "name": "enaEffectiveRateVariance",
+    "label": "Effective Rate variance",
+    "unit": "%"
+   },
+   {
+    "cell": "ENA!B75",
+    "name": "enaTotalChangeNibt",
+    "label": "Total Change in NIBT",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "CRP!D56",
+    "name": "crpTaxExpenseVariance",
+    "label": "Total Tax Expense (Benefit) variance",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "CRP!D58",
+    "name": "crpNetIncomeVariance",
+    "label": "Net (Income) / Loss variance",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "Business Unit!D55",
+    "name": "buTaxExpenseVariance",
+    "label": "Total Tax Expense (Benefit) variance",
+    "unit": "USD millions"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Permanent differences",
+    "cells": [
+     "ENA!B19:D19",
+     "CRP!B20:D20",
+     "Business Unit!B19:D19"
+    ],
+    "explanation": "Sums dividends, equity earnings, foreign items, gains/losses and other permanent book-tax differences for 2CE, 3CE and the variance."
+   },
+   {
+    "title": "Temporary differences",
+    "cells": [
+     "ENA!B28:D28",
+     "CRP!B29:D29",
+     "Business Unit!B28:D28"
+    ],
+    "explanation": "Sums depreciation, partnership equity, gain/loss, price risk management and other timing differences."
+   },
+   {
+    "title": "Taxable income",
+    "cells": [
+     "ENA!B30:D33",
+     "CRP!B31:D34",
+     "Business Unit!B30:D33"
+    ],
+    "explanation": "Adds NIBT and permanent and temporary differences to get state taxable income, then adds current state tax to get total federal taxable income/loss."
+   },
+   {
+    "title": "Current tax",
+    "cells": [
+     "ENA!B36:D43",
+     "CRP!B37:D44",
+     "Business Unit!B36:D43"
+    ],
+    "explanation": "Federal current tax is taxable income times -35%. State, foreign, credits and other items are added to give total current tax expense."
+   },
+   {
+    "title": "Deferred tax",
+    "cells": [
+     "ENA!B46:D53",
+     "CRP!B47:D54",
+     "Business Unit!B46:D53"
+    ],
+    "explanation": "Totals deferred federal, state, foreign, credit and other items."
+   },
+   {
+    "title": "Total tax, net income and effective rate",
+    "cells": [
+     "ENA!B55:D59",
+     "CRP!B56:D60",
+     "Business Unit!B55:D59"
+    ],
+    "explanation": "Total tax is current plus deferred. Net (income)/loss is NIBT plus total tax. Effective rate is -tax/NIBT, with the 2CE to 3CE change shown."
+   },
+   {
+    "title": "ENA notes: NIBT and crosscharge reconciliations",
+    "cells": [
+     "ENA!B67:B75",
+     "ENA!B80:B83"
+    ],
+    "explanation": "Note 1 itemizes the changes in NIBT (total in B75). Note 2 itemizes the crosscharge changes (total in B83)."
+   }
+  ]
+ },
+ "specWarnings": [
+  "Dropped input ENA!B10: it is a formula"
+ ],
+ "program": "function calculate(input) {\n  // ENA!B10 NIBT 2CE hardcoded formula\n  const enaNibt2ce = -162 - 40;\n  // ENA!C10 NIBT 3CE\n  const enaNibt3ce = input.enaNibt3ce;\n  // ENA permanent differences B19\n  const enaPerm2 = 0 + input.enaEquityEarnings2ce + 0 + 0 + 0 + input.enaOtherNibtTransfer2ce;\n  // ENA!C19\n  const enaPerm3 = 0 + input.enaEquityEarnings3ce + 0 + 0 + 0 + input.enaOtherNibtTransfer3ce;\n  // ENA!B28 temporary differences 2CE\n  const enaTemp2 = input.enaDepreciation2ce + 0 + 0 + input.enaPriceRisk2ce + 0 + 0;\n  // ENA!C28 (C24 blank)\n  const enaTemp3 = input.enaDepreciation3ce + 0 + 0 + input.enaPriceRisk3ce + 0 + 0;\n  // ENA!B30, C30 state taxable income\n  const enaStateTI2 = enaNibt2ce + enaPerm2 + enaTemp2;\n  const enaStateTI3 = enaNibt3ce + enaPerm3 + enaTemp3;\n  // ENA!B33, C33 federal taxable\n  const enaFedTI2 = enaStateTI2 + 0;\n  const enaFedTI3 = enaStateTI3 + 0;\n  // ENA!D33 variance\n  const enaFederalTaxableVariance = (enaNibt3ce - enaNibt2ce) + (enaPerm3 - enaPerm2) + (enaTemp3 - enaTemp2) + 0;\n  // ENA!B36, C36 federal current tax\n  const enaFedTax2 = enaFedTI2 * -0.35;\n  const enaFedTax3 = enaFedTI3 * -0.35;\n  // ENA!B43 total current 2CE\n  const enaCur2 = enaFedTax2 + 0 + 0 + 0 + 0 + 0 + 0;\n  // ENA!C43 total current 3CE\n  const enaCur3 = enaFedTax3 + input.enaCurrentState3ce + 0 + 0 + input.enaCurrentOtherFederal3ce + 0 + 0;\n  // ENA!D43\n  const enaCurVar = (enaFedTax3 - enaFedTax2) + (input.enaCurrentState3ce - 0) + 0 + 0 + (input.enaCurrentOtherFederal3ce - 0) + 0 + 0;\n  // ENA!B53 deferred 2CE\n  const enaDef2 = input.enaDeferredFederal2ce;\n  // ENA!C53 deferred 3CE\n  const enaDef3 = input.enaDeferredFederal3ce + input.enaDeferredState3ce + 0 + 0 + input.enaDeferredOtherFederal3ce + 1 + 0;\n  // ENA!D53\n  const enaDefVar = (input.enaDeferredFederal3ce - input.enaDeferredFederal2ce) + (input.enaDeferredState3ce - 0) + 0 + 0 + (input.enaDeferredOtherFederal3ce - 0) + 1 + 0;\n  // ENA!D55 total tax variance\n  const enaTaxExpenseVariance = enaCurVar + enaDefVar;\n  // ENA!B55, C55\n  const enaTax2 = enaCur2 + enaDef2;\n  const enaTax3 = enaCur3 + enaDef3;\n  // ENA!B57, C57, D57\n  const enaNet2 = enaNibt2ce + enaTax2;\n  const enaNet3 = enaNibt3ce + enaTax3;\n  const enaNetIncomeVariance = enaNet3 - enaNet2;\n  // ENA!B59, C59, D59 effective rate; only this output errors when C10 = 0\n  let enaEffectiveRateVariance;\n  try {\n    const enaRate2 = xl.div(-enaTax2, enaNibt2ce);\n    const enaRate3 = xl.div(-enaTax3, enaNibt3ce);\n    enaEffectiveRateVariance = enaRate3 - enaRate2;\n  } catch (e) {\n    enaEffectiveRateVariance = e;\n  }\n  // ENA!B69 subtotal\n  const enaForeignSub = 5 + 6;\n  // ENA!B75 total change in NIBT\n  const enaTotalChangeNibt = enaForeignSub + -30 + 13 + -252 + 51 + 40;\n\n  // CRP permanent differences B20, C20\n  const crpPerm2 = 0 + 0 + 1 + 0 + 100 + 0 + 0;\n  const crpPerm3 = 0 + 0 + 2 + 0 + 100 + input.crpOtherMtm3ce + input.crpOtherNibtTransfer3ce;\n  // CRP temporary differences B29, C29\n  const crpTemp2 = 0 + 1 + -100 + 0 + 0 + 0;\n  const crpTemp3 = 0 + input.crpPartnershipEquity3ce + 0 + input.crpPriceRisk3ce + 0 + 0;\n  // CRP!B34, C34\n  const crpFedTI2 = input.crpNibt2ce + crpPerm2 + crpTemp2 + 0;\n  const crpFedTI3 = input.crpNibt3ce + crpPerm3 + crpTemp3 + 0;\n  // CRP!B37, C37\n  const crpFedTax2 = crpFedTI2 * -0.35;\n  const crpFedTax3 = crpFedTI3 * -0.35;\n  // CRP!B44, C44, D44\n  const crpCur2 = crpFedTax2 + 0 + 0 + 0 + -2 + 0 + 0;\n  const crpCur3 = crpFedTax3 + 0 + 0 + 0 + 9 + 0 + 0;\n  const crpCurVar = (crpFedTax3 - crpFedTax2) + 0 + 0 + 0 + 11 + 0 + 0;\n  // CRP!D54\n  const crpDefVar = 25 + 4 + 0 + 0 + -9 + 0 + 0;\n  // CRP!B54, C54\n  const crpDef2 = -34 + -3;\n  const crpDef3 = -9 + 1 + -9;\n  // CRP!D56\n  const crpTaxExpenseVariance = crpCurVar + crpDefVar;\n  // CRP!B56, C56\n  const crpTax2 = crpCur2 + crpDef2;\n  const crpTax3 = crpCur3 + crpDef3;\n  // CRP!D58\n  const crpNetIncomeVariance = (input.crpNibt3ce + crpTax3) - (input.crpNibt2ce + crpTax2);\n\n  // BU permanent differences B19, C19\n  const buPerm2 = 0 + 1 + -1 + 100 + 77;\n  const buPerm3 = 0 + -11 + 2 + 100 + -35;\n  // BU temporary differences B28, C28\n  const buTemp2 = -5 + 1 + -100 + 95 + 0 + 0;\n  const buTemp3 = -3 + -84 + 0 + input.buPriceRisk3ce + 0 + 0;\n  // BU!B33, C33\n  const buFedTI2 = input.buNibt2ce + buPerm2 + buTemp2 + 0;\n  const buFedTI3 = input.buNibt3ce + buPerm3 + buTemp3 + 0;\n  // BU!D36\n  const buFedVar = buFedTI3 * -0.35 - buFedTI2 * -0.35;\n  // BU!D43\n  const buCurVar = buFedVar + (-2 - 0) + 0 + 0 + (14 - -2) + (1 - 0) + 0;\n  // BU!D53\n  const buDefVar = (input.buDeferredFederal3ce - -3) + 12 + 0 + 0 + -4 + 1 + 0;\n  // BU!D55\n  const buTaxExpenseVariance = buCurVar + buDefVar;\n\n  return { enaTaxExpenseVariance, enaFederalTaxableVariance, enaNetIncomeVariance, enaEffectiveRateVariance, enaTotalChangeNibt, crpTaxExpenseVariance, crpNetIncomeVariance, buTaxExpenseVariance };\n}",
+ "programNotes": "The ENA effective rate (C59 = -C55/C10) divides by zero when enaNibt3ce is 0, which wrongly aborted every output; the division is now caught so only enaEffectiveRateVariance carries the #DIV/0! error.",
+ "firstDraftProgram": "function calculate(input) {\n  // ENA!B10 NIBT 2CE hardcoded formula\n  const enaNibt2ce = -162 - 40;\n  // ENA!C10 NIBT 3CE\n  const enaNibt3ce = input.enaNibt3ce;\n  // ENA permanent differences B19 (B13:B18; B16 foreign taxes is 0)\n  const enaPerm2 = 0 + input.enaEquityEarnings2ce + 0 + 0 + 0 + input.enaOtherNibtTransfer2ce;\n  // ENA!C19\n  const enaPerm3 = 0 + input.enaEquityEarnings3ce + 0 + 0 + 0 + input.enaOtherNibtTransfer3ce;\n  // ENA!B28 temporary differences 2CE\n  const enaTemp2 = input.enaDepreciation2ce + 0 + 0 + input.enaPriceRisk2ce + 0 + 0;\n  // ENA!C28 (C24 blank)\n  const enaTemp3 = input.enaDepreciation3ce + 0 + 0 + input.enaPriceRisk3ce + 0 + 0;\n  // ENA!B30, C30 state taxable income\n  const enaStateTI2 = enaNibt2ce + enaPerm2 + enaTemp2;\n  const enaStateTI3 = enaNibt3ce + enaPerm3 + enaTemp3;\n  // ENA!B33, C33 federal taxable (state tax rows are 0)\n  const enaFedTI2 = enaStateTI2 + 0;\n  const enaFedTI3 = enaStateTI3 + 0;\n  // ENA!D33 variance (D10+D19+D28 + D32 equivalently)\n  const enaFederalTaxableVariance = (enaNibt3ce - enaNibt2ce) + (enaPerm3 - enaPerm2) + (enaTemp3 - enaTemp2) + 0;\n  // ENA!B36, C36 federal current tax\n  const enaFedTax2 = enaFedTI2 * -0.35;\n  const enaFedTax3 = enaFedTI3 * -0.35;\n  // ENA!B43 total current 2CE\n  const enaCur2 = enaFedTax2 + 0 + 0 + 0 + 0 + 0 + 0;\n  // ENA!C43 total current 3CE\n  const enaCur3 = enaFedTax3 + input.enaCurrentState3ce + 0 + 0 + input.enaCurrentOtherFederal3ce + 0 + 0;\n  // ENA!D43 sum of row variances\n  const enaCurVar = (enaFedTax3 - enaFedTax2) + (input.enaCurrentState3ce - 0) + 0 + 0 + (input.enaCurrentOtherFederal3ce - 0) + 0 + 0;\n  // ENA!B53 deferred 2CE\n  const enaDef2 = input.enaDeferredFederal2ce;\n  // ENA!C53 deferred 3CE\n  const enaDef3 = input.enaDeferredFederal3ce + input.enaDeferredState3ce + 0 + 0 + input.enaDeferredOtherFederal3ce + 1 + 0;\n  // ENA!D53\n  const enaDefVar = (input.enaDeferredFederal3ce - input.enaDeferredFederal2ce) + (input.enaDeferredState3ce - 0) + 0 + 0 + (input.enaDeferredOtherFederal3ce - 0) + 1 + 0;\n  // ENA!D55 total tax variance\n  const enaTaxExpenseVariance = enaCurVar + enaDefVar;\n  // ENA!B55, C55\n  const enaTax2 = enaCur2 + enaDef2;\n  const enaTax3 = enaCur3 + enaDef3;\n  // ENA!B57, C57, D57 net income/loss\n  const enaNet2 = enaNibt2ce + enaTax2;\n  const enaNet3 = enaNibt3ce + enaTax3;\n  const enaNetIncomeVariance = enaNet3 - enaNet2;\n  // ENA!B59, C59, D59 effective rate\n  const enaRate2 = xl.div(-enaTax2, enaNibt2ce);\n  const enaRate3 = xl.div(-enaTax3, enaNibt3ce);\n  const enaEffectiveRateVariance = enaRate3 - enaRate2;\n  // ENA!B69 subtotal foreign earnings\n  const enaForeignSub = 5 + 6;\n  // ENA!B75 total change in NIBT (hardcoded notes)\n  const enaTotalChangeNibt = enaForeignSub + -30 + 13 + -252 + 51 + 40;\n\n  // CRP permanent differences B20, C20\n  const crpPerm2 = 0 + 0 + 1 + 0 + 100 + 0 + 0;\n  const crpPerm3 = 0 + 0 + 2 + 0 + 100 + input.crpOtherMtm3ce + input.crpOtherNibtTransfer3ce;\n  // CRP temporary differences B29, C29\n  const crpTemp2 = 0 + 1 + -100 + 0 + 0 + 0;\n  const crpTemp3 = 0 + input.crpPartnershipEquity3ce + 0 + input.crpPriceRisk3ce + 0 + 0;\n  // CRP!B34, C34 federal taxable\n  const crpFedTI2 = input.crpNibt2ce + crpPerm2 + crpTemp2 + 0;\n  const crpFedTI3 = input.crpNibt3ce + crpPerm3 + crpTemp3 + 0;\n  // CRP!B37, C37 federal current tax\n  const crpFedTax2 = crpFedTI2 * -0.35;\n  const crpFedTax3 = crpFedTI3 * -0.35;\n  // CRP!B44, C44, D44 total current\n  const crpCur2 = crpFedTax2 + 0 + 0 + 0 + -2 + 0 + 0;\n  const crpCur3 = crpFedTax3 + 0 + 0 + 0 + 9 + 0 + 0;\n  const crpCurVar = (crpFedTax3 - crpFedTax2) + 0 + 0 + 0 + 11 + 0 + 0;\n  // CRP!D54 deferred variance (25+4+0+0-9)\n  const crpDefVar = 25 + 4 + 0 + 0 + -9 + 0 + 0;\n  // CRP!B54, C54\n  const crpDef2 = -34 + -3;\n  const crpDef3 = -9 + 1 + -9;\n  // CRP!D56\n  const crpTaxExpenseVariance = crpCurVar + crpDefVar;\n  // CRP!B56, C56\n  const crpTax2 = crpCur2 + crpDef2;\n  const crpTax3 = crpCur3 + crpDef3;\n  // CRP!D58\n  const crpNetIncomeVariance = (input.crpNibt3ce + crpTax3) - (input.crpNibt2ce + crpTax2);\n\n  // BU permanent differences B19, C19\n  const buPerm2 = 0 + 1 + -1 + 100 + 77;\n  const buPerm3 = 0 + -11 + 2 + 100 + -35;\n  // BU temporary differences B28, C28\n  const buTemp2 = -5 + 1 + -100 + 95 + 0 + 0;\n  const buTemp3 = -3 + -84 + 0 + input.buPriceRisk3ce + 0 + 0;\n  // BU!B33, C33 federal taxable\n  const buFedTI2 = input.buNibt2ce + buPerm2 + buTemp2 + 0;\n  const buFedTI3 = input.buNibt3ce + buPerm3 + buTemp3 + 0;\n  // BU!D36 federal tax variance\n  const buFedVar = buFedTI3 * -0.35 - buFedTI2 * -0.35;\n  // BU!D43 current variance (state -2, other federal 16, other state 1)\n  const buCurVar = buFedVar + (-2 - 0) + 0 + 0 + (14 - -2) + (1 - 0) + 0;\n  // BU!D53 deferred variance\n  const buDefVar = (input.buDeferredFederal3ce - -3) + 12 + 0 + 0 + -4 + 1 + 0;\n  // BU!D55\n  const buTaxExpenseVariance = buCurVar + buDefVar;\n\n  return { enaTaxExpenseVariance, enaFederalTaxableVariance, enaNetIncomeVariance, enaEffectiveRateVariance, enaTotalChangeNibt, crpTaxExpenseVariance, crpNetIncomeVariance, buTaxExpenseVariance };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 9997,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 10000,
+   "total": 10000,
+   "note": "The ENA effective rate (C59 = -C55/C10) divides by zero when enaNibt3ce is 0, which wrongly aborted every output; the division is now caught so only enaEffectiveRateVariance carries the #DIV/0! error."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "enaTaxExpenseVariance": 0,
+   "enaFederalTaxableVariance": 0,
+   "enaNetIncomeVariance": 0,
+   "enaEffectiveRateVariance": 0,
+   "enaTotalChangeNibt": 0,
+   "crpTaxExpenseVariance": 0,
+   "crpNetIncomeVariance": 0,
+   "buTaxExpenseVariance": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 127,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9872,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [
+   {
+    "cell": "Business Unit!A72",
+    "fn": "CELL"
+   },
+   {
+    "cell": "ENA!A91",
+    "fn": "CELL"
+   },
+   {
+    "cell": "CRP!A75",
+    "fn": "CELL"
+   }
+  ],
+  "ms": 6807
+ },
+ "issues": [
+  {
+   "id": "hardcoded-in-formula-run:ENA!D16",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "ENA!D16",
+   "severity": "risk",
+   "evidence": "ENA!D16 holds the typed number 0, while the cells above and below (D15, D17) calculate it with a formula. The same formula here (=+C16-B16) would give 0 (the same today, but it will not update when inputs change).",
+   "fix": {
+    "cell": "ENA!D16",
+    "formula": "+C16-B16"
+   },
+   "cells": [
+    "ENA!D16"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "enaTaxExpenseVariance": 0,
+     "enaFederalTaxableVariance": 0,
+     "enaNetIncomeVariance": 0,
+     "enaEffectiveRateVariance": 0,
+     "enaTotalChangeNibt": 0,
+     "crpTaxExpenseVariance": 0,
+     "crpNetIncomeVariance": 0,
+     "buTaxExpenseVariance": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Foreign Taxes variance typed as 0",
+   "why": "ENA!D16 is a typed 0 where its neighbours use =+C16-B16, so it won't update if B16 or C16 change, although today's result is the same.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "ref-to-blank:Business Unit!D24",
+   "kind": "ref-to-blank",
+   "cell": "Business Unit!D24",
+   "severity": "risk",
+   "evidence": "Business Unit!D24 (=+C24-B24) uses Business Unit!C24, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong. The same pattern repeats in 1 more cell(s): ENA!D24.",
+   "cells": [
+    "Business Unit!D24",
+    "ENA!D24"
+   ],
+   "verdict": "check",
+   "title": "Gain/Loss variance uses empty 3rd CE cell",
+   "why": "Business Unit!D24 subtracts B24 (-100) from an empty C24, giving a variance of 100, so someone should confirm the 3rd estimate is really zero and not missing (same pattern in ENA!D24).",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "unsupported-function:Business Unit!A72",
+   "kind": "unsupported-function",
+   "cell": "Business Unit!A72",
+   "severity": "info",
+   "evidence": "Business Unit!A72 uses CELL(), which our checker cannot compute, so results that depend on it are not proved.",
+   "cells": [
+    "Business Unit!A72"
+   ],
+   "verdict": "intentional",
+   "title": "Filename label formula in footer",
+   "why": "Business Unit!A72 uses CELL(\"Filename\") only to show the file path, so it does not feed any dollar result.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 33346,
+   "usd": 0.057862,
+   "inputTokens": 12306,
+   "outputTokens": 3308,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 20597,
+   "usd": 0.053998,
+   "inputTokens": 10644,
+   "outputTokens": 3253,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 21737,
+   "usd": 0.073498,
+   "inputTokens": 17360,
+   "outputTokens": 3860,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 10537,
+   "usd": 0.007114,
+   "inputTokens": 1833,
+   "outputTokens": 336,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:47:04.767Z"
+}

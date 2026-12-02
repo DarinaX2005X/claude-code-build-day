@@ -1,0 +1,471 @@
+{
+ "toolId": "louise-kitchen-22668-drift-budget-2002-092801-ena",
+ "version": 1,
+ "createdAt": "2026-12-02T10:45:10.934Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.1062,
+  "inputTokens": 17781,
+  "outputTokens": 7011,
+  "cacheReadTokens": 5278,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 54905,
+  "stages": {
+   "parse": 138,
+   "graph": 5,
+   "understand": 18296,
+   "prepare": 187,
+   "translate": 9618,
+   "prove": 7466,
+   "repair": 19186,
+   "audit": 5
+  },
+  "claudeMs": 47095
+ },
+ "workbookMeta": {
+  "fileName": "louise_kitchen__22668__DRIFT_BUDGET_2002_092801_ENA.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "ENA TOTAL",
+    "ref": "A1:K66",
+    "cells": 192,
+    "formulas": 46
+   }
+  ],
+  "formulaCells": 46,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "ENA Budget Drift Analysis for 2002",
+  "summary": "Estimates the 2002 interest drift on ENA's mark-to-market balances in USD and CAD from monthly MTM figures, average rates and an FX rate. It then compares the drift with estimated costs; it is meant for finance and budget staff.",
+  "inputs": [
+   {
+    "cell": "ENA TOTAL!E12",
+    "name": "mtmJan2002Ena",
+    "label": "MTM for month Jan 2002 - ENA (USD)",
+    "kind": "number",
+    "value": 821113614.32,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000000
+   },
+   {
+    "cell": "ENA TOTAL!G12",
+    "name": "mtmJan2002Prepay",
+    "label": "MTM for month Jan 2002 - Prepay ENA (USD)",
+    "kind": "number",
+    "value": -1417966256.76,
+    "unit": "USD",
+    "min": -3000000000,
+    "max": 0
+   },
+   {
+    "cell": "ENA TOTAL!I12",
+    "name": "mtmJan2002Cad",
+    "label": "MTM for month Jan 2002 - ENA Canada (CAD)",
+    "kind": "number",
+    "value": 1812843388.71,
+    "unit": "CAD",
+    "min": 0,
+    "max": 3000000000
+   },
+   {
+    "cell": "ENA TOTAL!E23",
+    "name": "mtmDec2002Ena",
+    "label": "MTM for month Dec 2002 - ENA (USD)",
+    "kind": "number",
+    "value": 658236478.33,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000000
+   },
+   {
+    "cell": "ENA TOTAL!G23",
+    "name": "mtmDec2002Prepay",
+    "label": "MTM for month Dec 2002 - Prepay ENA (USD)",
+    "kind": "number",
+    "value": -1060285338.86,
+    "unit": "USD",
+    "min": -3000000000,
+    "max": 0
+   },
+   {
+    "cell": "ENA TOTAL!I23",
+    "name": "mtmDec2002Cad",
+    "label": "MTM for month Dec 2002 - ENA Canada (CAD)",
+    "kind": "number",
+    "value": 1271939417.12,
+    "unit": "CAD",
+    "min": 0,
+    "max": 3000000000
+   },
+   {
+    "cell": "ENA TOTAL!E9",
+    "name": "mtmBalanceEna",
+    "label": "MTM Balance as of 9/10/2001 - ENA",
+    "kind": "number",
+    "value": 1142319578.34,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000000
+   },
+   {
+    "cell": "ENA TOTAL!G9",
+    "name": "mtmBalancePrepay",
+    "label": "MTM Balance as of 9/10/2001 - Prepay ENA",
+    "kind": "number",
+    "value": -1829330867.62,
+    "unit": "USD",
+    "min": -3000000000,
+    "max": 0
+   },
+   {
+    "cell": "ENA TOTAL!C27",
+    "name": "booksPvEstimateUsd",
+    "label": "Estimate for 2002 from Books PV - ENA (USD)",
+    "kind": "number",
+    "value": 168889000,
+    "unit": "USD",
+    "min": 0,
+    "max": 500000000
+   },
+   {
+    "cell": "ENA TOTAL!I27",
+    "name": "booksPvEstimateCad",
+    "label": "Estimate for 2002 from Books PV - ENA (CAD)",
+    "kind": "number",
+    "value": 48575000,
+    "unit": "CAD",
+    "min": 0,
+    "max": 200000000
+   },
+   {
+    "cell": "ENA TOTAL!C30",
+    "name": "averageRateUsd",
+    "label": "Average Rate (see Note 1)",
+    "kind": "percent",
+    "value": 0.027029,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "ENA TOTAL!I30",
+    "name": "averageRateCad",
+    "label": "Average Rate (Bank of Canada)",
+    "kind": "percent",
+    "value": 0.033,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "ENA TOTAL!I32",
+    "name": "fxForwardRate",
+    "label": "FX Forward Conversion Rate",
+    "kind": "number",
+    "value": 1.573,
+    "unit": "CAD per USD",
+    "min": 1,
+    "max": 2
+   },
+   {
+    "cell": "ENA TOTAL!C49",
+    "name": "directsPlan",
+    "label": "Directs 2002 Plan",
+    "kind": "number",
+    "value": 1923989.6628507809,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000000
+   },
+   {
+    "cell": "ENA TOTAL!C50",
+    "name": "indirectEstimated",
+    "label": "Indirect Estimated",
+    "kind": "number",
+    "value": 1497242.4329373,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000000
+   },
+   {
+    "cell": "ENA TOTAL!E49",
+    "name": "directsRevised",
+    "label": "Directs 2002 Plan (Revised)",
+    "kind": "number",
+    "value": 1869957,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000000
+   },
+   {
+    "cell": "ENA TOTAL!E50",
+    "name": "indirectRevised",
+    "label": "Indirect Estimated (Revised)",
+    "kind": "number",
+    "value": 2681250,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000000
+   },
+   {
+    "cell": "ENA TOTAL!J60",
+    "name": "avg3MonthContract2002",
+    "label": "Average 3 mos contract 2002",
+    "kind": "number",
+    "value": 3.42,
+    "unit": "%",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "ENA TOTAL!J61",
+    "name": "basisAdjustment",
+    "label": "Basis adjustment",
+    "kind": "number",
+    "value": 0.12,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "ENA TOTAL!C61",
+    "name": "bidRateYield",
+    "label": "Convert yield to bid rate (reduce by 2 bp)",
+    "kind": "number",
+    "value": 2.9029,
+    "unit": "%",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "ENA TOTAL!C62",
+    "name": "fedFundsBasis",
+    "label": "Subtract basis to Fed Funds (spread FF vs. Libor)",
+    "kind": "number",
+    "value": 0.2,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "ENA TOTAL!C43",
+    "name": "totalEstimatedDrift",
+    "label": "TOTAL ESTIMATED DRIFT",
+    "unit": "USD"
+   },
+   {
+    "cell": "ENA TOTAL!C34",
+    "name": "driftAllCurrencies",
+    "label": "Estimated Drift All Currencies",
+    "unit": "USD"
+   },
+   {
+    "cell": "ENA TOTAL!C51",
+    "name": "totalEstimatedCosts",
+    "label": "TOTAL ESTIMATED COSTS",
+    "unit": "USD"
+   },
+   {
+    "cell": "ENA TOTAL!E51",
+    "name": "totalEstimatedCostsRevised",
+    "label": "TOTAL ESTIMATED COSTS (Revised)",
+    "unit": "USD"
+   },
+   {
+    "cell": "ENA TOTAL!C63",
+    "name": "averageRate2002",
+    "label": "Average rate for 2002",
+    "unit": "%"
+   },
+   {
+    "cell": "ENA TOTAL!J62",
+    "name": "averageRateCad2002",
+    "label": "Average rate (Bank of Canada) after basis",
+    "unit": "%"
+   },
+   {
+    "cell": "ENA TOTAL!C55",
+    "name": "estimate2001",
+    "label": "Estimate for 2001"
+   },
+   {
+    "cell": "ENA TOTAL!C33",
+    "name": "canadaDriftUsd",
+    "label": "Canada (in USD)",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Monthly MTM totals",
+    "cells": [
+     "ENA TOTAL!B9:C9",
+     "ENA TOTAL!B12:C23"
+    ],
+    "explanation": "Adds ENA and Prepay ENA MTM balances for each month (column B) and keeps the ENA-only figures excluding prepay (column C)."
+   },
+   {
+    "title": "Monthly average and adjustment",
+    "cells": [
+     "ENA TOTAL!C24:C25",
+     "ENA TOTAL!I24:I25",
+     "ENA TOTAL!C29",
+     "ENA TOTAL!I29"
+    ],
+    "explanation": "Totals the 12 monthly values and averages them. The Books PV estimate is then added to give the adjusted monthly average in USD and CAD."
+   },
+   {
+    "title": "Estimated drift by currency",
+    "cells": [
+     "ENA TOTAL!C31",
+     "ENA TOTAL!I31",
+     "ENA TOTAL!C33",
+     "ENA TOTAL!I33",
+     "ENA TOTAL!C34"
+    ],
+    "explanation": "Multiplies the adjusted monthly average by the average rate. The CAD drift is converted to USD at the FX forward rate and added to the USD drift to give the all-currency drift."
+   },
+   {
+    "title": "Allocatable drift and total",
+    "cells": [
+     "ENA TOTAL!C39:C41",
+     "ENA TOTAL!C43"
+    ],
+    "explanation": "Deducts the broker fee and ERMS discounting from the estimated drift to give the total estimated drift."
+   },
+   {
+    "title": "Estimated costs",
+    "cells": [
+     "ENA TOTAL!C51",
+     "ENA TOTAL!E51"
+    ],
+    "explanation": "Adds directs and indirect costs for the original plan and the revised plan."
+   },
+   {
+    "title": "Average rate methodology",
+    "cells": [
+     "ENA TOTAL!C63",
+     "ENA TOTAL!J62"
+    ],
+    "explanation": "The USD rate is the bid-rate yield minus the Fed Funds/Libor basis. The Canadian rate is the 3-month contract average minus the basis adjustment."
+   },
+   {
+    "title": "2001 estimate",
+    "cells": [
+     "ENA TOTAL!C55"
+    ],
+    "explanation": "Drift to 8/31/2001 (122.638) plus four months at 9.469 each gives the 2001 estimate."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // ENA TOTAL!C12:C23 monthly ENA-only MTM (=E column); middle months are constants\n  const usdMonths = [\n    input.mtmJan2002Ena, // E12\n    831677436.98, // E13\n    610454925.18, // E14\n    577428308.38, // E15\n    612828253.84, // E16\n    569573949.21, // E17\n    593835083.65, // E18\n    574499811.93, // E19\n    559999204.57, // E20\n    624571688.55, // E21\n    660319306.4, // E22\n    input.mtmDec2002Ena // E23\n  ];\n  // ENA TOTAL!I12:I23 monthly CAD MTM\n  const cadMonths = [\n    input.mtmJan2002Cad,\n    1727917643.82,\n    1635370581.2,\n    1588151229.12,\n    1537517769.78,\n    1488035334.02,\n    1437315148.72,\n    1386400719.81,\n    1335695675.64,\n    1285211363.25,\n    1278304425.82,\n    input.mtmDec2002Cad\n  ];\n  // ENA TOTAL!C24 total\n  const usdTotal = xl.sum(usdMonths);\n  // ENA TOTAL!I24 total\n  const cadTotal = xl.sum(cadMonths);\n  // ENA TOTAL!C25 monthly average\n  const usdAvg = usdTotal / 12;\n  // ENA TOTAL!I25 monthly average\n  const cadAvg = cadTotal / 12;\n  // ENA TOTAL!C29 adjusted monthly average\n  const usdAdj = usdAvg + input.booksPvEstimateUsd;\n  // ENA TOTAL!I29 adjusted monthly average\n  const cadAdj = cadAvg + input.booksPvEstimateCad;\n  // ENA TOTAL!C31 USD drift\n  const usdDrift = usdAdj * input.averageRateUsd;\n  // ENA TOTAL!I31 CAD drift\n  const cadDrift = cadAdj * input.averageRateCad;\n  // ENA TOTAL!I33 CAD drift converted to USD (may be #DIV/0!; only dependent outputs error)\n  let canadaDriftUsd;\n  let driftAllCurrencies;\n  let totalEstimatedDrift;\n  try {\n    canadaDriftUsd = xl.div(cadDrift, input.fxForwardRate);\n    // ENA TOTAL!C34 SUM(C31:C33)\n    driftAllCurrencies = usdDrift + canadaDriftUsd;\n    // ENA TOTAL!C39 broker fee\n    const brokerFee = -(120000 * 12 * 0.418);\n    // ENA TOTAL!C40 ERMS discounting\n    const ermsDiscount = -(325000 * 12 * 0.868);\n    // ENA TOTAL!C41 deductions\n    const deductions = brokerFee + ermsDiscount;\n    // ENA TOTAL!C43 total estimated drift\n    totalEstimatedDrift = deductions + driftAllCurrencies;\n  } catch (e) {\n    canadaDriftUsd = e;\n    driftAllCurrencies = e;\n    totalEstimatedDrift = e;\n  }\n  // ENA TOTAL!C51 total estimated costs\n  const totalEstimatedCosts = input.directsPlan + input.indirectEstimated;\n  // ENA TOTAL!E51 revised costs\n  const totalEstimatedCostsRevised = input.directsRevised + input.indirectRevised;\n  // ENA TOTAL!C63 USD average rate\n  const averageRate2002 = input.bidRateYield - input.fedFundsBasis;\n  // ENA TOTAL!J62 CAD average rate after basis\n  const averageRateCad2002 = input.avg3MonthContract2002 - input.basisAdjustment;\n  // ENA TOTAL!C55 estimate for 2001\n  const estimate2001 = 122.638 + 9.469 * 4;\n  return { totalEstimatedDrift, driftAllCurrencies, totalEstimatedCosts, totalEstimatedCostsRevised, averageRate2002, averageRateCad2002, estimate2001, canadaDriftUsd };\n}",
+ "programNotes": "A #DIV/0! from the FX conversion aborted the whole function; now only the outputs that depend on it (canadaDriftUsd, driftAllCurrencies, totalEstimatedDrift) carry the error and the rest compute normally.",
+ "firstDraftProgram": "function calculate(input) {\n  // ENA TOTAL!C12:C23 monthly ENA-only MTM (=E column); middle months are constants\n  const usdMonths = [\n    input.mtmJan2002Ena, // E12\n    831677436.98, // E13\n    610454925.18, // E14\n    577428308.38, // E15\n    612828253.84, // E16\n    569573949.21, // E17\n    593835083.65, // E18\n    574499811.93, // E19\n    559999204.57, // E20\n    624571688.55, // E21\n    660319306.4, // E22\n    input.mtmDec2002Ena // E23\n  ];\n  // ENA TOTAL!I12:I23 monthly CAD MTM\n  const cadMonths = [\n    input.mtmJan2002Cad,\n    1727917643.82,\n    1635370581.2,\n    1588151229.12,\n    1537517769.78,\n    1488035334.02,\n    1437315148.72,\n    1386400719.81,\n    1335695675.64,\n    1285211363.25,\n    1278304425.82,\n    input.mtmDec2002Cad\n  ];\n  // ENA TOTAL!C24 total\n  const usdTotal = xl.sum(usdMonths);\n  // ENA TOTAL!I24 total\n  const cadTotal = xl.sum(cadMonths);\n  // ENA TOTAL!C25 monthly average\n  const usdAvg = usdTotal / 12;\n  // ENA TOTAL!I25 monthly average\n  const cadAvg = cadTotal / 12;\n  // ENA TOTAL!C29 adjusted monthly average (SUM(C25:C28) includes Books PV in C27)\n  const usdAdj = usdAvg + input.booksPvEstimateUsd;\n  // ENA TOTAL!I29 adjusted monthly average\n  const cadAdj = cadAvg + input.booksPvEstimateCad;\n  // ENA TOTAL!C31 USD drift\n  const usdDrift = usdAdj * input.averageRateUsd;\n  // ENA TOTAL!I31 CAD drift\n  const cadDrift = cadAdj * input.averageRateCad;\n  // ENA TOTAL!I33 CAD drift converted to USD\n  const cadDriftUsd = xl.div(cadDrift, input.fxForwardRate);\n  // ENA TOTAL!C33 Canada in USD\n  const canadaDriftUsd = cadDriftUsd;\n  // ENA TOTAL!C34 SUM(C31:C33) = C31 + C33 (C32 blank)\n  const driftAllCurrencies = usdDrift + canadaDriftUsd;\n  // ENA TOTAL!C39 broker fee\n  const brokerFee = -(120000 * 12 * 0.418);\n  // ENA TOTAL!C40 ERMS discounting\n  const ermsDiscount = -(325000 * 12 * 0.868);\n  // ENA TOTAL!C41 allocatable deductions\n  const deductions = brokerFee + ermsDiscount;\n  // ENA TOTAL!C43 total estimated drift\n  const totalEstimatedDrift = deductions + driftAllCurrencies;\n  // ENA TOTAL!C51 total estimated costs\n  const totalEstimatedCosts = input.directsPlan + input.indirectEstimated;\n  // ENA TOTAL!E51 revised costs\n  const totalEstimatedCostsRevised = input.directsRevised + input.indirectRevised;\n  // ENA TOTAL!C63 USD average rate\n  const averageRate2002 = input.bidRateYield - input.fedFundsBasis;\n  // ENA TOTAL!J62 CAD average rate after basis\n  const averageRateCad2002 = input.avg3MonthContract2002 - input.basisAdjustment;\n  // ENA TOTAL!C55 estimate for 2001\n  const estimate2001 = 122.638 + 9.469 * 4;\n  return { totalEstimatedDrift, driftAllCurrencies, totalEstimatedCosts, totalEstimatedCostsRevised, averageRate2002, averageRateCad2002, estimate2001, canadaDriftUsd };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 9999,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 10000,
+   "total": 10000,
+   "note": "A #DIV/0! from the FX conversion aborted the whole function; now only the outputs that depend on it (canadaDriftUsd, driftAllCurrencies, totalEstimatedDrift) carry the error and the rest compute normally."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalEstimatedDrift": 0,
+   "driftAllCurrencies": 0,
+   "totalEstimatedCosts": 0,
+   "totalEstimatedCostsRevised": 0,
+   "averageRate2002": 0,
+   "averageRateCad2002": 0,
+   "estimate2001": 0,
+   "canadaDriftUsd": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 84,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9915,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 3385
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 18294,
+   "usd": 0.04188,
+   "inputTokens": 5745,
+   "outputTokens": 3022,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 9616,
+   "usd": 0.026078,
+   "inputTokens": 4849,
+   "outputTokens": 1620,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 19185,
+   "usd": 0.038242,
+   "inputTokens": 7187,
+   "outputTokens": 2369,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:45:10.936Z"
+}

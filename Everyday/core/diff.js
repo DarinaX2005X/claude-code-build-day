@@ -12,7 +12,8 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').tr
 export function matchFields(listA, listB) {
   const pairs = [];
   const usedB = new Set();
-  for (const pass of [(x) => x.name, (x) => norm(x.label)]) {
+  // Same name, then same label, then the same cell address (names may differ between versions).
+  for (const pass of [(x) => x.name, (x) => norm(x.label), (x) => x.cell]) {
     for (const a of listA) {
       if (pairs.some((p) => p.a === a)) continue;
       const key = pass(a);

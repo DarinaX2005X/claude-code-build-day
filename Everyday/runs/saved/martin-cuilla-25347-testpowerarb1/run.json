@@ -1,0 +1,564 @@
+{
+ "toolId": "martin-cuilla-25347-testpowerarb1",
+ "version": 1,
+ "createdAt": "2026-12-02T10:45:32.114Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.096528,
+  "inputTokens": 22535,
+  "outputTokens": 5102,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 58778,
+  "stages": {
+   "parse": 25,
+   "graph": 7,
+   "understand": 33895,
+   "prepare": 268,
+   "translate": 16105,
+   "prove": 4741,
+   "audit": 695,
+   "explain": 3042
+  },
+  "claudeMs": 53038
+ },
+ "workbookMeta": {
+  "fileName": "martin_cuilla__25347__TestPowerArb1.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Sheet1",
+    "ref": "A1:BC78",
+    "cells": 759,
+    "formulas": 68
+   }
+  ],
+  "formulaCells": 68,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Sithe/Independence Incremental Gas Purchase into Empire",
+  "summary": "Calculates the gas bid price delivered to the Sithe/Independence plant (purchase price plus Nimo commodity rate plus fuel) and totals the hourly on-peak gas volumes with fuel for gas days under the Wed-Fri, Monday and Tuesday power-day schedules. Used by gas schedulers to quote the bid and confirm deliveries.",
+  "inputs": [
+   {
+    "cell": "Sheet1!F15",
+    "name": "nimoFuelStartUpWedFri",
+    "label": "Nimo Fuel (Wed-Fri, start-up)",
+    "kind": "percent",
+    "value": 0.003,
+    "unit": "%",
+    "min": 0,
+    "max": 0.02
+   },
+   {
+    "cell": "Sheet1!F16",
+    "name": "purchasePriceStartUpWedFri",
+    "label": "Purchase Price (Wed-Fri, start-up)",
+    "kind": "number",
+    "value": 7,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!F17",
+    "name": "commodityRateStartUpWedFri",
+    "label": "Commodity Rate to Nimo (Wed-Fri, start-up)",
+    "kind": "number",
+    "value": 0.33,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Sheet1!H15",
+    "name": "nimoFuelWedFri2",
+    "label": "Nimo Fuel (Wed-Fri, start-up gas)",
+    "kind": "percent",
+    "value": 0.003,
+    "unit": "%",
+    "min": 0,
+    "max": 0.02
+   },
+   {
+    "cell": "Sheet1!H16",
+    "name": "purchasePriceWedFri2",
+    "label": "Purchase Price (Wed-Fri, start-up gas)",
+    "kind": "number",
+    "value": 8,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!H17",
+    "name": "commodityRateWedFri2",
+    "label": "Commodity Rate to Nimo (Wed-Fri, start-up gas)",
+    "kind": "number",
+    "value": 0.33,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Sheet1!O15",
+    "name": "nimoFuelOnPeakWedFri",
+    "label": "Nimo Fuel (Wed-Fri, on peak)",
+    "kind": "percent",
+    "value": 0.003,
+    "unit": "%",
+    "min": 0,
+    "max": 0.02
+   },
+   {
+    "cell": "Sheet1!O16",
+    "name": "purchasePriceOnPeakWedFri",
+    "label": "Purchase Price (Wed-Fri, on peak)",
+    "kind": "number",
+    "value": 6.2,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!O17",
+    "name": "commodityRateOnPeakWedFri",
+    "label": "Commodity Rate to Nimo (Wed-Fri, on peak)",
+    "kind": "number",
+    "value": 0.0864,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Sheet1!X8",
+    "name": "mondayPowerDay",
+    "label": "Power Day (Monday)",
+    "kind": "integer",
+    "value": 36800,
+    "unit": "date serial",
+    "min": 36000,
+    "max": 40000
+   },
+   {
+    "cell": "Sheet1!X15",
+    "name": "nimoFuelMonday",
+    "label": "Nimo Fuel (Monday)",
+    "kind": "percent",
+    "value": 0.003,
+    "unit": "%",
+    "min": 0,
+    "max": 0.02
+   },
+   {
+    "cell": "Sheet1!X16",
+    "name": "purchasePriceMonday",
+    "label": "Purchase Price (Monday)",
+    "kind": "number",
+    "value": 0,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!X17",
+    "name": "commodityRateMonday",
+    "label": "Commodity Rate to Nimo (Monday)",
+    "kind": "number",
+    "value": 0.0864,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Sheet1!AP8",
+    "name": "tuesdayPowerDay",
+    "label": "Power Day (Tuesday)",
+    "kind": "integer",
+    "value": 36800,
+    "unit": "date serial",
+    "min": 36000,
+    "max": 40000
+   },
+   {
+    "cell": "Sheet1!AP15",
+    "name": "nimoFuelTuesday",
+    "label": "Nimo Fuel (Tuesday)",
+    "kind": "percent",
+    "value": 0.003,
+    "unit": "%",
+    "min": 0,
+    "max": 0.02
+   },
+   {
+    "cell": "Sheet1!AP16",
+    "name": "purchasePriceTuesday",
+    "label": "Purchase Price (Tuesday)",
+    "kind": "number",
+    "value": 6,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!AP17",
+    "name": "commodityRateTuesday",
+    "label": "Commodity Rate to Nimo (Tuesday)",
+    "kind": "number",
+    "value": 0.0864,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Sheet1!D43",
+    "name": "onPeakVolume0700",
+    "label": "Volume 07:00 ET (MMBtu)",
+    "kind": "number",
+    "value": 0,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 4000
+   },
+   {
+    "cell": "Sheet1!M35",
+    "name": "onPeakVolume1000",
+    "label": "Volume 10:00 ET (MMBtu)",
+    "kind": "number",
+    "value": 0,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 4000
+   },
+   {
+    "cell": "Sheet1!D68",
+    "name": "chippawaDelivery",
+    "label": "Chippawa I/C delivery",
+    "kind": "number",
+    "value": 0,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Sheet1!D69",
+    "name": "lysanderDelivery",
+    "label": "Lysander I/C delivery",
+    "kind": "number",
+    "value": 0,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Sheet1!D70",
+    "name": "pendletonDelivery",
+    "label": "Pendleton I/C delivery",
+    "kind": "number",
+    "value": 0,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 50000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Sheet1!O20",
+    "name": "priceAtPlantOnPeakWedFri",
+    "label": "Price @ Plant (Wed-Fri, on peak)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet1!F20",
+    "name": "priceAtPlantStartUp",
+    "label": "Price @ Plant (start-up)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet1!X20",
+    "name": "priceAtPlantMonday",
+    "label": "Price @ Plant (Monday)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet1!AP20",
+    "name": "priceAtPlantTuesday",
+    "label": "Price @ Plant (Tuesday)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet1!D53",
+    "name": "totalWithFuelStartUp",
+    "label": "Total with Fuel (volume)",
+    "unit": "MMBtu"
+   },
+   {
+    "cell": "Sheet1!M53",
+    "name": "totalWithFuelOnPeak",
+    "label": "Total with Fuel (on peak volume)",
+    "unit": "MMBtu"
+   },
+   {
+    "cell": "Sheet1!F53",
+    "name": "totalMWhStartUp",
+    "label": "Total MWh",
+    "unit": "MWh"
+   },
+   {
+    "cell": "Sheet1!D73",
+    "name": "totalDeliveryVolume",
+    "label": "Total delivery volume",
+    "unit": "MMBtu"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Price at plant",
+    "cells": [
+     "Sheet1!F18:F20",
+     "Sheet1!H18:H20",
+     "Sheet1!O18:O20",
+     "Sheet1!X18:X20",
+     "Sheet1!Z18:Z20",
+     "Sheet1!AG18:AG20",
+     "Sheet1!AP18:AP20",
+     "Sheet1!AR18:AR20",
+     "Sheet1!AY18:AY20"
+    ],
+    "explanation": "Price @ Nimo is purchase price plus commodity rate. Fuel to Plant grosses that price up for the Nimo fuel percentage (rounded to 4 decimals), and Price @ Plant is their sum."
+   },
+   {
+    "title": "Gas day dates",
+    "cells": [
+     "Sheet1!M11",
+     "Sheet1!V11",
+     "Sheet1!AE11",
+     "Sheet1!AN11",
+     "Sheet1!AW11",
+     "Sheet1!D29",
+     "Sheet1!M29",
+     "Sheet1!V29",
+     "Sheet1!AE29",
+     "Sheet1!AN29",
+     "Sheet1!AW29"
+    ],
+    "explanation": "Gas day headers are derived from the power day dates, using the power day or the day before. Note D29 shows #VALUE! because F8 holds text."
+   },
+   {
+    "title": "Hourly volumes and fuel",
+    "cells": [
+     "Sheet1!D51:D53",
+     "Sheet1!M51:M53",
+     "Sheet1!V51:V53",
+     "Sheet1!AE51:AE53",
+     "Sheet1!AN51:AN53",
+     "Sheet1!AW51:AW53",
+     "Sheet1!F53",
+     "Sheet1!O53",
+     "Sheet1!X53",
+     "Sheet1!AG53",
+     "Sheet1!AP53",
+     "Sheet1!AY53"
+    ],
+    "explanation": "Sums the hourly gas volumes (MMBtu), adds Nimo fuel (rounded) to give the total with fuel, and totals the MWh columns."
+   },
+   {
+    "title": "Gas delivery confirmation",
+    "cells": [
+     "Sheet1!D73",
+     "Sheet1!M73",
+     "Sheet1!V73",
+     "Sheet1!AE73",
+     "Sheet1!AN73",
+     "Sheet1!AW73"
+    ],
+    "explanation": "Totals the gas volumes delivered at Chippawa, Lysander and Pendleton interconnects for each schedule."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Sheet1!F18 Price @ Nimo (start-up)\n  const nimoPriceStartUp = input.purchasePriceStartUpWedFri + input.commodityRateStartUpWedFri;\n  // Sheet1!F19 Fuel to Plant\n  const fuelStartUp = xl.round(xl.div(nimoPriceStartUp, 1 - input.nimoFuelStartUpWedFri), 4) - nimoPriceStartUp;\n  // Sheet1!F20 Price @ Plant\n  const priceAtPlantStartUp = nimoPriceStartUp + fuelStartUp;\n\n  // Sheet1!O18 Price @ Nimo (on peak)\n  const nimoPriceOnPeak = input.purchasePriceOnPeakWedFri + input.commodityRateOnPeakWedFri;\n  // Sheet1!O19 Fuel to Plant\n  const fuelOnPeak = xl.round(xl.div(nimoPriceOnPeak, 1 - input.nimoFuelOnPeakWedFri), 4) - nimoPriceOnPeak;\n  // Sheet1!O20 Price @ Plant\n  const priceAtPlantOnPeakWedFri = nimoPriceOnPeak + fuelOnPeak;\n\n  // Sheet1!X18 Price @ Nimo (Monday)\n  const nimoPriceMonday = input.purchasePriceMonday + input.commodityRateMonday;\n  // Sheet1!X19 Fuel to Plant\n  const fuelMonday = xl.round(xl.div(nimoPriceMonday, 1 - input.nimoFuelMonday), 4) - nimoPriceMonday;\n  // Sheet1!X20 Price @ Plant\n  const priceAtPlantMonday = nimoPriceMonday + fuelMonday;\n\n  // Sheet1!AP18 Price @ Nimo (Tuesday)\n  const nimoPriceTuesday = input.purchasePriceTuesday + input.commodityRateTuesday;\n  // Sheet1!AP19 Fuel to Plant\n  const fuelTuesday = xl.round(xl.div(nimoPriceTuesday, 1 - input.nimoFuelTuesday), 4) - nimoPriceTuesday;\n  // Sheet1!AP20 Price @ Plant\n  const priceAtPlantTuesday = nimoPriceTuesday + fuelTuesday;\n\n  // Sheet1!D51 Total before fuel (only D43 is a nonzero input; others constant 0)\n  const totalBeforeFuelStartUp = input.onPeakVolume0700;\n  // Sheet1!D52 Nimo fuel uses F15 rate\n  const fuelVolStartUp = xl.round(totalBeforeFuelStartUp * input.nimoFuelStartUpWedFri, 0);\n  // Sheet1!D53 Total with fuel\n  const totalWithFuelStartUp = totalBeforeFuelStartUp + fuelVolStartUp;\n\n  // Sheet1!M51 Total before fuel (M35 input, rest 0)\n  const totalBeforeFuelOnPeak = input.onPeakVolume1000;\n  // Sheet1!M52 Nimo fuel also uses F15 rate (not O15)\n  const fuelVolOnPeak = xl.round(totalBeforeFuelOnPeak * input.nimoFuelStartUpWedFri, 0);\n  // Sheet1!M53 Total with fuel\n  const totalWithFuelOnPeak = totalBeforeFuelOnPeak + fuelVolOnPeak;\n\n  // Sheet1!F53 Total MWh (all constants 0)\n  const totalMWhStartUp = 0;\n\n  // Sheet1!D73 Total delivery volume\n  const totalDeliveryVolume = input.chippawaDelivery + input.lysanderDelivery + input.pendletonDelivery + 0;\n\n  return { priceAtPlantOnPeakWedFri, priceAtPlantStartUp, priceAtPlantMonday, priceAtPlantTuesday, totalWithFuelStartUp, totalWithFuelOnPeak, totalMWhStartUp, totalDeliveryVolume };\n}",
+ "programNotes": "The on-peak volume fuel (M52) uses the start-up fuel rate F15 rather than O15, and the D51 and M51 sums only pick up the single input volume cell each since all other rows are constant 0. Fuel to Plant is rounded to 4 decimals before subtracting the Nimo price, so float noise is preserved.",
+ "firstDraftProgram": "function calculate(input) {\n  // Sheet1!F18 Price @ Nimo (start-up)\n  const nimoPriceStartUp = input.purchasePriceStartUpWedFri + input.commodityRateStartUpWedFri;\n  // Sheet1!F19 Fuel to Plant\n  const fuelStartUp = xl.round(xl.div(nimoPriceStartUp, 1 - input.nimoFuelStartUpWedFri), 4) - nimoPriceStartUp;\n  // Sheet1!F20 Price @ Plant\n  const priceAtPlantStartUp = nimoPriceStartUp + fuelStartUp;\n\n  // Sheet1!O18 Price @ Nimo (on peak)\n  const nimoPriceOnPeak = input.purchasePriceOnPeakWedFri + input.commodityRateOnPeakWedFri;\n  // Sheet1!O19 Fuel to Plant\n  const fuelOnPeak = xl.round(xl.div(nimoPriceOnPeak, 1 - input.nimoFuelOnPeakWedFri), 4) - nimoPriceOnPeak;\n  // Sheet1!O20 Price @ Plant\n  const priceAtPlantOnPeakWedFri = nimoPriceOnPeak + fuelOnPeak;\n\n  // Sheet1!X18 Price @ Nimo (Monday)\n  const nimoPriceMonday = input.purchasePriceMonday + input.commodityRateMonday;\n  // Sheet1!X19 Fuel to Plant\n  const fuelMonday = xl.round(xl.div(nimoPriceMonday, 1 - input.nimoFuelMonday), 4) - nimoPriceMonday;\n  // Sheet1!X20 Price @ Plant\n  const priceAtPlantMonday = nimoPriceMonday + fuelMonday;\n\n  // Sheet1!AP18 Price @ Nimo (Tuesday)\n  const nimoPriceTuesday = input.purchasePriceTuesday + input.commodityRateTuesday;\n  // Sheet1!AP19 Fuel to Plant\n  const fuelTuesday = xl.round(xl.div(nimoPriceTuesday, 1 - input.nimoFuelTuesday), 4) - nimoPriceTuesday;\n  // Sheet1!AP20 Price @ Plant\n  const priceAtPlantTuesday = nimoPriceTuesday + fuelTuesday;\n\n  // Sheet1!D51 Total before fuel (only D43 is a nonzero input; others constant 0)\n  const totalBeforeFuelStartUp = input.onPeakVolume0700;\n  // Sheet1!D52 Nimo fuel uses F15 rate\n  const fuelVolStartUp = xl.round(totalBeforeFuelStartUp * input.nimoFuelStartUpWedFri, 0);\n  // Sheet1!D53 Total with fuel\n  const totalWithFuelStartUp = totalBeforeFuelStartUp + fuelVolStartUp;\n\n  // Sheet1!M51 Total before fuel (M35 input, rest 0)\n  const totalBeforeFuelOnPeak = input.onPeakVolume1000;\n  // Sheet1!M52 Nimo fuel also uses F15 rate (not O15)\n  const fuelVolOnPeak = xl.round(totalBeforeFuelOnPeak * input.nimoFuelStartUpWedFri, 0);\n  // Sheet1!M53 Total with fuel\n  const totalWithFuelOnPeak = totalBeforeFuelOnPeak + fuelVolOnPeak;\n\n  // Sheet1!F53 Total MWh (all constants 0)\n  const totalMWhStartUp = 0;\n\n  // Sheet1!D73 Total delivery volume\n  const totalDeliveryVolume = input.chippawaDelivery + input.lysanderDelivery + input.pendletonDelivery + 0;\n\n  return { priceAtPlantOnPeakWedFri, priceAtPlantStartUp, priceAtPlantMonday, priceAtPlantTuesday, totalWithFuelStartUp, totalWithFuelOnPeak, totalMWhStartUp, totalDeliveryVolume };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "priceAtPlantOnPeakWedFri": 0,
+   "priceAtPlantStartUp": 0,
+   "priceAtPlantMonday": 0,
+   "priceAtPlantTuesday": 0,
+   "totalWithFuelStartUp": 0,
+   "totalWithFuelOnPeak": 0,
+   "totalMWhStartUp": 0,
+   "totalDeliveryVolume": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 73,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9926,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 4739
+ },
+ "issues": [
+  {
+   "id": "error-value:Sheet1!D29",
+   "kind": "error-value",
+   "cell": "Sheet1!D29",
+   "severity": "money",
+   "evidence": "Sheet1!D29 (=+F8-1) shows #VALUE! in the saved file.",
+   "cells": [
+    "Sheet1!D29"
+   ],
+   "verdict": "error",
+   "title": "Gas day date shows #VALUE!",
+   "why": "D29 (=+F8-1) subtracts 1 from F8, which holds the text \"12/00/00\" rather than a real date, so the gas day label breaks and will not update.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "sum-misses-row:Sheet1!F18",
+   "kind": "sum-misses-row",
+   "cell": "Sheet1!F18",
+   "severity": "money",
+   "evidence": "Sheet1!F18 adds up F16:F17, but Sheet1!F15 right above it holds 0.003 and is left out. Total now 7.33; including it gives 7.333. The same pattern repeats in 8 more cell(s): Sheet1!H18, Sheet1!O18, Sheet1!X18, Sheet1!Z18, Sheet1!AG18, Sheet1!AP18, Sheet1!AR18, Sheet1!AY18.",
+   "fix": {
+    "cell": "Sheet1!F18",
+    "formula": "SUM(F15:F17)"
+   },
+   "cells": [
+    "Sheet1!F18",
+    "Sheet1!H18",
+    "Sheet1!O18",
+    "Sheet1!X18",
+    "Sheet1!Z18",
+    "Sheet1!AG18",
+    "Sheet1!AP18",
+    "Sheet1!AR18",
+    "Sheet1!AY18"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "priceAtPlantOnPeakWedFri": 0,
+     "priceAtPlantStartUp": 0.996,
+     "priceAtPlantMonday": 0,
+     "priceAtPlantTuesday": 0,
+     "totalWithFuelStartUp": 0,
+     "totalWithFuelOnPeak": 0,
+     "totalMWhStartUp": 0,
+     "totalDeliveryVolume": 0
+    },
+    "example": {
+     "inputs": {
+      "nimoFuelStartUpWedFri": 0.003,
+      "purchasePriceStartUpWedFri": 7,
+      "commodityRateStartUpWedFri": 0.33,
+      "nimoFuelWedFri2": 0.003,
+      "purchasePriceWedFri2": 8,
+      "commodityRateWedFri2": 0.33,
+      "nimoFuelOnPeakWedFri": 0.003,
+      "purchasePriceOnPeakWedFri": 6.2,
+      "commodityRateOnPeakWedFri": 0.0864,
+      "mondayPowerDay": 36800,
+      "nimoFuelMonday": 0.003,
+      "purchasePriceMonday": 0,
+      "commodityRateMonday": 0.0864,
+      "tuesdayPowerDay": 36800,
+      "nimoFuelTuesday": 0.003,
+      "purchasePriceTuesday": 6,
+      "commodityRateTuesday": 0.0864,
+      "onPeakVolume0700": 0,
+      "onPeakVolume1000": 0,
+      "chippawaDelivery": 0,
+      "lysanderDelivery": 0,
+      "pendletonDelivery": 0
+     },
+     "output": "priceAtPlantStartUp",
+     "before": 7.3521,
+     "after": 7.3551
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Nimo fuel left out of Price @ Nimo",
+   "why": "F15 (Nimo Fuel, 0.003) is a fuel percentage, not a price, and F19 already applies it with ROUND(F18/(1-F15),4), so adding it into the F18 sum would mix a rate with dollars and double count fuel.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 33893,
+   "usd": 0.063462,
+   "inputTokens": 15621,
+   "outputTokens": 3205,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 16104,
+   "usd": 0.02638,
+   "inputTokens": 4885,
+   "outputTokens": 1643,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 3041,
+   "usd": 0.006686,
+   "inputTokens": 2029,
+   "outputTokens": 254,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:45:32.115Z"
+}

@@ -182,22 +182,33 @@ export function createStore({ liveDir = path.join(ROOT, 'runs', 'live'), savedDi
       const run = readJson(path.join(dir, 'run.json'));
       if (!run) return null;
       const toolId = `saved-${slug}`.slice(0, 80);
-      if (!getTool(toolId)) {
-        this.createTool({ id: toolId, fileName: run.workbookMeta?.fileName, source: 'saved' });
+      const runFile = path.join(dir, 'run.json');
+      const existing = getTool(toolId);
+      let stale = false;
+      if (existing) {
+        try { stale = fs.statSync(runFile).mtimeMs > fs.statSync(path.join(toolDir(toolId), 'tool.json')).mtimeMs; } catch { /* keep */ }
+        // a refreshed tool re-registers from the saved copy (the tool.json mtime is what we compare against)
+      }
+      if (!existing || stale) {
         const versions = Array.isArray(run.versions) ? run.versions : [run];
+        this.createTool({ id: toolId, fileName: run.workbookMeta?.fileName, source: 'saved' });
         versions.forEach((r, i) => {
           this.saveRun({ ...r, toolId, version: r.version || i + 1, source: 'saved' });
         });
-        // copy the source file if present
+        // copy source files: v<N>.<ext> per version, or any single non-run file as version 1
         try {
-          const src = fs.readdirSync(dir).find((f) => f !== 'run.json' && !f.endsWith('.md'));
-          if (src) this.saveSource(toolId, 1, src, fs.readFileSync(path.join(dir, src)));
+          const files = fs.readdirSync(dir).filter((f) => f !== 'run.json' && !f.endsWith('.md'));
+          const perVersion = files.filter((f) => /^v\d+\./i.test(f));
+          if (perVersion.length) {
+            for (const f of perVersion) this.saveSource(toolId, Number(f.match(/^v(\d+)\./i)[1]), f, fs.readFileSync(path.join(dir, f)));
+          } else if (files[0]) this.saveSource(toolId, 1, files[0], fs.readFileSync(path.join(dir, files[0])));
         } catch { /* optional */ }
         const tool = getTool(toolId);
         tool.source = 'saved';
         tool.slug = slug;
         saveTool(tool);
       }
+
       return getTool(toolId);
     },
   };

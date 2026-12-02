@@ -1,0 +1,613 @@
+{
+ "toolId": "randall-gay-31432-change-orders-forecasted-scc-claims",
+ "version": 1,
+ "createdAt": "2026-12-02T10:49:19.253Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.147364,
+  "inputTokens": 37633,
+  "outputTokens": 7166,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 123995,
+  "stages": {
+   "parse": 30,
+   "graph": 5,
+   "understand": 77991,
+   "prepare": 587,
+   "translate": 18117,
+   "prove": 8300,
+   "audit": 3653,
+   "explain": 15312
+  },
+  "claudeMs": 111414
+ },
+ "workbookMeta": {
+  "fileName": "randall_gay__31432__Change Orders Forecasted & SCC Claims.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "EPE",
+    "ref": "A1:F106",
+    "cells": 232,
+    "formulas": 13
+   },
+   {
+    "name": "GasMat",
+    "ref": "A1:F111",
+    "cells": 248,
+    "formulas": 8
+   },
+   {
+    "name": "GasBol",
+    "ref": "A1:E106",
+    "cells": 317,
+    "formulas": 9
+   }
+  ],
+  "formulaCells": 30,
+  "flags": {
+   "macros": false,
+   "externalLinks": [
+    "name CPI: [1]Turnkey!#REF!",
+    "name Dev_Fee1: [1]Assm!#REF!",
+    "name Dev_Fee2: [1]Assm!#REF!",
+    "name Dev_Fee3: [1]Assm!#REF!",
+    "name MOSYR2: [1]Assm!#REF!",
+    "name Promote_Fee_New: [1]Assm!#REF!",
+    "name Promote_Fee_Orig: [1]Assm!#REF!",
+    "name Promote_Rate_New: [1]Assm!#REF!",
+    "name Promote_Rate_Orig: [1]Assm!#REF!",
+    "name Promote_Return_Orig: [1]Assm!#REF!"
+   ],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": [
+   "Some formulas link to other files; those values cannot be recomputed."
+  ]
+ },
+ "spec": {
+  "title": "Change Order Log: SCC Claims vs Owner's Estimate (EPE, GasMat, GasBol)",
+  "summary": "Compares the contractor's (SCC) claimed change orders and exposures with the Owner's estimate for the Cuiaba power plant and the Mato Grosso and Bolivia gas pipelines. It gives subtotals and the total SCC claims in excess of the Owner's estimate for project finance and management.",
+  "inputs": [
+   {
+    "cell": "EPE!E13",
+    "name": "sccEscalationOnshore98",
+    "label": "Escalation of Unpaid Balance - Onshore '98 (SCC Position)",
+    "kind": "number",
+    "value": 536522,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "EPE!E14",
+    "name": "sccEscalationOnshore99",
+    "label": "Escalation of Unpaid Balance - Onshore '99 (SCC Position)",
+    "kind": "number",
+    "value": 456823,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "EPE!E22",
+    "name": "sccSteamBlows",
+    "label": "Steam Blows (SCC Position)",
+    "kind": "number",
+    "value": 58882,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "EPE!E23",
+    "name": "sccTransportDamageHrsg",
+    "label": "Transportation Damage, HRSG (SCC Position)",
+    "kind": "number",
+    "value": 1661743,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "EPE!E28",
+    "name": "sccSiemensDownpaymentEot",
+    "label": "Downpayment towards Siemens EOT (SCC Position)",
+    "kind": "number",
+    "value": 1100000,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "EPE!F28",
+    "name": "ownerSiemensDownpaymentEot",
+    "label": "Downpayment towards Siemens EOT (Owner's Estimate)",
+    "kind": "number",
+    "value": 1100000,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "EPE!E30",
+    "name": "sccAmperClaim",
+    "label": "Amper Water Treatment Claim (SCC Position)",
+    "kind": "number",
+    "value": 796451,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   },
+   {
+    "cell": "EPE!F30",
+    "name": "ownerAmperClaim",
+    "label": "Amper Water Treatment Claim (Owner's Estimate)",
+    "kind": "number",
+    "value": 796451,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   },
+   {
+    "cell": "EPE!E40",
+    "name": "sccFutureEotClaim",
+    "label": "Future EOT Claim SCC (SCC Position)",
+    "kind": "number",
+    "value": 3000000,
+    "unit": "USD",
+    "min": 0,
+    "max": 6000000
+   },
+   {
+    "cell": "EPE!F40",
+    "name": "ownerFutureEotClaim",
+    "label": "Future EOT Claim SCC (Owner's Estimate)",
+    "kind": "number",
+    "value": 1500000,
+    "unit": "USD",
+    "min": 0,
+    "max": 6000000
+   },
+   {
+    "cell": "EPE!E42",
+    "name": "sccCofinsTaxExposure",
+    "label": "Change in Tax Law - COFINS (SCC Position)",
+    "kind": "number",
+    "value": 852000,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   },
+   {
+    "cell": "EPE!E55",
+    "name": "sccMulheimLd",
+    "label": "Mulheim LD's in mediation (SCC Position)",
+    "kind": "number",
+    "value": -1020000,
+    "unit": "USD",
+    "min": -2000000,
+    "max": 0
+   },
+   {
+    "cell": "GasMat!D25",
+    "name": "sccBrazil3NtpDelayConduto",
+    "label": "Brazil 3 Ridges: NTP Delay, EOT & overheads of Conduto (SCC Position)",
+    "kind": "number",
+    "value": 2180000,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000000
+   },
+   {
+    "cell": "GasMat!D57",
+    "name": "sccRestorationRidges",
+    "label": "Restoration Ridges (SCC Position)",
+    "kind": "number",
+    "value": 4000000,
+    "unit": "USD",
+    "min": 0,
+    "max": 8000000
+   },
+   {
+    "cell": "GasMat!E57",
+    "name": "ownerRestorationRidges",
+    "label": "Restoration Ridges (Owner Estimate)",
+    "kind": "number",
+    "value": 4000000,
+    "unit": "USD",
+    "min": 0,
+    "max": 8000000
+   },
+   {
+    "cell": "GasMat!E81",
+    "name": "ownerCreditRidgesCarveOut",
+    "label": "Credit for Carve Out of Ridges from EPC Contract (Owner Estimate)",
+    "kind": "number",
+    "value": -4744523,
+    "unit": "USD",
+    "min": -8000000,
+    "max": 0
+   },
+   {
+    "cell": "GasMat!E82",
+    "name": "ownerCreditRerouteMaterials",
+    "label": "Credit for Material, Freight, technicians in reroutes (Owner Estimate)",
+    "kind": "number",
+    "value": -900000,
+    "unit": "USD",
+    "min": -2000000,
+    "max": 0
+   },
+   {
+    "cell": "GasBol!D31",
+    "name": "sccArchaeologicalWorks",
+    "label": "Additional Works from Archaeological Investigations (SCC Position)",
+    "kind": "number",
+    "value": 6359,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "GasBol!D66",
+    "name": "sccConduto34EotClaim",
+    "label": "Conduto Spread 3 & 4 EOT Claim (SCC Position)",
+    "kind": "number",
+    "value": 4000000,
+    "unit": "USD",
+    "min": 0,
+    "max": 8000000
+   },
+   {
+    "cell": "GasBol!E66",
+    "name": "ownerConduto34EotClaim",
+    "label": "Conduto Spread 3 & 4 EOT Claim (Owner Estimate)",
+    "kind": "number",
+    "value": 2000000,
+    "unit": "USD",
+    "min": 0,
+    "max": 8000000
+   },
+   {
+    "cell": "GasBol!D67",
+    "name": "sccChiquitanoHills",
+    "label": "Rebuilding Chiquitano Hills (SCC Position)",
+    "kind": "number",
+    "value": 2500000,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000000
+   },
+   {
+    "cell": "GasBol!E67",
+    "name": "ownerChiquitanoHills",
+    "label": "Rebuilding Chiquitano Hills (Owner Estimate)",
+    "kind": "number",
+    "value": 2500000,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000000
+   },
+   {
+    "cell": "GasBol!D70",
+    "name": "sccCivilUnrestSanMatias",
+    "label": "Civil Unrest - San Matias (SCC Position)",
+    "kind": "number",
+    "value": 2649096,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000000
+   },
+   {
+    "cell": "GasBol!E70",
+    "name": "ownerCivilUnrestSanMatias",
+    "label": "Civil Unrest - San Matias (Owner Estimate)",
+    "kind": "number",
+    "value": 500000,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000000
+   },
+   {
+    "cell": "GasBol!E84",
+    "name": "ownerCreditScrewAnchors",
+    "label": "Credit for Screw Anchors bought by owner (Owner Estimate)",
+    "kind": "number",
+    "value": -1101701,
+    "unit": "USD",
+    "min": -2000000,
+    "max": 0
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "EPE!E60",
+    "name": "epeClaimsExcessOfOwnerEstimate",
+    "label": "Total SCC Claims in excess of \"Owner's Estimate\" (EPE)",
+    "unit": "USD"
+   },
+   {
+    "cell": "GasMat!D101",
+    "name": "gasMatClaimsExcessOfOwnerEstimate",
+    "label": "Total SCC Claims in Excess of \"Owners Equity\" (GasMat)",
+    "unit": "USD"
+   },
+   {
+    "cell": "GasBol!D89",
+    "name": "gasBolClaimsExcessOfOwnerEstimate",
+    "label": "Total SCC Claim in Excess of \"Owner's Estimate\" (GasBol)",
+    "unit": "USD"
+   },
+   {
+    "cell": "GasBol!D90",
+    "name": "gasBolTotalPendingForecasted",
+    "label": "Total GasBol Pending / Forecasted Change Orders",
+    "unit": "USD"
+   },
+   {
+    "cell": "EPE!F58",
+    "name": "epeExposuresOwnerSubtotal",
+    "label": "Non-numbered items and exposures subtotal (Owner's Estimate)",
+    "unit": "USD"
+   },
+   {
+    "cell": "GasMat!E99",
+    "name": "gasMatExposuresOwnerSubtotal",
+    "label": "Non-numbered items subtotal (Owner Estimate, GasMat)",
+    "unit": "USD"
+   },
+   {
+    "cell": "GasBol!E87",
+    "name": "gasBolExposuresOwnerSubtotal",
+    "label": "Non-numbered items subtotal (Owner Estimate, GasBol)",
+    "unit": "USD"
+   },
+   {
+    "cell": "GasMat!E54",
+    "name": "gasMatForecastedBudgeted",
+    "label": "Subtotal of Forecasted & Budgeted Amount (GasMat)",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "EPE numbered change orders",
+    "cells": [
+     "EPE!E9:F34",
+     "EPE!E35:F35",
+     "EPE!F37"
+    ],
+    "explanation": "Lists the power plant change orders with the SCC position and the Owner's estimate, and sums each column in E35 and F35. F37 carries the Owner's budgeted total. Some owner values are derived, such as half of steam blows (F22) and the Siemens EOT net of the downpayment (E21, F21)."
+   },
+   {
+    "title": "EPE non-numbered exposures",
+    "cells": [
+     "EPE!E40:F57",
+     "EPE!E58:F58"
+    ],
+    "explanation": "Adds unnumbered exposures such as future EOT claims, tax changes, Siemens technicians and Mulheim LD's, with Furnas charge-backs as offsets. The subtotals are in E58 and F58."
+   },
+   {
+    "title": "EPE claims in excess of Owner's estimate",
+    "cells": [
+     "EPE!E60"
+    ],
+    "explanation": "SCC's numbered and unnumbered claims (E35+E58) minus the Owner's budgeted amount (F37)."
+   },
+   {
+    "title": "GasMat numbered change orders",
+    "cells": [
+     "GasMat!D10:E49",
+     "GasMat!D50:E50",
+     "GasMat!E54"
+    ],
+    "explanation": "Pipeline change orders in Mato Grosso, comparing the SCC position and Owner estimate, summed in D50 and E50. The owner total is repeated as the budgeted amount in E54."
+   },
+   {
+    "title": "GasMat exposures and credits",
+    "cells": [
+     "GasMat!D57:E59",
+     "GasMat!D80:E83",
+     "GasMat!D99:E99"
+    ],
+    "explanation": "Ridge restoration, contingencies and owner credits, such as the ridge carve-out and screw anchors, are totalled in D99 and E99."
+   },
+   {
+    "title": "GasMat claims in excess",
+    "cells": [
+     "GasMat!D101"
+    ],
+    "explanation": "SCC exposures plus numbered claims (D99+D50) minus the Owner's numbered estimate (E50)."
+   },
+   {
+    "title": "GasBol numbered change orders",
+    "cells": [
+     "GasBol!D10:E60",
+     "GasBol!D61:E61",
+     "GasBol!E63"
+    ],
+    "explanation": "Bolivia pipeline change orders with SCC position versus Owner estimate. Totals are in D61 and E61, and E63 repeats the owner total as the budgeted amount."
+   },
+   {
+    "title": "GasBol exposures and credits",
+    "cells": [
+     "GasBol!D66:E74",
+     "GasBol!D84:E85",
+     "GasBol!D87:E87"
+    ],
+    "explanation": "Non-numbered claims such as EOT, hill restoration and civil unrest, less owner credits, are totalled in D87 and E87."
+   },
+   {
+    "title": "GasBol totals",
+    "cells": [
+     "GasBol!D89",
+     "GasBol!D90"
+    ],
+    "explanation": "D89 is SCC's claim in excess of the Owner's estimate. D90 is the total pending and forecasted SCC amount (numbered plus exposures)."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // EPE!E21 / F21 Siemens EOT net of downpayment\n  const eSiemens = 14472476.31 - input.sccSiemensDownpaymentEot;\n  const fSiemens = 6500000 - input.ownerSiemensDownpaymentEot;\n  // EPE!E35 =SUM(E12:E34) (E9:E11 blank, not summed)\n  const epeE = [0, input.sccEscalationOnshore98, input.sccEscalationOnshore99, 0, 0, 0, 0, 0, eSiemens, input.sccSteamBlows, input.sccTransportDamageHrsg, 13108, 99000, input.sccSiemensDownpaymentEot, 0, input.sccAmperClaim, 232007, 247500, 0, 93233];\n  const epeE35 = xl.sum(epeE);\n  // EPE!F35 =SUM(F9:F34); F13/F14 are hardcoded constants, F22 = E22/2, F33 = E33/3\n  const fSteam = input.sccSteamBlows / 2;\n  const epeF = [0, 0, 0, 0, 536522, 456823, 0, 0, 0, 0, 0, 0, fSiemens, fSteam, 0, 0, 0, 0, 0, input.ownerSiemensDownpaymentEot, 0, input.ownerAmperClaim, 0, 0, 0, 93233];\n  const epeF35 = xl.sum(epeF);\n  // EPE!F37 budgeted total\n  const epeF37 = epeF35;\n  // EPE!E58 / F58 exposures; E57 = -E45, F57 = -F45, F55 = E55/2\n  const epeEx = xl.sum([input.sccFutureEotClaim, 600000, input.sccCofinsTaxExposure, 250000, 250000, 250000, 125000, 75000, 75000, 30000, 50000, input.sccMulheimLd, 0, -250000]);\n  const epeExOwner = xl.sum([input.ownerFutureEotClaim, 600000, 426000, 250000, 250000, 125000, 125000, 75000, 75000, 30000, 50000, input.sccMulheimLd / 2, 0, -125000]);\n  // EPE!E60\n  const epeClaims = epeEx + epeE35 - epeF37;\n\n  // GasMat!D50 =SUM(D10:D49); TBD text ignored\n  const gmD50 = xl.sum([65000, 1050000, 23328, 160430, 1188000, input.sccBrazil3NtpDelayConduto, 3308472, 300000, 898665, 9695838, 1520000, 132000, 1000000, 500000, 30000, 15000, 875140, 330846, 0, 605000, 124190]);\n  // GasMat!E50 =SUM(E10:E49); E25 = D25/4\n  const gmE50 = xl.sum([1188000, input.sccBrazil3NtpDelayConduto / 4, 827118, 3200000, 380000, 250000, 9000, 151250, 124190]);\n  // GasMat!E54\n  const gmE54 = gmE50;\n  // GasMat!D99\n  const gmD99 = 0 + 0 + 0 + 4 * 264909.6 + 250000 + 500000 + input.sccRestorationRidges;\n  // GasMat!E99\n  const gmE99 = -75000 + input.ownerCreditRerouteMaterials + input.ownerCreditRidgesCarveOut + 529820 + 125000 + 250000 + input.ownerRestorationRidges;\n  // GasMat!D101\n  const gmClaims = gmD99 + gmD50 - gmE50;\n\n  // GasBol!D61 =SUM(D10:D60)\n  const gbD61 = xl.sum([1450000, 259086, 416946, 116065, 50000, 750000, 192000, 66000, 100000, 20000, 22322, input.sccArchaeologicalWorks, 54134, 24323, 48730, 36521, 1184400, 31366, 2574, 1128275, 16853, 51470, 8165, 42857, 100466, 7490, 36496, 45948, 7255, 27135, 48035, 77682, 58842, 0]);\n  // GasBol!E61 =SUM(E10:E60); E31 = D31, E37 = 362.1*1.92*1000\n  const gbE61 = xl.sum([10000, input.sccArchaeologicalWorks, 36521, 362.1 * 1.92 * 1000, 2574, 8165, 7490, 27135, 0]);\n  // GasBol!D87\n  const gbD87 = 0 + 0 + 100000 + 100000 + 500000 + 2649096 + input.sccCivilUnrestSanMatias + 2000000 + 2000000 + input.sccChiquitanoHills + input.sccConduto34EotClaim;\n  // GasBol!E87\n  const gbE87 = -400000 + input.ownerCreditScrewAnchors + 100000 + 0 + 250000 + 0 + input.ownerCivilUnrestSanMatias + 1000000 + 1000000 + input.ownerChiquitanoHills + input.ownerConduto34EotClaim;\n  // GasBol!D89\n  const gbClaims = gbD87 + gbD61 - gbE61;\n  // GasBol!D90\n  const gbPending = gbD87 + gbD61;\n\n  return {\n    epeClaimsExcessOfOwnerEstimate: epeClaims,\n    gasMatClaimsExcessOfOwnerEstimate: gmClaims,\n    gasBolClaimsExcessOfOwnerEstimate: gbClaims,\n    gasBolTotalPendingForecasted: gbPending,\n    epeExposuresOwnerSubtotal: epeExOwner,\n    gasMatExposuresOwnerSubtotal: gmE99,\n    gasBolExposuresOwnerSubtotal: gbE87,\n    gasMatForecastedBudgeted: gmE54\n  };\n}",
+ "programNotes": "EPE!E35 sums E12:E34 while F35 sums F9:F34 (harmless as the extra cells are blank); text 'TBD' cells are ignored in the sums; GasBol!D70 and D71 both carry the civil unrest amount (input in D70, hardcoded 2649096 in D71), so it is counted twice; EPE F13/F14 are hardcoded rather than linked to inputs.",
+ "firstDraftProgram": "function calculate(input) {\n  // EPE!E21 / F21 Siemens EOT net of downpayment\n  const eSiemens = 14472476.31 - input.sccSiemensDownpaymentEot;\n  const fSiemens = 6500000 - input.ownerSiemensDownpaymentEot;\n  // EPE!E35 =SUM(E12:E34) (E9:E11 blank, not summed)\n  const epeE = [0, input.sccEscalationOnshore98, input.sccEscalationOnshore99, 0, 0, 0, 0, 0, eSiemens, input.sccSteamBlows, input.sccTransportDamageHrsg, 13108, 99000, input.sccSiemensDownpaymentEot, 0, input.sccAmperClaim, 232007, 247500, 0, 93233];\n  const epeE35 = xl.sum(epeE);\n  // EPE!F35 =SUM(F9:F34); F13/F14 are hardcoded constants, F22 = E22/2, F33 = E33/3\n  const fSteam = input.sccSteamBlows / 2;\n  const epeF = [0, 0, 0, 0, 536522, 456823, 0, 0, 0, 0, 0, 0, fSiemens, fSteam, 0, 0, 0, 0, 0, input.ownerSiemensDownpaymentEot, 0, input.ownerAmperClaim, 0, 0, 0, 93233];\n  const epeF35 = xl.sum(epeF);\n  // EPE!F37 budgeted total\n  const epeF37 = epeF35;\n  // EPE!E58 / F58 exposures; E57 = -E45, F57 = -F45, F55 = E55/2\n  const epeEx = xl.sum([input.sccFutureEotClaim, 600000, input.sccCofinsTaxExposure, 250000, 250000, 250000, 125000, 75000, 75000, 30000, 50000, input.sccMulheimLd, 0, -250000]);\n  const epeExOwner = xl.sum([input.ownerFutureEotClaim, 600000, 426000, 250000, 250000, 125000, 125000, 75000, 75000, 30000, 50000, input.sccMulheimLd / 2, 0, -125000]);\n  // EPE!E60\n  const epeClaims = epeEx + epeE35 - epeF37;\n\n  // GasMat!D50 =SUM(D10:D49); TBD text ignored\n  const gmD50 = xl.sum([65000, 1050000, 23328, 160430, 1188000, input.sccBrazil3NtpDelayConduto, 3308472, 300000, 898665, 9695838, 1520000, 132000, 1000000, 500000, 30000, 15000, 875140, 330846, 0, 605000, 124190]);\n  // GasMat!E50 =SUM(E10:E49); E25 = D25/4\n  const gmE50 = xl.sum([1188000, input.sccBrazil3NtpDelayConduto / 4, 827118, 3200000, 380000, 250000, 9000, 151250, 124190]);\n  // GasMat!E54\n  const gmE54 = gmE50;\n  // GasMat!D99\n  const gmD99 = 0 + 0 + 0 + 4 * 264909.6 + 250000 + 500000 + input.sccRestorationRidges;\n  // GasMat!E99\n  const gmE99 = -75000 + input.ownerCreditRerouteMaterials + input.ownerCreditRidgesCarveOut + 529820 + 125000 + 250000 + input.ownerRestorationRidges;\n  // GasMat!D101\n  const gmClaims = gmD99 + gmD50 - gmE50;\n\n  // GasBol!D61 =SUM(D10:D60)\n  const gbD61 = xl.sum([1450000, 259086, 416946, 116065, 50000, 750000, 192000, 66000, 100000, 20000, 22322, input.sccArchaeologicalWorks, 54134, 24323, 48730, 36521, 1184400, 31366, 2574, 1128275, 16853, 51470, 8165, 42857, 100466, 7490, 36496, 45948, 7255, 27135, 48035, 77682, 58842, 0]);\n  // GasBol!E61 =SUM(E10:E60); E31 = D31, E37 = 362.1*1.92*1000\n  const gbE61 = xl.sum([10000, input.sccArchaeologicalWorks, 36521, 362.1 * 1.92 * 1000, 2574, 8165, 7490, 27135, 0]);\n  // GasBol!D87\n  const gbD87 = 0 + 0 + 100000 + 100000 + 500000 + 2649096 + input.sccCivilUnrestSanMatias + 2000000 + 2000000 + input.sccChiquitanoHills + input.sccConduto34EotClaim;\n  // GasBol!E87\n  const gbE87 = -400000 + input.ownerCreditScrewAnchors + 100000 + 0 + 250000 + 0 + input.ownerCivilUnrestSanMatias + 1000000 + 1000000 + input.ownerChiquitanoHills + input.ownerConduto34EotClaim;\n  // GasBol!D89\n  const gbClaims = gbD87 + gbD61 - gbE61;\n  // GasBol!D90\n  const gbPending = gbD87 + gbD61;\n\n  return {\n    epeClaimsExcessOfOwnerEstimate: epeClaims,\n    gasMatClaimsExcessOfOwnerEstimate: gmClaims,\n    gasBolClaimsExcessOfOwnerEstimate: gbClaims,\n    gasBolTotalPendingForecasted: gbPending,\n    epeExposuresOwnerSubtotal: epeExOwner,\n    gasMatExposuresOwnerSubtotal: gmE99,\n    gasBolExposuresOwnerSubtotal: gbE87,\n    gasMatForecastedBudgeted: gmE54\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "epeClaimsExcessOfOwnerEstimate": 0,
+   "gasMatClaimsExcessOfOwnerEstimate": 0,
+   "gasBolClaimsExcessOfOwnerEstimate": 0,
+   "gasBolTotalPendingForecasted": 0,
+   "epeExposuresOwnerSubtotal": 0,
+   "gasMatExposuresOwnerSubtotal": 0,
+   "gasBolExposuresOwnerSubtotal": 0,
+   "gasMatForecastedBudgeted": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 97,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9902,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 8285
+ },
+ "issues": [
+  {
+   "id": "sum-misses-row:GasMat!E50",
+   "kind": "sum-misses-row",
+   "cell": "GasMat!E50",
+   "severity": "money",
+   "evidence": "GasMat!E50 adds up E10:E49, but GasMat!E9 right above it holds 0 and is left out. Total now 6674558; including it gives 6674558.",
+   "fix": {
+    "cell": "GasMat!E50",
+    "formula": "SUM(E9:E49)"
+   },
+   "cells": [
+    "GasMat!E50"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "epeClaimsExcessOfOwnerEstimate": 0,
+     "gasMatClaimsExcessOfOwnerEstimate": 0,
+     "gasBolClaimsExcessOfOwnerEstimate": 0,
+     "gasBolTotalPendingForecasted": 0,
+     "epeExposuresOwnerSubtotal": 0,
+     "gasMatExposuresOwnerSubtotal": 0,
+     "gasBolExposuresOwnerSubtotal": 0,
+     "gasMatForecastedBudgeted": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Subtotal skips first line item row",
+   "why": "GasMat!E50 sums E10:E49 and leaves out E9 (Powercrete Pipe Coating), which is 0 now so the 6674558 total is unchanged, but a future entry in E9 would not be counted; the column's other subtotal may start at row 9, so confirm the intended range.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "sum-misses-row:GasBol!E61",
+   "kind": "sum-misses-row",
+   "cell": "GasBol!E61",
+   "severity": "money",
+   "evidence": "GasBol!E61 adds up E10:E60, but GasBol!E9 right above it holds 0 and is left out. Total now 793476; including it gives 793476.",
+   "fix": {
+    "cell": "GasBol!E61",
+    "formula": "SUM(E9:E60)"
+   },
+   "cells": [
+    "GasBol!E61"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "epeClaimsExcessOfOwnerEstimate": 0,
+     "gasMatClaimsExcessOfOwnerEstimate": 0,
+     "gasBolClaimsExcessOfOwnerEstimate": 0,
+     "gasBolTotalPendingForecasted": 0,
+     "epeExposuresOwnerSubtotal": 0,
+     "gasMatExposuresOwnerSubtotal": 0,
+     "gasBolExposuresOwnerSubtotal": 0,
+     "gasMatForecastedBudgeted": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Subtotal skips first line item row",
+   "why": "GasBol!E61 sums E10:E60 and leaves out E9 (additional pipeline materials), which is 0 now so the 793476 total is unchanged, but any amount later typed in E9 would be missed and would not flow to E63.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 77991,
+   "usd": 0.082658,
+   "inputTokens": 21864,
+   "outputTokens": 3876,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 18113,
+   "usd": 0.058722,
+   "inputTokens": 14211,
+   "outputTokens": 3012,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 15310,
+   "usd": 0.005984,
+   "inputTokens": 1558,
+   "outputTokens": 278,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:49:19.256Z"
+}

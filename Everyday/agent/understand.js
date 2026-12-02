@@ -247,12 +247,12 @@ export function validateSpec(raw, { workbook, graph }) {
   return { spec, warnings };
 }
 
-export async function understand({ workbook, graph, sheetMap, ledger, signal }) {
+export async function understand({ workbook, graph, sheetMap, previousSpec, ledger, signal }) {
   const res = await callClaude({
     stage: 'understand',
     model: MODELS.understand,
     system: UNDERSTAND_SYSTEM,
-    prompt: buildUnderstandPrompt({ sheetMap, graph, workbook }),
+    prompt: buildUnderstandPrompt({ sheetMap, graph, workbook, previousSpec }),
     schema: SPEC_SCHEMA,
     effort: 'medium',
     maxTokens: 24000,
