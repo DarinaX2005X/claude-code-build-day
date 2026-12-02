@@ -35,7 +35,7 @@ Measured on 2 December 2026 with Claude Sonnet 5.5; each number has its file and
 
 ## Demo film
 
-https://github.com/user-attachments/assets/53db8812-74c6-4b27-8699-1e4eca987769
+https://github.com/user-attachments/assets/9393ea3b-017d-4f87-bcf0-0e28bce656ee
 
 91 s with sound; the same file is in the repository as [video/tieout-demo.mp4](video/tieout-demo.mp4). The first ten seconds show the problem and the main moment; then the real product, with each step labelled by who did it, Claude or code. The film is drawn and scored in code; how it is made is in [video/README.md](video/README.md).
 

@@ -15,3 +15,4 @@ Verified:
 - seen in motion: not watched at playback speed; I only checked consecutive frames and contact sheets.
 - listened to: not listened to (no audio playback here). The loudness and level per window were measured, and the effects are placed from the picture's event map. Listen first to 0-13 s (word stabs, dive, riser, drop on I34) and 66-96 s (breakdown, build, logo chord).
 18:39 MAIN: v3 render running (pacing remap, new opening, new sound). Do not render into out/.
+18:46 MAIN: v3.1 render (2.5D lean on page travel).
