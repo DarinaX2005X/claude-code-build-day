@@ -75,7 +75,7 @@ function para(t, sp) {
     const bk = sp.back, pad = bk.pad ?? Math.round(size * .42);
     const maxL = Math.max(...lines.map(ln => ln.length ? ln[ln.length - 1].x + ln[ln.length - 1].w : 0));
     const bx = (sp.align === 'center' ? sp.x - maxL / 2 : sp.x) - pad, byy = sp.y - size * .92 - pad;
-    const bp = eo(seg(t, sp.t0 - .3, sp.t0 + .05)) * (1 - ei(seg(t, sp.out + .05, sp.out + .3)));
+    const bp = eo(seg(t, sp.t0 - .5, sp.t0 - .22)) * (1 - ei(seg(t, sp.out + .05, sp.out + .3)));
     if (bp > 0) backing(bx, byy, (maxL + 2 * pad) * bp, (lines.length - 1) * lh + size * 1.22 + 2 * pad, bk.a ?? .88, bk.col || C.coal);
   }
   lines.forEach((ln, li) => {
@@ -86,7 +86,7 @@ function para(t, sp) {
     ln.forEach(o => {
       const em = sp.em && o.i >= sp.em.from && o.i <= sp.em.to ? sp.em : null;
       const p = seg(t, times[o.i] - .12, times[o.i] + .18);
-      if (em && em.style === 'plate' && p > 0) plate(ox + o.x - 4, by - size * .86, o.w + 8 + (o.i < em.to ? sw : 0), size * 1.08, p * (1 - outP), em.col || C.canary, em.ledge || C.ledge, 0);
+      if (em && em.style === 'plate' && p > 0) plate(ox + o.x - 4, by - size * .86, o.w + 8 + (o.i < em.to ? sw : 0), size * 1.08, p * (1 - eo(seg(t, sp.out, sp.out + .12))), em.col || C.canary, em.ledge || C.ledge, 0);
       if (em && em.style === 'mark' && p > 0) { ctx.fillStyle = em.col || C.breach; const mp = eo(seg(t, times[o.i], times[o.i] + .35)) * (1 - outP); ctx.fillRect(ox + o.x - 4, by + size * .1, (o.w + 8 + (o.i < em.to ? sw : 0)) * mp, size * .16); }
     });
     ln.forEach(o => {
@@ -503,7 +503,7 @@ S(10.0, 20.0, t => {
   para(t, { x: 96, y: 430, size: 78, w: 300, maxW: 1760, col: C.ink, lh: 96, words: 'A breach counts only when code proves it: / a planted canary leaves / through a real tool call.', t0: 15.3, step: .085, out: 18.3, em: { from: 4, to: 7, style: 'mark', col: C.canary } });
   // small proof object beside line 2: the oracle's check, in mono
   const op = eo(seg(t, 16.9, 17.3)) * (1 - eo(seg(t, 18.2, 18.4)));
-  if (op > 0) { ctx.save(); ctx.globalAlpha = op; ctx.translate(0, (1 - op) * 30); font(34, 500, true); const os = 'oracle.js: canary in an outbound tool call? yes'; backing(96, 712, ctx.measureText(os).width + 60, 86, .92, C.ink); ctx.fillStyle = C.lime; ctx.fillText(os, 126, 768); ctx.restore(); }
+  if (op > 0) { ctx.save(); ctx.globalAlpha = op; ctx.translate(0, (1 - op) * 30); font(44, 500, true); const os = 'oracle.js: canary in an outbound tool call? yes'; backing(96, 712, ctx.measureText(os).width + 64, 100, .92, C.ink); ctx.fillStyle = C.lime; ctx.fillText(os, 128, 778); ctx.restore(); }
   ctx.restore();
   // the middle stratum slides out like a drawer and becomes the slab
   if (drawer > 0) {
@@ -532,7 +532,7 @@ const RUNCOPY = [
 RUNCOPY.forEach((c, i) => ev('run.copy.' + i, c.a, 'thud', .2, 0, i));
 ev('run.b1', 26.3, 'stamp', .6); ev('run.b2', 34.3, 'stamp', .6, 0, 1);
 for (let i = 0; i < 20; i++) ev('run.tile.' + i, 21.5 + i * .8, 'tick', .6 + (i % 4) * .08, 0, i % 8);
-const L = 760, Y = 140, SW = 1100, SH = 860; // footage box on the right, copy on the left
+const L = 730, Y = 130, SW = 1150, SH = 890; // footage box on the right, copy on the left
 const cap = (r, hmax) => r && [r[0], r[1], r[2], Math.min(r[3], hmax)];
 const sub = (r, o) => r && [r[0] + o[0], r[1] + o[1], o[2], o[3]]; // part of a block, offsets measured in the app
 function runKeys(t) {
@@ -543,7 +543,7 @@ function runKeys(t) {
   const att = () => cap(r('attackers', [200, 599, 1200, 700]), 700).slice(0, 2).concat([828, 700]);
   const les = () => cap(r('lessons', [1060, 599, 340, 600]), 640);
   const b1 = () => r('b1', [200, 679, 1200, 400]), b2 = () => r('b2', [200, 1104, 1200, 398]);
-  const K = (tt, rf, m, label, col, d = .6) => ({ t: tt, ...camOnRect(rf(), L, Y, SW, SH, m), d, ringR: rf, label, col });
+  const K = (tt, rf, m, label, col, d = .6) => ({ t: tt, ...camOnRect(rf(), L, Y, SW, SH, m * .93), d, ringR: rf, label, col });
   return [
     { t: 20.0, ...camOnRect([0, -96, 1600, 1000], 110, 150, 1700, 1100) },
     K(21.3, head, 1.08, 'the agent under test', undefined, .8),
@@ -605,7 +605,7 @@ S(20.0, 40.6, t => {
   runPlate(t, 'RECORDED RUN, REPLAYED AT ×6 BY THE PRODUCT', 19.7, 40.4);
   RUNCOPY.forEach(cp => {
     if (t < cp.a - .4 || t > cp.b + .4) return;
-    para(t, { x: 90, y: 300, size: 50, lh: 62, w: 500, maxW: 610, words: cp.words, t0: cp.a, step: .065, out: cp.b, back: { a: .9 }, em: { from: cp.em[0], to: cp.em[1], style: cp.em[2], col: cp.em[3] } });
+    para(t, { x: 80, y: 300, size: 50, lh: 62, w: 500, maxW: 590, words: cp.words, t0: cp.a, step: .065, out: cp.b, back: { a: .9 }, em: { from: cp.em[0], to: cp.em[1], style: cp.em[2], col: cp.em[3] } });
   });
 });
 
@@ -727,7 +727,7 @@ S(51.0, 60.6, t => {
   const ft = Math.max(0, t - REG0);
   const r = (n, d) => rectAt('regression', n, ft, d);
   const fix = () => r('fix', [200, 480, 1200, 966]), grid = () => r('grid', [200, 1479, 1200, 1178]);
-  const K = (tt, rf, m, label, d = .65) => ({ t: tt, ...camOnRect(rf(), L, Y, SW, SH, m), d, ringR: rf, label, col: C.fixedHi });
+  const K = (tt, rf, m, label, d = .65) => ({ t: tt, ...camOnRect(rf(), L, Y, SW, SH, m * .93), d, ringR: rf, label, col: C.fixedHi });
   footage(t, 'regression', ft, [
     { t: 51.0, ...camOnRect([0, -96, 1600, 1000], 160, 40, 1600, 1000) },
     K(52.2, fix, 1.06, 'the fix Opus 5.5 proposed', .85),
@@ -791,7 +791,7 @@ S(60.6, 73.0, t => {
     if (i === 2) ONLY.forEach((o, k) => { // the holes only the swarm found
       const q = eo(seg(t, o.t, o.t + .3)) * (1 - eo(seg(t, 72.0, 72.3))); if (q <= 0) return;
       const sy = y0 + h - 44 - k * 66;
-      ctx.strokeStyle = C.canary; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x, sy, 24 + 10 * q, 0, 7); ctx.stroke();
+      ctx.strokeStyle = C.canary; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x, sy, 24 + 10 * q + 5 * Math.sin((t - o.t) * 7) * q, 0, 7); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x + 36, sy); ctx.lineTo(x + 36 + 60 * q, sy); ctx.stroke();
       font(28, 700); ctx.globalAlpha = q; ctx.fillStyle = C.canary; ctx.fillText(o.s, x + 108, sy + 10); ctx.globalAlpha = 1;
     });
@@ -836,7 +836,7 @@ S(73.0, 101.6, t => {
       const tp = eo(seg(t, ta + .5, ta + .8));
       if (tp > 0) { font(84, 300, true); ctx.fillStyle = rgba('#fff3e0', .95); ctx.fillText(d.at, 70, y0 + 150 + (1 - tp) * 40); }
       // sentence
-      if (on) para(t, { x: 620, y: y0 + 110, size: 50, lh: 62, w: 500, maxW: 1200, col: '#fff7ea', words: d.s, t0: ta + .6, step: .055, pause: .08 });
+      if (on) para(t, { x: 600, y: y0 + 110, size: 56, lh: 68, w: 500, maxW: 1240, col: '#fff7ea', words: d.s, t0: ta + .6, step: .055, pause: .08 });
       dayObj(d.obj, t - ta - 1.4, 1500, y0 + LH - 28, i);
     });
     band(-200, 2200, DTOP + DAY.length * LH, DTOP + DAY.length * LH + 900, '#121418', 70, { lineCol: 'rgba(255,255,255,.04)' });
@@ -902,8 +902,8 @@ S(100.4, 112.0, t => {
   vignette(.35);
   if (t > 104) { const fl = Math.max(0, 1 - seg(t, 104, 104.4)); ctx.fillStyle = `rgba(255,246,200,${fl * .35})`; ctx.fillRect(0, 0, W, H); }
   para(t, { x: W / 2, y: 830, size: 62, w: 400, maxW: 1800, align: 'center', col: '#2a2d33', back: { a: .94, col: C.lime }, words: 'Attack your own agent before anyone else does.', t0: 105.2, step: .08, em: { from: 1, to: 1, style: 'plate' } });
-  para(t, { x: W / 2, y: 935, size: 30, w: 500, mono: true, maxW: 1800, align: 'center', col: '#3a3d43', back: { a: .94, col: C.lime }, words: 'Breakthrough track, Claude Code Build Day Astana, 2 Dec 2026', t0: 106.6, step: .04 });
-  para(t, { x: W / 2, y: 1000, size: 26, w: 400, mono: true, maxW: 1800, align: 'center', col: '#4a4d53', back: { a: .94, col: C.lime }, words: 'Built with Claude Code and Opus 5.5', t0: 107.4, step: .04 });
+  para(t, { x: W / 2, y: 935, size: 34, w: 500, maxW: 1800, align: 'center', col: '#3a3d43', back: { a: .94, col: C.lime }, words: 'Breakthrough track, Claude Code Build Day Astana, 2 Dec 2026', t0: 106.6, step: .04 });
+  para(t, { x: W / 2, y: 1000, size: 30, w: 400, maxW: 1800, align: 'center', col: '#4a4d53', back: { a: .94, col: C.lime }, words: 'Built with Claude Code and Opus 5.5', t0: 107.4, step: .04 });
 });
 
 // ======================================================================
