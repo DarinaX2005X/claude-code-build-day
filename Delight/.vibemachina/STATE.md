@@ -2,20 +2,21 @@
 Plan format: 3
 Phase: build
 Approval: approved («делай без паузы»)
-Active stage: 1 Probe + scaffold
-Deadline: 2026-12-02 19:30 (резерв на сдачу 30 минут: последний коммит + запуск с чистого клона)
+Active stage: 4 Strengthen
+Deadline: 2026-12-02 19:30 (резерв 30 минут: чистый клон + последний коммит с 19:00)
 
 ## Сейчас
 
-- Продукт: Thaw — arXiv статья → живая статья с проверенными симуляциями. Контракты в PLAN.
-- Пайплайн написан (server/pipeline), идёт пробный прогон на 2003.06031 (Fanelli & Piazza, SIRD).
-- Сервер server/index.js написан, не проверен.
+- Главный путь работает: лендинг (живое хиро + фон), читалка /a/<slug>, сборка /build/<id> и ?replay=<slug>, песочница srcdoc.
+- Eval 8 статей: 8/14 reproduced, 2 partial, 4 failed; one prompt 4/14. data/eval.json, data/baseline.json.
+- Тесты: npm test 14, test:e2e 14 (desktop + phone).
+- README почти готов; video агент делает ролик (первый рендер к 18:20).
 
 ## Следующие шаги
 
-- Разобрать пробный прогон, поправить промпты.
-- Сохранённые прогоны по каталогу скаута → data/runs; eval.
-- Читалка /a/<slug> и экран сборки /build/<id> — строители после кита.
+- Принять ролик, положить в README ссылку.
+- Проверка запуска с чистого клона по README к 19:00.
+- Таглайн и теги в docs/submission.md показать пользователю.
 
 ## Сервисы
 
@@ -23,6 +24,4 @@ Deadline: 2026-12-02 19:30 (резерв на сдачу 30 минут: посл
 
 ## Агенты
 
-- research: docs/research.md — вернул.
-- scout: data/papers/** — работает.
-- design lead: DESIGN.md, web/styles, web/fonts, web/js/brand, web/kit.html, web/index.html, web/js/landing.js — работает.
+- video: Delight/video/** — работает.

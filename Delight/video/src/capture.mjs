@@ -34,15 +34,18 @@ function write(name, fps, { stepped = false } = {}) {
 
 try {
   if (shot === 'landing') {
-    await page.goto(BASE + '/', { waitUntil: 'networkidle' }); await page.waitForTimeout(800);
+    if (!args.includes('--motion')) await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' }); await page.waitForTimeout(1200);
     const input = page.locator('input[type="url"], input[type="text"], input[name*="arxiv" i], input').first();
+    const ib = await input.boundingBox(); mouse = [Math.round(ib.x + ib.width * .3), Math.round(ib.y + ib.height / 2)];
     const id = 'https://arxiv.org/abs/2609.21904';
-    const s = t0(); let typed = 0;
-    await loop(5.0, s, async (t) => {
-      if (t > 1.2 && typed < id.length) { const want = Math.min(id.length, Math.floor((t - 1.2) / .06)); if (want > typed) { await input.type(id.slice(typed, want)); typed = want; } }
-      if (t > 1.1 && t < 1.15) await input.focus().catch(() => {});
-    });
-    write('landing', 30);
+    for (let i = 0; i < 12; i++) await snap(0);
+    await input.click(); for (let i = 0; i < 4; i++) await snap(0);
+    for (let i = 1; i <= id.length; i++) { await input.fill(id.slice(0, i)); const b = await page.screenshot({ type: 'jpeg', quality: 90 }); raw.push({ t: 0, m: mouse, d: 0, buf: b }); raw.push({ t: 0, m: mouse, d: 0, buf: b }); }
+    const btn = page.locator('button').filter({ hasText: /build/i }).first(); const bb = await btn.boundingBox().catch(() => null);
+    if (bb) { mouse = [Math.round(bb.x + bb.width / 2), Math.round(bb.y + bb.height / 2)]; await page.mouse.move(mouse[0], mouse[1]); }
+    for (let i = 0; i < 24; i++) await snap(0);
+    write('landing', 30, { stepped: true });
   } else if (shot === 'build') {
     const slug = opt('slug', 'kuramoto-3d-2021');
     await page.goto(`${BASE}/build/replay?replay=${slug}`, { waitUntil: 'domcontentloaded' });

@@ -1,6 +1,6 @@
 // Thaw demo film. Pure renderAt(t) on one 1920x1080 canvas. See ../FILM.md.
 'use strict';
-const W = 1920, H = 1080, DUR = 100;
+const W = 1920, H = 1080, DUR = 92;
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 
@@ -134,6 +134,12 @@ function motes(t, color, n = 26, seed = 1, spd = 1, a = .5) {
 }
 // slow push of a whole layer around a point (reason given at each call)
 function push(t, a, b, z0, z1, ox = 960, oy = 540, dx = 0) { const p = seg(t, a, b); const z = lerp(z0, z1, p); ctx.translate(ox + dx * p, oy); ctx.scale(z, z); ctx.translate(-ox, -oy); }
+
+
+// a phrase of differently styled words on one line, each landing on its own time
+function chain(x, y, parts, t, o = {}) { let cx = x; const gap = o.gap ?? 26;
+  if (o.align === 'center') { const tot = parts.reduce((a, p) => a + tw(p[0], p[1]) + gap, -gap); cx = x - tot / 2; }
+  for (const [s, font, color, t0, out] of parts) { land(s, cx, y, font, color, t, t0, { out: out ?? o.out, rise: o.rise }); cx += tw(s, font) + gap; } }
 
 // ---------- camera ----------
 // screen = C + T + s*(P - C), with rotation r around C
@@ -440,52 +446,67 @@ function footSheet(name, ft, o) {
 function chip(x, y, label, bg, fg, p = 1, font = F(700, 34)) { if (p <= 0) return; const w = tw(label, font) + 56; ctx.save(); ctx.translate(x, y); ctx.scale(expoOut(p), expoOut(p)); plate(0, -32, w, 64, 32, bg); txt(label, 28, 12, font, fg); ctx.restore(); return w; }
 function replayTag(t, a, label = 'Replay of a saved run · waits shortened') { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; plate(1920 - 54 - 640, 46, 640, 56, 28, 'rgba(17,22,29,.85)'); ctx.fillStyle = C.failD; ctx.beginPath(); ctx.arc(1920 - 54 - 610, 74, 8, 0, 7); ctx.fill(); txt(label, 1920 - 54 - 590, 83, F(600, 26), C.light); ctx.restore(); }
 
-// ---------- C2. LANDING: paste a link 25.6 - 30 ----------
+// ---------- C2. LANDING: paste a link 25.6 - 30.2 (real landing page, typed for real) ----------
 scene(25.6, 30.2, (t) => {
   field('#1d2733', C.deep, .7, .2, 1.0);
-  const p = expoOut(seg(t, 25.6, 26.3));
-  const push = inOut(seg(t, 26.4, 29.6));
-  // the landing tilts in from the right along the line's direction, then the camera pushes to the input
-  const sc = lerp(.62, .9, push), rot = lerp(.05, -.012, p);
-  footSheet('landing', t - 25.6, { x: lerp(1500, 360, p), y: lerp(200, 150, p), w: 1920 * sc, h: 1080 * sc, rot, a: 1 });
-  land('Paste an arXiv link.', 120, 960, F(850, 104), C.light, t, 26.2, { out: 29.8 });
+  motes(t, '#9fe3ea', 12, 21, 1.0, .2);
+  const L = FOOT.landing; const fi = clamp(Math.floor((t - 26.0) * 30), 0, (L ? L.n : 1) - 1);
+  const arrive = expoOut(seg(t, 25.6, 26.3));
+  const zin = inOut(seg(t, 26.3, 27.6));
+  const crop = lerp4([0, 0, 1920, 1080], [430, 230, 1060, 596], zin);
+  const rect = [lerp(1400, 170, arrive), lerp(-300, 40, arrive), 1580, 889];
+  ctx.save(); ctx.translate(rect[0] + rect[2] / 2, rect[1] + rect[3] / 2); ctx.rotate(lerp(.12, -.01, arrive)); ctx.translate(-rect[0] - rect[2] / 2, -rect[1] - rect[3] / 2);
+  const map = footCrop('landing', fi / 30, crop, rect);
+  // the button gets pressed: it pops, and its teal fills the frame (the next world)
+  const btn = map(1201, 425); const bs = rect[2] / crop[2];
+  const press = seg(t, 29.25, 29.4); const fill = expoIn(seg(t, 29.45, 30.2));
+  if (press > 0) { const k = 1 - .08 * Math.sin(Math.PI * press) + fill * 40; plate(btn[0] - 70 * bs * k, btn[1] - 24 * bs * k, 140 * bs * k, 48 * bs * k, 10 * bs * (1 + fill * 10), '#0b6e80'); }
+  if (L && L.mouse && t > 26.0 && fill < .3) { const mp = L.mouse[fi]; if (mp) { const p = t > 28.8 ? map(1201, 425) : map(mp[0], mp[1]); const tr = expoOut(seg(t, 28.5, 29.1)); const m0 = map(mp[0], mp[1]); cursor(lerp(m0[0], p[0], tr) + 4, lerp(m0[1], p[1], tr) + 8, 1.3, press > 0 ? 1 : 0); } }
+  ctx.restore();
+  chain(120, 1040, [['Paste an arXiv link', F(850, 76), C.light, 26.4], ['(real landing page)', F(420, 40, 'SI'), C.light2, 26.8]], t, { out: 29.3 });
   grain(t, .05);
 });
-ev(25.6, 'paper_slide', 1500); ev(26.2, 'word', 300);
+ev(25.6, 'paper_slide', 1500); ev(26.3, 'whoosh', 900, { dur: 1.2 }); ev(26.4, 'word', 300); ev(27.0, 'type_run', 900, { n: 30, dur: 2.2 }); ev(29.25, 'grab', 1200); ev(29.45, 'riser', 1000, { dur: .7 });
 
-// ---------- C3. BUILD replay 30 - 41 ----------
+// ---------- C3. BUILD replay 30 - 41.2 ----------
 const STAGES = [
   { t: 30.3, word: 'READ', who: 'Claude Sonnet 5.5', line: 'reads the whole PDF, figures included, and picks the figure that shows the mechanism.' },
-  { t: 33.6, word: 'DIGITIZE', who: 'Claude Sonnet 5.5', line: 'reads the numbers off that figure from a high-resolution crop.' },
-  { t: 37.0, word: 'BUILD', who: 'Claude Sonnet 5.5', line: 'writes the model as a JavaScript simulation.' },
+  { t: 33.8, word: 'DIGITIZE', who: 'Claude Sonnet 5.5', line: 'reads the numbers off that figure from a high-resolution crop.' },
+  { t: 37.3, word: 'BUILD', who: 'Claude Sonnet 5.5', line: 'writes the model as a JavaScript simulation.' },
 ];
+const BUILD_CROP = [380, 0, 1200, 675];
 scene(30.0, 41.2, (t) => {
-  field('#14303a', C.deep, .3, .3, 1.0);
-  const ft = t - 30.0;
-  const drift = seg(t, 30, 41);
-  footSheet('build', ft, { x: 700, y: lerp(120, 80, drift), w: 1500, h: 844, rot: -.03 + drift * .02 });
-  replayTag(t, seg(t, 30.1, 30.4) * (1 - seg(t, 40.9, 41.2)), 'Replay of a saved run · ×8, waits shortened');
+  field('#0f6f80', '#06303a', .75, .25, 1.1);
+  motes(t, '#9fe3ea', 14, 23, 1.0, .22);
+  const ft = (t - 30.0) * 1.36;
+  const arrive = expoOut(seg(t, 30.0, 30.6));
+  const rect = [lerp(1920, 620, arrive), lerp(180, 110, arrive), 1280, 720];
+  ctx.save(); push(t, 30.6, 41.2, 1, 1.06, 1300, 400);
+  footCrop('build', ft, BUILD_CROP, rect);
+  ctx.restore();
+  replayTag(t, seg(t, 30.1, 30.4) * (1 - seg(t, 40.9, 41.2)), 'Replay of a saved 2-minute run · sped up');
   for (let i = 0; i < STAGES.length; i++) {
     const s = STAGES[i]; const end = i < STAGES.length - 1 ? STAGES[i + 1].t - .15 : 40.9;
     if (t < s.t - .1 || t > end + .3) continue;
-    const big = F(900, 190);
-    ctx.save(); ctx.translate(0, 0);
-    land(s.word, 90, 330, big, C.liveD, t, s.t, { out: end, exitDy: -80 });
-    chip(100, 420, s.who, C.live, C.paper, seg(t, s.t + .15, s.t + .4) * (1 - seg(t, end, end + .15)));
-    // the line wraps in a column on the left over the dark field, cut by the screen
-    const words = s.line.split(' '); let lx = 100, ly = 540; const f = F(420, 58, 'SI');
-    words.forEach((w, k) => { const ww = tw(w + ' ', f); if (lx + ww > 640) { lx = 100; ly += 70; } land(w, lx, ly, f, C.light, t, s.t + .35 + k * .06, { out: end, rise: 30 }); lx += ww; });
-    ctx.restore();
+    land(s.word, 80, 300, F(900, 100), C.paper, t, s.t, { out: end, exitDy: -80 });
+    chip(86, 380, s.who, '#08434e', '#9fe3ea', seg(t, s.t + .15, s.t + .4) * (1 - seg(t, end, end + .15)));
+    const words = s.line.split(' '); let lx = 86, ly = 500; const f = F(420, 54, 'SI');
+    words.forEach((w, k) => { const ww = tw(w + ' ', f); if (lx + ww > 590) { lx = 86; ly += 64; } land(w, lx, ly, f, C.paper, t, s.t + .35 + k * .06, { out: end, rise: 30 }); lx += ww; });
   }
   grain(t, .05);
 });
 STAGES.forEach(s => { ev(s.t, 'stage', 300); ev(s.t + .15, 'chip', 200); ev(s.t + .35, 'type_run', 300, { n: 10, dur: .8 }); });
+ev(30.0, 'drop', 960);
 
 // ---------- C4. CHECK + REPAIR 41 - 51.5 (motion: the checker, plain code) ----------
 const KU = window.D.ku; let kuOut = null; function kuSim() { if (!kuOut) kuOut = window.D.kuSim({ w0: 1 }); return kuOut; }
 scene(41.0, 51.6, (t) => {
-  field('#1b2530', C.deep, .65, .35, 1.0);
-  const P = { x: 820, y: 170, w: 960, h: 560 };
+  field('#1b2530', C.deep, .65 + .1 * Math.sin(t * .4), .35, 1.0);
+  motes(t, '#5ccad8', 12, 13, .6, .18);
+  // camera: leans in on the comparison, then follows the report back to Claude and returns
+  const fol = Math.sin(Math.PI * inOut(seg(t, 44.5, 47.4)));
+  ctx.save(); push(t, 41.0, 51.6, 1.0, 1.07, 1300, 520); ctx.translate(260 * fol, 0);
+  const P = { x: 860, y: 170, w: 920, h: 560 };
   const mx = k => P.x + k / 5 * P.w, my = v => P.y + P.h - v * P.h;
   const sheetIn = expoOut(seg(t, 41.0, 41.5));
   ctx.save(); ctx.translate(0, (1 - sheetIn) * 700); ctx.rotate((1 - sheetIn) * .1);
@@ -501,8 +522,8 @@ scene(41.0, 51.6, (t) => {
   if (a1 > 0 && t < 44.6) {
     const o = kuSim(); const pts = o.x.map((k, i) => [mx(k), my(o.series.ansatz[i])]).filter(p => p[0] < P.x + P.w);
     const brk = seg(t, 43.25, 43.9);
-    if (brk <= 0) path(partial(pts, a1), C.live, 6, { a: .9 });
-    else pts.forEach((p, i) => { if (i % 2) return; const dx = (rnd(i, 1) - .5) * 300 * brk, dy = (rnd(i, 2)) * 500 * expoIn(brk); ctx.save(); ctx.globalAlpha = 1 - brk; ctx.fillStyle = C.fail; ctx.fillRect(p[0] + dx, p[1] + dy, 9, 9); ctx.restore(); });
+    if (brk <= 0) path(partial(pts, a1 * .42), C.live, 6, { a: .9 });
+    else pts.slice(0, Math.floor(pts.length * .42)).forEach((p, i) => { if (i % 2) return; const dx = (rnd(i, 1) - .5) * 300 * brk, dy = (rnd(i, 2)) * 500 * expoIn(brk); ctx.save(); ctx.globalAlpha = 1 - brk; ctx.fillStyle = C.fail; ctx.fillRect(p[0] + dx, p[1] + dy, 9, 9); ctx.restore(); });
   }
   // attempt 2: the repaired code: the curve passes through the points
   const a2 = cubicOut(seg(t, 47.4, 48.3));
@@ -532,38 +553,44 @@ scene(41.0, 51.6, (t) => {
   // the report travels back to Claude: a paper slip flies left along an arc to the chip
   const back = seg(t, 44.6, 45.6);
   if (back > 0 && back < 1) { const u = inOut(back); const x = lerp(1300, 330, u), y = lerp(590, 470, u) - Math.sin(u * Math.PI) * 220; ctx.save(); ctx.translate(x, y); ctx.rotate(-u * .5); plate(-150, -40, 300, 80, 10, C.failW, { shadow: 20 }); txt('checker report', 0, 10, F(650, 28), C.fail, { align: 'center' }); ctx.restore(); }
+  ctx.restore();
   // left column: who does what
-  land('CHECK', 90, 300, F(900, 190), C.light, t, 41.3, { out: 44.4, exitDy: -80 });
+  land('CHECK', 90, 300, F(900, 150), C.light, t, 41.3, { out: 44.4, exitDy: -80 });
   chip(100, 390, 'plain code · no model', C.light, C.deep, seg(t, 41.45, 41.7) * (1 - seg(t, 44.4, 44.55)));
   const lf = F(420, 54, 'SI');
   land('runs it at the paper’s own', 100, 510, lf, C.light, t, 41.7, { out: 44.4, rise: 30 });
   land('parameters and compares it', 100, 576, lf, C.light, t, 41.85, { out: 44.4, rise: 30 });
   land('point by point.', 100, 642, lf, C.light, t, 42.0, { out: 44.4, rise: 30 });
-  land('REPAIR', 90, 300, F(900, 190), C.failD, t, 44.55, { out: 47.3, exitDy: -80 });
+  land('REPAIR', 90, 300, F(900, 150), C.failD, t, 44.55, { out: 47.3, exitDy: -80 });
   chip(100, 470, 'Claude Sonnet 5.5', C.live, C.paper, seg(t, 45.3, 45.55) * (1 - seg(t, 47.3, 47.45)));
   land('The report goes back.', 100, 590, lf, C.light, t, 45.6, { out: 47.3, rise: 30 });
   land('Claude fixes the code,', 100, 656, lf, C.light, t, 45.85, { out: 47.3, rise: 30 });
   land('up to two times.', 100, 722, lf, C.light2, t, 46.1, { out: 47.3, rise: 30 });
-  land('CHECK', 90, 300, F(900, 190), C.liveD, t, 47.35, { out: 51.2, exitDy: -80 });
+  land('CHECK', 90, 300, F(900, 150), C.liveD, t, 47.35, { out: 51.2, exitDy: -80 });
   chip(100, 390, 'attempt 2', C.light, C.deep, seg(t, 47.5, 47.7) * (1 - seg(t, 51.2, 51.35)));
   land('The paper’s points', 100, 510, lf, C.light, t, 49.3, { out: 51.2, rise: 30 });
   land('sit on the live curve.', 100, 576, lf, C.liveD, t, 49.5, { out: 51.2, rise: 30 });
-  replayTag(t, seg(t, 41, 41.3) * (1 - seg(t, 51.2, 51.5)), 'From the saved Kuramoto run, 2 Dec 2026');
+  // the same moment in the real product: its attempts panel rises over the drawing
+  const ins = expoOut(seg(t, 50.0, 50.6)); if (ins > 0) { ctx.save(); ctx.translate(0, (1 - ins) * 1100); ctx.rotate((1 - ins) * .1); footCrop('build', 21.0, [880, 0, 685, 800], [1080, 70, 702, 820]); ctx.restore(); }
+  replayTag(t, seg(t, 41, 41.3) * (1 - seg(t, 51.2, 51.5)), ins > 0 ? 'The same check in the product (saved run)' : 'From the saved Kuramoto run, 2 Dec 2026');
   grain(t, .05);
 });
 ev(41.0, 'paper_slam', 1300); ev(41.3, 'stage', 300); ev(41.45, 'chip', 200); ev(41.4, 'pops', 1300, { n: 23, dur: .6 }); ev(42.6, 'draw', 1200, { dur: .6 }); ev(43.25, 'shatter', 1300); ev(43.6, 'stamp_fail', 1300);
-ev(44.55, 'stage_low', 300); ev(44.6, 'whoosh', 800, { dur: 1.0 }); ev(45.3, 'chip', 300); ev(45.6, 'type_run', 300, { n: 12, dur: 1.0 }); ev(47.35, 'stage', 300); ev(47.4, 'draw', 1200, { dur: .9 }); ev(47.4, 'refreeze_ticks', 1300, { n: 14, dur: .9 }); ev(48.3, 'needle', 1300, { dur: .8 }); ev(49.1, 'chime_ok', 1500); ev(49.3, 'word', 300);
+ev(44.55, 'stage_low', 300); ev(44.6, 'whoosh', 800, { dur: 1.0 }); ev(45.3, 'chip', 300); ev(45.6, 'type_run', 300, { n: 12, dur: 1.0 }); ev(47.35, 'stage', 300); ev(47.4, 'draw', 1200, { dur: .9 }); ev(47.4, 'refreeze_ticks', 1300, { n: 14, dur: .9 }); ev(48.3, 'needle', 1300, { dur: .8 }); ev(49.1, 'chime_ok', 1500); ev(49.3, 'word', 300); ev(50.0, 'paper_slide', 1400);
 
-// ---------- C5. WRITE (Haiku) 51.5 - 55.5 ----------
+// ---------- C5. WRITE (Haiku) 51.4 - 55.6 ----------
 scene(51.4, 55.6, (t) => {
-  field('#14303a', C.deep, .3, .3, 1.0);
+  field('#0f6f80', '#06303a', .75, .25, 1.1);
+  motes(t, '#9fe3ea', 14, 25, 1.0, .22);
   const p = expoOut(seg(t, 51.4, 52.0));
-  footSheet('build', 9999, { x: lerp(1900, 700, p), y: 100, w: 1500, h: 844, rot: lerp(.08, -.01, p) });
-  replayTag(t, seg(t, 51.5, 51.8) * (1 - seg(t, 55.3, 55.6)), 'Replay of a saved run · ×8, waits shortened');
-  land('WRITE', 90, 330, F(900, 190), C.liveD, t, 51.6, { out: 55.2, exitDy: -80 });
-  chip(100, 420, 'Claude Haiku 5.5', C.live, C.paper, seg(t, 51.75, 52.0) * (1 - seg(t, 55.2, 55.35)));
-  land('writes a short article', 100, 540, F(420, 58, 'SI'), C.light, t, 52.0, { out: 55.2, rise: 30 });
-  land('in plain language.', 100, 610, F(420, 58, 'SI'), C.light, t, 52.2, { out: 55.2, rise: 30 });
+  ctx.save(); push(t, 51.4, 55.6, 1.02, 1.08, 1300, 400);
+  footCrop('build', 33.5 + (t - 51.4) * 1.5, BUILD_CROP, [lerp(1920, 620, p), 110, 1280, 720]);
+  ctx.restore();
+  replayTag(t, seg(t, 51.5, 51.8) * (1 - seg(t, 55.3, 55.6)), 'Replay of a saved 2-minute run · sped up');
+  land('WRITE', 80, 300, F(900, 100), C.paper, t, 51.6, { out: 55.2, exitDy: -80 });
+  chip(86, 380, 'Claude Haiku 5.5', '#08434e', '#9fe3ea', seg(t, 51.75, 52.0) * (1 - seg(t, 55.2, 55.35)));
+  land('writes a short article', 86, 500, F(420, 54, 'SI'), C.paper, t, 52.0, { out: 55.2, rise: 30 });
+  land('in plain language.', 86, 564, F(420, 54, 'SI'), C.paper, t, 52.2, { out: 55.2, rise: 30 });
   grain(t, .05);
 });
 ev(51.4, 'paper_slide', 1300); ev(51.6, 'stage', 300); ev(51.75, 'chip', 200); ev(52.0, 'type_run', 300, { n: 8, dur: .6 });
@@ -585,21 +612,19 @@ scene(55.4, 68.2, (t) => {
   const A = FOOT.article; const fps = 30;
   const play = t - 58.4; const fi = clamp(Math.floor(play * fps), 0, (A ? A.n : 1) - 1); const ft = fi / fps;
   // camera on the page: whole pair -> the live pane and its slider -> back out
-  const cropPair = [400, 20, 1120, 630], cropLive = [560, 110, 940, 529];
+  const cropPair = [330, 25, 1260, 709], cropLive = [420, 80, 1140, 641];
   const inP = inOut(seg(t, 58.0, 59.4)) * (1 - inOut(seg(t, 65.6, 66.8)));
   const crop = lerp4(cropPair, cropLive, inP);
   const arrive = expoOut(seg(t, 55.4, 56.2));
-  const rect = [lerp(700, 300, arrive), lerp(1200, 60, arrive), 1520, 855];
+  const rect = [lerp(700, 150, arrive), lerp(1200, 34, arrive), 1620, 912];
   const map = footCrop('article', Math.max(0, ft), crop, rect);
   // the cursor that drags the slider (recorded with the footage)
   if (A && A.mouse && play > 0) { const mp = A.mouse[fi]; if (mp) { const [sx, sy] = map(mp[0], mp[1]); cursor(sx, sy, 1.25, A.down[fi] ? .6 : 0); } }
   // words: they share the frame with the live pane, never a caption bar
-  land('The paper’s points', 120, 1000, F(850, 76), C.paper, t, 56.1, { out: 58.3 });
-  land('sit on the live curve.', 820, 1000, F(420, 76, 'SI'), '#9fe3ea', t, 56.5, { out: 58.3 });
-  land('Drag a slider:', 90, 1010, F(850, 76), C.paper, t, 59.6, { out: 65.4 });
-  land('the curve leaves the paper,', 660, 1010, F(420, 76, 'SI'), '#9fe3ea', t, 60.4, { out: 63.2 });
-  land('into what it never showed.', 660, 1010, F(420, 76, 'SI'), C.paper, t, 63.4, { out: 65.4 });
-  land('Real reader page · arXiv 2609.21904, Figure 2', 1860, 1050, F(500, 24), '#9fe3ea', t, 56.3, { align: 'right', out: 67.6, rise: 10 });
+  chain(150, 1030, [['The paper’s points', F(850, 76), C.paper, 56.1], ['sit on the live curve.', F(420, 80, 'SI'), '#9fe3ea', 56.5]], t, { out: 58.3 });
+  chain(150, 1030, [['Drag a slider:', F(850, 76), C.paper, 59.6, 65.4], ['the curve leaves the paper,', F(420, 80, 'SI'), '#9fe3ea', 60.4, 63.2]], t);
+  chain(150 + tw('Drag a slider:', F(850, 76)) + 26, 1030, [['into what it never showed.', F(420, 80, 'SI'), C.paper, 63.4, 65.4]], t);
+  land('Real reader page · arXiv 2609.21904, Figure 2', 1770, 1068, F(500, 22), '#9fe3ea', t, 56.3, { align: 'right', out: 67.6, rise: 10 });
   grain(t, .04);
 });
 ev(55.4, 'paper_slam', 960); ev(56.1, 'word', 400); ev(56.5, 'word_low', 1100); ev(58.0, 'whoosh', 1300, { dur: 1.2 }); ev(59.6, 'word', 300);
@@ -611,11 +636,10 @@ scene(68.0, 75.2, (t) => {
   motes(t, '#f6c1b2', 14, 11, .7, .25);
   const p = expoOut(seg(t, 68, 68.6)); const z = seg(t, 68.6, 75);
   const crop = lerp4([420, 30, 1100, 619], [430, 30, 900, 506], inOut(z));
-  footCrop('fail', 0, crop, [lerp(1900, 640, p), lerp(240, 110, p), 1220, 686], {});
-  land('When it misses,', 90, 930, F(850, 104), C.paper, t, 68.4, { out: 74.8 });
-  land('it says so.', 950, 930, F(420, 120, 'SI'), '#f6c1b2', t, 68.9, { out: 74.8 });
+  footCrop('fail', 0, crop, [lerp(1900, 500, p), lerp(240, 40, p), 1380, 776], {});
+  chain(90, 960, [['When it misses,', F(850, 104), C.paper, 68.4], ['it says so.', F(420, 120, 'SI'), '#f6c1b2', 68.9]], t, { out: 74.8 });
   const n = window.D.op.notes[0];
-  land('“' + n.split('.')[0] + '.”', 90, 1020, F(500, 34), '#f6c1b2', t, 69.8, { out: 74.8, rise: 20 });
+  land('“' + n.split('.')[0] + '.”', 90, 1040, F(500, 34), '#f6c1b2', t, 69.8, { out: 74.8, rise: 20 });
   grain(t, .05);
 });
 ev(68.0, 'whoosh_in', 1500, { dur: .5 }); ev(68.4, 'word', 300); ev(68.9, 'word_low', 900); ev(69.8, 'stamp_fail', 900);
@@ -624,34 +648,49 @@ ev(68.0, 'whoosh_in', 1500, { dur: .5 }); ev(68.4, 'word', 300); ev(68.9, 'word_
 scene(75.0, 84.2, (t) => {
   field('#1d2733', C.deep, .4, .3, 1.0);
   const run = window.D.sir.run;
-  land('This paper:', 120, 300, F(420, 110, 'SI'), C.light, t, 75.3, { out: 83.8 });
+  motes(t, '#5ccad8', 12, 19, .6, .18);
+  ctx.translate(0, -1000 * cubicIn(seg(t, 82.0, 82.5))); push(t, 75, 82, 1, 1.06, 400, 600);
+  land('This paper:', 120, 300, F(420, 110, 'SI'), C.light, t, 75.3, { out: 83.6 });
   // rolling numbers
   const r1 = expoOut(seg(t, 75.8, 77.0)); const secs = Math.round(lerp(0, +run.totalSeconds, r1)); const usd = lerp(0, run.totalUsd, r1);
   if (t > 75.8) { txt(`${secs} s`, 120, 520, F(900, 220), C.liveD, { a: seg(t, 75.8, 76.0) }); txt(`$${usd.toFixed(2)}`, 820, 520, F(900, 220), C.paper, { a: seg(t, 75.9, 76.1) }); }
   // stage strip: models per stage
-  const st = run.stages; let x = 120;
-  st.forEach((s, i) => { const p = seg(t, 77.2 + i * .15, 77.45 + i * .15); const w = 230; if (p <= 0) return; const who = s.model.includes('haiku') ? 'Haiku 5.5' : 'Sonnet 5.5';
-    ctx.save(); ctx.translate(x + w / 2, 640); ctx.scale(expoOut(p), expoOut(p)); plate(-w / 2 + 6, -55, w - 12, 110, 16, s.model.includes('haiku') ? '#2e3a48' : C.live);
-    txt(s.stage, 0, -6, F(750, 32), C.paper, { align: 'center' }); txt(who + ' · ' + (+s.seconds).toFixed(0) + ' s', 0, 34, F(500, 22), C.light, { align: 'center' }); ctx.restore(); x += w; });
+  const st = run.stages; let x = 120; const cw = 280;
+  st.forEach((s, i) => { const p = seg(t, 77.2 + i * .15, 77.45 + i * .15); const w = cw; if (p <= 0) return; const who = s.model.includes('haiku') ? 'Haiku 5.5' : 'Sonnet 5.5';
+    ctx.save(); ctx.translate(x + w / 2, 660); ctx.scale(expoOut(p), expoOut(p)); plate(-w / 2 + 6, -70, w - 12, 140, 18, s.model.includes('haiku') ? '#2e3a48' : C.live);
+    txt(s.stage, 0, -4, F(800, 44), C.paper, { align: 'center' }); txt(who + ' · ' + (+s.seconds).toFixed(0) + ' s', 0, 44, F(500, 28), C.light, { align: 'center' }); ctx.restore(); x += w; });
   land('A typical paper: 1–4 minutes, about $0.25–0.45.', 120, 860, F(650, 62), C.light, t, 79.0, { out: 83.8 });
   grain(t, .05);
 });
-ev(75.0, 'whoosh_in', 960, { dur: .4 }); ev(75.3, 'word', 300); ev(75.8, 'counter', 800, { dur: 1.2 }); ev(77.2, 'pops', 900, { n: 6, dur: .9 }); ev(79.0, 'word', 400);
+ev(75.0, 'whoosh_in', 960, { dur: .4 }); ev(82.0, 'whoosh', 960, { dur: .5 }); ev(75.3, 'word', 300); ev(75.8, 'counter', 800, { dur: 1.2 }); ev(77.2, 'pops', 900, { n: 6, dur: .9 }); ev(79.0, 'word', 400);
 
-// ---------- E. END 84 - 100 ----------
-scene(84.0, 100.01, (t) => {
-  field('#1d2733', C.deep, .5, .4, .9);
-  const p = seg(t, 84.4, 86.0);
-  // the curve becomes the mark: dots then solid stroke
-  ctx.save(); ctx.translate(960, 420); const sc = lerp(3.2, 2.2, expoOut(seg(t, 84.2, 86.5)));
-  mark(0, 0, 100 * sc, C.liveD, expoOut(p)); ctx.restore();
-  const wp = seg(t, 86.0, 86.8);
-  if (wp > 0) printText('Thaw', 960, 820, F(800, 260), C.light, { align: 'center', period: 14, thick: lerp(.15, 1, expoOut(wp)), smear: i => (1 - expoOut(wp)) * (i % 2 ? 1 : -1) * 600 });
-  land('Papers whose figures you can move.', 960, 930, F(420, 60, 'SI'), C.light2, t, 87.3, { align: 'center' });
-  txt('Claude Code Build Day Astana · Delight track', 960, 1020, F(600, 28), C.liveD, { align: 'center', a: seg(t, 88.0, 88.6), track: 1 });
+// ---------- E. END 84 - 100: the curve that ran through the film folds into the mark ----------
+function curvePts(u) { return [lerp(80, 1840, u), 960 - Math.sin(u * Math.PI * .95) * 330 + u * 40]; }
+function markPts(u, cx, cy, S) { return [cx + (u * 100 - 50) * S / 100, cy + (30 - Math.sin(u * Math.PI * .95) * 70 + u * 10) * S / 100]; }
+scene(82.4, 84.0, (t) => { // overlay on the cost scene: a live curve threads its printed points
+  const d = inOut(seg(t, 82.5, 83.5)); const pts = []; for (let i = 0; i <= 60; i++) pts.push(curvePts(i / 60));
+  for (let i = 0; i <= 60; i += 6) { const p = expoOut(seg(t, 82.4 + i / 600, 82.6 + i / 600)); if (p > 0) ring(pts[i][0], pts[i][1], 12 * p, C.light, 4, null); }
+  if (d > 0) path(pts.slice(0, Math.max(2, Math.floor(d * 61))), C.liveD, 9);
+});
+scene(84.0, 92.01, (t) => {
+  field('#1d2733', C.deep, .5, .4 + .05 * Math.sin(t * .5), .9);
+  motes(t, '#5ccad8', 10, 17, .4, .15);
+  const fold = inOut(seg(t, 84.0, 85.3)); const S = lerp(1, 280, 1) ; const cx = 960, cy = 430;
+  const pts = []; for (let i = 0; i <= 60; i++) { const u = i / 60; const a = curvePts(u), b = markPts(u, cx, cy, 280); pts.push([lerp(a[0], b[0], fold), lerp(a[1], b[1], fold)]); }
+  // dots at the start of the stroke stay printed; the rest turns solid live ink
+  const solidFrom = Math.round(lerp(0, 20, seg(t, 84.6, 85.6)));
+  for (let i = 0; i < solidFrom; i += 6) ring(pts[i][0], pts[i][1], lerp(12, 12, fold), C.liveD, lerp(4, 8, fold), null);
+  path(pts.slice(Math.max(0, solidFrom - 1)), C.liveD, lerp(9, 24, fold));
+  const hit = seg(t, 86.0, 86.15); const punch = 1 + .04 * Math.sin(Math.PI * seg(t, 86.0, 86.3));
+  const wp = seg(t, 85.9, 86.6);
+  ctx.save(); ctx.translate(960, 800); ctx.scale(punch, punch); ctx.translate(-960, -800);
+  if (wp > 0) printText('Thaw', 960, 830, F(800, 250), C.light, { align: 'center', period: 14, thick: lerp(.15, 1, expoOut(wp)), smear: i => (1 - expoOut(wp)) * (i % 2 ? 1 : -1) * 700 });
+  ctx.restore();
+  land('Papers whose figures you can move.', 960, 935, F(420, 60, 'SI'), C.light2, t, 87.0, { align: 'center' });
+  txt('Claude Code Build Day Astana · Delight track', 960, 1025, F(600, 28), C.liveD, { align: 'center', a: seg(t, 87.8, 88.4), track: 1 });
   grain(t, .05);
 });
-ev(84.2, 'riser', 960, { dur: 1.8 }); ev(86.0, 'logo_hit', 960); ev(87.3, 'word_low', 960); ev(88.0, 'tick_soft', 960);
+ev(82.4, 'pops', 900, { n: 11, dur: .5 }); ev(82.5, 'draw', 900, { dur: 1.0 }); ev(84.0, 'riser', 960, { dur: 2.0 }); ev(86.0, 'logo_hit', 960); ev(87.0, 'word_low', 960); ev(87.8, 'tick_soft', 960);
 
 // ====================================================================
 window.DUR = DUR;
