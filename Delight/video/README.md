@@ -1,3 +1,7 @@
 # Thaw demo film
 
 `thaw-demo.mp4` (1920×1080, 60 fps, H.264 + AAC, about 92 s) is built entirely in code: the picture is `src/film.html` + `src/film.js`, a canvas page with a pure `renderAt(t)` that draws every frame from time alone (real data from `data/runs/*.json` is baked into `src/data.js`; real product screens are Playwright captures in `footage/`, indexed by `src/foot.js`), and the sound is `src/sound.py`, which synthesizes the music and every effect from the picture's event list (`audio/events.json`). To re-render, run `video\render.cmd` from any folder (it regenerates the footage index, the event list, the mix, all 60 fps frames with parallel headless browsers into `out/frames60`, and muxes `thaw-demo.mp4`); run `video\render.cmd capture` first to re-capture the product screens from a Thaw server running on port 5317 (saved runs and replay only, no API calls). Preview any moment with `node video/src/render.mjs stills 12.5 40 --out video/review/stills`, or open `src/film.html?ui` through any static server rooted at `Delight/` for a scrubber. The idea and beat sheet are in `FILM.md`; fonts are Schibsted Grotesk and Source Serif 4 (OFL, from `web/fonts`); the paper figures shown are CC BY 4.0 (arXiv 2609.21904, 2102.02916, as recorded in the saved runs).
+
+
+## Status (v2, 2 Dec 17:13)
+Revised film rendered (92 s, 44.7 MB, 60 fps). Footage recaptured after the UI restyle. Audit: review/final.json; contact sheet review/v2_final.jpg. Source changes in FILM.md section v2. Not listened to by a human.

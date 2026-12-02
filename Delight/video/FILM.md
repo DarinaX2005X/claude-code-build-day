@@ -71,3 +71,23 @@ Then look at `video/review/check.jpg`: the crops are page-pixel rectangles and m
 - Fixed in src/film.js (C5 WRITE): footage now shows the log's real "Write the article · Haiku 5.5" step (footage 31.2–35.4 s, crop zooms to it) instead of the Sonnet "Write the simulation" step. Not yet previewed or rendered.
 - NOT done: tightening 16–22 s / 78–84 s (needs a global time cut or acted events; music is on absolute times), camera moves on real screens (planned: ruler crop ~[880,440,690,200] in C3 at 37.6–40.4 s; slider/curve zoom in D1 59.6–65 s), recapture after the 18:55 restyle, new render, audit. thaw-demo.mp4 is untouched.
 - Clock note: the machine clock read 11:04 UTC at start (not 18:20 as briefed), so the recapture window was still ~2 h away.
+
+## v2 (2 Dec, after the user's verdict on v1)
+
+User verdict: the track plate overflowed, headlines ran over objects, dots and chip rows were slop, slides while a shot holds were idle motion, and a stranger could not read the cropped product shots. v2 keeps the idea (frozen print thaws into live ink and must refreeze through the printed points) and the 92 s grid (music sections in `sound.py` are on absolute times), and changes:
+
+| time | what is on screen | change from v1 |
+| --- | --- | --- |
+| 0–10 | hook: sheet with a header band (headline) above the plot, plot below, slider under it | one fitted two-line tag plate ("Claude Code Build Day Astana" / "Delight track"); headline moved off the curves; match chip moved into the header band; camera push reduced to the thaw, plus short camera kicks on thaw, refreeze and release |
+| 10–22 | problem: Distill sheet (text left, sheet right), editors' quote in three static lines, generated chart card (narrower, text column clear), "test" plate fills the frame | quote no longer rides across the frame; no tilted "hallucinated?" pill; the chart carries a plain line "No printed points to check it against"; no dash or dot separators |
+| 22–26.8 | what Thaw is: "Thaw turns an arXiv paper into a living article. Every figure is rebuilt as a simulation you can drag, and checked against the printed one." with printed points and a live line below | new sentence (rule: learn what Thaw is within 25 s) |
+| 26.6–30.2 | real landing page whole inside a browser window (URL `localhost:5317`), then in to the input and button, link typed, Build pressed, button fills the frame | whole page first, plain caption 58 px |
+| 30–41.2 | real build page (`localhost:5317/build/replay`): whole page, then READ, DIGITIZE, BUILD crops; one caption per stage naming who does it | footage moments chosen where the cards are drawn; chips gone |
+| 41–51.6 | CHECK / REPAIR / CHECK drawn from the saved Kuramoto run: plain code compares, attempt 1 failed (NaN, shake), report flies back to Claude, attempt 2 matches within 1.0% | verdict plates in the sheet header band, level; no tilted pills; no dolly or slide while holding |
+| 51.4–55.6 | WRITE: Haiku step in the real build page | browser window, one caption |
+| 55.4–68.2 | finished article: whole page, then the figure pair and slider, the drag recorded from the real page | one 56 px caption at a time |
+| 68–75 | "When it misses, it says so." on the real failing article (34% off) | whole page, then in |
+| 75–84 | 69 s and $0.24 from the saved run, one plain sentence, typical range | chip row removed |
+| 84–92 | the curve folds into the mark, "Thaw", line, track | dot separator removed |
+
+Removed on purpose: decorative motes, slow pushes and drifts, crop-camera creep inside holds, field light that wandered, all `·` separators, tilted pills, the replay tag dot. Not done: a global time cut of the problem passage (music is on absolute times).
