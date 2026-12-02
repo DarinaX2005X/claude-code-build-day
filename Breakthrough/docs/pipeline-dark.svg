@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1190" width="960" height="1190" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">How the Coalmine work is organised with the VibeMachina skill</title>
+<desc id="d">Top row: Me decides and sends findings to the Dashboard; the Dashboard reads live from project memory in .vibemachina/, which the MAIN session reads and writes. The MAIN session (one per product) runs a seven step pipeline in two rows: Brief, Idea from demand, Riskiest probe, Leads in parallel, Builders in parallel, Look and fix, Deliver. Dashed boxes show what every step relies on: skill rules, scripts, and headless Claude Code runs with a spending cap. A note explains the process was simplified for a one-day event.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#B4B8C0"/></marker></defs>
+<rect width="960" height="1190" fill="#13161B"/>
+<text x="30" y="32" font-size="16" font-weight="700" fill="#ECEAE2" text-anchor="start">Around the work</text>
+<rect x="30" y="50" width="240" height="215" rx="10" fill="#1A1E24" stroke="#3A424D" stroke-width="1.5"/>
+<text x="46" y="80" font-size="17" font-weight="700" fill="#ECEAE2" text-anchor="start">Me</text>
+<text x="46" y="108" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">Decides the product,</text>
+<text x="46" y="128" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">approves direction,</text>
+<text x="46" y="148" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">writes findings as a</text>
+<text x="46" y="168" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">tester.</text>
+<rect x="360" y="50" width="240" height="215" rx="10" fill="#1A1E24" stroke="#3A424D" stroke-width="1.5"/>
+<text x="376" y="80" font-size="17" font-weight="700" fill="#ECEAE2" text-anchor="start">Dashboard</text>
+<text x="376" y="108" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">One live page for all three</text>
+<text x="376" y="128" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">track products: what each</text>
+<text x="376" y="148" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">session is doing now, next</text>
+<text x="376" y="168" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">steps, agents, plan stages,</text>
+<text x="376" y="188" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">deadline countdown.</text>
+<text x="376" y="208" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">Findings typed here go to</text>
+<text x="376" y="228" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start"><tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">TESTING.md</tspan>; nobody is</text>
+<text x="376" y="248" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">interrupted.</text>
+<rect x="690" y="50" width="240" height="215" rx="10" fill="#1A1E24" stroke="#3A424D" stroke-width="1.5"/>
+<text x="706" y="80" font-size="17" font-weight="700" fill="#ECEAE2" text-anchor="start">Project memory</text>
+<text x="706" y="108" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start"><tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">.vibemachina/</tspan></text>
+<text x="706" y="128" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start"><tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">BRIEF</tspan>, <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">PROJECT</tspan>, <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">DESIGN</tspan>,</text>
+<text x="706" y="148" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start"><tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">PLAN</tspan>, <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">STATE</tspan>, <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">TESTING</tspan>.</text>
+<text x="706" y="168" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">Written by agents for agents,</text>
+<text x="706" y="188" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">so any session can resume</text>
+<text x="706" y="208" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">after a context reset.</text>
+<path d="M272 170 H358" fill="none" stroke="#B4B8C0" stroke-width="2" marker-end="url(#a)"/>
+<text x="315" y="160" font-size="14" font-weight="400" fill="#B4B8C0" text-anchor="middle">findings</text>
+<path d="M688 170 H602" fill="none" stroke="#B4B8C0" stroke-width="2" marker-end="url(#a)"/>
+<text x="645" y="160" font-size="14" font-weight="400" fill="#B4B8C0" text-anchor="middle">reads live</text>
+<path d="M810 267 V303" fill="none" stroke="#B4B8C0" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="822" y="291" font-size="14" font-weight="400" fill="#B4B8C0" text-anchor="start">read and write</text>
+<rect x="30" y="305" width="300" height="110" rx="10" fill="#1A1E24" stroke="#3A424D" stroke-width="1.5"/>
+<text x="44" y="332" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">Each track of the event has its</text>
+<text x="44" y="352" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">own MAIN: Everyday, Delight</text>
+<text x="44" y="372" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">and Breakthrough, each with</text>
+<text x="44" y="392" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">its own folder, brand and team.</text>
+<rect x="360" y="305" width="570" height="110" rx="10" fill="#FFE433" stroke="#CDB219" stroke-width="3"/>
+<text x="378" y="338" font-size="17" font-weight="700" fill="#1A1D23" text-anchor="start">MAIN session (one per product)</text>
+<text x="378" y="366" font-size="15" font-weight="400" fill="#1A1D23" text-anchor="start">Owns the idea, the main moment and the final say.</text>
+<text x="378" y="388" font-size="15" font-weight="400" fill="#1A1D23" text-anchor="start">Leads agents; checks results by opening them.</text>
+<path d="M645 417 V441" fill="none" stroke="#B4B8C0" stroke-width="2" marker-end="url(#a)"/>
+<line x1="30" y1="443" x2="930" y2="443" stroke="#3A424D" stroke-width="2"/>
+<text x="30" y="468" font-size="16" font-weight="700" fill="#ECEAE2" text-anchor="start">The pipeline MAIN runs</text>
+<rect x="30" y="480" width="200" height="170" rx="10" fill="#1A1E24" stroke="#3A424D" stroke-width="1.5"/>
+<circle cx="56" cy="506" r="13" fill="#FFE433" stroke="#CDB219" stroke-width="1.5"/>
+<text x="56" y="511" font-size="15" font-weight="700" fill="#1A1D23" text-anchor="middle">1</text>
+<text x="76" y="512" font-size="16" font-weight="700" fill="#ECEAE2" text-anchor="start">Brief</text>
+<text x="46" y="542" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">Request saved word</text>
+<text x="46" y="562" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">for word, deadline,</text>
+<text x="46" y="582" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">rules.</text>
+<rect x="263" y="480" width="200" height="170" rx="10" fill="#1A1E24" stroke="#3A424D" stroke-width="1.5"/>
+<circle cx="289" cy="506" r="13" fill="#FFE433" stroke="#CDB219" stroke-width="1.5"/>
+<text x="289" y="511" font-size="15" font-weight="700" fill="#1A1D23" text-anchor="middle">2</text>
+<text x="309" y="512" font-size="16" font-weight="700" fill="#ECEAE2" text-anchor="start">Idea from demand</text>
+<text x="279" y="542" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">Research agents</text>
+<text x="279" y="562" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">verify facts and find</text>
+<text x="279" y="582" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">real user quotes; an</text>
+<text x="279" y="602" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">idea invented from</text>
+<text x="279" y="622" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">the brief is rejected.</text>
+<rect x="496" y="480" width="200" height="170" rx="10" fill="#1A1E24" stroke="#3A424D" stroke-width="1.5"/>
+<circle cx="522" cy="506" r="13" fill="#FFE433" stroke="#CDB219" stroke-width="1.5"/>
+<text x="522" y="511" font-size="15" font-weight="700" fill="#1A1D23" text-anchor="middle">3</text>
+<text x="542" y="512" font-size="16" font-weight="700" fill="#ECEAE2" text-anchor="start">Riskiest probe</text>
+<text x="512" y="542" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">A tiny live experiment</text>
+<text x="512" y="562" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">before product code</text>
+<text x="512" y="582" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">(here: under $0.10, it</text>
+<text x="512" y="602" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">changed the demo).</text>
+<rect x="729" y="480" width="200" height="170" rx="10" fill="#1A1E24" stroke="#3A424D" stroke-width="1.5"/>
+<circle cx="755" cy="506" r="13" fill="#FFE433" stroke="#CDB219" stroke-width="1.5"/>
+<text x="755" y="511" font-size="15" font-weight="700" fill="#1A1D23" text-anchor="middle">4</text>
+<text x="775" y="512" font-size="16" font-weight="700" fill="#ECEAE2" text-anchor="start">Leads in parallel</text>
+<text x="745" y="542" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">Design lead decides</text>
+<text x="745" y="562" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">brand, kit, <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">DESIGN</tspan>;</text>
+<text x="745" y="582" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">tech lead fixes</text>
+<text x="745" y="602" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">contracts and file</text>
+<text x="745" y="622" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">ownership in <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">PLAN</tspan>.</text>
+<rect x="30" y="690" width="278" height="165" rx="10" fill="#1A1E24" stroke="#3A424D" stroke-width="1.5"/>
+<circle cx="56" cy="716" r="13" fill="#FFE433" stroke="#CDB219" stroke-width="1.5"/>
+<text x="56" y="721" font-size="15" font-weight="700" fill="#1A1D23" text-anchor="middle">5</text>
+<text x="76" y="722" font-size="16" font-weight="700" fill="#ECEAE2" text-anchor="start">Builders in parallel</text>
+<text x="46" y="752" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">Each builder owns its own files:</text>
+<text x="46" y="772" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">engine, server, and three</text>
+<text x="46" y="792" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">interface builders.</text>
+<rect x="341" y="690" width="278" height="165" rx="10" fill="#1A1E24" stroke="#3A424D" stroke-width="1.5"/>
+<circle cx="367" cy="716" r="13" fill="#FFE433" stroke="#CDB219" stroke-width="1.5"/>
+<text x="367" y="721" font-size="15" font-weight="700" fill="#1A1D23" text-anchor="middle">6</text>
+<text x="387" y="722" font-size="16" font-weight="700" fill="#ECEAE2" text-anchor="start">Look and fix</text>
+<text x="357" y="752" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">Tests on recorded responses,</text>
+<text x="357" y="772" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">browser test at 3 widths in 2</text>
+<text x="357" y="792" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">themes, accuracy eval with</text>
+<text x="357" y="812" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">repeats; findings go to the</text>
+<text x="357" y="832" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">part's owner through <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">TESTING</tspan>.</text>
+<rect x="652" y="690" width="278" height="165" rx="10" fill="#1A1E24" stroke="#3A424D" stroke-width="1.5"/>
+<circle cx="678" cy="716" r="13" fill="#16804A" stroke="#16804A" stroke-width="1.5"/>
+<text x="678" y="721" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="698" y="722" font-size="16" font-weight="700" fill="#ECEAE2" text-anchor="start">Deliver</text>
+<text x="668" y="752" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">README, film, a run from a</text>
+<text x="668" y="772" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">clean clone.</text>
+<path d="M233 565 H260" fill="none" stroke="#B4B8C0" stroke-width="2" marker-end="url(#a)"/>
+<path d="M466 565 H493" fill="none" stroke="#B4B8C0" stroke-width="2" marker-end="url(#a)"/>
+<path d="M699 565 H726" fill="none" stroke="#B4B8C0" stroke-width="2" marker-end="url(#a)"/>
+<path d="M311 772 H338" fill="none" stroke="#B4B8C0" stroke-width="2" marker-end="url(#a)"/>
+<path d="M622 772 H649" fill="none" stroke="#B4B8C0" stroke-width="2" marker-end="url(#a)"/>
+<path d="M829 652 V670 H169 V688" fill="none" stroke="#B4B8C0" stroke-width="2" marker-end="url(#a)"/>
+<text x="30" y="890" font-size="16" font-weight="700" fill="#ECEAE2" text-anchor="start">Dashed boxes: what every step relies on</text>
+<rect x="30" y="903" width="900" height="76" rx="10" fill="#1A1E24" stroke="#3A424D" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="46" y="934" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">Skill rules: product, design (anti-slop, taste, UX, motion), flow, delivery</text>
+<text x="46" y="962" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">Scripts: <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">init</tspan>, <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">dashboard</tspan>, <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">checkpoint</tspan> (commit every 15–20 min), <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">check-plan</tspan>, <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">feedback</tspan>, <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">textlint</tspan></text>
+<rect x="30" y="991" width="900" height="44" rx="10" fill="#1A1E24" stroke="#3A424D" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="46" y="1018" font-size="15" font-weight="400" fill="#B4B8C0" text-anchor="start">Long tasks run as headless Claude Code on API credits with a spending cap per task (<tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">--max-budget-usd</tspan>).</text>
+<rect x="30" y="1057" width="900" height="112" rx="10" fill="#3A3410" stroke="#CDB219" stroke-width="2.5"/>
+<text x="48" y="1088" font-size="17" font-weight="700" fill="#ECEAE2" text-anchor="start">Simplified for a one-day event</text>
+<text x="48" y="1114" font-size="15" font-weight="400" fill="#ECEAE2" text-anchor="start">Normally each plan stage gets its own task file with agent, files and dependencies, checked by</text>
+<text x="48" y="1134" font-size="15" font-weight="400" fill="#ECEAE2" text-anchor="start"><tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">check-plan</tspan>, and the build waits for one approval. Today: one page of contracts in <tspan font-family="Consolas, Menlo, 'Courier New', monospace" font-size="14">PLAN</tspan>, stage</text>
+<text x="48" y="1154" font-size="15" font-weight="400" fill="#ECEAE2" text-anchor="start">files only for the interface and the film, no approval pause.</text>
+</svg>
