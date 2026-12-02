@@ -122,17 +122,21 @@ export function mount(root, { navigate }) {
     const text = [err.userMessage, err.retryHint].filter(Boolean).join(' ');
     const h = el('h1', 'state__title', info.title); h.classList.add('t-h3');
     const row = el('div', 'cluster');
-    // Without a key a retry cannot succeed: the saved examples become the main way forward.
+    // The way forward depends on why it stopped: without a key the saved examples lead; a file that
+    // cannot become a tool needs another file, and retrying the same one would only fail again.
     const noKey = err.code === 'no_key';
+    const badFile = ['parse', 'no_formulas', 'no_outputs'].includes(err.code);
     const again = el('button', noKey ? 'btn btn--quiet' : 'btn btn--primary', 'Try again'); again.type = 'button';
     again.addEventListener('click', () => start());
     const ex = el('a', noKey ? 'btn btn--primary' : 'btn btn--secondary', noKey ? 'Open a saved example' : 'Open an example instead'); ex.href = '/#examples'; ex.setAttribute('data-link', '');
-    const other = el('a', 'btn btn--quiet', 'Choose another file'); other.href = '/#upload'; other.setAttribute('data-link', '');
-    if (noKey) row.append(ex, again); else row.append(again, ex, other);
+    const other = el('a', badFile ? 'btn btn--primary' : 'btn btn--quiet', 'Choose another file'); other.href = '/#upload'; other.setAttribute('data-link', '');
+    if (noKey) row.append(ex, again);
+    else if (badFile) row.append(other, ex);
+    else row.append(again, ex, other);
     box.append(art, h, el('p', 'state__text', text), row);
     sec.append(box);
     root.append(sec);
-    (noKey ? ex : again).focus();
+    (noKey ? ex : badFile ? other : again).focus();
   }
 
   start();

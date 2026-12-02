@@ -206,9 +206,12 @@ test('examples list and open as a saved tool; calculate validates inputs', async
 });
 
 test('static fallback and unknown routes', async () => {
+  // a missing tool still gets the app (it draws the not-found screen), but with a real 404
   const r = await fetch(`${base}/t/abc`);
-  assert.equal(r.status, 200);
+  assert.equal(r.status, 404);
   assert.match(r.headers.get('content-type'), /text\/html/);
+  assert.equal((await fetch(`${base}/`)).status, 200);
+  assert.equal((await fetch(`${base}/no-such-page`)).status, 404);
   const api404 = await j('/api/nothing');
   assert.equal(api404.status, 404);
   const job404 = await j('/api/jobs/zzz');

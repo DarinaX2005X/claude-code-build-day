@@ -134,6 +134,9 @@ function buildCard(tag, { href, art, title, body, tab, foot, status, onClick }) 
   return card;
 }
 
+// Enron corpus files are named owner__number__title.xls; show the title, keep the full name in the tooltip.
+const shortFile = (f) => String(f || '').replace(/^[a-z]+_[a-z]+__\d+__/i, '');
+
 export function mount(root, { navigate }) {
   const cleanups = [];
   const fields = [];
@@ -335,7 +338,7 @@ gas.push(g * r);
       if (ex.totalMs) run.push(seconds(ex.totalMs));
       const card = buildCard('button', {
         art: { sheet: { key: ex.slug, inputs: ex.inputs, outputs: ex.outputs, errors: ex.errors || 0, intentional: ex.intentional || 0 } },
-        tab: ex.fileName || '',
+        tab: shortFile(ex.fileName),
         title: ex.title,
         body: ex.summary,
         foot: { status: statusText(ex.proof, ex.status), facts: [...bits, ...run, when ? `Saved ${shortDate(when)}` : '', ex.models ? modelName(ex.models.translate || ex.models.understand) : ''].filter(Boolean) },
@@ -392,7 +395,7 @@ gas.push(g * r);
       mark.innerHTML = ICON(proved ? 'i-equals' : st === 'partial' ? 'i-differs' : 'i-alert');
       const name = el('span', 'tool-row__name');
       name.append(el('strong', null, t.name || t.fileName));
-      if (t.fileName && t.fileName !== t.name) name.append(el('span', 'tool-row__file', t.fileName));
+      if (t.fileName && t.fileName !== t.name) { const f = el('span', 'tool-row__file', shortFile(t.fileName)); f.title = t.fileName; name.append(f); }
       const state = el('span', 'tool-row__state', t.pending ? 'Working on a new version' : proved ? 'Proved' : st === 'partial' ? 'Partly proved' : t.failed ? 'Could not be checked' : 'Not proved');
       const ver = el('span', 'tool-row__ver', `Version ${t.latestVersion || 1}`);
       const when = el('span', 'tool-row__when', t.updatedAt ? shortDate(t.updatedAt) : '');

@@ -233,6 +233,10 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
       if (!run) throw new HttpError(404, `Version ${body.version} does not exist.`);
     } else run = store.latestRun(toolId, { withProgram: true });
     if (!run || !run.program) throw new HttpError(409, 'This tool has no working program yet.');
+    // Input names sent at the top level would otherwise be ignored silently and the sheet's values used.
+    const stray = Object.keys(body).filter((k) => !['inputs', 'version', 'allowOutOfRange'].includes(k));
+    if (stray.length) throw new HttpError(400, `Unknown field ${stray.map((k) => `"${k}"`).join(', ')}. Send the values inside "inputs", for example {"inputs":{"${stray[0]}":1}}.`);
+    if (body.inputs !== undefined && body.inputs !== null && (typeof body.inputs !== 'object' || Array.isArray(body.inputs))) throw new HttpError(400, '"inputs" must be an object of input names and numbers.');
     const { errors, warnings, values, defaulted } = validateInputs(run.spec, body.inputs || {}, { allowOutOfRange: !!body.allowOutOfRange });
     if (Object.keys(errors).length) throw new HttpError(400, 'Some inputs are not valid.', { fields: errors });
     const key = `${toolId}@${run.version}`;
@@ -346,14 +350,19 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
     if (!file.startsWith(WEB)) return sendJson(res, 403, { error: 'Forbidden' });
     try { if (fs.statSync(file).isDirectory()) file = path.join(file, 'index.html'); } catch { /* handled below */ }
     if (!fs.existsSync(file) && appRoute) file = path.join(WEB, 'dev.html');
-    // Unknown page paths (no file extension) get the app, which shows its own not-found screen.
-    if (!fs.existsSync(file) && !path.extname(rel)) file = path.join(WEB, 'index.html');
+    // Unknown page paths (no file extension) get the app, which shows its own not-found screen,
+    // with a real 404 status so that links checkers and crawlers see the page does not exist.
+    let status = 200;
+    if (!fs.existsSync(file) && !path.extname(rel)) { file = path.join(WEB, 'index.html'); status = 404; }
+    const idm = /^\/(?:t|tool)\/([^/]+)/.exec(rel);
+    if (appRoute && idm && idm[1] !== 'new' && !store.getTool(idm[1])
+      && !(idm[1].startsWith('saved-') && fs.existsSync(path.join(store.savedDir, idm[1].slice(6))))) status = 404;
     if (!fs.existsSync(file)) {
       res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8', ...SECURITY });
       return res.end('Not found');
     }
     const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
-    res.writeHead(200, { 'content-type': type, 'cache-control': type.startsWith('text/html') ? 'no-cache' : 'public, max-age=300', 'content-security-policy': CSP, ...SECURITY });
+    res.writeHead(status, { 'content-type': type, 'cache-control': type.startsWith('text/html') ? 'no-cache' : 'public, max-age=300', 'content-security-policy': CSP, ...SECURITY });
     if (req.method === 'HEAD') return res.end();
     fs.createReadStream(file).on('error', () => res.end()).pipe(res);
   }
