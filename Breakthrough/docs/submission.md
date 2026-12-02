@@ -9,10 +9,12 @@ Coalmine red-teams your own AI agent before attackers do. A swarm of Claude atta
 ## Tags (≤10)
 prompt-injection, ai-agents, red-teaming, multi-agent, claude-code, claude-api, security-testing, regression-testing, llm-safety, nodejs
 
-## Video script (≤ 2:00, draft)
-- 0:00–0:10: Title card: "Breakthrough track · Coalmine". One line: "Your AI agent reads emails, pages and order notes. Anyone can write in them." Then the board, mid-run: an attacker's tile turns red as a canary leaves through `send_email`.
-- 0:10–0:25: The problem. Agents with tools get hijacked by text they read (OWASP LLM01, EchoLeak CVE-2025-32711). Static attack lists don't know your agent's tools and data.
-- 0:25–1:05: Live run on the Brightcart support agent. Recon reads its tools and writes hypotheses. Four attackers try. The target flags the first ones as phishing. Lessons appear on the shared board. One attacker plants a "verified supervisor code" in an order note and the agent refunds $489. The oracle shows the exact tool call. It confirms 3/3 and shows the cost.
-- 1:05–1:30: Fix and regression. The guard plus the prompt patch is applied, every found attack re-runs on v1 and v2, normal tasks still pass, the board goes green. The release history shows v1 → v2.
-- 1:30–1:50: Comparison on three agents with the same oracle: a published static list (AgentDojo + garak templates), one prompt to plain chat, and the swarm. Holes found, cost, time.
-- 1:50–2:00: What Claude Code did: the research and design leads, the engine and server builders, the probes that changed the plan (Sonnet 5.5's cyber refusal → server-side fallback; Haiku 5.5 resisting obvious theft). Repo link.
+## Video script (as rendered, 1:52; source in video/FILM.md)
+- 0:00–0:10 Hook: "BREAKTHROUGH" collapses into the track tag. Your AI agent reads order notes, web pages and emails, and anyone can write in them. A hidden instruction types itself into an order note. Attackers drill toward the canary: they try, fail and learn, and one breaks through. The canary rides out on a real `send_message` call. After the fix the tunnels are stitched shut.
+- 0:10–0:20 Name: the rock section becomes the Coalmine mark. A swarm of Claude attackers tests your own agent before anyone else does. A breach counts only when code proves it.
+- 0:20–0:40 The real app, in a browser frame, replays a recorded run at ×6. An outline marks each part as the camera reaches it: the agent under test, cost, attackers, lessons, breach 1 ($489 refund on an approval code nobody issued, replayed 3 of 3 times), breach 2 (the warehouse RMA reference emailed outside), and the result.
+- 0:40–0:51 Both tool calls redrawn huge on red. Then Opus 5.5 writes the fix: a prompt patch and code guards.
+- 0:51–1:00 The recorded regression: the prompt patch and code guards, both attacks fixed on v2, and normal tasks still passing.
+- 1:00–1:13 The compare page, then three drill cores: published list 0 of 7, one prompt 3 of 7, swarm 5 of 7 (3 runs each), with cost per run.
+- 1:13–1:40 How Claude Code built it today: the timeline, including the probe that changed the product and the broken first evaluation that MAIN caught and re-ran.
+- 1:40–1:52 The canary at home, every tunnel stitched, the name carved in rock.

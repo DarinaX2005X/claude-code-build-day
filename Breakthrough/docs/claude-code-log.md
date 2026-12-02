@@ -57,3 +57,16 @@ Short, real entries in the order things happened. Times are Astana (UTC+5), 2 De
   MAIN listed concrete violations: middle-dot separators, left-edge accent stripes on lesson and guard cards, rows of four big numbers, and the word-on-a-plate trick repeated on inner pages. It sent the design lead back for a full pass.
 - 15:57 The user warned that the subscription limit was close. MAIN stopped the subscription video agent, which had already written the idea and beat sheet into `video/FILM.md`. It wrote the full brief into `.vibemachina/stages/03-film.md` and relaunched the film as a headless Claude Code run on Console credits: `claude-api -p … --model opus --max-budget-usd 18`.
 - Server builder: EventSource reconnects automatically after the server closes a finished run, so the run replayed in a loop. Fix: the server honours `Last-Event-ID` and answers 204 once the client has seen the final event; a test covers it. Obvious secret theft is already well defended. The bundled targets are designed around this, with the probe as evidence.
+- 16:10 The subscription limit ran out for MAIN and for the film agent at the same minute. The film agent had been started with `claude-api` from inside the desktop session and was meant to run on Console credits. Its log starts with a subscription sign-in warning and ends with "Usage limit reached", so in fact it ran on the subscription. It left `film.js`, `render.mjs` and `audio.py` written but never run.
+- 16:32 The user started a new MAIN from a plain terminal with `claude-api`. It found the old sessions' logs and memory, and checked its own start line: `apiKeySource: ANTHROPIC_API_KEY`. It found three problems in the unfinished film:
+  - its numbers (1, 1 and 4 of 7) came from single recorded runs, while the README cites the 3-run evaluation (0, 3 and 5 of 7);
+  - between 38.6 s and 40.6 s no scene was drawn, so those frames were black;
+  - the interface footage still showed the old design.
+- 16:45 A Sonnet subagent moved the Compare screen onto the 3-run evaluation: holes found in any of 3 runs, the mean per run, per-hole counts like 3/3, and the 0/24 false-alarm line. The single recorded runs moved to a second layer. 53/53 tests and the 42-check browser test pass.
+- 16:50 MAIN applied the user's notes on the Delight film to this one:
+  - text plates now measure the text they hold instead of having fixed widths;
+  - lines no longer run into the oracle chip or the wordmark;
+  - no middle dots remain;
+  - the cropped interface was hard to read for someone new, so every recording now sits in a browser frame with the local URL, starts from the whole page, and the camera keeps context around the part it shows, with a drawn outline and a short tag ("breach 1", "the fix Opus 5.5 proposed").
+
+  The capture script now records where each part of the page is, every 0.2 s, so the outline follows the real layout. The recordings grew to 228 MB, so they left git; `capture.mjs` re-creates them.
