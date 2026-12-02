@@ -240,3 +240,13 @@ body[data-editing="true"] [data-field="md"] { white-space: pre-wrap; }
 .fig__actions .btn { white-space: normal; text-align: center; line-height: 1.2; padding-block: var(--s-2); max-width: 100%; }
 body[data-editing="true"] .toasts { bottom: calc(var(--control-h) + var(--s-6)); }
 .fig-holder { min-height: 70vh; }
+
+/* Wide screens, one or two sliders: the sliders and their buttons take the left half at full
+   width, the note on what the preset shows sits beside them instead of under a short slider. */
+.fig__sliders { padding-bottom: var(--s-2); }
+@media (min-width: 900px) {
+  .fig__controls:has(.fig__explore):not(:has(.fig__sliders > :nth-child(3))) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-7); align-items: start; }
+  .fig__controls:has(.fig__explore):not(:has(.fig__sliders > :nth-child(3))) .fig__sliders { grid-column: 1; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+  .fig__controls:has(.fig__explore):not(:has(.fig__sliders > :nth-child(3))) .fig__actions { grid-column: 1; }
+  .fig__controls:has(.fig__explore):not(:has(.fig__sliders > :nth-child(3))) .fig__explore { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+}
