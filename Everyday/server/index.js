@@ -261,8 +261,12 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
     }
     const clean = {};
     for (const o of run.spec.outputs) clean[o.name] = outputs?.[o.name] ?? null;
-    const calc = { id: newId('c'), at: new Date().toISOString(), version: run.version, inputs: values, outputs: clean };
-    store.logCalculation(toolId, calc);
+    // The same inputs on the same version as the last saved calculation (opening the form again,
+    // a repeated request) reuse that record instead of filling the log with copies.
+    const last = store.listCalculations(toolId, { limit: 1 })[0];
+    const same = last && last.version === run.version && JSON.stringify(last.inputs) === JSON.stringify(values);
+    const calc = same ? last : { id: newId('c'), at: new Date().toISOString(), version: run.version, inputs: values, outputs: clean };
+    if (!same) store.logCalculation(toolId, calc);
     const resp = { outputs: clean, version: run.version, calcId: calc.id, status: run.status, statusLine: run.statusLine };
     if (run.status !== 'proved') resp.warning = `This version is not fully proved: ${run.statusLine}`;
     if (Object.keys(warnings).length) resp.warnings = warnings;
