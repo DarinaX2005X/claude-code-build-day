@@ -1,0 +1,211 @@
+{
+ "summary": {
+  "runs": 10,
+  "mutants": 84,
+  "killed": 78,
+  "outputs": 73,
+  "outputsThatMove": 70
+ },
+ "rows": [
+  {
+   "slug": "benjamin-rogers-1032-coal-presentation-backup",
+   "mutants": 10,
+   "killed": 10,
+   "compileFail": 0,
+   "byKind": {
+    "constant": {
+     "total": 5,
+     "killed": 5
+    },
+    "operator": {
+     "total": 4,
+     "killed": 4
+    },
+    "boundary": {
+     "total": 1,
+     "killed": 1
+    }
+   },
+   "outputs": 8,
+   "outputsThatMove": 8
+  },
+  {
+   "slug": "benjamin-rogers-1057-fp-l-operating-margin-comparison",
+   "mutants": 8,
+   "killed": 7,
+   "compileFail": 0,
+   "byKind": {
+    "constant": {
+     "total": 6,
+     "killed": 5
+    },
+    "operator": {
+     "total": 1,
+     "killed": 1
+    },
+    "boundary": {
+     "total": 1,
+     "killed": 1
+    }
+   },
+   "outputs": 6,
+   "outputsThatMove": 6
+  },
+  {
+   "slug": "benjamin-rogers-1129-r2bs",
+   "mutants": 4,
+   "killed": 4,
+   "compileFail": 0,
+   "byKind": {
+    "constant": {
+     "total": 2,
+     "killed": 2
+    },
+    "operator": {
+     "total": 2,
+     "killed": 2
+    }
+   },
+   "outputs": 7,
+   "outputsThatMove": 7
+  },
+  {
+   "slug": "chris-germany-2107-vng-nov-trpt2",
+   "mutants": 6,
+   "killed": 6,
+   "compileFail": 0,
+   "byKind": {
+    "constant": {
+     "total": 2,
+     "killed": 2
+    },
+    "operator": {
+     "total": 4,
+     "killed": 4
+    }
+   },
+   "outputs": 8,
+   "outputsThatMove": 8
+  },
+  {
+   "slug": "chris-germany-2916-1999-2000-winter-oil-orders",
+   "mutants": 10,
+   "killed": 7,
+   "compileFail": 0,
+   "byKind": {
+    "constant": {
+     "total": 3,
+     "killed": 3
+    },
+    "operator": {
+     "total": 4,
+     "killed": 4
+    },
+    "boundary": {
+     "total": 3,
+     "killed": 0
+    }
+   },
+   "outputs": 6,
+   "outputsThatMove": 6
+  },
+  {
+   "slug": "chris-stokley-3842-slc-march-2001-from-max-sale-only",
+   "mutants": 9,
+   "killed": 9,
+   "compileFail": 0,
+   "byKind": {
+    "constant": {
+     "total": 6,
+     "killed": 6
+    },
+    "operator": {
+     "total": 2,
+     "killed": 2
+    },
+    "boundary": {
+     "total": 1,
+     "killed": 1
+    }
+   },
+   "outputs": 8,
+   "outputsThatMove": 6
+  },
+  {
+   "slug": "dan-hyvl-4866-hl-pswap00-01",
+   "mutants": 7,
+   "killed": 7,
+   "compileFail": 0,
+   "byKind": {
+    "constant": {
+     "total": 6,
+     "killed": 6
+    },
+    "operator": {
+     "total": 1,
+     "killed": 1
+    }
+   },
+   "outputs": 8,
+   "outputsThatMove": 8
+  },
+  {
+   "slug": "daren-farmer-6521-3rdrev",
+   "mutants": 10,
+   "killed": 10,
+   "compileFail": 0,
+   "byKind": {
+    "constant": {
+     "total": 6,
+     "killed": 6
+    },
+    "operator": {
+     "total": 4,
+     "killed": 4
+    }
+   },
+   "outputs": 8,
+   "outputsThatMove": 8
+  },
+  {
+   "slug": "gerald-nemec-11391-costestimatecarbonblack",
+   "mutants": 10,
+   "killed": 10,
+   "compileFail": 0,
+   "byKind": {
+    "constant": {
+     "total": 6,
+     "killed": 6
+    },
+    "operator": {
+     "total": 4,
+     "killed": 4
+    }
+   },
+   "outputs": 6,
+   "outputsThatMove": 5
+  },
+  {
+   "slug": "holden-salisbury-12296-calculator",
+   "mutants": 10,
+   "killed": 8,
+   "compileFail": 0,
+   "byKind": {
+    "constant": {
+     "total": 5,
+     "killed": 4
+    },
+    "operator": {
+     "total": 4,
+     "killed": 4
+    },
+    "boundary": {
+     "total": 1,
+     "killed": 0
+    }
+   },
+   "outputs": 8,
+   "outputsThatMove": 8
+  }
+ ]
+}

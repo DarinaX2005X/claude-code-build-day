@@ -1,0 +1,803 @@
+{
+ "toolId": "dan-hyvl-4866-hl-pswap00-01",
+ "version": 1,
+ "createdAt": "2026-12-02T10:23:40.369Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "explain": "claude-haiku-5-5"
+ },
+ "cost": {
+  "usd": 0.11038,
+  "inputTokens": 31982,
+  "outputTokens": 6292,
+  "cacheReadTokens": 4320,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 45633,
+  "stages": {
+   "parse": 33,
+   "graph": 18,
+   "understand": 19389,
+   "prepare": 190,
+   "translate": 10548,
+   "prove": 3789,
+   "audit": 7249,
+   "explain": 4415
+  },
+  "claudeMs": 34348
+ },
+ "workbookMeta": {
+  "fileName": "dan_hyvl__4866__HL&PSwap00-01.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Pricing HL&P",
+    "ref": "A1:K43",
+    "cells": 195,
+    "formulas": 30
+   },
+   {
+    "name": "Sheet1",
+    "ref": "A2:O204",
+    "cells": 700,
+    "formulas": 131
+   },
+   {
+    "name": "Sheet2",
+    "ref": "B5:E18",
+    "cells": 37,
+    "formulas": 2
+   },
+   {
+    "name": "Sheet3",
+    "ref": "A1:O105",
+    "cells": 421,
+    "formulas": 73
+   }
+  ],
+  "formulaCells": 236,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "HL&P / Reliant San Jacinto Swap Pricing",
+  "summary": "Prices natural gas swaps for Reliant HL&P at San Jacinto: converts index-priced volumes to fixed prices (and back) by combining the swap gain/loss with a San Jac adder. Used by a gas trading desk to review monthly prices and averages for each deal.",
+  "inputs": [
+   {
+    "cell": "Pricing HL&P!D5",
+    "name": "firstTranchFixedPrice",
+    "label": "Reliant converts to Fixed Price (first 10,000)",
+    "kind": "number",
+    "value": 3.8525,
+    "unit": "USD/MMBtu",
+    "min": 2,
+    "max": 6
+   },
+   {
+    "cell": "Pricing HL&P!E5",
+    "name": "firstTranchGainLoss",
+    "label": "(GAIN) LOSS for HL&P (first 10,000)",
+    "kind": "number",
+    "value": 0.0025,
+    "unit": "USD/MMBtu",
+    "min": -1,
+    "max": 1
+   },
+   {
+    "cell": "Pricing HL&P!J5",
+    "name": "firstTranchSanJacAdder",
+    "label": "San Jac Adder",
+    "kind": "number",
+    "value": 0.02,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Pricing HL&P!E8",
+    "name": "firstTranchIndexGainLossSep00",
+    "label": "(GAIN) LOSS for HL&P, first month of index schedule",
+    "kind": "number",
+    "value": -0.465,
+    "unit": "USD/MMBtu",
+    "min": -1,
+    "max": 1
+   },
+   {
+    "cell": "Pricing HL&P!J8",
+    "name": "firstTranchIndexAdderSep00",
+    "label": "San Jac Adder, first month of index schedule",
+    "kind": "number",
+    "value": 0.02,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Pricing HL&P!D24",
+    "name": "secondTranchFixedPrice",
+    "label": "Reliant converts to Fixed Price (second 10,000)",
+    "kind": "number",
+    "value": 3.86,
+    "unit": "USD/MMBtu",
+    "min": 2,
+    "max": 6
+   },
+   {
+    "cell": "Pricing HL&P!E24",
+    "name": "secondTranchGainLoss",
+    "label": "(GAIN) LOSS for HL&P (second 10,000)",
+    "kind": "number",
+    "value": 0.23,
+    "unit": "USD/MMBtu",
+    "min": -1,
+    "max": 1
+   },
+   {
+    "cell": "Pricing HL&P!J24",
+    "name": "secondTranchSanJacAdder",
+    "label": "San Jac Adder",
+    "kind": "number",
+    "value": 0.02,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Pricing HL&P!E27",
+    "name": "secondTranchIndexGainLossSep00",
+    "label": "(GAIN) LOSS for HL&P, first month of index schedule",
+    "kind": "number",
+    "value": -0.25,
+    "unit": "USD/MMBtu",
+    "min": -1,
+    "max": 1
+   },
+   {
+    "cell": "Pricing HL&P!J27",
+    "name": "secondTranchIndexAdderSep00",
+    "label": "San Jac Adder, first month of index schedule",
+    "kind": "number",
+    "value": 0.02,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!F6",
+    "name": "deal1FixedPrice",
+    "label": "Fixed Price (Deal 1, first month)",
+    "kind": "number",
+    "value": 4.06,
+    "unit": "USD/MMBtu",
+    "min": 2,
+    "max": 6
+   },
+   {
+    "cell": "Sheet1!G6",
+    "name": "deal1SanJacAdder",
+    "label": "San Jac Adder (Deal 1)",
+    "kind": "number",
+    "value": 0.02,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!K6",
+    "name": "deal1EnaBuysSwap",
+    "label": "ENA Buys swap (Deal 1, first month)",
+    "kind": "number",
+    "value": 3.97,
+    "unit": "USD/MMBtu",
+    "min": 2,
+    "max": 6
+   },
+   {
+    "cell": "Sheet1!F40",
+    "name": "deal2FixedPrice",
+    "label": "Fixed Price (Deal 2, first month)",
+    "kind": "number",
+    "value": 4.0825,
+    "unit": "USD/MMBtu",
+    "min": 2,
+    "max": 6
+   },
+   {
+    "cell": "Sheet1!K40",
+    "name": "deal2EnaBuysSwap",
+    "label": "ENA Buys swap (Deal 2, first month)",
+    "kind": "number",
+    "value": 4.17,
+    "unit": "USD/MMBtu",
+    "min": 2,
+    "max": 6
+   },
+   {
+    "cell": "Sheet1!F121",
+    "name": "deal3FixedPrice",
+    "label": "Fixed Price (Deal 3, first month)",
+    "kind": "number",
+    "value": 4.08,
+    "unit": "USD/MMBtu",
+    "min": 2,
+    "max": 6
+   },
+   {
+    "cell": "Sheet1!K121",
+    "name": "deal3EnaBuysSwap",
+    "label": "ENA Buys swap (Deal 3, first month)",
+    "kind": "number",
+    "value": 3.85,
+    "unit": "USD/MMBtu",
+    "min": 2,
+    "max": 6
+   },
+   {
+    "cell": "Sheet1!D23",
+    "name": "financialVolume",
+    "label": "Financial Volume",
+    "kind": "number",
+    "value": 10000,
+    "unit": "MMBtu/day",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Sheet1!E23",
+    "name": "daysInMonth",
+    "label": "Days in month",
+    "kind": "integer",
+    "value": 31,
+    "unit": "days",
+    "min": 28,
+    "max": 31
+   },
+   {
+    "cell": "Sheet1!G23",
+    "name": "financialValue",
+    "label": "Financial Value",
+    "kind": "number",
+    "value": 0.09,
+    "unit": "USD/MMBtu",
+    "min": -0.5,
+    "max": 0.5
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Pricing HL&P!K5",
+    "name": "firstTranchFinalFixedPrice",
+    "label": "Final Fixed Price $ (first 10,000)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Pricing HL&P!K24",
+    "name": "secondTranchFinalFixedPrice",
+    "label": "Final Fixed Price $ (second 10,000)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Pricing HL&P!K20",
+    "name": "firstTranchAvgIndexPrice",
+    "label": "Average Final Index Price HSC minus (first 10,000)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Pricing HL&P!K39",
+    "name": "secondTranchAvgIndexPrice",
+    "label": "Average Final Index Price HSC minus (second 10,000)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet1!I23",
+    "name": "totalDollars",
+    "label": "Total Dollars",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!F20",
+    "name": "deal1AvgFixedPrice",
+    "label": "Deal 1 average fixed price",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet1!M20",
+    "name": "deal1AvgSwapValue",
+    "label": "Deal 1 average swap value",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "Sheet1!O53",
+    "name": "deal2AvgFinalPrice",
+    "label": "Deal 2 average final price HSC minus",
+    "unit": "USD/MMBtu"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Fixed price conversion, first 10,000",
+    "cells": [
+     "Pricing HL&P!G5",
+     "Pricing HL&P!K5"
+    ],
+    "explanation": "Adds the HL&P gain/loss (E5) to the fixed price (D5) to get the adjusted price in G5, then adds the San Jac adder (J5) for the final fixed price in K5."
+   },
+   {
+    "title": "Index price schedule, first 10,000",
+    "cells": [
+     "Pricing HL&P!K8:K18",
+     "Pricing HL&P!E20",
+     "Pricing HL&P!K20"
+    ],
+    "explanation": "For each month the gain/loss (E) plus San Jac adder (J) gives the final HSC index price minus; row 20 averages over 11 months."
+   },
+   {
+    "title": "Fixed price conversion, second 10,000",
+    "cells": [
+     "Pricing HL&P!G24",
+     "Pricing HL&P!K24"
+    ],
+    "explanation": "Same fixed-price conversion for the second 10,000 MMBtu/day: fixed price plus gain/loss plus adder."
+   },
+   {
+    "title": "Index price schedule, second 10,000",
+    "cells": [
+     "Pricing HL&P!K27:K37",
+     "Pricing HL&P!E39",
+     "Pricing HL&P!K39"
+    ],
+    "explanation": "Monthly gain/loss plus adder gives the final index price minus for the second tranche, averaged over 11 months."
+   },
+   {
+    "title": "Deal 1 monthly pricing",
+    "cells": [
+     "Sheet1!I6:I17",
+     "Sheet1!M6:M17",
+     "Sheet1!F20",
+     "Sheet1!K20",
+     "Sheet1!M20",
+     "Sheet1!O20"
+    ],
+    "explanation": "Total price is fixed price plus San Jac adder; swap value is ENA swap price minus fixed price. Row 20 shows 12-month averages."
+   },
+   {
+    "title": "Financial value of Deal 1",
+    "cells": [
+     "Sheet1!F23",
+     "Sheet1!I23",
+     "Sheet1!O23"
+    ],
+    "explanation": "Financial volume times days gives MMBtu (F23), multiplied by financial value for total dollars (I23). HSC plus adds the adder to the value (O23)."
+   },
+   {
+    "title": "Deal 2 pricing and fixed conversion",
+    "cells": [
+     "Sheet1!I40:I51",
+     "Sheet1!M40:M51",
+     "Sheet1!O40:O51",
+     "Sheet1!F53:O53",
+     "Sheet1!O57:O68",
+     "Sheet1!I70:O70"
+    ],
+    "explanation": "Same structure as Deal 1, with the final price as swap value minus adder, then converts Deal 2 to a new fixed price (O57:O68) with averages."
+   },
+   {
+    "title": "Deal 3 pricing and fixed conversion",
+    "cells": [
+     "Sheet1!I121:I132",
+     "Sheet1!O121:O132",
+     "Sheet1!F134",
+     "Sheet1!K135:O135",
+     "Sheet1!O138:O149",
+     "Sheet1!I151:O151"
+    ],
+    "explanation": "Deal 3 total prices, swap values plus adder, and the conversion to a new fixed price, each with 12-month averages."
+   },
+   {
+    "title": "Swap reviews",
+    "cells": [
+     "Sheet1!G94",
+     "Sheet1!G175",
+     "Sheet2!C18",
+     "Sheet2!E18",
+     "Sheet3!I3:I14",
+     "Sheet3!E16:I16",
+     "Sheet3!E32:I32",
+     "Sheet3!E48:I48",
+     "Sheet3!E69:I69",
+     "Sheet3!E85:I85"
+    ],
+    "explanation": "Sheet2 and Sheet3 compare ENA sell and buy prices for each swap, computing monthly profit/loss per MMBtu (buy minus sell) and averages."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Pricing HL&P!G5 adjusted fixed price\n  const g5 = xl.sum(input.firstTranchFixedPrice, input.firstTranchGainLoss);\n  // Pricing HL&P!K5 final fixed price (SUM G5:J5 includes H5, I5 blank and J5)\n  const firstTranchFinalFixedPrice = xl.sum(g5, input.firstTranchSanJacAdder);\n\n  // Pricing HL&P!E8:E18 gain/loss, J8:J18 adder (first tranche index schedule)\n  const e1 = [input.firstTranchIndexGainLossSep00, -0.45, -0.47, -0.44, -0.405, -0.35, -0.325, -0.51, -0.405, -0.45, -0.475];\n  const j1 = [input.firstTranchIndexAdderSep00, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02];\n  // Pricing HL&P!K8:K18\n  const k1 = e1.map((e, i) => xl.sum(e, j1[i]));\n  // Pricing HL&P!K20 average over 11 months\n  const firstTranchAvgIndexPrice = xl.sum(k1) / 11;\n\n  // Pricing HL&P!G24 adjusted fixed price\n  const g24 = xl.sum(input.secondTranchFixedPrice, input.secondTranchGainLoss);\n  // Pricing HL&P!K24 final fixed price\n  const secondTranchFinalFixedPrice = xl.sum(g24, input.secondTranchSanJacAdder);\n\n  // Pricing HL&P!E27:E37 and J27:J37 second tranche index schedule\n  const e2 = [input.secondTranchIndexGainLossSep00, -0.27, -0.23, -0.25, -0.21, -0.17, -0.09, -0.08, -0.08, 0.07, -0.22];\n  const j2 = [input.secondTranchIndexAdderSep00, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02];\n  // Pricing HL&P!K27:K37\n  const k2 = e2.map((e, i) => xl.sum(e, j2[i]));\n  // Pricing HL&P!K39 average over 11 months\n  const secondTranchAvgIndexPrice = xl.sum(k2) / 11;\n\n  // Sheet1!F6:F17 deal 1 fixed prices and K6:K17 ENA swap prices\n  const f1 = [input.deal1FixedPrice, 4.025, 4.025, 4.065, 4.145, 4.13, 3.905, 3.685, 3.39, 3.29, 3.23, 3.23];\n  const kk1 = [input.deal1EnaBuysSwap, 3.94, 3.93, 3.98, 4.07, 4.06, 3.87, 3.67, 3.5, 3.43, 3.39, 3.43];\n  // Sheet1!M6:M17 swap value\n  const m1 = f1.map((f, i) => kk1[i] - f);\n  // Sheet1!F20 and M20 averages divided by 12\n  const deal1AvgFixedPrice = xl.sum(f1) / 12;\n  const deal1AvgSwapValue = xl.sum(m1) / 12;\n\n  // Sheet1!F23 MMBtu\n  const f23 = input.financialVolume * input.daysInMonth;\n  // Sheet1!I23 total dollars\n  const totalDollars = f23 * input.financialValue;\n\n  // Sheet1!F40:F51 and K40:K51 deal 2\n  const f2 = [input.deal2FixedPrice, 4.0675, 4.0525, 4.1275, 4.2075, 4.2125, 3.9825, 3.7625, 3.4925, 3.4425, 3.3775, 3.3625];\n  const kk2 = [input.deal2EnaBuysSwap, 4.14, 4.13, 4.215, 4.29, 4.295, 4.05, 3.865, 3.645, 3.5, 3.5, 3.48];\n  // Sheet1!O40:O51 final price = swap value minus adder N (0.02)\n  const o2 = f2.map((f, i) => (kk2[i] - f) - 0.02);\n  // Sheet1!O53 average over 12\n  const deal2AvgFinalPrice = xl.sum(o2) / 12;\n\n  return { firstTranchFinalFixedPrice, secondTranchFinalFixedPrice, firstTranchAvgIndexPrice, secondTranchAvgIndexPrice, totalDollars, deal1AvgFixedPrice, deal1AvgSwapValue, deal2AvgFinalPrice };\n}",
+ "programNotes": "Index-schedule averages divide by 11 (not the 12 rows in the range), and the Deal 1/2 averages divide by 12 over ranges that include a blank row; the program reproduces these. Deal 2 final price subtracts the adder from swap value.",
+ "firstDraftProgram": "function calculate(input) {\n  // Pricing HL&P!G5 adjusted fixed price\n  const g5 = xl.sum(input.firstTranchFixedPrice, input.firstTranchGainLoss);\n  // Pricing HL&P!K5 final fixed price (SUM G5:J5 includes H5, I5 blank and J5)\n  const firstTranchFinalFixedPrice = xl.sum(g5, input.firstTranchSanJacAdder);\n\n  // Pricing HL&P!E8:E18 gain/loss, J8:J18 adder (first tranche index schedule)\n  const e1 = [input.firstTranchIndexGainLossSep00, -0.45, -0.47, -0.44, -0.405, -0.35, -0.325, -0.51, -0.405, -0.45, -0.475];\n  const j1 = [input.firstTranchIndexAdderSep00, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02];\n  // Pricing HL&P!K8:K18\n  const k1 = e1.map((e, i) => xl.sum(e, j1[i]));\n  // Pricing HL&P!K20 average over 11 months\n  const firstTranchAvgIndexPrice = xl.sum(k1) / 11;\n\n  // Pricing HL&P!G24 adjusted fixed price\n  const g24 = xl.sum(input.secondTranchFixedPrice, input.secondTranchGainLoss);\n  // Pricing HL&P!K24 final fixed price\n  const secondTranchFinalFixedPrice = xl.sum(g24, input.secondTranchSanJacAdder);\n\n  // Pricing HL&P!E27:E37 and J27:J37 second tranche index schedule\n  const e2 = [input.secondTranchIndexGainLossSep00, -0.27, -0.23, -0.25, -0.21, -0.17, -0.09, -0.08, -0.08, 0.07, -0.22];\n  const j2 = [input.secondTranchIndexAdderSep00, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02];\n  // Pricing HL&P!K27:K37\n  const k2 = e2.map((e, i) => xl.sum(e, j2[i]));\n  // Pricing HL&P!K39 average over 11 months\n  const secondTranchAvgIndexPrice = xl.sum(k2) / 11;\n\n  // Sheet1!F6:F17 deal 1 fixed prices and K6:K17 ENA swap prices\n  const f1 = [input.deal1FixedPrice, 4.025, 4.025, 4.065, 4.145, 4.13, 3.905, 3.685, 3.39, 3.29, 3.23, 3.23];\n  const kk1 = [input.deal1EnaBuysSwap, 3.94, 3.93, 3.98, 4.07, 4.06, 3.87, 3.67, 3.5, 3.43, 3.39, 3.43];\n  // Sheet1!M6:M17 swap value\n  const m1 = f1.map((f, i) => kk1[i] - f);\n  // Sheet1!F20 and M20 averages divided by 12\n  const deal1AvgFixedPrice = xl.sum(f1) / 12;\n  const deal1AvgSwapValue = xl.sum(m1) / 12;\n\n  // Sheet1!F23 MMBtu\n  const f23 = input.financialVolume * input.daysInMonth;\n  // Sheet1!I23 total dollars\n  const totalDollars = f23 * input.financialValue;\n\n  // Sheet1!F40:F51 and K40:K51 deal 2\n  const f2 = [input.deal2FixedPrice, 4.0675, 4.0525, 4.1275, 4.2075, 4.2125, 3.9825, 3.7625, 3.4925, 3.4425, 3.3775, 3.3625];\n  const kk2 = [input.deal2EnaBuysSwap, 4.14, 4.13, 4.215, 4.29, 4.295, 4.05, 3.865, 3.645, 3.5, 3.5, 3.48];\n  // Sheet1!O40:O51 final price = swap value minus adder N (0.02)\n  const o2 = f2.map((f, i) => (kk2[i] - f) - 0.02);\n  // Sheet1!O53 average over 12\n  const deal2AvgFinalPrice = xl.sum(o2) / 12;\n\n  return { firstTranchFinalFixedPrice, secondTranchFinalFixedPrice, firstTranchAvgIndexPrice, secondTranchAvgIndexPrice, totalDollars, deal1AvgFixedPrice, deal1AvgSwapValue, deal2AvgFinalPrice };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "firstTranchFinalFixedPrice": 0,
+   "secondTranchFinalFixedPrice": 0,
+   "firstTranchAvgIndexPrice": 0,
+   "secondTranchAvgIndexPrice": 0,
+   "totalDollars": 0,
+   "deal1AvgFixedPrice": 0,
+   "deal1AvgSwapValue": 0,
+   "deal2AvgFinalPrice": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 62,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9937,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 3788
+ },
+ "issues": [
+  {
+   "id": "sum-misses-row:Pricing HL&P!G5",
+   "kind": "sum-misses-row",
+   "cell": "Pricing HL&P!G5",
+   "severity": "money",
+   "evidence": "Pricing HL&P!G5 adds up D5:E5, but Pricing HL&P!C5 right before it holds 10000 and is left out. Total now 3.855; including it gives 10003.855.",
+   "fix": {
+    "cell": "Pricing HL&P!G5",
+    "formula": "SUM(C5:E5)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "firstTranchFinalFixedPrice": 1,
+     "secondTranchFinalFixedPrice": 0,
+     "firstTranchAvgIndexPrice": 0,
+     "secondTranchAvgIndexPrice": 0,
+     "totalDollars": 0,
+     "deal1AvgFixedPrice": 0,
+     "deal1AvgSwapValue": 0,
+     "deal2AvgFinalPrice": 0
+    },
+    "example": {
+     "inputs": {
+      "firstTranchFixedPrice": 3.8525,
+      "firstTranchGainLoss": 0.0025,
+      "firstTranchSanJacAdder": 0.02,
+      "firstTranchIndexGainLossSep00": -0.465,
+      "firstTranchIndexAdderSep00": 0.02,
+      "secondTranchFixedPrice": 3.86,
+      "secondTranchGainLoss": 0.23,
+      "secondTranchSanJacAdder": 0.02,
+      "secondTranchIndexGainLossSep00": -0.25,
+      "secondTranchIndexAdderSep00": 0.02,
+      "deal1FixedPrice": 4.06,
+      "deal1SanJacAdder": 0.02,
+      "deal1EnaBuysSwap": 3.97,
+      "deal2FixedPrice": 4.0825,
+      "deal2EnaBuysSwap": 4.17,
+      "deal3FixedPrice": 4.08,
+      "deal3EnaBuysSwap": 3.85,
+      "financialVolume": 10000,
+      "daysInMonth": 31,
+      "financialValue": 0.09
+     },
+     "output": "firstTranchFinalFixedPrice",
+     "before": 3.875,
+     "after": 10003.875
+    },
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Adjusted fixed price total skips the 10000 volume",
+   "why": "Pricing HL&P!G5 sums D5:E5 and leaves out C5 (10000), so the first-tranche adjusted fixed price shows 3.855 instead of about 10003.855, which feeds the Final Fixed Price result.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  },
+  {
+   "id": "sum-misses-row:Pricing HL&P!G24",
+   "kind": "sum-misses-row",
+   "cell": "Pricing HL&P!G24",
+   "severity": "money",
+   "evidence": "Pricing HL&P!G24 adds up D24:E24, but Pricing HL&P!C24 right before it holds 10000 and is left out. Total now 4.09; including it gives 10004.09.",
+   "fix": {
+    "cell": "Pricing HL&P!G24",
+    "formula": "SUM(C24:E24)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "firstTranchFinalFixedPrice": 0,
+     "secondTranchFinalFixedPrice": 1,
+     "firstTranchAvgIndexPrice": 0,
+     "secondTranchAvgIndexPrice": 0,
+     "totalDollars": 0,
+     "deal1AvgFixedPrice": 0,
+     "deal1AvgSwapValue": 0,
+     "deal2AvgFinalPrice": 0
+    },
+    "example": {
+     "inputs": {
+      "firstTranchFixedPrice": 3.8525,
+      "firstTranchGainLoss": 0.0025,
+      "firstTranchSanJacAdder": 0.02,
+      "firstTranchIndexGainLossSep00": -0.465,
+      "firstTranchIndexAdderSep00": 0.02,
+      "secondTranchFixedPrice": 3.86,
+      "secondTranchGainLoss": 0.23,
+      "secondTranchSanJacAdder": 0.02,
+      "secondTranchIndexGainLossSep00": -0.25,
+      "secondTranchIndexAdderSep00": 0.02,
+      "deal1FixedPrice": 4.06,
+      "deal1SanJacAdder": 0.02,
+      "deal1EnaBuysSwap": 3.97,
+      "deal2FixedPrice": 4.0825,
+      "deal2EnaBuysSwap": 4.17,
+      "deal3FixedPrice": 4.08,
+      "deal3EnaBuysSwap": 3.85,
+      "financialVolume": 10000,
+      "daysInMonth": 31,
+      "financialValue": 0.09
+     },
+     "output": "secondTranchFinalFixedPrice",
+     "before": 4.11,
+     "after": 10004.11
+    },
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Second adjusted fixed price total skips the 10000 volume",
+   "why": "Pricing HL&P!G24 sums D24:E24 and leaves out C24 (10000), so the second-tranche adjusted fixed price shows 4.09 instead of about 10004.09, which feeds the second Final Fixed Price result.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  },
+  {
+   "id": "sum-misses-row:Sheet3!G16",
+   "kind": "sum-misses-row",
+   "cell": "Sheet3!G16",
+   "severity": "money",
+   "evidence": "Sheet3!G16 adds up G3:G15, but Sheet3!G2 right above it holds 36718 and is left out. Total now 3.94; including it gives 3063.7733333.",
+   "fix": {
+    "cell": "Sheet3!G16",
+    "formula": "SUM(G2:G15)/12"
+   },
+   "impact": {
+    "outputsChanged": {
+     "firstTranchFinalFixedPrice": 0,
+     "secondTranchFinalFixedPrice": 0,
+     "firstTranchAvgIndexPrice": 0,
+     "secondTranchAvgIndexPrice": 0,
+     "totalDollars": 0,
+     "deal1AvgFixedPrice": 0,
+     "deal1AvgSwapValue": 0,
+     "deal2AvgFinalPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Monthly average range may omit first row",
+   "why": "Sheet3!G16 averages G3:G15 and skips G2 (36718) directly above, but the sheet has no clear label here, so a person should confirm whether G2 is a header or a real month.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  },
+  {
+   "id": "sum-misses-row:Sheet3!G48",
+   "kind": "sum-misses-row",
+   "cell": "Sheet3!G48",
+   "severity": "money",
+   "evidence": "Sheet3!G48 adds up G35:G47, but Sheet3!G34 right above it holds 36726 and is left out. Total now 3.77; including it gives 3064.27.",
+   "fix": {
+    "cell": "Sheet3!G48",
+    "formula": "SUM(G34:G47)/12"
+   },
+   "impact": {
+    "outputsChanged": {
+     "firstTranchFinalFixedPrice": 0,
+     "secondTranchFinalFixedPrice": 0,
+     "firstTranchAvgIndexPrice": 0,
+     "secondTranchAvgIndexPrice": 0,
+     "totalDollars": 0,
+     "deal1AvgFixedPrice": 0,
+     "deal1AvgSwapValue": 0,
+     "deal2AvgFinalPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Monthly average range may omit first row",
+   "why": "Sheet3!G48 averages G35:G47 and skips G34 (36726) directly above, but the block has no clear label, so a person should confirm whether G34 is a header or a real month.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  },
+  {
+   "id": "sum-misses-row:Sheet3!G69",
+   "kind": "sum-misses-row",
+   "cell": "Sheet3!G69",
+   "severity": "money",
+   "evidence": "Sheet3!G69 adds up G57:G67, but Sheet3!G56 right above it holds 0 and is left out. Total now 4.055; including it gives 4.055.",
+   "fix": {
+    "cell": "Sheet3!G69",
+    "formula": "SUM(G56:G67)/11"
+   },
+   "impact": {
+    "outputsChanged": {
+     "firstTranchFinalFixedPrice": 0,
+     "secondTranchFinalFixedPrice": 0,
+     "firstTranchAvgIndexPrice": 0,
+     "secondTranchAvgIndexPrice": 0,
+     "totalDollars": 0,
+     "deal1AvgFixedPrice": 0,
+     "deal1AvgSwapValue": 0,
+     "deal2AvgFinalPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Average divides by 11 while range has 12 rows",
+   "why": "Sheet3!G69 sums G57:G67 and divides by 11 while skipping G56 (0), and the neighbouring averages use 12, so a person should confirm the intended month count.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  },
+  {
+   "id": "sum-misses-row:Sheet3!G85",
+   "kind": "sum-misses-row",
+   "cell": "Sheet3!G85",
+   "severity": "money",
+   "evidence": "Sheet3!G85 adds up G73:G83, but Sheet3!G72 right above it holds 0 and is left out. Total now 4.06; including it gives 4.06.",
+   "fix": {
+    "cell": "Sheet3!G85",
+    "formula": "SUM(G72:G83)/11"
+   },
+   "impact": {
+    "outputsChanged": {
+     "firstTranchFinalFixedPrice": 0,
+     "secondTranchFinalFixedPrice": 0,
+     "firstTranchAvgIndexPrice": 0,
+     "secondTranchAvgIndexPrice": 0,
+     "totalDollars": 0,
+     "deal1AvgFixedPrice": 0,
+     "deal1AvgSwapValue": 0,
+     "deal2AvgFinalPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Average divides by 11 while range has 12 rows",
+   "why": "Sheet3!G85 sums G73:G83 and divides by 11 while skipping G72 (0), and the neighbouring averages use 12, so a person should confirm the intended month count.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "inconsistent-formula:Sheet3!I16",
+   "kind": "inconsistent-formula",
+   "cell": "Sheet3!I16",
+   "severity": "risk",
+   "evidence": "Sheet3!I16 has =SUM(I3:I15)/12, but the cells above and below (I15, I17) follow the pattern =SUM(G16-E16). Today it gives 0.175; with the pattern it would give 0.175.",
+   "fix": {
+    "cell": "Sheet3!I16",
+    "formula": "SUM(G16-E16)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "firstTranchFinalFixedPrice": 0,
+     "secondTranchFinalFixedPrice": 0,
+     "firstTranchAvgIndexPrice": 0,
+     "secondTranchAvgIndexPrice": 0,
+     "totalDollars": 0,
+     "deal1AvgFixedPrice": 0,
+     "deal1AvgSwapValue": 0,
+     "deal2AvgFinalPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Summary average formula differs from row pattern",
+   "why": "Sheet3!I16 averages the I column as a total row, and the value would be the same under the row pattern, so it is a summary cell and not a wrong number today.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Sheet3!I32",
+   "kind": "inconsistent-formula",
+   "cell": "Sheet3!I32",
+   "severity": "risk",
+   "evidence": "Sheet3!I32 has =SUM(I19:I31)/12, but the cells above and below (I31, I33) follow the pattern =SUM(G32-E32). Today it gives -0.0775; with the pattern it would give -0.0775.",
+   "fix": {
+    "cell": "Sheet3!I32",
+    "formula": "SUM(G32-E32)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "firstTranchFinalFixedPrice": 0,
+     "secondTranchFinalFixedPrice": 0,
+     "firstTranchAvgIndexPrice": 0,
+     "secondTranchAvgIndexPrice": 0,
+     "totalDollars": 0,
+     "deal1AvgFixedPrice": 0,
+     "deal1AvgSwapValue": 0,
+     "deal2AvgFinalPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Section average formula differs from row pattern",
+   "why": "Sheet3!I32 is a section Avg. Price total, and it gives the same result under the row pattern, so it is a deliberate summary cell rather than an error.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 19388,
+   "usd": 0.074132,
+   "inputTokens": 19301,
+   "outputTokens": 3536,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 10546,
+   "usd": 0.035352,
+   "inputTokens": 8506,
+   "outputTokens": 1816,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-haiku-5-5",
+   "ms": 4414,
+   "usd": 0.000896,
+   "inputTokens": 4175,
+   "outputTokens": 940,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:23:40.371Z"
+}

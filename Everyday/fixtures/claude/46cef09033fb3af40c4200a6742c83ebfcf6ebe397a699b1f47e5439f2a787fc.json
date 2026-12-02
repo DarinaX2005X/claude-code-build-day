@@ -2,8 +2,8 @@
  "stage": "understand",
  "model": "claude-sonnet-5-5",
  "data": {
-  "title": "Quote with volume discount, shipping and tax",
-  "summary": "Calculates the total price of a customer quote from quantity, unit price and destination region, applying a volume discount, regional shipping and tax. Intended for sales staff preparing quotes.",
+  "title": "Quote",
+  "summary": "Calculates a customer quote total from quantity, unit price and region, applying a volume discount, regional shipping and tax. Intended for sales staff preparing price quotes.",
   "inputs": [
    {
     "cell": "Quote!B1",
@@ -19,7 +19,7 @@
     "cell": "Quote!B2",
     "name": "unitPrice",
     "label": "Unit price",
-    "unit": "",
+    "unit": "USD",
     "kind": "number",
     "min": 0,
     "max": 100,
@@ -55,31 +55,25 @@
     "cell": "Quote!B10",
     "name": "total",
     "label": "Total",
-    "unit": ""
+    "unit": "USD"
    },
    {
     "cell": "Quote!B6",
     "name": "discountedSubtotal",
     "label": "Discounted",
-    "unit": ""
+    "unit": "USD"
    },
    {
     "cell": "Quote!B9",
     "name": "tax",
     "label": "Tax",
-    "unit": ""
+    "unit": "USD"
    },
    {
     "cell": "Quote!B7",
     "name": "shipping",
     "label": "Shipping",
-    "unit": ""
-   },
-   {
-    "cell": "Quote!B5",
-    "name": "volumeDiscount",
-    "label": "Volume discount",
-    "unit": "%"
+    "unit": "USD"
    }
   ],
   "blocks": [
@@ -88,14 +82,14 @@
     "cells": [
      "Quote!B4"
     ],
-    "explanation": "Multiplies quantity (B1) by unit price (B2) to get the subtotal before any discount."
+    "explanation": "Multiplies quantity (B1) by unit price (B2) to get the subtotal before discounts."
    },
    {
     "title": "Volume discount",
     "cells": [
      "Quote!B5:B6"
     ],
-    "explanation": "A discount rate is chosen from the quantity: 12% for 100 or more, 5% for 50 or more, otherwise none (B5). It is deducted from the subtotal to give the discounted amount (B6)."
+    "explanation": "Discount rate in B5 is 10% for 100 or more units, 5% for 50 or more, otherwise none. B6 applies it to the subtotal."
    },
    {
     "title": "Shipping",
@@ -103,30 +97,23 @@
      "Quote!B7",
      "Rates!A2:B4"
     ],
-    "explanation": "Looks up the shipping charge for the selected region (B3) in the Rates table: EU 15, US 25, UK 20."
+    "explanation": "Looks up the shipping cost for the selected region (B3) in the rates table on the Rates sheet."
    },
    {
-    "title": "Tax",
+    "title": "Tax and total",
     "cells": [
-     "Quote!B9"
+     "Quote!B9:B10"
     ],
-    "explanation": "Applies the tax rate (B8) to the discounted amount (B6), rounded to two decimals. Shipping is not taxed."
-   },
-   {
-    "title": "Total",
-    "cells": [
-     "Quote!B10"
-    ],
-    "explanation": "Adds the discounted amount, shipping and tax to give the final quote total."
+    "explanation": "Tax is the discounted amount times the tax rate (B8), rounded to cents. The total is discounted amount plus shipping plus tax."
    }
   ]
  },
  "usage": {
-  "input_tokens": 787,
-  "output_tokens": 873,
-  "cache_read_input_tokens": 0,
-  "cache_creation_input_tokens": 1699
+  "input_tokens": 809,
+  "output_tokens": 763,
+  "cache_read_input_tokens": 1699,
+  "cache_creation_input_tokens": 0
  },
- "ms": 5786,
- "recordedAt": "2026-12-02T10:16:05.978Z"
+ "ms": 4900,
+ "recordedAt": "2026-12-02T10:25:40.071Z"
 }

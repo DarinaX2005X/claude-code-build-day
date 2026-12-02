@@ -77,7 +77,10 @@ export function mistakesBook() {
   cells.C4 = s('12');                 // number stored as text, used in arithmetic
   cells.D5 = n(100);                  // typed over the formula run (should be =B5*C5 = 105)
   cells.D6 = f('B6*C5', 60);          // inconsistent: points at the row above
-  cells.E2 = f('D2*$G$1', 0);         // G1 is blank
+  for (let r = 2; r <= 8; r++) {
+    cells[`E${r}`] = f(`D${r}*F${r}`, 0);
+    if (r !== 5) cells[`F${r}`] = n(0.1); // F5 is a gap in the fee-rate column
+  }
   cells.A9 = s('Total');
   cells.D9 = f('SUM(D2:D7)', 0);      // misses D8
   cells.H2 = { t: 'e', v: 0x17, f: '#REF!*2' };
