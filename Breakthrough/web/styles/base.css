@@ -11,7 +11,7 @@ button { cursor: pointer; }
 
 body {
   min-height: 100vh;
-  background: var(--canvas);
+  background: var(--tex-grain) 0 0 / 180px 180px, var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--text-body);
@@ -80,8 +80,9 @@ p { max-width: var(--reading-max); text-wrap: pretty; }
   .t-plate:hover::after { transform: translate(0.08em, -0.12em) rotate(-26deg); }
 }
 .t-plate--still { transform: none; }
-.t-plate--still { margin-right: 0.06em; }
-.t-plate--still::after { display: none; }
+.t-plate--still { /* retired: a plain word inside the heading */
+  all: unset; display: inline; color: inherit; }
+.t-plate--still::before, .t-plate--still::after { content: none; display: none; }
 
 /* <mark>: a highlighter stroke laid by hand across the text, angled ends, never a flat box.
    mark.is-injection marks the injected instruction inside a payload. */
@@ -143,3 +144,23 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+/* Rock headline: the whole heading is cut from the seam. Strata run through the letters, grain sits on
+   them, and the pointer's lamp (--lx/--ly set by kit/lamp.js) lights the rock where it passes.
+   Letters stay dark-on-light / light-on-dark at every point, so contrast holds without the effect. */
+.t-rock {
+  --lx: 30%; --ly: -40%; --shift: 0px;
+  color: var(--ink);
+  background:
+    radial-gradient(160px 120px at var(--lx) var(--ly), var(--rock-lamp), transparent 70%),
+    var(--tex-grain) 0 0 / 180px 180px,
+    linear-gradient(180deg, var(--rock-a) 0 22%, var(--rock-b) 22% 31%, var(--rock-a) 31% 46%, var(--rock-c) 46% 52%, var(--rock-b) 52% 71%, var(--rock-d) 71% 78%, var(--rock-a) 78%) 0 var(--shift) / 100% 1.04em repeat-y;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: --shift 400ms var(--ease-out);
+}
+:root { --rock-a: #1A1D23; --rock-b: #2E3138; --rock-c: #474236; --rock-d: #24272E; --rock-lamp: #6A6252; }
+:root[data-theme="dark"], .theme-dark { --rock-a: #ECEAE1; --rock-b: #D3CCB8; --rock-c: #F2E7A6; --rock-d: #E2DCCB; --rock-lamp: #FFFFFF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rock-a: #ECEAE1; --rock-b: #D3CCB8; --rock-c: #F2E7A6; --rock-d: #E2DCCB; --rock-lamp: #FFFFFF; } }
+.theme-light { --rock-a: #1A1D23; --rock-b: #2E3138; --rock-c: #474236; --rock-d: #24272E; --rock-lamp: #6A6252; }
+@media (forced-colors: active) { .t-rock { -webkit-text-fill-color: CanvasText; background: none; } }

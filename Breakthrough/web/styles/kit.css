@@ -35,20 +35,20 @@
   --btn-bg: var(--action); --btn-fg: var(--on-action); --btn-border: var(--canary-ledge); --btn-ledge: var(--canary-ledge);
   box-shadow: inset 0 -3px 0 var(--btn-ledge), inset 0 1px 0 rgba(255, 255, 255, .55), var(--shadow-rest);
 }
-/* a short band of light crosses the canary face on hover: a lamp passing over the surface */
-.cm-btn--primary::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
-  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .55) 46%, transparent 62%) no-repeat;
-  background-size: 220% 100%; background-position: 140% 0; opacity: 0;
-  transition: background-position 520ms var(--ease-out), opacity var(--t-hover) var(--ease-out);
+/* the lamp: a small light that follows the pointer across the face of a button (kit/lamp.js) */
+.cm-btn::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(90px 60px at var(--lx, 50%) var(--ly, 0%), rgba(255, 255, 255, .6), transparent 70%);
+  transition: opacity var(--t-hover) var(--ease-out);
 }
+.cm-btn--secondary::after, .cm-btn--ghost::after { background: radial-gradient(90px 60px at var(--lx, 50%) var(--ly, 0%), var(--lamp), transparent 70%); }
 .cm-btn--secondary { --btn-bg: var(--raised); --btn-border: var(--line-strong); box-shadow: inset 0 -2px 0 var(--line), var(--edge-light); }
 .cm-btn--ghost { --btn-bg: transparent; --btn-border: transparent; --btn-fg: var(--ink-2); box-shadow: none; }
 
 @media (hover: hover) and (pointer: fine) {
   .cm-btn:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover { transform: translateY(-1px); }
   .cm-btn--primary:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover { box-shadow: inset 0 -4px 0 var(--btn-ledge), inset 0 1px 0 rgba(255, 255, 255, .55), var(--shadow-lift); }
-  .cm-btn--primary:not(:disabled):not([aria-disabled="true"]):hover::after { opacity: 1; background-position: -40% 0; }
+  .cm-btn:not(:disabled):not([aria-disabled="true"]).is-lit::after { opacity: 1; }
   .cm-btn--secondary:not(:disabled):not([aria-disabled="true"]):hover { --btn-border: var(--ink); }
   .cm-btn--ghost:not(:disabled):not([aria-disabled="true"]):hover { --btn-bg: var(--inset); --btn-fg: var(--ink); }
 }
@@ -334,3 +334,64 @@ a.cm-attempt, button.cm-attempt { color: inherit; text-align: left; font: inheri
   .cm-attempt.is-new, .cm-canary.is-new, .cm-toast, .cm-menu { animation: none !important; }
   .cm-verdict[data-verdict="running"]::before, .cm-btn[aria-busy="true"]::before, .cm-attempt[data-verdict="running"] .cm-attempt__payload::after { animation: none !important; }
 }
+
+
+/* =====================================================================================
+   Material pass: every container is a slab of the same rock as the page. Grain, one light from
+   the upper left, and the pointer's lamp. No container is flat white.
+   ===================================================================================== */
+.cm-card, .cm-attempt, .cm-state, .cm-slab {
+  position: relative; isolation: isolate;
+  background: var(--card-light), var(--tex-grain) 0 0 / 180px 180px, var(--surface);
+}
+.cm-card::before, .cm-attempt::before, .cm-state::before, .cm-slab::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; opacity: 0;
+  background: radial-gradient(260px 200px at var(--lx, 50%) var(--ly, 0%), var(--lamp), transparent 70%);
+  transition: opacity 260ms var(--ease-out);
+}
+.cm-card.is-lit::before, .cm-attempt.is-lit::before, .cm-state.is-lit::before, .cm-slab.is-lit::before { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .cm-card.is-lit, .cm-attempt.is-lit { border-color: color-mix(in oklab, var(--lamp-edge) 55%, var(--line)); }
+}
+.cm-attempt[data-verdict="fixed"] { background: var(--card-light), var(--tex-grain) 0 0 / 180px 180px, color-mix(in oklab, var(--fixed-tint) 55%, var(--surface)); }
+.cm-attempt[data-verdict="breach"] { background: var(--card-light), var(--tex-grain) 0 0 / 180px 180px, color-mix(in oklab, var(--breach-tint) 35%, var(--surface)); }
+
+/* dark: the coal needs bright light on it. Canary carries links, figures, selection and the lit edge */
+.theme-dark .cm-link, .theme-dark p a { color: var(--canary); }
+:root[data-theme="dark"] .cm-link, :root[data-theme="dark"] p a { color: var(--canary); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cm-link, :root:not([data-theme="light"]) p a { color: var(--canary); } }
+.cm-link:hover, p a:hover { color: var(--on-canary) !important; }
+:root[data-theme="dark"] .cm-chip[aria-pressed="true"], .theme-dark .cm-chip[aria-pressed="true"] { background: var(--canary); color: var(--on-canary); border-color: var(--canary-ledge); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cm-chip[aria-pressed="true"] { background: var(--canary); color: var(--on-canary); border-color: var(--canary-ledge); } }
+.cm-tabs__ind { box-shadow: var(--shadow-rest), var(--edge-light), inset 0 -2px 0 var(--canary); }
+
+/* figures read in the sentence they belong to: a meter is a label and a value on one line, not a big number */
+.cm-meters { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); align-items: baseline; }
+.cm-meter { display: inline-grid; grid-template-columns: auto auto; column-gap: var(--s-2); row-gap: 4px; align-items: baseline; min-width: 0; }
+.cm-meter__label { font-size: var(--text-label); color: var(--ink-2); font-weight: var(--w-regular); }
+.cm-meter__value { font-size: var(--text-body); font-weight: var(--w-strong); letter-spacing: 0; color: var(--accent-ink); }
+.cm-meter__cap { grid-column: 1 / -1; font-size: var(--text-label); color: var(--ink-3); }
+.cm-meter__bar { grid-column: 1 / -1; }
+
+/* tables for true comparisons */
+.cm-table-wrap { overflow-x: auto; border-radius: var(--r-l); border: 1px solid var(--line); background: var(--card-light), var(--tex-grain) 0 0 / 180px 180px, var(--surface); }
+.cm-table { width: 100%; border-collapse: collapse; font-size: var(--text-label); min-width: 560px; }
+.cm-table th, .cm-table td { text-align: left; padding: 14px 16px; vertical-align: top; }
+.cm-table thead th { font-weight: var(--w-strong); color: var(--ink-2); border-bottom: 1px solid var(--line-strong); }
+.cm-table tbody th { font-weight: var(--w-strong); font-size: var(--text-body); }
+.cm-table tbody tr + tr > * { border-top: 1px solid var(--line); }
+.cm-table td.is-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cm-table tr.is-ours > * { background: color-mix(in oklab, var(--canary) 14%, transparent); }
+.cm-table tr.is-ours th { box-shadow: none; }
+.cm-score { font-weight: var(--w-heavy); font-size: var(--text-body); }
+
+/* the standard footer under the finale */
+.cm-foot { border-top: 1px solid var(--line); background: var(--tex-grain) 0 0 / 180px 180px, var(--inset); color: var(--ink-2); font-size: var(--text-label); }
+.cm-foot__in { display: grid; gap: var(--s-6) var(--s-5); padding-block: var(--s-7) var(--s-6); grid-template-columns: 1fr; }
+@media (min-width: 720px) { .cm-foot__in { grid-template-columns: 1.6fr 1fr 1fr 1fr; } }
+.cm-foot h2 { font-size: var(--text-label); font-weight: var(--w-strong); color: var(--ink); letter-spacing: 0; margin-bottom: var(--s-3); }
+.cm-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.cm-foot a { color: var(--ink); font-weight: var(--w-strong); display: inline-block; padding: 4px 0; background-image: linear-gradient(var(--canary), var(--canary)); background-size: 0 0.3em; background-position: 0 88%; background-repeat: no-repeat; transition: background-size var(--t-hover) var(--ease-out); }
+.cm-foot a:hover { background-size: 100% 0.3em; }
+.cm-foot p { max-width: 44ch; line-height: 1.5; }
+.cm-foot__base { grid-column: 1 / -1; padding-top: var(--s-4); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); justify-content: space-between; color: var(--ink-3); }
