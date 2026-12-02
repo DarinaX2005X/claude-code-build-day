@@ -53,7 +53,7 @@ try {
       const page = w === 0 ? first : await openPage();
       const part = join(BUILD, `part${w}.mp4`); parts[w] = part;
       const ff = spawn(FF, ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-        '-vf', 'scale=in_range=pc:out_range=tv,format=yuv420p', '-c:v', 'h264_nvenc', '-preset', 'p7', '-rc', 'vbr', '-cq', '21', '-b:v', '0', '-maxrate', '6M', '-bufsize', '12M', '-g', String(FPS * 2), part], { stdio: ['pipe', 'inherit', 'inherit'] });
+        '-vf', 'scale=in_range=pc:out_range=tv,format=yuv420p', '-c:v', 'h264_nvenc', '-preset', 'p7', '-rc', 'vbr', '-cq', '25', '-b:v', '2800k', '-maxrate', '3500k', '-bufsize', '7M', '-g', String(FPS * 2), part], { stdio: ['pipe', 'inherit', 'inherit'] });
       for (let n = a; n < b; n++) {
         const b64 = await page.evaluate(async t => { await window.frame(t); return document.getElementById('c').toDataURL('image/jpeg', .93).split(',')[1]; }, n / FPS);
         if (!ff.stdin.write(Buffer.from(b64, 'base64'))) await new Promise(r => ff.stdin.once('drain', r));
