@@ -1,0 +1,257 @@
+// Thaw server: static pages, saved articles, and live builds streamed as server-sent events.
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import { createReadStream, existsSync } from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { runPipeline, slugify } from './pipeline/run.js';
+import { hasKey, ModelError, MODELS, PRICES } from './pipeline/claude.js';
+import { InputError, MAX_BYTES } from './pipeline/pdf.js';
+import { parseArxiv, fetchArxivPdf } from './arxiv.js';
+
+const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
+const WEB = path.join(ROOT, 'web');
+const RUNS = path.join(ROOT, 'data', 'runs');
+const ARTICLES = path.join(ROOT, 'data', 'articles');
+const PORT = Number(process.env.PORT) || 5317;
+const HOST = process.env.HOST || '127.0.0.1';
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon', '.pdf': 'application/pdf', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' };
+const CSP = "default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
+
+const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,80}$/;
+const jobs = new Map();
+const MAX_ACTIVE = 2;
+
+function send(res, status, body, headers = {}) {
+  const isObj = typeof body === 'object' && !Buffer.isBuffer(body);
+  res.writeHead(status, { 'Content-Type': isObj ? 'application/json; charset=utf-8' : 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', ...headers });
+  res.end(isObj ? JSON.stringify(body) : body);
+}
+const fail = (res, status, code, message) => send(res, status, { error: { code, message } });
+
+async function serveFile(res, file, { cache = false } = {}) {
+  try {
+    const st = await fs.stat(file);
+    if (!st.isFile()) throw new Error('not file');
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': cache ? 'public, max-age=3600' : 'no-cache', 'Content-Security-Policy': CSP, 'X-Content-Type-Options': 'nosniff' });
+    createReadStream(file).pipe(res);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function inside(base, rel) {
+  const full = path.resolve(base, '.' + path.sep + rel);
+  return full.startsWith(base + path.sep) ? full : null;
+}
+
+async function notFoundPage(res) {
+  const file = path.join(WEB, '404.html');
+  if (existsSync(file)) {
+    const html = await fs.readFile(file);
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': CSP });
+    return res.end(html);
+  }
+  send(res, 404, 'Not found');
+}
+
+// Saved runs (committed examples) and the person's own articles.
+function articleDir(slug) {
+  if (!SLUG_RE.test(slug)) return null;
+  const own = path.join(ARTICLES, slug);
+  if (existsSync(path.join(own, 'article.json'))) return { dir: own, saved: false };
+  const run = path.join(RUNS, slug);
+  if (existsSync(path.join(run, 'article.json'))) return { dir: run, saved: true };
+  return null;
+}
+
+async function loadArticle(slug) {
+  const found = articleDir(slug);
+  if (!found) return null;
+  const a = JSON.parse(await fs.readFile(path.join(found.dir, 'article.json'), 'utf8'));
+  a.saved = found.saved;
+  a.editable = !found.saved;
+  return a;
+}
+
+async function listExamples() {
+  let order = [];
+  try { order = JSON.parse(await fs.readFile(path.join(RUNS, 'order.json'), 'utf8')); } catch {}
+  const dirs = (await fs.readdir(RUNS, { withFileTypes: true }).catch(() => [])).filter((d) => d.isDirectory()).map((d) => d.name);
+  dirs.sort((a, b) => (order.indexOf(a) + 1 || 999) - (order.indexOf(b) + 1 || 999));
+  const out = [];
+  for (const slug of dirs) {
+    try {
+      const a = JSON.parse(await fs.readFile(path.join(RUNS, slug, 'article.json'), 'utf8'));
+      const f = a.figures[0];
+      const modelKey = f?.series.find((s) => s.source === 'model')?.key;
+      const pts = (f?.digitized?.[modelKey] ?? []).slice().sort((p, q) => p[0] - q[0]);
+      out.push({
+        slug, title: a.article.title, paperTitle: a.source.title, authors: a.source.authors, year: a.source.year, field: a.source.field,
+        figureLabel: f?.paperLabel ?? null, status: f?.verification.status ?? 'failed', nrmse: f?.verification.worstNrmse ?? null,
+        figures: a.figures.map((g) => ({ label: g.paperLabel, status: g.verification.status, nrmse: g.verification.worstNrmse })),
+        preview: f ? { x: pts.map((p) => p[0]), series: { [modelKey]: pts.map((p) => p[1]) }, axes: f.axes } : null,
+        createdAt: a.createdAt, models: a.run.models, totalUsd: a.run.totalUsd, totalSeconds: a.run.totalSeconds,
+      });
+    } catch { /* a broken saved run is skipped, not fatal */ }
+  }
+  return out;
+}
+
+async function readBody(req, limit) {
+  const chunks = [];
+  let size = 0;
+  for await (const c of req) {
+    size += c.length;
+    if (size > limit) throw new InputError(`The upload is larger than ${(limit / 1048576).toFixed(0)} MB.`, 'too_big');
+    chunks.push(c);
+  }
+  return Buffer.concat(chunks);
+}
+
+function newJob() {
+  const id = crypto.randomBytes(6).toString('hex');
+  const job = { id, events: [], clients: new Set(), state: 'running', created: Date.now(), controller: new AbortController() };
+  job.emit = (e) => {
+    const evt = { ...e, at: Date.now() };
+    job.events.push(evt);
+    for (const c of job.clients) c.write(`data: ${JSON.stringify(evt)}\n\n`);
+  };
+  jobs.set(id, job);
+  // Forget finished jobs after an hour.
+  for (const [k, j] of jobs) if (j.state !== 'running' && Date.now() - j.created > 3600e3) jobs.delete(k);
+  return job;
+}
+
+async function startBuild(req, res) {
+  if (!hasKey()) return fail(res, 400, 'no_key', 'Add an Anthropic API key to .env to build new papers. The examples are saved runs and work without one.');
+  if ([...jobs.values()].filter((j) => j.state === 'running').length >= MAX_ACTIVE) return fail(res, 429, 'busy', 'Two papers are already being built. Wait for one to finish.');
+  const type = (req.headers['content-type'] || '').split(';')[0].trim();
+  let source = {}, pdfPromise;
+  if (type === 'application/pdf' || type === 'application/octet-stream') {
+    const pdf = await readBody(req, MAX_BYTES + 1024);
+    const name = decodeURIComponent(String(req.headers['x-file-name'] || 'paper.pdf')).slice(0, 120);
+    source = { fileName: name };
+    pdfPromise = Promise.resolve(pdf);
+  } else {
+    const body = await readBody(req, 4096);
+    let parsed;
+    try { parsed = JSON.parse(body.toString('utf8') || '{}'); } catch { throw new InputError('The request was not valid JSON.', 'bad_json'); }
+    const id = parseArxiv(parsed.arxiv);
+    source = { arxivId: id };
+    pdfPromise = null;
+  }
+  const job = newJob();
+  const base = slugify(source.arxivId ? `arxiv-${source.arxivId}` : path.basename(source.fileName, '.pdf'));
+  job.slug = `${base}-${job.id.slice(0, 4)}`;
+  send(res, 202, { jobId: job.id, slug: job.slug });
+
+  (async () => {
+    try {
+      let pdf;
+      if (pdfPromise) pdf = await pdfPromise;
+      else {
+        job.emit({ type: 'stage', stage: 'fetch', state: 'start', text: `Downloading arXiv:${source.arxivId}` });
+        const got = await fetchArxivPdf(source.arxivId, { signal: job.controller.signal });
+        pdf = got.pdf;
+        Object.assign(source, { absUrl: got.absUrl, pdfUrl: got.pdfUrl });
+        job.emit({ type: 'stage', stage: 'fetch', state: 'done' });
+      }
+      await runPipeline({ pdf, source, slug: job.slug, outDir: path.join(ARTICLES, job.slug), emit: job.emit, signal: job.controller.signal });
+      job.state = 'done';
+    } catch (e) {
+      job.state = 'error';
+      const known = e instanceof InputError || e instanceof ModelError;
+      if (!known) console.error('[build]', e);
+      job.emit({ type: 'error', code: e.code ?? 'internal', message: known ? e.message : 'Something went wrong while building this paper. Try again; if it repeats, try another paper.' });
+    } finally {
+      for (const c of job.clients) c.end();
+      job.clients.clear();
+    }
+  })();
+}
+
+function streamJob(req, res, id) {
+  const job = jobs.get(id);
+  if (!job) return fail(res, 404, 'no_job', 'This build is not running anymore. Builds are kept for an hour after they finish.');
+  res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
+  res.write(`retry: 3000\n\n`);
+  for (const e of job.events) res.write(`data: ${JSON.stringify(e)}\n\n`);
+  if (job.state !== 'running') return res.end();
+  job.clients.add(res);
+  const ping = setInterval(() => res.write(': ping\n\n'), 15000);
+  req.on('close', () => { clearInterval(ping); job.clients.delete(res); });
+}
+
+// Author edits: title, dek, text blocks, paper-default overrides. Only on the person's own articles.
+async function saveEdits(req, res, slug) {
+  const found = articleDir(slug);
+  if (!found) return fail(res, 404, 'not_found', 'There is no article with this address.');
+  if (found.saved) return fail(res, 403, 'read_only', 'Saved examples cannot be edited. Build the paper yourself to get an editable copy.');
+  const body = JSON.parse((await readBody(req, 512 * 1024)).toString('utf8'));
+  const file = path.join(found.dir, 'article.json');
+  const a = JSON.parse(await fs.readFile(file, 'utf8'));
+  const clean = (s, n) => String(s ?? '').slice(0, n);
+  if (body.title !== undefined) a.article.title = clean(body.title, 200);
+  if (body.dek !== undefined) a.article.dek = clean(body.dek, 600);
+  if (Array.isArray(body.blocks)) {
+    const ids = new Set(a.figures.map((f) => f.id));
+    a.article.blocks = body.blocks.slice(0, 60).map((b) => b?.type === 'figure' && ids.has(b.figureId) ? { type: 'figure', figureId: b.figureId } : { type: 'text', heading: clean(b?.heading, 200), md: clean(b?.md, 6000) });
+  }
+  if (body.defaults && typeof body.defaults === 'object') {
+    for (const f of a.figures) {
+      const d = body.defaults[f.id];
+      if (!d) continue;
+      for (const p of f.params) if (Number.isFinite(d[p.key])) p.authorValue = Math.min(p.max, Math.max(p.min, d[p.key]));
+    }
+  }
+  a.editedAt = new Date().toISOString();
+  await fs.writeFile(file, JSON.stringify(a, null, 2));
+  send(res, 200, { ok: true, editedAt: a.editedAt });
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  const p = decodeURIComponent(url.pathname);
+  try {
+    if (p === '/api/health') return send(res, 200, { ok: true, keyConfigured: hasKey(), models: MODELS, prices: PRICES });
+    if (p === '/api/examples' && req.method === 'GET') return send(res, 200, await listExamples());
+    if (p === '/api/build' && req.method === 'POST') return await startBuild(req, res);
+    let m;
+    if ((m = p.match(/^\/api\/build\/([a-f0-9]{12})\/events$/))) return streamJob(req, res, m[1]);
+    if ((m = p.match(/^\/api\/build\/([a-f0-9]{12})$/)) && req.method === 'GET') {
+      const job = jobs.get(m[1]);
+      return job ? send(res, 200, { id: job.id, slug: job.slug, state: job.state }) : fail(res, 404, 'no_job', 'This build is not running anymore.');
+    }
+    if ((m = p.match(/^\/api\/articles\/([^/]+)$/))) {
+      if (req.method === 'PUT') return await saveEdits(req, res, m[1]);
+      const a = SLUG_RE.test(m[1]) ? await loadArticle(m[1]) : null;
+      return a ? send(res, 200, a) : fail(res, 404, 'not_found', 'There is no article with this address.');
+    }
+    if ((m = p.match(/^\/files\/([^/]+)\/([\w.-]+\.(png|json))$/))) {
+      const found = articleDir(m[1]);
+      if (found && m[2] !== 'trace.json' && (await serveFile(res, path.join(found.dir, m[2]), { cache: true }))) return;
+      return notFoundPage(res);
+    }
+    if (p.startsWith('/api/')) return fail(res, 404, 'not_found', 'Unknown API route.');
+    if (p === '/' || p === '/index.html') return (await serveFile(res, path.join(WEB, 'index.html'))) || notFoundPage(res);
+    if (/^\/a\/[^/]+\/?$/.test(p)) return (await serveFile(res, path.join(WEB, 'a.html'))) || notFoundPage(res);
+    if (/^\/build\/[^/]+\/?$/.test(p)) return (await serveFile(res, path.join(WEB, 'build.html'))) || notFoundPage(res);
+    const file = inside(WEB, p);
+    if (file && (await serveFile(res, file, { cache: p.startsWith('/fonts/') }))) return;
+    return notFoundPage(res);
+  } catch (e) {
+    if (e instanceof InputError || e instanceof ModelError) return fail(res, 400, e.code, e.message);
+    if (e instanceof SyntaxError) return fail(res, 400, 'bad_json', 'The request was not valid JSON.');
+    console.error('[server]', e);
+    if (!res.headersSent) fail(res, 500, 'internal', 'Something went wrong on the server.');
+  }
+});
+
+process.on('unhandledRejection', (e) => console.error('[unhandled]', e));
+server.listen(PORT, HOST, () => {
+  console.log(`Thaw is running at http://${HOST}:${PORT}  (API key ${hasKey() ? 'found' : 'not set: saved examples only'})`);
+});

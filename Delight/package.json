@@ -1,0 +1,22 @@
+{
+  "name": "thaw",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turns an arXiv paper into a living article whose figures are rebuilt as simulations and checked against the original.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:e2e": "playwright test",
+    "eval": "node --env-file-if-exists=.env scripts/eval.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  }
+}
