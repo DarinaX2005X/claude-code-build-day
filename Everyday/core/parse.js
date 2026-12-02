@@ -125,7 +125,10 @@ function toCell(c) {
   const f = c.f ? cleanFormula(String(c.f).replace(/^=/, '')) : undefined;
   let t = c.t;
   let v = c.v === undefined ? null : c.v;
-  if (t === 'e') v = c.w || ERROR_TEXT[c.v] || '#ERROR!';
+  // A formula saved without its result (files written by openpyxl, SheetJS and other libraries)
+  // comes back as type 'e' with no value at all; a real error result always has an error code.
+  if (t === 'e' && f && c.v === undefined && c.w === undefined) { t = 'n'; v = null; }
+  else if (t === 'e') v = c.w || ERROR_TEXT[c.v] || '#ERROR!';
   else if (t === 'd') { t = 'n'; v = c.v instanceof Date ? dateToSerial(c.v) : Number(c.v); }
   else if (t === 'z' && !f) return null;
   if (t === 's' && v !== null) v = String(v);
