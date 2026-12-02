@@ -38,9 +38,9 @@ Measured on 2 December 2026 on 8 real arXiv papers, with Claude Sonnet 5.5 for r
 
 ## Demo film
 
-https://github.com/user-attachments/assets/ae248cf9-3b87-41a9-aefd-fb5046334d7c
+https://github.com/user-attachments/assets/eb20b2df-34c9-40c5-bf8c-d18be7ecf0ef
 
-92 s with sound, also in the repository as [video/thaw-demo.mp4](video/thaw-demo.mp4). The film is drawn and scored in code. The product screens in it are real captures, and the build shown is a replay of a saved run, labelled as such on screen. Its source and the re-render command are in [video/](video/).
+98 s with sound, also in the repository as [video/thaw-demo.mp4](video/thaw-demo.mp4). The film is drawn and scored in code. The product screens in it are real captures, and the build shown is a replay of a saved run, labelled as such on screen. Its source and the re-render command are in [video/](video/).
 
 ## Screenshots
 
