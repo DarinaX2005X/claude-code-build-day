@@ -14,3 +14,4 @@ Verified:
 - motion audit: 0 crossfades, 0 one-frame flashes; 21 stills of 0.8 s or more, all reading holds in the product passage, the recap, the breadth result and the end mark, as FILM.md "Decisions" says (the user asked for readable footage and no idle drift).
 - seen in motion: not watched at playback speed; I only checked consecutive frames and contact sheets.
 - listened to: not listened to (no audio playback here). The loudness and level per window were measured, and the effects are placed from the picture's event map. Listen first to 0-13 s (word stabs, dive, riser, drop on I34) and 66-96 s (breakdown, build, logo chord).
+18:39 MAIN: v3 render running (pacing remap, new opening, new sound). Do not render into out/.

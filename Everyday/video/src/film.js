@@ -9,7 +9,15 @@
   const cv = E.el('canvas', 'full', stage); cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
   const EV = (id, t, kind, x = 0.5, extra) => E.ev(id, t, kind, x, extra);
-  E.DURATION = 96;
+  // Pacing: the picture is authored on film time tau; the output plays it through this remap.
+  // The hook's dense middle is slowed so a newcomer can read it, long still holds are shortened,
+  // and the recorded form typing stays at real speed (slope 1).
+  const WARP_SEG = [[0, 3.0, 0.9], [3.0, 6.0, 1.15], [6.0, 9.6, 1.4], [9.6, 13.5, 1], [13.5, 52.4, 0.92], [52.4, 56.0, 1],
+    [56.0, 66.0, 0.92], [66.0, 72.6, 1], [72.6, 76.0, 0.65], [76.0, 79.4, 1], [79.4, 82.1, 0.75], [82.1, 84.2, 1], [84.2, 86.9, 0.75], [86.9, 96, 1]];
+  const KNOTS = []; { let T = 0; for (const [a, b, k] of WARP_SEG) { KNOTS.push([a, T, k]); T += (b - a) * k; } KNOTS.push([96, T, 1]); }
+  E.toT = tau => { for (let i = KNOTS.length - 2; i >= 0; i--) if (tau >= KNOTS[i][0]) return KNOTS[i][1] + (Math.min(tau, KNOTS[i + 1][0]) - KNOTS[i][0]) * KNOTS[i][2]; return 0; };
+  E.toTau = T => { for (let i = KNOTS.length - 2; i >= 0; i--) if (T >= KNOTS[i][1]) return Math.min(KNOTS[i + 1][0], KNOTS[i][0] + (T - KNOTS[i][1]) / KNOTS[i][2]); return 0; };
+  E.DURATION = Math.round(KNOTS[KNOTS.length - 1][1] * 60) / 60;
 
   // ---------------- type helpers (all measured with the real font) ----------------
   const STRETCH = { 75: 'condensed', 87: 'semi-condensed', 100: 'normal' };
@@ -196,11 +204,11 @@
       const S = (x, y) => E.toScreen(cam, x, y);
       const sc = cam.s;
       const words = [
-        ['Every day,', 150, 300, L1, 0.15],
+        ['Your prices live in', 150, 300, L1, 0.15],
         ['a', 150, 540, L2, 0.55],
         ['spreadsheet', 150 + meas('a ', L2).w, 540, { ...L2, color: C.paper }, 0.72],
-        ['holds the', 150, 790, L3, 1.25],
-        ['money', 150 + meas('holds the ', L3).w, 790, { ...L3, color: GREEN }, 1.5],
+        ['nobody', 150, 790, L3, 1.25],
+        ['checks it', 150 + meas('nobody ', L3).w, 790, { ...L3, color: '#F1B3A6' }, 1.5],
       ];
       for (const [s, wx, wy, o, t0] of words) {
         const p = S(wx, wy);
@@ -250,7 +258,7 @@
     const capO = { size: 124, wght: 700, wdth: 75 };
     line('One total', 110, 430, capO, t, 3.75, 5.95);
     line('skips a row', 110, 560, { ...capO, color: '#F1B3A6' }, t, 3.95, 5.95);
-    line('Nobody checks it', 110, 670, { size: 64, wght: 500, wdth: 87, color: C.ink2 }, t, 4.9, 5.95);
+    line('In a real Enron workbook', 110, 670, { size: 64, wght: 500, wdth: 87, color: C.ink2 }, t, 4.9, 5.95);
 
     // C: the 25 cells of the range fly into the mark's three top cells; the bar draws
     const M = markRects(1180, 320, 0.8);
@@ -629,8 +637,14 @@
     EV('gather-end', 87.0, 'swarm', 0.5, { dur: 0.7 }); EV('logo', 87.75, 'logo-hit', 0.5); EV('frame-end', 90.6, 'click', 0.5);
   }
 
-  window.BUILDERS = [() => { build(); hookEvents(); }];
-  window.renderFilm = t => {
+  window.BUILDERS = [() => {
+    build(); hookEvents();
+    // music section marks (film time), then every event moved to output time
+    for (const [id, tau] of [['m-pulse', 3.0], ['m-proof', 7.4], ['m-drop', 9.6], ['m-groove', 13.5], ['m-calm', 35.0], ['m-calm-end', 43.0], ['m-recap', 66.0], ['m-breadth', 76.0], ['m-logo', 87.75]]) EV(id, tau, 'mark');
+    for (const e of E.EVENTS) { const t2 = E.toT(e.time); if (e.dur) e.dur = +(e.dur * (E.toT(e.time + e.dur) - t2) / e.dur).toFixed(3); e.time = +t2.toFixed(4); }
+  }];
+  window.renderFilm = T => renderTau(E.toTau(T));
+  const renderTau = t => {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.fontStretch = 'normal';
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
