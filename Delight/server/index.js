@@ -10,6 +10,7 @@ import { runPipeline, slugify } from './pipeline/run.js';
 import { hasKey, ModelError, MODELS, PRICES } from './pipeline/claude.js';
 import { InputError, MAX_BYTES } from './pipeline/pdf.js';
 import { parseArxiv, fetchArxivPdf } from './arxiv.js';
+import { articlePage, robotsTxt, sitemapXml, llmsTxt } from './pages.js';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const WEB = path.join(ROOT, 'web');
@@ -45,27 +46,41 @@ const fail = (res, status, code, message) => send(res, status, { error: { code, 
 const COMPRESSIBLE = /^(text\/|application\/(javascript|json)|image\/svg)/;
 const gzCache = new Map();
 
-async function serveFile(res, file, { cache = false } = {}) {
+async function serveFile(res, file, { cache = false, status = 200 } = {}) {
   try {
     const st = await fs.stat(file);
     if (!st.isFile()) throw new Error('not file');
     const type = TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream';
     const head = { 'Content-Type': type, 'Cache-Control': cache ? 'public, max-age=3600' : 'no-cache', 'Content-Security-Policy': csp(), 'X-Content-Type-Options': 'nosniff', Vary: 'Accept-Encoding' };
+    // a repeat request for an unchanged file gets 304 and no body
+    if (status === 200) {
+      head.ETag = `W/"${st.size.toString(36)}-${Math.round(st.mtimeMs).toString(36)}"`;
+      if (res.req?.headers['if-none-match'] === head.ETag) { res.writeHead(304, head); res.end(); return true; }
+    }
     // text assets go gzipped when the browser accepts it (about 70% smaller); compressed once per file version
     if (COMPRESSIBLE.test(type) && st.size > 1024 && /\bgzip\b/.test(res.req?.headers['accept-encoding'] || '')) {
       const key = `${file}:${st.mtimeMs}:${st.size}`;
       let gz = gzCache.get(key);
       if (!gz) { gz = zlib.gzipSync(await fs.readFile(file), { level: 6 }); gzCache.set(key, gz); }
-      res.writeHead(200, { ...head, 'Content-Encoding': 'gzip', 'Content-Length': gz.length });
+      res.writeHead(status, { ...head, 'Content-Encoding': 'gzip', 'Content-Length': gz.length });
       res.end(gz);
       return true;
     }
-    res.writeHead(200, { ...head, 'Content-Length': st.size });
+    res.writeHead(status, { ...head, 'Content-Length': st.size });
     createReadStream(file).pipe(res);
     return true;
   } catch {
     return false;
   }
+}
+
+// Generated text: article pages, robots.txt, the sitemap and llms.txt.
+function sendText(res, status, type, body, headers = {}) {
+  const head = { 'Content-Type': type, 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff', Vary: 'Accept-Encoding', ...headers };
+  let buf = Buffer.from(body, 'utf8');
+  if (buf.length > 1024 && /\bgzip\b/.test(res.req?.headers['accept-encoding'] || '')) { buf = zlib.gzipSync(buf, { level: 6 }); head['Content-Encoding'] = 'gzip'; }
+  res.writeHead(status, { ...head, 'Content-Length': buf.length });
+  res.end(buf);
 }
 
 function inside(base, rel) {
@@ -77,7 +92,7 @@ async function notFoundPage(res) {
   const file = path.join(WEB, '404.html');
   if (existsSync(file)) {
     const html = await fs.readFile(file);
-    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': csp() });
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': csp() });
     return res.end(html);
   }
   send(res, 404, 'Not found');
@@ -102,7 +117,16 @@ async function loadArticle(slug) {
   return a;
 }
 
+// The list is rebuilt only when a saved run changes on disk: a burst of requests costs one stat per run.
+let examplesCache = { key: '', value: [] };
 async function listExamples() {
+  const names = (await fs.readdir(RUNS, { withFileTypes: true }).catch(() => [])).filter((d) => d.isDirectory()).map((d) => d.name);
+  const stamps = await Promise.all(['order.json', ...names.map((n) => path.join(n, 'article.json'))].map((n) => fs.stat(path.join(RUNS, n)).then((st) => `${n}:${st.mtimeMs}`, () => `${n}:-`)));
+  const key = stamps.join('|');
+  if (examplesCache.key !== key) examplesCache = { key, value: await readExamples() };
+  return examplesCache.value;
+}
+async function readExamples() {
   let order = [];
   try { order = JSON.parse(await fs.readFile(path.join(RUNS, 'order.json'), 'utf8')); } catch {}
   const dirs = (await fs.readdir(RUNS, { withFileTypes: true }).catch(() => [])).filter((d) => d.isDirectory()).map((d) => d.name);
@@ -248,6 +272,7 @@ async function saveEdits(req, res, slug) {
   if (!found) return fail(res, 404, 'not_found', 'There is no article with this address.');
   if (found.saved) return fail(res, 403, 'read_only', 'Saved examples cannot be edited. Build the paper yourself to get an editable copy.');
   const body = JSON.parse((await readBody(req, 512 * 1024)).toString('utf8'));
+  if (!body || typeof body !== 'object' || Array.isArray(body)) throw new InputError('Send the edits as a JSON object.', 'bad_json');
   const file = path.join(found.dir, 'article.json');
   const a = JSON.parse(await fs.readFile(file, 'utf8'));
   const clean = (s, n) => String(s ?? '').slice(0, n);
@@ -270,8 +295,17 @@ async function saveEdits(req, res, slug) {
 }
 
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
-  const p = decodeURIComponent(url.pathname);
+  let url, p;
+  try {
+    url = new URL(req.url, 'http://localhost');
+    p = decodeURIComponent(url.pathname);
+    if (/[\0\\:]/.test(p)) throw new URIError('bad path');
+  } catch {
+    // a malformed address gets an answer at once instead of an open connection
+    return fail(res, 400, 'bad_address', 'This address is not valid.');
+  }
+  const origin = `http://${/^[\w.-]+(:\d+)?$/.test(req.headers.host || '') ? req.headers.host : `${HOST}:${PORT}`}`;
+  const reading = req.method === 'GET' || req.method === 'HEAD';
   try {
     // Changes only from this app's own pages: a request from another site or from a sandboxed
     // frame (Origin: null) cannot start a paid build or edit an article.
@@ -306,6 +340,10 @@ const server = http.createServer(async (req, res) => {
       return notFoundPage(res);
     }
     if (p.startsWith('/api/')) return fail(res, 404, 'not_found', 'Unknown API route.');
+    if (!reading) return send(res, 405, { error: { code: 'method_not_allowed', message: 'Pages and files answer GET and HEAD only.' } }, { Allow: 'GET, HEAD' });
+    if (p === '/robots.txt') return sendText(res, 200, 'text/plain; charset=utf-8', robotsTxt(origin));
+    if (p === '/sitemap.xml') return sendText(res, 200, 'application/xml; charset=utf-8', sitemapXml(origin, await listExamples()));
+    if (p === '/llms.txt') return sendText(res, 200, 'text/plain; charset=utf-8', llmsTxt(origin, await listExamples()));
     // The page that runs model-written simulation code in the browser. It is loaded only in an
     // <iframe sandbox="allow-scripts"> (opaque origin, no cookies, no storage) and may not open
     // any connection, so code from a paper cannot call this API or anything else.
@@ -316,7 +354,14 @@ const server = http.createServer(async (req, res) => {
       return res.end(html);
     }
     if (p === '/' || p === '/index.html') return (await serveFile(res, path.join(WEB, 'index.html'))) || notFoundPage(res);
-    if (/^\/a\/[^/]+\/?$/.test(p)) return (await serveFile(res, path.join(WEB, 'a.html'))) || notFoundPage(res);
+    if ((m = p.match(/^\/a\/([^/]+)\/?$/))) {
+      // The article address answers with the article itself in the HTML (title, description,
+      // structured data, full text), so a parser or a link preview gets the content without scripts.
+      const a = SLUG_RE.test(m[1]) ? await loadArticle(m[1]).catch(() => null) : null;
+      if (!a) return (await serveFile(res, path.join(WEB, 'a.html'), { status: 404 })) || notFoundPage(res);
+      const template = await fs.readFile(path.join(WEB, 'a.html'), 'utf8');
+      return sendText(res, 200, 'text/html; charset=utf-8', articlePage(template, a, m[1], origin), { 'Content-Security-Policy': csp() });
+    }
     if (/^\/build\/[^/]+\/?$/.test(p)) return (await serveFile(res, path.join(WEB, 'build.html'))) || notFoundPage(res);
     const file = inside(WEB, p);
     if (file && (await serveFile(res, file, { cache: p.startsWith('/fonts/') }))) return;
@@ -324,6 +369,7 @@ const server = http.createServer(async (req, res) => {
   } catch (e) {
     if (e instanceof InputError || e instanceof ModelError) return fail(res, 400, e.code, e.message);
     if (e instanceof SyntaxError) return fail(res, 400, 'bad_json', 'The request was not valid JSON.');
+    if (e instanceof URIError) return fail(res, 400, 'bad_request', 'The request could not be read.');
     console.error('[server]', e);
     if (!res.headersSent) fail(res, 500, 'internal', 'Something went wrong on the server.');
   }

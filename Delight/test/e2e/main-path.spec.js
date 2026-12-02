@@ -78,3 +78,19 @@ test('the theme menu opens over the article and switches the theme', async ({ pa
   await page.getByRole('menuitemradio', { name: 'Dark' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
+
+test('a program that does not run scripts still gets the article, the site map and clear errors', async ({ request }) => {
+  const html = await (await request.get('/a/kuramoto-3d-2021')).text();
+  expect(html).toContain('<h1>Shrinking a sphere of oscillators into a few equations</h1>');
+  expect(html).toContain('application/ld+json');
+  expect(html).toMatch(/matches the printed figure: 1\.0% of the y-axis span off/);
+  expect((await request.get('/a/no-such-paper')).status()).toBe(404);
+  expect((await request.get('/%E0%A4%A')).status()).toBe(400);
+  expect((await request.post('/index.html')).status()).toBe(405);
+  expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap:');
+  expect(await (await request.get('/sitemap.xml')).text()).toContain('/a/kuramoto-3d-2021');
+  expect(await (await request.get('/llms.txt')).text()).toContain('/api/articles/kuramoto-3d-2021');
+  const first = await request.get('/styles/base.css');
+  const again = await request.get('/styles/base.css', { headers: { 'If-None-Match': first.headers().etag } });
+  expect(again.status()).toBe(304);
+});
