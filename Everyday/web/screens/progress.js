@@ -22,6 +22,7 @@ const FAILS = {
   parse: { art: 'unsupported', title: 'This file could not be read' },
   timeout: { art: 'error', title: 'The check took too long' },
   network: { art: 'error', title: 'Could not reach the server' },
+  no_key: { art: 'error', title: 'Your own file needs an API key' },
 };
 
 export function mount(root, { navigate }) {
@@ -121,15 +122,17 @@ export function mount(root, { navigate }) {
     const text = [err.userMessage, err.retryHint].filter(Boolean).join(' ');
     const h = el('h1', 'state__title', info.title); h.classList.add('t-h3');
     const row = el('div', 'cluster');
-    const again = el('button', 'btn btn--primary', 'Try again'); again.type = 'button';
+    // Without a key a retry cannot succeed: the saved examples become the main way forward.
+    const noKey = err.code === 'no_key';
+    const again = el('button', noKey ? 'btn btn--quiet' : 'btn btn--primary', 'Try again'); again.type = 'button';
     again.addEventListener('click', () => start());
-    const ex = el('a', 'btn btn--secondary', 'Open an example instead'); ex.href = '/#examples'; ex.setAttribute('data-link', '');
+    const ex = el('a', noKey ? 'btn btn--primary' : 'btn btn--secondary', noKey ? 'Open a saved example' : 'Open an example instead'); ex.href = '/#examples'; ex.setAttribute('data-link', '');
     const other = el('a', 'btn btn--quiet', 'Choose another file'); other.href = '/#upload'; other.setAttribute('data-link', '');
-    row.append(again, ex, other);
+    if (noKey) row.append(ex, again); else row.append(again, ex, other);
     box.append(art, h, el('p', 'state__text', text), row);
     sec.append(box);
     root.append(sec);
-    again.focus();
+    (noKey ? ex : again).focus();
   }
 
   start();

@@ -1,17 +1,17 @@
-# Submission form (draft, refined with the product)
+# Submission form
 
-**Name:** Tieout
+| Field | Value |
+|---|---|
+| Name | Tieout |
+| Track | Everyday |
+| Repository | https://github.com/Alem-AI-Hackathon/hack-d021b2f9-darina-berentayeva (folder `Everyday/`) |
+| Video | `Everyday/video/tieout-demo.mp4` (96 s, 39.6 MB) |
+| Run | `cd Everyday && npm install && cp .env.example .env && npm start`, then http://localhost:5178 |
 
-**Description (first 300 characters show in the list):**
-Tieout turns the spreadsheet your prices or commissions depend on into a form and an API for your team. Claude rewrites the sheet as a readable program, code proves it matches the sheet on 10,000 inputs, and real errors in the sheet are shown by cell address.
+## Description (284 characters, all visible in the list)
 
-**Tags / technologies (≤10):** Claude Code, Claude Sonnet 5.5, Claude Haiku 5.5, spreadsheets, Excel, formula engine, HyperFormula, SheetJS, Node.js, equivalence testing
+Tieout turns the spreadsheet your prices, quotes or commissions depend on into a form and an API for your team. Claude rewrites the sheet as a readable program; plain code proves it gives the same answers as the sheet on 10,000 inputs and shows the sheet's own errors by cell address.
 
-## Video script (draft, ≤2 min)
+## Tags (10)
 
-0–10 s. Track Everyday. "Your company's prices live in one spreadsheet only one person understands." The sheet morphs into a form; the proof field fills: "Matches the sheet on 10,000 inputs. 3 errors found in the original."
-10–35 s. Live: open a real Enron pricing workbook (one click from the examples). Claude names the inputs and results and explains each formula block in plain words. The program appears with cell addresses in comments.
-35–65 s. The proof runs: 10,000 inputs computed by a real formula engine and by the program. First draft (what a single chat prompt gives) matched X%; Claude repaired it from counterexamples; now 10,000 of 10,000.
-65–85 s. Errors in the original: a number typed over a formula at F12, a total that skips the last row. Each with the cell, and how many quotes it changes.
-85–105 s. The team form and the API call. A new version of the sheet is uploaded: "Total changed for 12% of cases, mostly above 500 units."
-105–120 s. What Claude did vs what code checked; cost and time of the run.
+Claude Code, Claude Sonnet 5.5, Spreadsheets, Excel, Formula verification, Equivalence testing, HyperFormula, SheetJS, Node.js, Enron corpus
