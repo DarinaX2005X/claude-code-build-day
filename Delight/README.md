@@ -174,6 +174,17 @@ npm start
 | `npm run test:e2e` | Browser tests on desktop and phone; any console error fails a test (first time: `npx playwright install chromium`) | none |
 | `npm run eval` | Rebuilds every paper in `data/papers/catalog.json` | live, about $3 |
 
+**For programs.** A script, a crawler or a language model gets the same content as a person, without running JavaScript.
+
+| Address | What it returns |
+| --- | --- |
+| `/a/{slug}` | The article with its full text, description, Open Graph tags and schema.org JSON-LD already in the HTML; 404 for an unknown article |
+| `/api/articles/{slug}` | The same article as JSON: text blocks and, per figure, axes, parameters, digitized points, simulation code and the check results |
+| `/api/examples` | List of saved articles with the check status and error per figure |
+| `/llms.txt`, `/sitemap.xml`, `/robots.txt` | Site map for language models and crawlers; build pages and the paid build API are disallowed |
+
+Errors are JSON with a matching status (`{"error": {"code", "message"}}`). Static files send an ETag and answer 304 to a repeat request; a wrong method gets 405; a malformed address gets 400. A burst of 500 parallel requests to the first page is answered in under 2 s on a laptop.
+
 ## 5. How I used Claude Code
 
 I built Thaw with **VibeMachina**, my own skill for Claude Code: written rules, small scripts and a project memory that turn one Claude Code session into a small studio that takes a product from an idea to delivery. I do not type the code. I decide the product and check what comes back; agents research, design and build in parallel.

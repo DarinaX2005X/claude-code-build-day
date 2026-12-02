@@ -421,6 +421,8 @@ a.card:focus-visible { outline-offset: 6px; }
 /* the original: a scan on its own paper, never recoloured */
 .figpane--paper .figpane__frame { background: #fffdf8; box-shadow: var(--shadow-rest), inset 0 0 0 1px var(--rule); }
 .figpane--paper .figpane__frame img, .figpane--paper .figpane__frame canvas { width: 100%; height: 100%; object-fit: contain; }
+/* the scan's white takes the frame's paper tone, so no seam shows around a narrow figure */
+.figpane--paper .figpane__frame img { mix-blend-mode: multiply; }
 :root[data-theme="dark"] .figpane--paper .figpane__frame { filter: none; }
 .figpane--live .figpane__frame { background: var(--sheet); box-shadow: var(--shadow-rest), inset 0 0 0 1px var(--rule); }
 .figpane--live .figpane__label { color: var(--live); }
