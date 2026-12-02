@@ -447,7 +447,7 @@ ev(22.0, 'drop', 960); ev(22.3, 'word', 400); ev(22.9, 'word', 400); ev(23.6, 'w
 
 const FULL = [0, 0, 1920, 1080];
 const LAND_CROP = [440, 120, 1040, 585], BTN = [1206, 646, 66, 22];
-const BC1 = [330, 40, 700, 394], BC2 = [870, 0, 700, 394], BC3 = [330, 400, 540, 304];
+const BC1 = [370, 40, 500, 281], BC2 = [870, 0, 700, 394], BC3 = [330, 400, 540, 304];
 const WR_T = 34.7, WR1 = [330, 690, 540, 304];
 const ART_PAIR = [400, 80, 1200, 675], ART_LIVE = [400, 80, 1200, 675];
 const FAIL_CROP = [420, 40, 1100, 619];
@@ -491,7 +491,7 @@ scene(26.6, 30.2, (t) => {
   const map = winCrop('landing', fi / 30, crop, rect, 'localhost:5317');
   const btn = map(BTN[0], BTN[1]); const bs = rect[2] / crop[2];
   const press = seg(t, 29.45, 29.6); const fill = expoIn(seg(t, 29.65, 30.2));
-  if (press > 0) { const k = 1 - .08 * Math.sin(Math.PI * press) + fill * 40; plate(btn[0] - BTN[2] * bs * k, btn[1] - BTN[3] * bs * k, BTN[2] * 2 * bs * k, BTN[3] * 2 * bs * k, 10 * bs * (1 + fill * 10), '#0b6e80'); }
+  if (press > 0) { const k = 1 - .08 * Math.sin(Math.PI * press) + fill * 40; plate(btn[0] - BTN[2] * bs * k, btn[1] - BTN[3] * bs * k, BTN[2] * 2 * bs * k, BTN[3] * 2 * bs * k, 10 * bs * (1 + fill * 10), '#0b6e80'); if (fill < .6) txt('Build article', btn[0], btn[1] + 8 * bs, F(700, Math.round(19 * bs)), '#fff', { align: 'center', a: 1 - fill / .6 }); }
   if (L && L.mouse && t > 26.6 && fill < .3) { const mp = L.mouse[fi]; if (mp) { const p = t > 29.1 ? map(BTN[0], BTN[1]) : map(mp[0], mp[1]); const tr = expoOut(seg(t, 28.8, 29.4)); const m0 = map(mp[0], mp[1]); cursor(lerp(m0[0], p[0], tr) + 4, lerp(m0[1], p[1], tr) + 8, 1.3, press > 0 ? 1 : 0); } }
   land('Paste an arXiv link on the landing page', 240, 1050, F(850, 58), C.light, t, 26.9, { out: 29.5 });
   grain(t, .05);
@@ -511,7 +511,7 @@ scene(30.0, 41.2, (t) => {
   const ft = (t < 33.65 ? 108 + (t - 30) * 9 : t < 37.15 ? 150 + (t - 33.65) * 12 : 196 + (t - 37.15) * 14) / 15;
   const arrive = expoOut(seg(t, 30.0, 30.6)); const WW = 1240;
   const rect = [lerp(1920, 640, arrive), 150, WW, winH(WW)];
-  const bc = cropKeys(t, [[30.0, FULL], [31.5, FULL], [32.4, BC1], [33.5, BC1], [34.4, BC2], [36.9, BC2], [37.8, BC3], [40.4, BC3], [41.2, FULL]]);
+  const bc = cropKeys(t, [[30.0, FULL], [30.9, FULL], [31.7, BC1], [33.5, BC1], [34.4, BC2], [36.9, BC2], [37.8, BC3], [40.4, BC3], [41.2, FULL]]);
   winCrop('build', ft, bc, rect, BUILD_URL);
   replayTag(t, seg(t, 30.1, 30.4) * (1 - seg(t, 40.9, 41.2)), 'Replay of a saved run, sped up');
   for (let i = 0; i < STAGES.length; i++) {
@@ -594,7 +594,7 @@ scene(51.4, 55.6, (t) => {
   field('#0f6f80', '#06303a', .75, .25, 1.1);
   whip(t, 51.4, 55.4, true, true);
   const p = expoOut(seg(t, 51.4, 52.0)); const WW = 1240;
-  winCrop('build', WR_T + (t - 51.4) * .8, cropKeys(t, [[51.4, FULL], [52.2, FULL], [53.2, WR1], [55.6, WR1]]), [lerp(1920, 640, p), 150, WW, winH(WW)], BUILD_URL);
+  winCrop('build', WR_T + (t - 51.4) * .8, cropKeys(t, [[51.4, FULL], [52.1, FULL], [52.9, WR1], [55.6, WR1]]), [lerp(1920, 640, p), 150, WW, winH(WW)], BUILD_URL);
   replayTag(t, seg(t, 51.5, 51.8) * (1 - seg(t, 55.3, 55.6)), 'Replay of a saved run, sped up');
   land('WRITE', 80, 300, F(900, 96), C.paper, t, 51.6, { out: 55.2, exitDy: -80 });
   para('Claude Haiku 5.5 writes a short article in plain language.', 80, 420, F(420, 48, 'SI'), C.paper, t, 52.0, { out: 55.2, maxW: 520, lh: 60 });
@@ -634,9 +634,10 @@ scene(68.0, 75.2, (t) => {
   chain(90, 930, [['When it misses,', F(850, 96), C.paper, 68.4], ['it says so.', F(420, 104, 'SI'), '#f6c1b2', 68.9]], t, { out: 74.8 });
   const n = window.D.op.notes[0];
   land('“' + n.split('.')[0] + '.”', 90, 1015, F(500, 46), '#f6c1b2', t, 69.8, { out: 74.8, rise: 20 });
+  if (t > 72.0) { const q = expoOut(seg(t, 72.0, 72.9)); const pop = 1 + .12 * Math.sin(Math.PI * seg(t, 72.9, 73.3)); ctx.save(); ctx.translate(1755, 330); ctx.scale(pop, pop); txt(Math.round(34 * q) + '%', 0, 0, F(900, 96), '#f6c1b2', { align: 'center', a: seg(t, 72.0, 72.2) }); txt('off the print', 0, 44, F(600, 30), C.paper, { align: 'center', a: seg(t, 72.6, 72.9) }); ctx.restore(); }
   grain(t, .05);
 });
-ev(68.0, 'whoosh_in', 1500, { dur: .5 }); ev(68.4, 'word', 300); ev(68.9, 'word_low', 900); ev(69.8, 'stamp_fail', 900);
+ev(72.0, 'counter', 900, { dur: .9 }); ev(72.9, 'stamp_fail', 900); ev(68.0, 'whoosh_in', 1500, { dur: .5 }); ev(68.4, 'word', 300); ev(68.9, 'word_low', 900); ev(69.8, 'stamp_fail', 900);
 
 // ---------- D3. COST AND TIME 75 - 84 ----------
 scene(75.0, 84.2, (t) => {
@@ -646,12 +647,15 @@ scene(75.0, 84.2, (t) => {
   ctx.translate(0, -1000 * cubicIn(seg(t, 82.0, 82.5)));
   land('This paper:', 120, 300, F(420, 110, 'SI'), C.light, t, 75.3, { out: 83.6 });
   const r1 = expoOut(seg(t, 75.8, 77.0)); const secs = Math.round(lerp(0, +run.totalSeconds, r1)); const usd = lerp(0, run.totalUsd, r1);
+  const pk = 1 + .05 * Math.sin(Math.PI * seg(t, 80.5, 80.9)); ctx.save(); ctx.translate(700, 420); ctx.scale(pk, pk); ctx.translate(-700, -420);
   if (t > 75.8) { txt(`${secs} s`, 120, 520, F(900, 220), C.liveD, { a: seg(t, 75.8, 76.0) }); txt(`$${usd.toFixed(2)}`, 820, 520, F(900, 220), C.paper, { a: seg(t, 75.9, 76.1) }); }
+  ctx.restore();
+  land('Numbers from the run record saved with the article.', 120, 880, F(420, 40, 'SI'), '#9fe3ea', t, 80.5, { out: 83.8 });
   land('Claude read, rebuilt and wrote it in one saved run.', 120, 690, F(650, 52), C.light, t, 77.4, { out: 83.8 });
   land('A typical paper takes 1 to 4 minutes and costs about $0.25 to $0.45.', 120, 780, F(420, 52, 'SI'), C.light2, t, 79.0, { out: 83.8 });
   grain(t, .05);
 });
-ev(75.0, 'whoosh_in', 960, { dur: .4 }); ev(82.0, 'whoosh', 960, { dur: .5 }); ev(75.3, 'word', 300); ev(75.8, 'counter', 800, { dur: 1.2 }); ev(77.4, 'word', 400); ev(79.0, 'word', 400);
+ev(75.0, 'whoosh_in', 960, { dur: .4 }); ev(82.0, 'whoosh', 960, { dur: .5 }); ev(75.3, 'word', 300); ev(75.8, 'counter', 800, { dur: 1.2 }); ev(77.4, 'word', 400); ev(79.0, 'word', 400); ev(80.5, 'stamp', 900); ev(80.5, 'word', 400);
 
 // ---------- E. END 84 - 100: the curve that ran through the film folds into the mark ----------
 function curvePts(u) { return [lerp(80, 1840, u), 960 - Math.sin(u * Math.PI * .95) * 330 + u * 40]; }
@@ -673,7 +677,7 @@ scene(84.0, 92.01, (t) => {
   const hit = seg(t, 86.0, 86.15); const punch = 1 + .04 * Math.sin(Math.PI * seg(t, 86.0, 86.3));
   const wp = seg(t, 85.9, 86.6);
   ctx.save(); ctx.translate(960, 800); ctx.scale(punch, punch); ctx.translate(-960, -800);
-  if (wp > 0) printText('Thaw', 960, 830, F(800, 250), C.light, { align: 'center', period: 14, thick: lerp(.15, 1, expoOut(wp)), smear: i => (1 - expoOut(wp)) * (i % 2 ? 1 : -1) * 700 });
+  if (wp > 0) printText('Thaw', 960, 830, F(800, 250), C.light, { align: 'center', period: 14, thick: lerp(.15, 1, expoOut(wp)), a: expoOut(seg(t, 85.9, 86.15)) });
   ctx.restore();
   land('Papers whose figures you can move.', 960, 935, F(420, 60, 'SI'), C.light2, t, 87.0, { align: 'center' });
   txt('Claude Code Build Day Astana, Delight track', 960, 1025, F(600, 28), C.liveD, { align: 'center', a: seg(t, 87.8, 88.4), track: 1 });

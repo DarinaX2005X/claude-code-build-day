@@ -91,3 +91,9 @@ User verdict: the track plate overflowed, headlines ran over objects, dots and c
 | 84–92 | the curve folds into the mark, "Thaw", line, track | dot separator removed |
 
 Removed on purpose: decorative motes, slow pushes and drifts, crop-camera creep inside holds, field light that wandered, all `·` separators, tilted pills, the replay tag dot. Not done: a global time cut of the problem passage (music is on absolute times).
+
+## v3 (2 Dec, one revision round from the lead's frame review)
+
+Changed in `src/film.js`: (1) landing: the pressed Build button overlay now carries the label "Build article" until it fills the frame; (2) READ: whole page only 30.0 to 30.9 s, then in on the log alone (BC1 = 500 px wide crop, about 38 px text, no empty right panel); (3) WRITE: whole page 51.4 to 52.1 s, then in on the "Write the article" result (about 37 px text); (4) end mark: print-line assembly no longer smears lines sideways (that made the doubled "TThaw"); lines fade in and thicken, one word only; (5) holds: 72.0 to 73.3 s the error figure counts up to 34% beside the failing page ("off the print", sound: counter then stamp_fail); 80.5 s the 69 s and $0.24 pop and a line "Numbers from the run record saved with the article." lands (stamp); (6) busiest-frame check on the contact sheet found no new text over objects or unfitted plates.
+Verified: stills before and after the render (review/v3b), frames pulled from the final mp4 at 29.8, 31.5, 53.6, 72.6, 86.0, 86.2 s, contact sheet review/v3_sheet.jpg. Not listened to. v2 kept at review/thaw-demo-v2.mp4. Result 92.0 s, 44.7 MB, one full render.
+Not fixed: the replay page stays small in its window during whole-page beats by design.
