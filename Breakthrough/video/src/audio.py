@@ -470,13 +470,13 @@ def render_music(N, SEC, chords, events):
     s0, s1 = sec("run")
     for c in [c for c in chords if c["sec"] == "run"]: pad(c, .5, .4)
     def p_run(b):
-        if b < 4:
+        if b < 2:
             return dict(k=K4 + ([(15, .5)] if b == 3 else []), c=[(4, 1), (12, 1)] + ([(14, .3)] if b == 3 else []),
                         h=H8, o=[(14, .5)] if b % 2 else [])
         return dict(k=K4 + [(10, .55)] if b % 2 else K4, c=[(4, 1), (12, 1)], s=[(7, .25), (15, .3)] if b % 2 else [(15, .25)],
                     h=H16, o=[(6, .5), (14, .6)])
     drums(s0, s1, p_run, fill=True)
-    bass(s0, s1, None, fn=lambda b: "p1" if b < 4 else ("p2" if b < 8 else "long"), cut=900, until=s1 - 1.0)
+    bass(s0, s1, None, fn=lambda b: "p1" if b < 2 else ("p2" if b < 8 else "long"), cut=900, until=s1 - 1.0)
     bell(s0 + 4, 88, 2.0, .45); bell(s0 + 5, 91, 2.0, .4)
     for b in range(4, 9):                                      # counter-melody from bar 4
         ch = chord_at(s0 + b * 2.0 + .1)
@@ -508,7 +508,7 @@ def render_music(N, SEC, chords, events):
     for c in [c for c in chords if c["sec"] == "regression"]: pad(c, .3, .55)
     def p_reg(b):
         return dict(k=K4 + ([(10, .6), (15, .45)] if b % 2 else []), c=[(4, 1), (12, 1)], s=[(7, .25)] if b == 3 else [],
-                    h=H8 if b < 2 else H16, o=[(6, .55), (14, .65)] if b >= 2 else [(14, .5)])
+                    h=H16, o=[(6, .55), (14, .65)] if b >= 1 else [(14, .5)])
     drums(s0, s1, p_reg, fill=True)
     bass(s0, s1, None, fn=lambda b: "p1" if b < 2 else "p2", cut=1200, until=s1 - 1.0)
     motif(s0, 72, "maj", R2, 0, .85, 4500, layer=True)
@@ -551,9 +551,9 @@ def render_music(N, SEC, chords, events):
         stage = int((t_ - s0) // 8); st16 = int(round((t_ - s0) / STEP)) % 16
         if stage >= 1 and st16 in (2, 6, 10, 14): hat(t_, .3 + .1 * (stage - 1), "c")
         if stage >= 1 and st16 == 0 and int((t_ - s0) / 2) % 2 == 1: hat(t_ - STEP, .5, "o")
-        if stage >= 2 and st16 in (0, 4, 8, 12): kick(t_, .55 + .2 * (stage - 2))
-        if stage >= 3 and st16 in (4, 12): clap(t_, .8)
-        if stage >= 3 and st16 % 2 == 1: hat(t_, .2)
+        if stage >= 1 and st16 in (0, 4, 8, 12): kick(t_, .55 + .15 * (stage - 1))
+        if stage >= 2 and st16 in (4, 12): clap(t_, .75 + .05 * (stage - 2))
+        if stage >= 2 and st16 % 2 == 1: hat(t_, .2)
     bass(s0 + 8, s1, None, fn=lambda b: ("long" if b < 4 else ("p1" if b < 8 else "p2")), cut=700, vel=.85, until=s1 - 1.0)
     for b0 in (89, 97):
         mc = int(b0 - 73)
@@ -776,12 +776,13 @@ def s_stamp(r, ev, c):
     clank = sum(a * np.sin(2 * np.pi * f * (1 + .03 * c.v) * c.pf * t) * np.exp(-t / tau) for f, a, tau in ((310, .5, .15), (770, .4, .1), (1240, .3, .07), (1990, .25, .05)))
     return fade_out(np.tanh(th * 1.2) + slap + clank * .8, .1), 0
 def s_chime(r, ev, c):
-    m = pent(min(ev.get("n", 0), 9), False, 72); f = float(mtof(m)); n = int(1.8 * SR); t = T(n)
-    ratio = 3.5 + .01 * c.v; idx = 3.2 * np.exp(-t / .12) + .3
-    y = np.sin(2 * np.pi * f * t + np.sin(2 * np.pi * f * ratio * t) * idx) * np.exp(-t / .55)
-    y += .3 * np.sin(2 * np.pi * f * 2 * t) * np.exp(-t / .35) + .12 * np.sin(2 * np.pi * f * 3 * t) * np.exp(-t / .2)
-    y *= np.minimum(t / .002, 1)
-    return fade_out(y, .3), 0
+    # a struck stone bar locking into place: bar modes 1, 2.76, 5.40 with a dry knock, no bell shimmer
+    m = pent(min(ev.get("n", 0), 9), False, 60); f = float(mtof(m)); n = int(1.1 * SR); t = T(n)
+    y = sum(a * np.sin(2 * np.pi * f * k * t) * np.exp(-t / tau) for k, a, tau in ((1.0, 1.0, .32), (2.76, .45, .11), (5.40, .22, .045)))
+    knock = lp(r.standard_normal(n) * np.exp(-t / .006), 1800) * .8
+    thump = pitch_sine(f * .5, f * 1.4, .02, n) * np.exp(-t / .09) * .7
+    y = (y + knock + thump) * np.minimum(t / .001, 1)
+    return fade_out(np.tanh(y * 1.1), .2), 0
 def s_pluck(r, ev, c):
     ch = c.chord; tones = sorted({p + 12 * o for p in ch["v"] for o in (-12 // 12, 0, 1)})
     tones = [m for m in tones if 58 <= m <= 90]

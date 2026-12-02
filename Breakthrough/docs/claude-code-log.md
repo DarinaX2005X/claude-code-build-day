@@ -75,3 +75,27 @@ Short, real entries in the order things happened. Times are Astana (UTC+5), 2 De
 - 17:25 A fresh Sonnet reviewer, which had not seen MAIN's reasoning, judged the film from the contact sheets, the audit and the vibevideo review rules. MAIN accepted six findings: plates that grew after the words, a yellow plate left empty for a moment, a small oracle chip, small type in the Claude Code passage, a dead hold at 70–72 s and tiny mono credits. MAIN fixed all but the hold, which stays as the payoff on the swarm core. It rejected three findings as artifacts of the sheets: the time label covers the top-left of every tile, so the logo, the track tag and the replay label only looked clipped.
 - 17:45 The user asked to drop the older film from git history. MAIN rewrote history in a separate bare copy, removing only the older `coalmine-demo.mp4` blob. Before pushing it checked that the final tree was unchanged, that no commit was lost and that the old blob was gone. It pushed with `--force-with-lease` and moved the shared branch with an atomic compare-and-swap. The other two track sessions were committing to the same repository at the time, so the working folders were not touched.
 - 17:50 The user's note on the README: the Claude Code section should explain how the work is organised with VibeMachina rather than retell the session log. MAIN rewrote section 4 around the skill's parts, its principles, the dashboard and TESTING flow, and what was simplified for a one-day event. A Sonnet agent redrew `docs/pipeline.svg` as that organisation, with real text so the diagram stays machine-readable. A second Sonnet agent made the README banner, chips, screenshots and a capture loop from the running app. The film was uploaded as a GitHub attachment, so the README shows a player.
+- 18:05 A Sonnet QA agent poked the product the way a judge would, with bad input, a live run and keyboard use:
+  - Bad input: the UI got an empty input, broken JSON, wrong types, right-to-left text, emoji, a PNG and a 5 MB file; the API got the same bad bodies.
+  - Live run: one live swarm and its live regression on the real API, about $0.50.
+  - Keyboard: Tab focus follows each element's shape, Escape closes the breach panel and the theme menu works by keys.
+
+  It fixed four problems:
+  - a dropped PNG filled the text area with garbage;
+  - an unknown live-run URL hung on "connecting";
+  - a live fix run showed "n/a" for cost;
+  - the canvas threw on an empty colour.
+
+  Mobile Lighthouse on the first screen: accessibility 100, best practices 100, performance 66–67. The Compare page scores 99. On the first screen the score is held down by one 5-second main-thread task while the hero loads. Deferring the animation loop did not change it, so the cause is the first paint of the hero rather than the loop. It stays as a known limit.
+- 18:40 The user's notes on the film:
+  - the effects sounded like every other demo, and the success chime like a payment;
+  - the music should follow the pace on screen;
+  - the 5–8 s stretch jumped too fast to read.
+
+  MAIN changed four things:
+  - The success chime became a struck stone bar: bar modes 1, 2.76 and 5.4 with a dry knock.
+  - Hats, bass and kick now enter earlier in the run, regression and build passages, so the drums follow the camera stops.
+  - The hook went from three sentences in 4.5 s to two that each hold about 1.5 s. The canary sentence returns at 15 s anyway.
+  - The 0.25-second camera jerk at 7.25 s was removed, and the remaining moves were slowed.
+
+  The music is laid out on fixed seconds, so the hook could not be lengthened without rebuilding the score. Deeper camera work, 2.5D and new transitions did not fit before 19:30.

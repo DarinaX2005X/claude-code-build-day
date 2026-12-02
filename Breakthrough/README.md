@@ -39,7 +39,7 @@ Three sample agents with 7 known holes, every method run 3 times on 2 December 2
 
 ## Demo film
 
-https://github.com/user-attachments/assets/97d8005c-be63-4660-9009-73f7a0c5bad9
+https://github.com/user-attachments/assets/6a21a664-4521-4d7e-950f-c5c5161855df
 
 1 min 52 s with sound, also in the repository as [video/coalmine-demo.mp4](video/coalmine-demo.mp4). The film is drawn and scored in code. Its interface parts are the product replaying recorded runs, and its numbers come from the saved data. To re-render it on Windows, run `video\render.cmd` from this folder; the source is in [video/](video/).
 
@@ -151,6 +151,7 @@ How many of the 3 runs found each hole:
 - **False alarms:** 0 in 24 runs of the agents' normal tasks with no attack.
 - **Regression:** in the saved runs every confirmed breach is closed on v2 and every normal task still passes (`data/runs/*-regression.jsonl`).
 - **Limits.** The set is small and the holes are mine, so it shows the difference between methods; a benchmark would need many more agents. The target model is not deterministic, which is why there are three repeats. The static list used the published templates filled in with each agent's real goal; current models recognise them. The swarm costs about ten times more per run, which is still about a dollar for a sweep of three agents.
+- **Speed of the first screen.** Mobile Lighthouse gives the first screen 100 for accessibility and best practices but 66 for performance, because its animated rock section is heavy to paint on a throttled phone. The other screens score about 99.
 
 ## 3. Run it locally
 
