@@ -1,5 +1,5 @@
 // Replay of a saved run: `/build/replay?replay=<slug>`. Plays a recorded event stream
-// (`/files/<slug>/events.json`) when the run has one, otherwise rebuilds the same event
+// (`article.events`) when the run has one, otherwise rebuilds the same event
 // sequence from the article's log, stage records and attempts. Long waits are shortened;
 // every time and cost shown comes from the saved run. The page labels it as a replay.
 import { createSimulator } from '/js/chart/sim.js';
@@ -19,7 +19,7 @@ async function runBest(fig) {
   const sim = createSimulator(fig.code);
   try {
     const p = Object.fromEntries((fig.params || []).map((q) => [q.key, q.paperValue]));
-    return await Promise.race([sim.run(p), new Promise((r) => setTimeout(() => r(null), 2500))]);
+    return await Promise.race([sim.run(p), new Promise((r) => setTimeout(() => r(null), 6000))]);
   } catch { return null; } finally { sim.destroy(); }
 }
 
@@ -84,16 +84,12 @@ export async function loadReplay(slug) {
   const r = await fetch(`/api/articles/${encodeURIComponent(slug)}`);
   if (!r.ok) { const err = new Error('There is no saved run with this name.'); err.code = 'not_found'; throw err; }
   const article = await r.json();
-  try {
-    const rec = await fetch(`/files/${encodeURIComponent(slug)}/events.json`);
-    if (rec.ok && (rec.headers.get('content-type') || '').includes('json')) {
-      const list = await rec.json();
-      if (Array.isArray(list) && list.length) {
-        const t0 = list[0].at ?? 0;
-        return { article, events: list.map((e) => ({ t: ((e.at ?? t0) - t0) / 1000, e })) };
-      }
-    }
-  } catch { /* no recorded stream: rebuild it from the article */ }
+  // a run saved with its raw event stream replays that stream exactly
+  const list = Array.isArray(article.events) ? article.events : null;
+  if (list?.length) {
+    const t0 = list[0].at ?? 0;
+    return { article, events: list.map((e) => ({ t: ((e.at ?? t0) - t0) / 1000, e })) };
+  }
   const live = new Map();
   await Promise.all((article.figures ?? []).map(async (f) => live.set(f.id, await runBest(f))));
   return { article, events: synthesize(article, live) };

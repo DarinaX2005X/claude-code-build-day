@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thaw simulation sandbox</title>
+</head>
+<body>
+<script>
+// Runs model-written simulate(p, rng) code away from Thaw's origin. Loaded only inside
+// <iframe sandbox="allow-scripts"> (opaque origin, CSP connect-src 'none'). The code runs
+// in a Worker made from a Blob; a run that hangs for 1.5 s is stopped and the worker recreated.
+// Messages in:  {type:'init', code} | {type:'run', id, params}
+// Messages out: {type:'ready'} | {id, ok:true, result, ms} | {id, ok:false, error}
+(function () {
+  "use strict";
+  var RNG_SRC = "function rng(seed){ let a = (seed >>> 0) || 1; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }";
+  var WATCHDOG_MS = 1500;
+  var url = null, worker = null, broken = null, inflight = null, timer = 0, fallback = null;
+
+  function reply(msg) { parent.postMessage(msg, "*"); }
+
+  function runner(code) {
+    return "const __post = self.postMessage.bind(self);\n" +
+      "for (const k of ['fetch','XMLHttpRequest','WebSocket','EventSource','importScripts','indexedDB','caches','BroadcastChannel']) { try { Object.defineProperty(self, k, { value: undefined, configurable: false, writable: false }); } catch (e) {} }\n" +
+      RNG_SRC + "\n" +
+      "let __sim = null, __loadError = null;\n" +
+      "try { __sim = (function (self, globalThis, postMessage, onmessage, fetch, XMLHttpRequest, WebSocket, importScripts, close) {\n" + code + "\n;return typeof simulate === 'function' ? simulate : null; })();\n" +
+      "  if (!__sim) __loadError = 'The code does not define simulate(p).';\n" +
+      "} catch (e) { __loadError = 'The code does not load: ' + (e && e.message || e); }\n" +
+      "self.onmessage = function (ev) {\n" +
+      "  const id = ev.data.id, params = ev.data.params;\n" +
+      "  if (__loadError) { __post({ id, ok: false, error: __loadError }); return; }\n" +
+      "  const t0 = performance.now();\n" +
+      "  try {\n" +
+      "    const r = __sim(params, rng);\n" +
+      "    if (!r || !r.x || typeof r.series !== 'object' || !r.series) throw new Error('simulate() must return {x: [...], series: {...}}.');\n" +
+      "    const x = Array.from(r.x, Number); const series = {};\n" +
+      "    for (const k of Object.keys(r.series)) series[k] = Array.from(r.series[k] || [], Number);\n" +
+      "    __post({ id, ok: true, result: { x, series }, ms: performance.now() - t0 });\n" +
+      "  } catch (e) { __post({ id, ok: false, error: String(e && e.message || e) }); }\n" +
+      "};\n";
+  }
+
+  function done(msg) {
+    clearTimeout(timer);
+    if (!inflight || msg.id !== inflight) return;
+    inflight = null;
+    reply(msg);
+  }
+
+  function spawn() {
+    try {
+      worker = new Worker(url);
+    } catch (e) {
+      worker = null;
+      broken = "This browser cannot start the simulation sandbox.";
+      return;
+    }
+    worker.onmessage = function (ev) { done(ev.data || {}); };
+    worker.onerror = function (ev) {
+      ev.preventDefault();
+      broken = "The code does not load: " + (ev.message || "syntax error");
+      if (inflight) done({ id: inflight, ok: false, error: broken });
+    };
+  }
+
+  window.addEventListener("message", function (ev) {
+    if (ev.source !== parent) return;
+    var d = ev.data || {};
+    if (d.type === "init" && !url) {
+      url = URL.createObjectURL(new Blob([runner(String(d.code || ""))], { type: "text/javascript" }));
+      spawn();
+    } else if (d.type === "run") {
+      if (broken || !worker) { reply({ id: d.id, ok: false, error: broken || "The simulation is not ready." }); return; }
+      inflight = d.id;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        try { worker.terminate(); } catch (e) {}
+        spawn();
+        done({ id: d.id, ok: false, error: "The simulation took longer than 1.5 s and was stopped." });
+      }, WATCHDOG_MS);
+      worker.postMessage({ id: d.id, params: d.params });
+    }
+  });
+  reply({ type: "ready" });
+})();
+</script>
+</body>
+</html>

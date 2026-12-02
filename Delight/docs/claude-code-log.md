@@ -30,3 +30,16 @@ Short entries written while building, newest last. Times are Asia/Almaty (UTC+5)
 
 ## 15:35 My own bug, caught before it cost anything
 - I added the image hint to the build prompt with a Python string replace; `\n` became a real newline inside a single-quoted JS string, and the eval crashed on import. Fixed in `server/pipeline/stages.js`; I now load the module once (`node -e "import(...)"`) after every scripted edit.
+
+## 16:20 A neighbouring session's security review found a real hole
+- The Breakthrough session (prompt-injection red team) ran a security review over the repo and flagged `web/js/chart/sim.js`: in the browser, the model-written `simulate()` ran in a Worker built from a Blob on the app's own origin. A malicious paper could get code into a saved article that calls this app's API (for example, starts paid builds). Hiding `fetch` inside the Worker is not a sandbox.
+- Fix: the code now runs in `<iframe sandbox="allow-scripts">` without `allow-same-origin`, at `/sandbox.html`, which the server sends with its own CSP `connect-src 'none'`; the Worker is created inside it, and the page talks to it only through `postMessage`. The server side was already isolated: a separate Node process with `--permission`, `vm` without code generation from strings, a timeout and a static check.
+
+## 16:25 Live build through the server
+- POST /api/build with `https://arxiv.org/abs/2609.21904` → SSE stream → article in `data/articles/`. 74 s, $0.24, both chosen figures reproduced (0.4% and 2.6% of the y-span). On the eval run of the same paper the reader picked Figures 2 and 4 instead of 2 and 3; both runs passed the check.
+
+## 16:35 Eval on 8 real papers (live API, Sonnet 5.5 + Haiku 5.5)
+- 14 figures chosen by the pipeline: 8 reproduced, 2 partial, 4 failed. On the first attempt only 3 were reproduced; the checker → repair loop brought it to 8. Total $2.46, median 189 s per paper. Raw: `data/eval.json`, log of every attempt in each `data/runs/<slug>/article.json`.
+- The COVID paper that failed in the first probe (best 15.4%) now reproduces FIG. 4 after the change that lets the builder see the figure image.
+- One paper (2511.08202) has only tables; the reader stage said so and the product shows "No figure in this paper could be rebuilt" instead of inventing one.
+- Because the reference points are themselves read off the figure by Claude, I checked the saved simulations against numbers stated in the paper text, with no model involved: logistic map λ(0.9) = −0.110 vs −0.1055 in the text, λ(4) = 0.695 vs ln 2 = 0.693; SIR discrete model peak 0.835 on day 11 vs "about 83% … day 11"; Kuramoto analytic order parameter 0.894 at K = 10 = √0.8; money-exchange histogram height at m≈0 is 15.5 vs 15.5 read by the scout.
