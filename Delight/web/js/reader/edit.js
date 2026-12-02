@@ -60,7 +60,7 @@ export function initEdit({ article, root, bar, toggle, ctx, rerenderText }) {
     saveBtn.disabled = true;
     errBox.hidden = true;
     try {
-      const r = await fetch(`/api/articles/${encodeURIComponent(article.slug)}`, {
+      const r = await fetch(`/api/articles/${encodeURIComponent(ctx.slug)}`, {
         method: "PUT",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ title, dek, blocks, defaults: ctx.defaults }),

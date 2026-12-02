@@ -1,0 +1,145 @@
+{
+  "summary": {
+    "runAt": "2026-12-02T10:17:50.970Z",
+    "model": "claude-sonnet-5-5",
+    "figures": 14,
+    "onePrompt": {
+      "reproduced": 4,
+      "partial": 0,
+      "failed": 10
+    },
+    "thaw": {
+      "reproduced": 8,
+      "partial": 2,
+      "failed": 4
+    }
+  },
+  "figures": [
+    {
+      "slug": "sir-epidemic-2026",
+      "figure": "Figure 4",
+      "thaw": "reproduced",
+      "thawNrmse": 0.03164446792967163,
+      "usd": 0.149532,
+      "baseline": "reproduced",
+      "baselineNrmse": 0.03164446792967163
+    },
+    {
+      "slug": "logistic-chaos-2024",
+      "figure": "Figure 5",
+      "thaw": "reproduced",
+      "thawNrmse": 0.04003878488339428,
+      "usd": 0.099716,
+      "baseline": "failed",
+      "note": "Script execution timed out after 2000ms"
+    },
+    {
+      "slug": "covid-sird-2020",
+      "figure": "FIG. 4 (top)",
+      "thaw": "reproduced",
+      "thawNrmse": 0.029425357710281125,
+      "usd": 0.072188,
+      "baseline": "failed",
+      "baselineNrmse": 0.42474286052425947
+    },
+    {
+      "slug": "opinion-clusters-2001",
+      "figure": "Figure 2",
+      "thaw": "failed",
+      "thawNrmse": 0.34497247211547905,
+      "usd": 0.107058,
+      "baseline": "failed",
+      "baselineNrmse": 0.32893925725194256
+    },
+    {
+      "slug": "sir-epidemic-2026",
+      "figure": "Figure 2",
+      "thaw": "reproduced",
+      "thawNrmse": 0.0016451312339584871,
+      "usd": 0.140996,
+      "baseline": "reproduced",
+      "baselineNrmse": 0.0016451312339584871
+    },
+    {
+      "slug": "money-exchange-2000",
+      "figure": "FIG. 3",
+      "thaw": "reproduced",
+      "thawNrmse": 0.025364067301977752,
+      "usd": 0.067314,
+      "baseline": "failed",
+      "note": "Script execution timed out after 2000ms"
+    },
+    {
+      "slug": "logistic-chaos-2024",
+      "figure": "Figure 6",
+      "thaw": "failed",
+      "thawNrmse": 0.27402475107601265,
+      "usd": 0.098886,
+      "baseline": "failed",
+      "baselineNrmse": 0.27402475107379537
+    },
+    {
+      "slug": "kuramoto-stability-2024",
+      "figure": "Figure 4",
+      "thaw": "failed",
+      "thawNrmse": 0.15799879859713517,
+      "usd": 0.13075,
+      "baseline": "failed",
+      "note": "Script execution timed out after 2000ms"
+    },
+    {
+      "slug": "covid-sird-2020",
+      "figure": "FIG. 2 (top, Italy)",
+      "thaw": "partial",
+      "thawNrmse": 0.08616635814995655,
+      "usd": 0.070296,
+      "baseline": "failed",
+      "baselineNrmse": 0.17202911411950897
+    },
+    {
+      "slug": "kuramoto-3d-2021",
+      "figure": "Figure 4(a)",
+      "thaw": "reproduced",
+      "thawNrmse": 0.010196198199360603,
+      "usd": 0.14951,
+      "baseline": "failed",
+      "note": "series.quad contains NaN or Infinity."
+    },
+    {
+      "slug": "opinion-clusters-2001",
+      "figure": "Figure 1",
+      "thaw": "failed",
+      "thawNrmse": 0.25388639138176655,
+      "usd": 0.107088,
+      "baseline": "failed",
+      "baselineNrmse": 0.25554173817591447
+    },
+    {
+      "slug": "money-exchange-2000",
+      "figure": "FIG. 1",
+      "thaw": "reproduced",
+      "thawNrmse": 0.05768505806678649,
+      "usd": 0.0652,
+      "baseline": "reproduced",
+      "baselineNrmse": 0.04819967663300135
+    },
+    {
+      "slug": "kuramoto-3d-2021",
+      "figure": "Figure 2(b)",
+      "thaw": "reproduced",
+      "thawNrmse": 0.049345294880389315,
+      "usd": 0.124362,
+      "baseline": "reproduced",
+      "baselineNrmse": 0.04809215959838486
+    },
+    {
+      "slug": "kuramoto-stability-2024",
+      "figure": "Figure 5",
+      "thaw": "partial",
+      "thawNrmse": 0.10857304060611292,
+      "usd": 0.120252,
+      "baseline": "failed",
+      "note": "Script execution timed out after 2000ms"
+    }
+  ]
+}

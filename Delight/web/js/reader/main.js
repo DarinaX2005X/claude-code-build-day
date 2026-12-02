@@ -41,7 +41,7 @@ function runLabel(a) {
   const models = [...new Set(Object.values(run.models || {}).filter(Boolean).map(modelName))];
   const parts = [dateText(a.createdAt), models.join(" and "), Number.isFinite(Number(run.totalUsd)) ? `$${Number(run.totalUsd).toFixed(2)}` : "", run.totalSeconds ? `${durText(run.totalSeconds)} of agent work` : ""].filter(Boolean);
   const kind = a.saved ? "Saved run" : "Your build";
-  return `<p class="art__run t-small"><span class="pill" data-status="saved">${statusGlyph("saved")}${kind}</span><span class="art__run-meta num">${esc(parts.join(", "))}</span></p>`;
+  return `<p class="art__run t-small"><span class="pill" data-status="saved">${statusGlyph("saved")}${kind}</span><span class="art__run-meta">${esc(parts.join(", "))}</span></p>`;
 }
 
 /* ---------- article ---------- */
@@ -49,7 +49,7 @@ function render(a) {
   clearArticle();
   const src = a.source || {};
   const pdfBase = src.absUrl ? src.absUrl.replace("/abs/", "/pdf/") : src.pdfUrl || null;
-  const ctx = { slug: a.slug || slug, pdfBase, figures: a.figures || [], defaults: {} };
+  const ctx = { slug: slug || a.slug, pdfBase, figures: a.figures || [], defaults: {} };
   const figById = new Map((a.figures || []).map((f) => [f.id, f]));
   document.title = a.article?.title || src.title || "Thaw";
 
@@ -139,7 +139,7 @@ function render(a) {
     articleCleanups.push(initEdit({ article: a, root: main, bar: $(".editbar", main), toggle: $("[data-edit]", tools), ctx, rerenderText }));
   }
 
-  loadNext(a.slug || slug);
+  loadNext(ctx.slug);
 }
 
 async function loadNext(current) {

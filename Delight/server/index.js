@@ -1,7 +1,7 @@
 // Thaw server: static pages, saved articles, and live builds streamed as server-sent events.
 import http from 'node:http';
 import fs from 'node:fs/promises';
-import { createReadStream, existsSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +18,17 @@ const PORT = Number(process.env.PORT) || 5317;
 const HOST = process.env.HOST || '127.0.0.1';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon', '.pdf': 'application/pdf', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' };
-const CSP = "default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
+// The simulation sandbox (web/sandbox.html) is loaded as <iframe sandbox="allow-scripts" srcdoc>,
+// which inherits this policy, so its one inline script is allowed by hash and nothing else inline is.
+// The sandbox adds its own stricter meta policy (connect-src 'none') on top.
+function sandboxHash() {
+  try {
+    const html = readFileSync(path.join(WEB, 'sandbox.html'), 'utf8');
+    const m = html.match(/<script>([\s\S]*?)<\/script>/);
+    return m ? ` 'sha256-${crypto.createHash('sha256').update(m[1], 'utf8').digest('base64')}'` : '';
+  } catch { return ''; }
+}
+const csp = () => `default-src 'self'; script-src 'self'${sandboxHash()}; worker-src 'self' blob:; frame-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`;
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,80}$/;
 const jobs = new Map();
@@ -35,7 +45,7 @@ async function serveFile(res, file, { cache = false } = {}) {
   try {
     const st = await fs.stat(file);
     if (!st.isFile()) throw new Error('not file');
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': cache ? 'public, max-age=3600' : 'no-cache', 'Content-Security-Policy': CSP, 'X-Content-Type-Options': 'nosniff' });
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': cache ? 'public, max-age=3600' : 'no-cache', 'Content-Security-Policy': csp(), 'X-Content-Type-Options': 'nosniff' });
     createReadStream(file).pipe(res);
     return true;
   } catch {
@@ -52,7 +62,7 @@ async function notFoundPage(res) {
   const file = path.join(WEB, '404.html');
   if (existsSync(file)) {
     const html = await fs.readFile(file);
-    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': CSP });
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': csp() });
     return res.end(html);
   }
   send(res, 404, 'Not found');
@@ -167,6 +177,7 @@ async function startBuild(req, res) {
     source = { fileName: name };
     pdfPromise = Promise.resolve(pdf);
   } else {
+    if (type !== 'application/json') throw new InputError('Send a JSON body {"arxiv": "..."} or a PDF.', 'bad_type');
     const body = await readBody(req, 4096);
     let parsed;
     try { parsed = JSON.parse(body.toString('utf8') || '{}'); } catch { throw new InputError('The request was not valid JSON.', 'bad_json'); }
@@ -247,6 +258,11 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const p = decodeURIComponent(url.pathname);
   try {
+    // Changes only from this app's own pages: a request from another site or from a sandboxed
+    // frame (Origin: null) cannot start a paid build or edit an article.
+    if (req.method !== 'GET' && req.method !== 'HEAD' && req.headers.origin && req.headers.origin !== `http://${req.headers.host}`) {
+      return fail(res, 403, 'foreign_origin', 'Requests that change data must come from this app.');
+    }
     if (p === '/api/health') return send(res, 200, { ok: true, keyConfigured: hasKey(), models: MODELS, prices: PRICES });
     if (p === '/api/examples' && req.method === 'GET') return send(res, 200, await listExamples());
     if (p === '/api/build' && req.method === 'POST') return await startBuild(req, res);
@@ -264,6 +280,8 @@ const server = http.createServer(async (req, res) => {
     if ((m = p.match(/^\/files\/([^/]+)\/([\w.-]+\.(png|json))$/))) {
       const found = articleDir(m[1]);
       if (found && m[2] !== 'trace.json' && (await serveFile(res, path.join(found.dir, m[2]), { cache: true }))) return;
+      // While a build runs, its figure crops exist before article.json does.
+      if (!found && m[3] === 'png' && SLUG_RE.test(m[1]) && [...jobs.values()].some((j) => j.slug === m[1]) && (await serveFile(res, path.join(ARTICLES, m[1], m[2])))) return;
       // Figures of papers whose license does not allow redistribution are not committed:
       // they are cut from the arXiv PDF on first view and cached locally.
       if (found && /^f\d+\.png$/.test(m[2])) {
