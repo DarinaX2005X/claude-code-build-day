@@ -1,36 +1,36 @@
 {
  "toolId": "chris-stokley-3842-slc-march-2001-from-max-sale-only",
  "version": 1,
- "createdAt": "2026-12-02T10:23:42.152Z",
+ "createdAt": "2026-12-02T10:34:06.839Z",
  "source": "saved",
  "claudeMode": "live",
  "models": {
   "understand": "claude-sonnet-5-5",
   "translate": "claude-sonnet-5-5",
   "repair": "claude-sonnet-5-5",
-  "explain": "claude-haiku-5-5"
+  "triage": "claude-sonnet-5-5"
  },
  "cost": {
-  "usd": 0.106515,
-  "inputTokens": 38099,
-  "outputTokens": 9632,
-  "cacheReadTokens": 4320,
+  "usd": 0.114948,
+  "inputTokens": 30305,
+  "outputTokens": 5390,
+  "cacheReadTokens": 4378,
   "cacheWriteTokens": 0,
   "calls": 3
  },
  "timing": {
-  "totalMs": 53956,
+  "totalMs": 43188,
   "stages": {
-   "parse": 24,
-   "graph": 9,
-   "understand": 15351,
-   "prepare": 149,
-   "translate": 14205,
-   "prove": 1842,
-   "audit": 3709,
-   "explain": 18666
+   "parse": 28,
+   "graph": 16,
+   "understand": 16478,
+   "prepare": 212,
+   "translate": 16239,
+   "prove": 2082,
+   "audit": 811,
+   "explain": 7320
   },
-  "claudeMs": 48215
+  "claudeMs": 40031
  },
  "workbookMeta": {
   "fileName": "chris_stokley__3842__SLC March 2001 From MAX sale only.xlsx",
@@ -65,13 +65,53 @@
   "warnings": []
  },
  "spec": {
-  "title": "SCL März 2001 Abgleich: Enron-Verkauf vs. SCL-Daten",
-  "summary": "Dieses Blatt gleicht die Energieverkäufe von Enron an Seattle City Light (SCL) für März 2001 ab. Es vergleicht tägliche MW und Beträge sowie die Deal-Daten vom 31.03. und zeigt die Differenzen für Controller und Händler.",
+  "title": "Enron Sale to SCL – March 2001 Reconciliation",
+  "summary": "Reconciles the March 2001 power sale volumes (MW) and amounts between Enron's records and Seattle City Light (SCL) data. It shows the daily and total differences, including the 65 MW of real-time trades that Enron treats as part of the basis MW.",
   "inputs": [
    {
+    "cell": "Enron Sale to SCL!C6",
+    "name": "scl1Mar01GrossMw",
+    "label": "SCL Sum of Gross MW, 3/1/2001",
+    "kind": "number",
+    "value": 3412,
+    "unit": "MW",
+    "min": 0,
+    "max": 6000
+   },
+   {
+    "cell": "Enron Sale to SCL!E6",
+    "name": "enron1Mar01GrossMw",
+    "label": "Enron Sum of Gross MW, 3/1/2001",
+    "kind": "number",
+    "value": 4612,
+    "unit": "MW",
+    "min": 0,
+    "max": 7000
+   },
+   {
+    "cell": "Enron Sale to SCL!C7",
+    "name": "scl1Mar01TotalAmt",
+    "label": "SCL Sum of Total Amt, 3/1/2001",
+    "kind": "number",
+    "value": 774011,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   },
+   {
+    "cell": "Enron Sale to SCL!E7",
+    "name": "enron1Mar01TotalAmt",
+    "label": "Enron Sum of Total Amt, 3/1/2001",
+    "kind": "number",
+    "value": 774011,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   },
+   {
     "cell": "Enron Sale to SCL!C66",
-    "name": "sclGrossMw31",
-    "label": "SCL Sum of Gross MW (31.03.)",
+    "name": "scl31Mar01GrossMw",
+    "label": "SCL Sum of Gross MW, 3/31/2001",
     "kind": "number",
     "value": 3880,
     "unit": "MW",
@@ -80,8 +120,8 @@
    },
    {
     "cell": "Enron Sale to SCL!E66",
-    "name": "enronGrossMw31",
-    "label": "Enron Sum of Gross MW (31.03.)",
+    "name": "enron31Mar01GrossMw",
+    "label": "Enron Sum of Gross MW, 3/31/2001",
     "kind": "number",
     "value": 5145,
     "unit": "MW",
@@ -90,8 +130,8 @@
    },
    {
     "cell": "Enron Sale to SCL!C67",
-    "name": "sclTotalAmt31",
-    "label": "SCL Sum of Total Amt (31.03.)",
+    "name": "scl31Mar01TotalAmt",
+    "label": "SCL Sum of Total Amt, 3/31/2001",
     "kind": "number",
     "value": 934342.5,
     "unit": "USD",
@@ -100,8 +140,8 @@
    },
    {
     "cell": "Enron Sale to SCL!E67",
-    "name": "enronTotalAmt31",
-    "label": "Enron Sum of Total Amt (31.03.)",
+    "name": "enron31Mar01TotalAmt",
+    "label": "Enron Sum of Total Amt, 3/31/2001",
     "kind": "number",
     "value": 951792.5,
     "unit": "USD",
@@ -109,29 +149,9 @@
     "max": 1500000
    },
    {
-    "cell": "Sale 3-31 data!S4",
-    "name": "sclGrossMwDeal1",
-    "label": "SCL Gross MW (Zeile 4)",
-    "kind": "number",
-    "value": 1,
-    "unit": "MW",
-    "min": 0,
-    "max": 2000
-   },
-   {
-    "cell": "Sale 3-31 data!T4",
-    "name": "sclPriceDeal1",
-    "label": "SCL Price (Zeile 4)",
-    "kind": "number",
-    "value": 34.25,
-    "unit": "USD/MWh",
-    "min": 0,
-    "max": 400
-   },
-   {
     "cell": "Sale 3-31 data!S5",
     "name": "sclGrossMwDeal2",
-    "label": "SCL Gross MW (Zeile 5)",
+    "label": "SCL Gross MW (deal 516182.1)",
     "kind": "number",
     "value": 400,
     "unit": "MW",
@@ -141,37 +161,17 @@
    {
     "cell": "Sale 3-31 data!T5",
     "name": "sclPriceDeal2",
-    "label": "SCL Price (Zeile 5)",
+    "label": "SCL Price (deal 516182.1)",
     "kind": "number",
     "value": 300,
     "unit": "USD/MWh",
     "min": 0,
-    "max": 400
-   },
-   {
-    "cell": "Sale 3-31 data!S6",
-    "name": "sclGrossMwDeal3",
-    "label": "SCL Gross MW (Zeile 6)",
-    "kind": "number",
-    "value": 1800,
-    "unit": "MW",
-    "min": 0,
-    "max": 2000
-   },
-   {
-    "cell": "Sale 3-31 data!T6",
-    "name": "sclPriceDeal3",
-    "label": "SCL Price (Zeile 6)",
-    "kind": "number",
-    "value": 200,
-    "unit": "USD/MWh",
-    "min": 0,
-    "max": 400
+    "max": 500
    },
    {
     "cell": "Sale 3-31 data!S18",
     "name": "realTimeMw1",
-    "label": "Real-Time-Kauf 1 MW (HE 20)",
+    "label": "Real-time trade 1 MW (HE 20)",
     "kind": "number",
     "value": 15,
     "unit": "MW",
@@ -181,7 +181,7 @@
    {
     "cell": "Sale 3-31 data!T18",
     "name": "realTimePrice1",
-    "label": "Real-Time-Kauf 1 Preis",
+    "label": "Real-time trade 1 price",
     "kind": "number",
     "value": 290,
     "unit": "USD/MWh",
@@ -191,7 +191,7 @@
    {
     "cell": "Sale 3-31 data!S19",
     "name": "realTimeMw2",
-    "label": "Real-Time-Kauf 2 MW (HE 21)",
+    "label": "Real-time trade 2 MW (HE 21)",
     "kind": "number",
     "value": 15,
     "unit": "MW",
@@ -201,7 +201,7 @@
    {
     "cell": "Sale 3-31 data!T19",
     "name": "realTimePrice2",
-    "label": "Real-Time-Kauf 2 Preis",
+    "label": "Real-time trade 2 price",
     "kind": "number",
     "value": 290,
     "unit": "USD/MWh",
@@ -211,7 +211,7 @@
    {
     "cell": "Sale 3-31 data!S20",
     "name": "realTimeMw3",
-    "label": "Real-Time-Kauf 3 MW (HE 22)",
+    "label": "Real-time trade 3 MW (HE 22)",
     "kind": "number",
     "value": 35,
     "unit": "MW",
@@ -221,7 +221,7 @@
    {
     "cell": "Sale 3-31 data!T20",
     "name": "realTimePrice3",
-    "label": "Real-Time-Kauf 3 Preis",
+    "label": "Real-time trade 3 price",
     "kind": "number",
     "value": 250,
     "unit": "USD/MWh",
@@ -231,99 +231,94 @@
   ],
   "outputs": [
    {
-    "cell": "Enron Sale to SCL!E68",
-    "name": "enronTotalGrossMw",
-    "label": "Total Sum of Gross MW (Enron)",
+    "cell": "Enron Sale to SCL!G68",
+    "name": "totalMwDifference",
+    "label": "Total MW difference (SCL minus Enron)",
     "unit": "MW"
    },
    {
-    "cell": "Enron Sale to SCL!G68",
-    "name": "basisMwDifference",
-    "label": "Differenz Basis-MW (SCL minus Enron)",
+    "cell": "Enron Sale to SCL!I69",
+    "name": "totalAmountDifference",
+    "label": "Total amount difference after basis MW",
+    "unit": "USD"
+   },
+   {
+    "cell": "Enron Sale to SCL!E68",
+    "name": "enronTotalGrossMw",
+    "label": "Enron total Gross MW",
     "unit": "MW"
    },
    {
     "cell": "Enron Sale to SCL!E69",
-    "name": "enronTotalAmt",
-    "label": "Total Sum of Total Amt (Enron)",
-    "unit": "USD"
-   },
-   {
-    "cell": "Enron Sale to SCL!I69",
-    "name": "amountDifference",
-    "label": "Betragsdifferenz nach Basis-Bereinigung",
+    "name": "enronTotalAmount",
+    "label": "Enron total amount",
     "unit": "USD"
    },
    {
     "cell": "Sale 3-31 data!U23",
-    "name": "sclTotalAmtInclRealTime",
-    "label": "SCL Gesamtbetrag inkl. Real-Time",
+    "name": "sclTotalAmountWithRealTime",
+    "label": "SCL total amount incl. real-time trades",
     "unit": "USD"
    },
    {
     "cell": "Sale 3-31 data!S23",
-    "name": "sclTotalMwInclRealTime",
-    "label": "SCL Gesamt-MW inkl. Real-Time",
+    "name": "sclTotalMwWithRealTime",
+    "label": "SCL total MW incl. real-time trades",
+    "unit": "MW"
+   },
+   {
+    "cell": "Sale 3-31 data!O16",
+    "name": "enron331GrossMw",
+    "label": "Enron 3/31 Gross MW total",
     "unit": "MW"
    },
    {
     "cell": "Sale 3-31 data!Q16",
-    "name": "enronTotalAmt331",
-    "label": "Enron Gesamtbetrag 31.03.",
-    "unit": "USD"
-   },
-   {
-    "cell": "Sale 3-31 data!Y16",
-    "name": "amountDiff331",
-    "label": "Differenz Gesamtbetrag 31.03.",
+    "name": "enron331TotalAmt",
+    "label": "Enron 3/31 Total Amt",
     "unit": "USD"
    }
   ],
   "blocks": [
    {
-    "title": "Tägliche Differenzen MW",
+    "title": "Daily MW and amount differences",
     "cells": [
-     "Enron Sale to SCL!G6:G66"
-    ],
-    "explanation": "Für jeden Tag wird die SCL-MW-Zahl von der Enron-MW-Zahl abgezogen. Es ergibt sich durchgehend eine Differenz von -1200 MW (Basis-Trades/BO), am 31.03. -1265."
-   },
-   {
-    "title": "Differenzen Beträge",
-    "cells": [
+     "Enron Sale to SCL!G6:G66",
      "Enron Sale to SCL!I6:I67"
     ],
-    "explanation": "Vergleicht SCL- und Enron-Beträge sowie MW nach Abzug der Basis-Differenz. Am 31.03. bleibt ein Betragsunterschied von -17450."
+    "explanation": "For each day, compares SCL and Enron MW (column G, the basis MW gap, normally -1200) and amounts (column I). Column I for MW removes the basis gap, leaving the unexplained difference."
    },
    {
-    "title": "Monatssummen",
+    "title": "Monthly totals",
     "cells": [
      "Enron Sale to SCL!E68:I69"
     ],
-    "explanation": "Summiert alle Tageswerte zu Monatsgesamtwerten für MW und Beträge sowie die Differenzen."
+    "explanation": "Adds up all daily Enron MW and amounts and the differences to give month totals. The remaining amount difference of -17,450 is the 3/31 real-time trades."
    },
    {
-    "title": "Deal-Daten 31.03.",
+    "title": "3/31 deal detail and SCL amounts",
     "cells": [
      "Sale 3-31 data!U4:U15",
      "Sale 3-31 data!O16:Y16"
     ],
-    "explanation": "SCL-Betrag je Deal = MW mal Preis; die Summen werden mit den Enron-Daten verglichen, die Differenzen sind 0."
+    "explanation": "Multiplies SCL MW by price for each 3/31 deal and totals MW and amounts for Enron, SCL and differences."
    },
    {
-    "title": "Real-Time-Käufe",
+    "title": "Real-time trades",
     "cells": [
-     "Sale 3-31 data!U18:U20",
-     "Sale 3-31 data!S21:U21",
-     "Sale 3-31 data!S23:U23"
+     "Sale 3-31 data!U18:U21",
+     "Sale 3-31 data!S21",
+     "Sale 3-31 data!S23",
+     "Sale 3-31 data!U23"
     ],
-    "explanation": "Drei Real-Time-Käufe (HE 20-22) werden bewertet und zu den Deal-Summen addiert. Sie erklären die Betragsdifferenz von 17450."
+    "explanation": "Values three real-time purchases (HE 20-22) of 65 MW in total and adds them to the SCL 3/31 totals. Enron counts these 65 MW within the basis MW, which explains the difference."
    }
   ]
  },
  "specWarnings": [],
- "program": "function calculate(input) {\n  // Enron Sale to SCL!C6:E64 daily [SCL MW, Enron MW] pairs, even rows\n  const mwRows = [[3412,4612],[3410,4610],[3410,4610],[1832,3032],[3410,4610],[3410,4610],[3810,5010],[3410,4610],[3450,4650],[3410,4610],[1832,3032],[3854,5054],[4675,5875],[3810,5010],[3810,5010],[4725,5925],[4670,5870],[2432,3632],[4010,5210],[3597,4797],[3410,4610],[3814,5014],[3810,5010],[4054,5254],[1877,3077],[3834,5034],[3930,5130],[3810,5010],[3810,5010],[3810,5010]];\n  // Enron Sale to SCL!C7:E65 daily amounts (SCL equals Enron), odd rows\n  const amtRows = [774011,773942.5,773942.5,361096,773942.5,773942.5,905942.5,773942.5,779942.5,773942.5,361096,885017.5,1043317.5,858742.5,859542.5,1099842.5,1087742.5,571096,1009942.5,814487.5,773942.5,922542.5,917942.5,937242.5,363796,919182.5,927542.5,917942.5,917942.5,917942.5];\n  // Enron Sale to SCL!E68 and G68 totals including row 66 inputs\n  let enronTotalGrossMw = input.enronGrossMw31;\n  let basisMwDifference = input.sclGrossMw31 - input.enronGrossMw31; // G66\n  for (const r of mwRows) {\n    enronTotalGrossMw += r[1];\n    basisMwDifference += r[0] - r[1]; // G column\n  }\n  // Enron Sale to SCL!E69 and I69 totals including row 67 inputs\n  let enronTotalAmt = input.enronTotalAmt31;\n  let amountDifference = input.sclTotalAmt31 - input.enronTotalAmt31; // I67\n  for (const a of amtRows) {\n    enronTotalAmt += a;\n    amountDifference += a - a; // I column = 0\n  }\n  // Sale 3-31 data!U4:U15 SCL amount per deal\n  const dealMw = [input.sclGrossMwDeal1, input.sclGrossMwDeal2, input.sclGrossMwDeal3, 45, 400, 6, 2, 800, 400, 10, 15, 1];\n  const dealPrice = [input.sclPriceDeal1, input.sclPriceDeal2, input.sclPriceDeal3, 210, 300, 34.25, 34.25, 217, 360, 260, 290, 34.25];\n  let s16 = 0;\n  let u16 = 0;\n  for (let i = 0; i < 12; i++) {\n    s16 += dealMw[i];\n    u16 += dealMw[i] * dealPrice[i];\n  }\n  // Sale 3-31 data!Q4:Q15 Enron amounts, Q16 sum\n  const q = [34.25,120000,360000,9450,120000,205.5,68.5,173600,144000,2600,4350,34.25];\n  let enronTotalAmt331 = 0;\n  for (const v of q) enronTotalAmt331 += v;\n  // Sale 3-31 data!Y16 sum of Y4:Y15 (current 0)\n  const amountDiff331 = 0;\n  // Sale 3-31 data!U18:U20, S21, U21 real-time purchases\n  const u21 = input.realTimeMw1 * input.realTimePrice1 + input.realTimeMw2 * input.realTimePrice2 + input.realTimeMw3 * input.realTimePrice3;\n  const s21 = input.realTimeMw1 + input.realTimeMw2 + input.realTimeMw3;\n  // Sale 3-31 data!S23, U23 totals incl real-time\n  const sclTotalMwInclRealTime = s21 + s16;\n  const sclTotalAmtInclRealTime = u21 + u16;\n  return { enronTotalGrossMw, basisMwDifference, enronTotalAmt, amountDifference, sclTotalAmtInclRealTime, sclTotalMwInclRealTime, enronTotalAmt331, amountDiff331 };\n}",
- "programNotes": "Daily MW differences are -1200 each (basis trades), but totals include the 31.03. row as a separate input. Deal-sheet difference Y16 is 0 while the real-time purchases (17450) explain the amount gap, and Enron's Q column is hardcoded rather than computed.",
- "firstDraftProgram": "function calculate(input) {\n  // Enron Sale to SCL!C6:E64 daily [SCL MW, Enron MW] pairs, even rows\n  const mwRows = [[3412,4612],[3410,4610],[3410,4610],[1832,3032],[3410,4610],[3410,4610],[3810,5010],[3410,4610],[3450,4650],[3410,4610],[1832,3032],[3854,5054],[4675,5875],[3810,5010],[3810,5010],[4725,5925],[4670,5870],[2432,3632],[4010,5210],[3597,4797],[3410,4610],[3814,5014],[3810,5010],[4054,5254],[1877,3077],[3834,5034],[3930,5130],[3810,5010],[3810,5010],[3810,5010]];\n  // Enron Sale to SCL!C7:E65 daily amounts (SCL equals Enron), odd rows\n  const amtRows = [774011,773942.5,773942.5,361096,773942.5,773942.5,905942.5,773942.5,779942.5,773942.5,361096,885017.5,1043317.5,858742.5,859542.5,1099842.5,1087742.5,571096,1009942.5,814487.5,773942.5,922542.5,917942.5,937242.5,363796,919182.5,927542.5,917942.5,917942.5,917942.5];\n  // Enron Sale to SCL!E68 and G68 totals including row 66 inputs\n  let enronTotalGrossMw = input.enronGrossMw31;\n  let basisMwDifference = input.sclGrossMw31 - input.enronGrossMw31; // G66\n  for (const r of mwRows) {\n    enronTotalGrossMw += r[1];\n    basisMwDifference += r[0] - r[1]; // G column\n  }\n  // Enron Sale to SCL!E69 and I69 totals including row 67 inputs\n  let enronTotalAmt = input.enronTotalAmt31;\n  let amountDifference = input.sclTotalAmt31 - input.enronTotalAmt31; // I67\n  for (const a of amtRows) {\n    enronTotalAmt += a;\n    amountDifference += a - a; // I column = 0\n  }\n  // Sale 3-31 data!U4:U15 SCL amount per deal\n  const dealMw = [input.sclGrossMwDeal1, input.sclGrossMwDeal2, input.sclGrossMwDeal3, 45, 400, 6, 2, 800, 400, 10, 15, 1];\n  const dealPrice = [input.sclPriceDeal1, input.sclPriceDeal2, input.sclPriceDeal3, 210, 300, 34.25, 34.25, 217, 360, 260, 290, 34.25];\n  let s16 = 0;\n  let u16 = 0;\n  for (let i = 0; i < 12; i++) {\n    s16 += dealMw[i];\n    u16 += dealMw[i] * dealPrice[i];\n  }\n  // Sale 3-31 data!Q4:Q15 Enron amounts, Q16 sum\n  const q = [34.25,120000,360000,9450,120000,205.5,68.5,173600,144000,2600,4350,34.25];\n  let enronTotalAmt331 = 0;\n  for (const v of q) enronTotalAmt331 += v;\n  // Sale 3-31 data!Y16 sum of Y4:Y15 (current 0)\n  const amountDiff331 = 0;\n  // Sale 3-31 data!U18:U20, S21, U21 real-time purchases\n  const u21 = input.realTimeMw1 * input.realTimePrice1 + input.realTimeMw2 * input.realTimePrice2 + input.realTimeMw3 * input.realTimePrice3;\n  const s21 = input.realTimeMw1 + input.realTimeMw2 + input.realTimeMw3;\n  // Sale 3-31 data!S23, U23 totals incl real-time\n  const sclTotalMwInclRealTime = s21 + s16;\n  const sclTotalAmtInclRealTime = u21 + u16;\n  return { enronTotalGrossMw, basisMwDifference, enronTotalAmt, amountDifference, sclTotalAmtInclRealTime, sclTotalMwInclRealTime, enronTotalAmt331, amountDiff331 };\n}",
+ "program": "function calculate(input) {\n  // Enron Sale to SCL!C8:E64 daily MW pairs [SCL, Enron], even rows\n  const mw = [[3410,4610],[3410,4610],[1832,3032],[3410,4610],[3410,4610],[3810,5010],[3410,4610],[3450,4650],[3410,4610],[1832,3032],[3854,5054],[4675,5875],[3810,5010],[3810,5010],[4725,5925],[4670,5870],[2432,3632],[4010,5210],[3597,4797],[3410,4610],[3814,5014],[3810,5010],[4054,5254],[1877,3077],[3834,5034],[3930,5130],[3810,5010],[3810,5010],[3810,5010]];\n  // Enron Sale to SCL!C9:E65 daily amounts pairs [SCL, Enron], odd rows\n  const amtVals = [773942.5,773942.5,361096,773942.5,773942.5,905942.5,773942.5,779942.5,773942.5,361096,885017.5,1043317.5,858742.5,859542.5,1099842.5,1087742.5,571096,1009942.5,814487.5,773942.5,922542.5,917942.5,937242.5,363796,919182.5,927542.5,917942.5,917942.5,917942.5];\n  const amt = amtVals.map(v => [v, v]);\n  // Rows 6/7 and 66/67 come from inputs\n  const mwRows = [[input.scl1Mar01GrossMw, input.enron1Mar01GrossMw]].concat(mw).concat([[input.scl31Mar01GrossMw, input.enron31Mar01GrossMw]]);\n  const amtRows = [[input.scl1Mar01TotalAmt, input.enron1Mar01TotalAmt]].concat(amt).concat([[input.scl31Mar01TotalAmt, input.enron31Mar01TotalAmt]]);\n  // Enron Sale to SCL!G6:G66 daily MW differences (C-E), summed in G68\n  let totalMwDifference = 0;\n  let enronTotalGrossMw = 0;\n  for (const r of mwRows) {\n    totalMwDifference += r[0] - r[1];\n    enronTotalGrossMw += r[1];\n  }\n  // Enron Sale to SCL!I7:I67 daily amount differences, summed in I69; E69 total\n  let totalAmountDifference = 0;\n  let enronTotalAmount = 0;\n  for (const r of amtRows) {\n    totalAmountDifference += r[0] - r[1];\n    enronTotalAmount += r[1];\n  }\n  // Sale 3-31 data!O4:O15 and Q4:Q15 Enron totals\n  const enronMw = [1,400,1800,45,400,6,2,800,400,10,15,1];\n  const enronAmt = [34.25,120000,360000,9450,120000,205.5,68.5,173600,144000,2600,4350,34.25];\n  const enron331GrossMw = xl.sum(enronMw);\n  const enron331TotalAmt = xl.sum(enronAmt);\n  // Sale 3-31 data!S4:U15 SCL deals (MW, price); S5/T5 are inputs\n  const scl = [[1,34.25],[input.sclGrossMwDeal2,input.sclPriceDeal2],[1800,200],[45,210],[400,300],[6,34.25],[2,34.25],[800,217],[400,360],[10,260],[15,290],[1,34.25]];\n  // Sale 3-31 data!S16 and U16 totals\n  const s16 = xl.sum(scl.map(d => d[0]));\n  const u16 = xl.sum(scl.map(d => d[0] * d[1]));\n  // Sale 3-31 data!S18:U20 real-time trades\n  const rt = [[input.realTimeMw1, input.realTimePrice1],[input.realTimeMw2, input.realTimePrice2],[input.realTimeMw3, input.realTimePrice3]];\n  // Sale 3-31 data!S21, U21\n  const s21 = xl.sum(rt.map(d => d[0]));\n  const u21 = xl.sum(rt.map(d => d[0] * d[1]));\n  // Sale 3-31 data!S23, U23\n  const sclTotalMwWithRealTime = s21 + s16;\n  const sclTotalAmountWithRealTime = u21 + u16;\n  return { totalMwDifference, totalAmountDifference, enronTotalGrossMw, enronTotalAmount, sclTotalAmountWithRealTime, sclTotalMwWithRealTime, enron331GrossMw, enron331TotalAmt };\n}",
+ "programNotes": "Every daily MW gap is -1200 (-1265 on 3/31), and the 3/31 amount gap of -17,450 equals the real-time trades, which the sheet does not add to the Enron side. Enron's 3/31 totals in Sale 3-31 data are hardcoded and do not depend on the real-time inputs.",
+ "firstDraftProgram": "function calculate(input) {\n  // Enron Sale to SCL!C8:E64 daily MW pairs [SCL, Enron], even rows\n  const mw = [[3410,4610],[3410,4610],[1832,3032],[3410,4610],[3410,4610],[3810,5010],[3410,4610],[3450,4650],[3410,4610],[1832,3032],[3854,5054],[4675,5875],[3810,5010],[3810,5010],[4725,5925],[4670,5870],[2432,3632],[4010,5210],[3597,4797],[3410,4610],[3814,5014],[3810,5010],[4054,5254],[1877,3077],[3834,5034],[3930,5130],[3810,5010],[3810,5010],[3810,5010]];\n  // Enron Sale to SCL!C9:E65 daily amounts pairs [SCL, Enron], odd rows\n  const amtVals = [773942.5,773942.5,361096,773942.5,773942.5,905942.5,773942.5,779942.5,773942.5,361096,885017.5,1043317.5,858742.5,859542.5,1099842.5,1087742.5,571096,1009942.5,814487.5,773942.5,922542.5,917942.5,937242.5,363796,919182.5,927542.5,917942.5,917942.5,917942.5];\n  const amt = amtVals.map(v => [v, v]);\n  // Rows 6/7 and 66/67 come from inputs\n  const mwRows = [[input.scl1Mar01GrossMw, input.enron1Mar01GrossMw]].concat(mw).concat([[input.scl31Mar01GrossMw, input.enron31Mar01GrossMw]]);\n  const amtRows = [[input.scl1Mar01TotalAmt, input.enron1Mar01TotalAmt]].concat(amt).concat([[input.scl31Mar01TotalAmt, input.enron31Mar01TotalAmt]]);\n  // Enron Sale to SCL!G6:G66 daily MW differences (C-E), summed in G68\n  let totalMwDifference = 0;\n  let enronTotalGrossMw = 0;\n  for (const r of mwRows) {\n    totalMwDifference += r[0] - r[1];\n    enronTotalGrossMw += r[1];\n  }\n  // Enron Sale to SCL!I7:I67 daily amount differences, summed in I69; E69 total\n  let totalAmountDifference = 0;\n  let enronTotalAmount = 0;\n  for (const r of amtRows) {\n    totalAmountDifference += r[0] - r[1];\n    enronTotalAmount += r[1];\n  }\n  // Sale 3-31 data!O4:O15 and Q4:Q15 Enron totals\n  const enronMw = [1,400,1800,45,400,6,2,800,400,10,15,1];\n  const enronAmt = [34.25,120000,360000,9450,120000,205.5,68.5,173600,144000,2600,4350,34.25];\n  const enron331GrossMw = xl.sum(enronMw);\n  const enron331TotalAmt = xl.sum(enronAmt);\n  // Sale 3-31 data!S4:U15 SCL deals (MW, price); S5/T5 are inputs\n  const scl = [[1,34.25],[input.sclGrossMwDeal2,input.sclPriceDeal2],[1800,200],[45,210],[400,300],[6,34.25],[2,34.25],[800,217],[400,360],[10,260],[15,290],[1,34.25]];\n  // Sale 3-31 data!S16 and U16 totals\n  const s16 = xl.sum(scl.map(d => d[0]));\n  const u16 = xl.sum(scl.map(d => d[0] * d[1]));\n  // Sale 3-31 data!S18:U20 real-time trades\n  const rt = [[input.realTimeMw1, input.realTimePrice1],[input.realTimeMw2, input.realTimePrice2],[input.realTimeMw3, input.realTimePrice3]];\n  // Sale 3-31 data!S21, U21\n  const s21 = xl.sum(rt.map(d => d[0]));\n  const u21 = xl.sum(rt.map(d => d[0] * d[1]));\n  // Sale 3-31 data!S23, U23\n  const sclTotalMwWithRealTime = s21 + s16;\n  const sclTotalAmountWithRealTime = u21 + u16;\n  return { totalMwDifference, totalAmountDifference, enronTotalGrossMw, enronTotalAmount, sclTotalAmountWithRealTime, sclTotalMwWithRealTime, enron331GrossMw, enron331TotalAmt };\n}",
  "rounds": [
   {
    "round": 0,
@@ -343,14 +338,14 @@
    "rel": 1e-9
   },
   "perOutput": {
+   "totalMwDifference": 0,
+   "totalAmountDifference": 0,
    "enronTotalGrossMw": 0,
-   "basisMwDifference": 0,
-   "enronTotalAmt": 0,
-   "amountDifference": 0,
-   "sclTotalAmtInclRealTime": 0,
-   "sclTotalMwInclRealTime": 0,
-   "enronTotalAmt331": 0,
-   "amountDiff331": 0
+   "enronTotalAmount": 0,
+   "sclTotalAmountWithRealTime": 0,
+   "sclTotalMwWithRealTime": 0,
+   "enron331GrossMw": 0,
+   "enron331TotalAmt": 0
   },
   "byKind": {
    "observed": {
@@ -358,583 +353,142 @@
     "mismatched": 0
    },
    "edge": {
-    "total": 63,
+    "total": 65,
     "mismatched": 0
    },
    "random": {
-    "total": 9936,
+    "total": 9934,
     "mismatched": 0
    }
   },
   "unsupportedFunctions": [],
-  "ms": 1841
+  "ms": 2079
  },
- "issues": [
-  {
-   "id": "ref-to-blank:Enron Sale to SCL!H68",
-   "kind": "ref-to-blank",
-   "cell": "Enron Sale to SCL!H68",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!H68 (=+H6+H8+H10+H12+H14+H16+H18+H20+H22+H24+H26+H28+H30+H32+H34+H36+H38+H40+H42+H44+H46+H48+H50+H52+H54+H56+H58+H60+H62+H64+H66) uses Enron Sale to SCL!H6, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
-   "verdict": "check",
-   "title": "Summe verweist auf leere Spalte H",
-   "why": "H68 summiert die leere Spalte H, also 0; falls dort Werte hingehören, wäre die Summe falsch, was man kurz prüfen sollte.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "ref-to-blank:Enron Sale to SCL!H69",
-   "kind": "ref-to-blank",
-   "cell": "Enron Sale to SCL!H69",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!H69 (=+H7+H9+H11+H13+H15+H17+H19+H21+H23+H25+H27+H29+H31+H33+H35+H37+H39+H41+H43+H45+H47+H49+H51+H53+H55+H57+H59+H61+H63+H65+H67) uses Enron Sale to SCL!H7, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
-   "verdict": "check",
-   "title": "Summe verweist auf leere Spalte H",
-   "why": "H69 summiert die leere Spalte H ungeachtet der Werte in I, daher sollte man prüfen, ob dort Eingaben fehlen.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  }
- ],
+ "issues": [],
  "intentional": [
   {
    "id": "inconsistent-formula:Enron Sale to SCL!I8",
    "kind": "inconsistent-formula",
    "cell": "Enron Sale to SCL!I8",
    "severity": "money",
-   "evidence": "Enron Sale to SCL!I8 has =+C8-E8-G8, but the cells above and below (I7, I9) follow the pattern =+C8-E8. Today it gives 0; with the pattern it would give -1200.",
+   "evidence": "Enron Sale to SCL!I8 has =+C8-E8-G8, but the cells above and below (I7, I9) follow the pattern =+C8-E8. Today it gives 0; with the pattern it would give -1200. The same pattern repeats in 29 more cell(s): Enron Sale to SCL!I10, Enron Sale to SCL!I12, Enron Sale to SCL!I14, Enron Sale to SCL!I16, Enron Sale to SCL!I18, Enron Sale to SCL!I20, Enron Sale to SCL!I22, Enron Sale to SCL!I24 and 21 more.",
    "fix": {
     "cell": "Enron Sale to SCL!I8",
     "formula": "+C8-E8"
    },
+   "cells": [
+    "Enron Sale to SCL!I8",
+    "Enron Sale to SCL!I10",
+    "Enron Sale to SCL!I12",
+    "Enron Sale to SCL!I14",
+    "Enron Sale to SCL!I16",
+    "Enron Sale to SCL!I18",
+    "Enron Sale to SCL!I20",
+    "Enron Sale to SCL!I22",
+    "Enron Sale to SCL!I24",
+    "Enron Sale to SCL!I26",
+    "Enron Sale to SCL!I28",
+    "Enron Sale to SCL!I30",
+    "Enron Sale to SCL!I32",
+    "Enron Sale to SCL!I34",
+    "Enron Sale to SCL!I36",
+    "Enron Sale to SCL!I38",
+    "Enron Sale to SCL!I40",
+    "Enron Sale to SCL!I42",
+    "Enron Sale to SCL!I44",
+    "Enron Sale to SCL!I46",
+    "Enron Sale to SCL!I48",
+    "Enron Sale to SCL!I50",
+    "Enron Sale to SCL!I52",
+    "Enron Sale to SCL!I54",
+    "Enron Sale to SCL!I56",
+    "Enron Sale to SCL!I58",
+    "Enron Sale to SCL!I60",
+    "Enron Sale to SCL!I62",
+    "Enron Sale to SCL!I64",
+    "Enron Sale to SCL!I66"
+   ],
    "impact": {
     "outputsChanged": {
+     "totalMwDifference": 0,
+     "totalAmountDifference": 0,
      "enronTotalGrossMw": 0,
-     "basisMwDifference": 0,
-     "enronTotalAmt": 0,
-     "amountDifference": 0,
-     "sclTotalAmtInclRealTime": 0,
-     "sclTotalMwInclRealTime": 0,
-     "enronTotalAmt331": 0,
-     "amountDiff331": 0
+     "enronTotalAmount": 0,
+     "sclTotalAmountWithRealTime": 0,
+     "sclTotalMwWithRealTime": 0,
+     "enron331GrossMw": 0,
+     "enron331TotalAmt": 0
     },
     "example": null,
     "cases": 1000
    },
    "verdict": "intentional",
-   "title": "Basis-Abzug in gerader Zeile gewollt",
-   "why": "I8 zieht die Basis aus G8 ab, passend zur Spalte 'Betragsdifferenz nach Basis-Bereinigung', sodass die Differenz heute 0 ergibt.",
+   "title": "MW rows deduct basis MW from the difference",
+   "why": "I8 =+C8-E8-G8 gives 0 because it subtracts the MW difference in G8 (-1200), which matches the sheet's purpose of treating the real-time trades as part of the basis MW, so the pattern is deliberate.",
    "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I10",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I10",
-   "severity": "money",
-   "evidence": "Enron Sale to SCL!I10 has =+C10-E10-G10, but the cells above and below (I9, I11) follow the pattern =+C10-E10. Today it gives 0; with the pattern it would give -1200.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I10",
-    "formula": "+C10-E10"
-   },
-   "impact": {
-    "outputsChanged": {
-     "enronTotalGrossMw": 0,
-     "basisMwDifference": 0,
-     "enronTotalAmt": 0,
-     "amountDifference": 0,
-     "sclTotalAmtInclRealTime": 0,
-     "sclTotalMwInclRealTime": 0,
-     "enronTotalAmt331": 0,
-     "amountDiff331": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "intentional",
-   "title": "Basis-Abzug in gerader Zeile gewollt",
-   "why": "I10 zieht G10 (-1200) bewusst ab, wodurch die bereinigte Differenz heute 0 bleibt und nicht -1200 zeigt.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I12",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I12",
-   "severity": "money",
-   "evidence": "Enron Sale to SCL!I12 has =+C12-E12-G12, but the cells above and below (I11, I13) follow the pattern =+C12-E12. Today it gives 0; with the pattern it would give -1200.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I12",
-    "formula": "+C12-E12"
-   },
-   "impact": {
-    "outputsChanged": {
-     "enronTotalGrossMw": 0,
-     "basisMwDifference": 0,
-     "enronTotalAmt": 0,
-     "amountDifference": 0,
-     "sclTotalAmtInclRealTime": 0,
-     "sclTotalMwInclRealTime": 0,
-     "enronTotalAmt331": 0,
-     "amountDiff331": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "intentional",
-   "title": "Basis-Abzug in gerader Zeile gewollt",
-   "why": "I12 zieht G12 bewusst ab, damit die Basis-bereinigte Differenz heute 0 ergibt.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I14",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I14",
-   "severity": "money",
-   "evidence": "Enron Sale to SCL!I14 has =+C14-E14-G14, but the cells above and below (I13, I15) follow the pattern =+C14-E14. Today it gives 0; with the pattern it would give -1200.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I14",
-    "formula": "+C14-E14"
-   },
-   "impact": {
-    "outputsChanged": {
-     "enronTotalGrossMw": 0,
-     "basisMwDifference": 0,
-     "enronTotalAmt": 0,
-     "amountDifference": 0,
-     "sclTotalAmtInclRealTime": 0,
-     "sclTotalMwInclRealTime": 0,
-     "enronTotalAmt331": 0,
-     "amountDiff331": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "intentional",
-   "title": "Basis-Abzug in gerader Zeile gewollt",
-   "why": "I14 zieht G14 bewusst ab, damit die bereinigte Differenz heute 0 bleibt.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I16",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I16",
-   "severity": "money",
-   "evidence": "Enron Sale to SCL!I16 has =+C16-E16-G16, but the cells above and below (I15, I17) follow the pattern =+C16-E16. Today it gives 0; with the pattern it would give -1200.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I16",
-    "formula": "+C16-E16"
-   },
-   "impact": {
-    "outputsChanged": {
-     "enronTotalGrossMw": 0,
-     "basisMwDifference": 0,
-     "enronTotalAmt": 0,
-     "amountDifference": 0,
-     "sclTotalAmtInclRealTime": 0,
-     "sclTotalMwInclRealTime": 0,
-     "enronTotalAmt331": 0,
-     "amountDiff331": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "intentional",
-   "title": "Basis-Abzug in gerader Zeile gewollt",
-   "why": "I16 zieht G16 bewusst ab, damit die bereinigte Differenz heute 0 ergibt.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I18",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I18",
-   "severity": "money",
-   "evidence": "Enron Sale to SCL!I18 has =+C18-E18-G18, but the cells above and below (I17, I19) follow the pattern =+C18-E18. Today it gives 0; with the pattern it would give -1200.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I18",
-    "formula": "+C18-E18"
-   },
-   "impact": {
-    "outputsChanged": {
-     "enronTotalGrossMw": 0,
-     "basisMwDifference": 0,
-     "enronTotalAmt": 0,
-     "amountDifference": 0,
-     "sclTotalAmtInclRealTime": 0,
-     "sclTotalMwInclRealTime": 0,
-     "enronTotalAmt331": 0,
-     "amountDiff331": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "intentional",
-   "title": "Basis-Abzug in gerader Zeile gewollt",
-   "why": "I18 zieht G18 bewusst ab, damit die bereinigte Differenz heute 0 bleibt.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I20",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I20",
-   "severity": "money",
-   "evidence": "Enron Sale to SCL!I20 has =+C20-E20-G20, but the cells above and below (I19, I21) follow the pattern =+C20-E20. Today it gives 0; with the pattern it would give -1200.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I20",
-    "formula": "+C20-E20"
-   },
-   "impact": {
-    "outputsChanged": {
-     "enronTotalGrossMw": 0,
-     "basisMwDifference": 0,
-     "enronTotalAmt": 0,
-     "amountDifference": 0,
-     "sclTotalAmtInclRealTime": 0,
-     "sclTotalMwInclRealTime": 0,
-     "enronTotalAmt331": 0,
-     "amountDiff331": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "intentional",
-   "title": "Basis-Abzug in gerader Zeile gewollt",
-   "why": "I20 zieht G20 bewusst ab, damit die bereinigte Differenz heute 0 ergibt.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I22",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I22",
-   "severity": "money",
-   "evidence": "Enron Sale to SCL!I22 has =+C22-E22-G22, but the cells above and below (I21, I23) follow the pattern =+C22-E22. Today it gives 0; with the pattern it would give -1200.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I22",
-    "formula": "+C22-E22"
-   },
-   "impact": {
-    "outputsChanged": {
-     "enronTotalGrossMw": 0,
-     "basisMwDifference": 0,
-     "enronTotalAmt": 0,
-     "amountDifference": 0,
-     "sclTotalAmtInclRealTime": 0,
-     "sclTotalMwInclRealTime": 0,
-     "enronTotalAmt331": 0,
-     "amountDiff331": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "intentional",
-   "title": "Basis-Abzug in gerader Zeile gewollt",
-   "why": "I22 zieht G22 bewusst ab, damit die bereinigte Differenz heute 0 bleibt.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I24",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I24",
-   "severity": "money",
-   "evidence": "Enron Sale to SCL!I24 has =+C24-E24-G24, but the cells above and below (I23, I25) follow the pattern =+C24-E24. Today it gives 0; with the pattern it would give -1200.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I24",
-    "formula": "+C24-E24"
-   },
-   "impact": {
-    "outputsChanged": {
-     "enronTotalGrossMw": 0,
-     "basisMwDifference": 0,
-     "enronTotalAmt": 0,
-     "amountDifference": 0,
-     "sclTotalAmtInclRealTime": 0,
-     "sclTotalMwInclRealTime": 0,
-     "enronTotalAmt331": 0,
-     "amountDiff331": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "intentional",
-   "title": "Basis-Abzug in gerader Zeile gewollt",
-   "why": "I24 zieht G24 bewusst ab, damit die bereinigte Differenz heute 0 ergibt.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I26",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I26",
-   "severity": "money",
-   "evidence": "Enron Sale to SCL!I26 has =+C26-E26-G26, but the cells above and below (I25, I27) follow the pattern =+C26-E26. Today it gives 0; with the pattern it would give -1200.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I26",
-    "formula": "+C26-E26"
-   },
-   "impact": {
-    "outputsChanged": {
-     "enronTotalGrossMw": 0,
-     "basisMwDifference": 0,
-     "enronTotalAmt": 0,
-     "amountDifference": 0,
-     "sclTotalAmtInclRealTime": 0,
-     "sclTotalMwInclRealTime": 0,
-     "enronTotalAmt331": 0,
-     "amountDiff331": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "intentional",
-   "title": "Basis-Abzug in gerader Zeile gewollt",
-   "why": "I26 zieht G26 bewusst ab, damit die bereinigte Differenz heute 0 bleibt.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I28",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I28",
-   "severity": "money",
-   "evidence": "Enron Sale to SCL!I28 has =+C28-E28-G28, but the cells above and below (I27, I29) follow the pattern =+C28-E28. Today it gives 0; with the pattern it would give -1200.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I28",
-    "formula": "+C28-E28"
-   },
-   "verdict": "intentional",
-   "title": "Basis-Abzug in gerader Zeile gewollt",
-   "why": "I28 zieht G28 bewusst ab, damit die bereinigte Differenz heute 0 ergibt.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I30",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I30",
-   "severity": "money",
-   "evidence": "Enron Sale to SCL!I30 has =+C30-E30-G30, but the cells above and below (I29, I31) follow the pattern =+C30-E30. Today it gives 0; with the pattern it would give -1200.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I30",
-    "formula": "+C30-E30"
-   },
-   "verdict": "intentional",
-   "title": "Basis-Abzug in gerader Zeile gewollt",
-   "why": "I30 zieht G30 bewusst ab, damit die bereinigte Differenz heute 0 bleibt.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
+   "triageModel": "claude-sonnet-5-5"
   },
   {
    "id": "inconsistent-formula:Enron Sale to SCL!I7",
    "kind": "inconsistent-formula",
    "cell": "Enron Sale to SCL!I7",
    "severity": "risk",
-   "evidence": "Enron Sale to SCL!I7 has =+C7-E7, but the cells above and below (I6, I8) follow the pattern =+C7-E7-G7. Today it gives 0; with the pattern it would give 0.",
+   "evidence": "Enron Sale to SCL!I7 has =+C7-E7, but the cells above and below (I6, I8) follow the pattern =+C7-E7-G7. Today it gives 0; with the pattern it would give 0. The same pattern repeats in 29 more cell(s): Enron Sale to SCL!I9, Enron Sale to SCL!I11, Enron Sale to SCL!I13, Enron Sale to SCL!I15, Enron Sale to SCL!I17, Enron Sale to SCL!I19, Enron Sale to SCL!I21, Enron Sale to SCL!I23 and 21 more.",
    "fix": {
     "cell": "Enron Sale to SCL!I7",
     "formula": "+C7-E7-G7"
    },
-   "verdict": "intentional",
-   "title": "Preiskorrektur-Zeile ohne Basis-Abzug",
-   "why": "I7 steht bei 'price corrections made' und G7 ist leer, daher ändert die Formel heute nichts am Ergebnis von 0.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I9",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I9",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!I9 has =+C9-E9, but the cells above and below (I8, I10) follow the pattern =+C9-E9-G9. Today it gives 0; with the pattern it would give 0.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I9",
-    "formula": "+C9-E9-G9"
+   "cells": [
+    "Enron Sale to SCL!I7",
+    "Enron Sale to SCL!I9",
+    "Enron Sale to SCL!I11",
+    "Enron Sale to SCL!I13",
+    "Enron Sale to SCL!I15",
+    "Enron Sale to SCL!I17",
+    "Enron Sale to SCL!I19",
+    "Enron Sale to SCL!I21",
+    "Enron Sale to SCL!I23",
+    "Enron Sale to SCL!I25",
+    "Enron Sale to SCL!I27",
+    "Enron Sale to SCL!I29",
+    "Enron Sale to SCL!I31",
+    "Enron Sale to SCL!I33",
+    "Enron Sale to SCL!I35",
+    "Enron Sale to SCL!I37",
+    "Enron Sale to SCL!I39",
+    "Enron Sale to SCL!I41",
+    "Enron Sale to SCL!I43",
+    "Enron Sale to SCL!I45",
+    "Enron Sale to SCL!I47",
+    "Enron Sale to SCL!I49",
+    "Enron Sale to SCL!I51",
+    "Enron Sale to SCL!I53",
+    "Enron Sale to SCL!I55",
+    "Enron Sale to SCL!I57",
+    "Enron Sale to SCL!I59",
+    "Enron Sale to SCL!I61",
+    "Enron Sale to SCL!I63",
+    "Enron Sale to SCL!I65"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalMwDifference": 0,
+     "totalAmountDifference": 0,
+     "enronTotalGrossMw": 0,
+     "enronTotalAmount": 0,
+     "sclTotalAmountWithRealTime": 0,
+     "sclTotalMwWithRealTime": 0,
+     "enron331GrossMw": 0,
+     "enron331TotalAmt": 0
+    },
+    "example": null,
+    "cases": 1000
    },
    "verdict": "intentional",
-   "title": "Preiskorrektur-Zeile ohne Basis-Abzug",
-   "why": "I9 ist als 'price corrections made' markiert und G9 ist leer, daher bleibt das Ergebnis 0.",
+   "title": "Amount rows use a plain difference",
+   "why": "I7 =+C7-E7 is the straight amount difference (0) and the alternating MW and amount rows are laid out differently on purpose, so the I column total in I69 is not affected.",
    "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I11",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I11",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!I11 has =+C11-E11, but the cells above and below (I10, I12) follow the pattern =+C11-E11-G11. Today it gives 0; with the pattern it would give 0.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I11",
-    "formula": "+C11-E11-G11"
-   },
-   "verdict": "intentional",
-   "title": "Preiskorrektur-Zeile ohne Basis-Abzug",
-   "why": "I11 ist als Preiskorrektur markiert und G11 ist leer, daher ergibt sich heute kein Unterschied.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I13",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I13",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!I13 has =+C13-E13, but the cells above and below (I12, I14) follow the pattern =+C13-E13-G13. Today it gives 0; with the pattern it would give 0.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I13",
-    "formula": "+C13-E13-G13"
-   },
-   "verdict": "intentional",
-   "title": "Preiskorrektur-Zeile ohne Basis-Abzug",
-   "why": "I13 ist als Preiskorrektur markiert und G13 ist leer, daher ändert sich heute nichts.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I15",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I15",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!I15 has =+C15-E15, but the cells above and below (I14, I16) follow the pattern =+C15-E15-G15. Today it gives 0; with the pattern it would give 0.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I15",
-    "formula": "+C15-E15-G15"
-   },
-   "verdict": "intentional",
-   "title": "Preiskorrektur-Zeile ohne Basis-Abzug",
-   "why": "I15 ist als Preiskorrektur markiert und G15 ist leer, daher bleibt das Ergebnis 0.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I17",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I17",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!I17 has =+C17-E17, but the cells above and below (I16, I18) follow the pattern =+C17-E17-G17. Today it gives 0; with the pattern it would give 0.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I17",
-    "formula": "+C17-E17-G17"
-   },
-   "verdict": "intentional",
-   "title": "Preiskorrektur-Zeile ohne Basis-Abzug",
-   "why": "I17 ist als Preiskorrektur markiert und G17 ist leer, daher bleibt das Ergebnis 0.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I19",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I19",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!I19 has =+C19-E19, but the cells above and below (I18, I20) follow the pattern =+C19-E19-G19. Today it gives 0; with the pattern it would give 0.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I19",
-    "formula": "+C19-E19-G19"
-   },
-   "verdict": "intentional",
-   "title": "Preiskorrektur-Zeile ohne Basis-Abzug",
-   "why": "I19 ist als Preiskorrektur markiert und G19 ist leer, daher bleibt das Ergebnis 0.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I21",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I21",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!I21 has =+C21-E21, but the cells above and below (I20, I22) follow the pattern =+C21-E21-G21. Today it gives 0; with the pattern it would give 0.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I21",
-    "formula": "+C21-E21-G21"
-   },
-   "verdict": "intentional",
-   "title": "Preiskorrektur-Zeile ohne Basis-Abzug",
-   "why": "I21 ist als Preiskorrektur markiert und G21 ist leer, daher bleibt das Ergebnis 0.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I23",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I23",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!I23 has =+C23-E23, but the cells above and below (I22, I24) follow the pattern =+C23-E23-G23. Today it gives 0; with the pattern it would give 0.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I23",
-    "formula": "+C23-E23-G23"
-   },
-   "verdict": "intentional",
-   "title": "Preiskorrektur-Zeile ohne Basis-Abzug",
-   "why": "I23 ist als Preiskorrektur markiert und G23 ist leer, daher bleibt das Ergebnis 0.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I25",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I25",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!I25 has =+C25-E25, but the cells above and below (I24, I26) follow the pattern =+C25-E25-G25. Today it gives 0; with the pattern it would give 0.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I25",
-    "formula": "+C25-E25-G25"
-   },
-   "verdict": "intentional",
-   "title": "Preiskorrektur-Zeile ohne Basis-Abzug",
-   "why": "I25 ist als Preiskorrektur markiert und G25 ist leer, daher bleibt das Ergebnis 0.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I27",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I27",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!I27 has =+C27-E27, but the cells above and below (I26, I28) follow the pattern =+C27-E27-G27. Today it gives 0; with the pattern it would give 0.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I27",
-    "formula": "+C27-E27-G27"
-   },
-   "verdict": "intentional",
-   "title": "Preiskorrektur-Zeile ohne Basis-Abzug",
-   "why": "I27 ist als Preiskorrektur markiert und G27 ist leer, daher bleibt das Ergebnis 0.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I29",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I29",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!I29 has =+C29-E29, but the cells above and below (I28, I30) follow the pattern =+C29-E29-G29. Today it gives 0; with the pattern it would give 0.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I29",
-    "formula": "+C29-E29-G29"
-   },
-   "verdict": "intentional",
-   "title": "Preiskorrektur-Zeile ohne Basis-Abzug",
-   "why": "I29 ist als Preiskorrektur markiert und G29 ist leer, daher bleibt das Ergebnis 0.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "inconsistent-formula:Enron Sale to SCL!I31",
-   "kind": "inconsistent-formula",
-   "cell": "Enron Sale to SCL!I31",
-   "severity": "risk",
-   "evidence": "Enron Sale to SCL!I31 has =+C31-E31, but the cells above and below (I30, I32) follow the pattern =+C31-E31-G31. Today it gives 0; with the pattern it would give 0.",
-   "fix": {
-    "cell": "Enron Sale to SCL!I31",
-    "formula": "+C31-E31-G31"
-   },
-   "verdict": "intentional",
-   "title": "Preiskorrektur-Zeile ohne Basis-Abzug",
-   "why": "I31 ist als Preiskorrektur markiert und G31 ist leer, daher bleibt das Ergebnis 0.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
+   "triageModel": "claude-sonnet-5-5"
   }
  ],
  "status": "proved",
@@ -943,30 +497,30 @@
   {
    "stage": "understand",
    "model": "claude-sonnet-5-5",
-   "ms": 15349,
-   "usd": 0.057284,
+   "ms": 16477,
+   "usd": 0.055704,
    "inputTokens": 15632,
-   "outputTokens": 2585,
+   "outputTokens": 2427,
    "replayed": false
   },
   {
    "stage": "translate",
    "model": "claude-sonnet-5-5",
-   "ms": 14203,
-   "usd": 0.04573,
-   "inputTokens": 10575,
-   "outputTokens": 2440,
+   "ms": 16235,
+   "usd": 0.048678,
+   "inputTokens": 10754,
+   "outputTokens": 2699,
    "replayed": false
   },
   {
    "stage": "explain",
-   "model": "claude-haiku-5-5",
-   "ms": 18663,
-   "usd": 0.003501,
-   "inputTokens": 11892,
-   "outputTokens": 4607,
+   "model": "claude-sonnet-5-5",
+   "ms": 7319,
+   "usd": 0.010566,
+   "inputTokens": 3919,
+   "outputTokens": 264,
    "replayed": false
   }
  ],
- "savedAt": "2026-12-02T10:23:42.154Z"
+ "savedAt": "2026-12-02T10:34:06.840Z"
 }

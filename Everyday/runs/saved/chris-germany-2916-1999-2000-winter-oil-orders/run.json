@@ -1,36 +1,36 @@
 {
  "toolId": "chris-germany-2916-1999-2000-winter-oil-orders",
  "version": 1,
- "createdAt": "2026-12-02T10:23:14.164Z",
+ "createdAt": "2026-12-02T10:33:49.476Z",
  "source": "saved",
  "claudeMode": "live",
  "models": {
   "understand": "claude-sonnet-5-5",
   "translate": "claude-sonnet-5-5",
   "repair": "claude-sonnet-5-5",
-  "explain": "claude-haiku-5-5"
+  "triage": "claude-sonnet-5-5"
  },
  "cost": {
-  "usd": 0.077273,
-  "inputTokens": 13356,
-  "outputTokens": 5428,
-  "cacheReadTokens": 4320,
+  "usd": 0.08077,
+  "inputTokens": 14831,
+  "outputTokens": 5067,
+  "cacheReadTokens": 4378,
   "cacheWriteTokens": 0,
   "calls": 3
  },
  "timing": {
-  "totalMs": 36388,
+  "totalMs": 39134,
   "stages": {
-   "parse": 56,
+   "parse": 42,
    "graph": 5,
-   "understand": 17728,
-   "prepare": 150,
-   "translate": 10992,
-   "prove": 2098,
-   "audit": 2,
-   "explain": 5357
+   "understand": 16791,
+   "prepare": 233,
+   "translate": 10264,
+   "prove": 2401,
+   "audit": 4,
+   "explain": 9394
   },
-  "claudeMs": 34075
+  "claudeMs": 36447
  },
  "workbookMeta": {
   "fileName": "chris_germany__2916__1999_2000 Winter Oil Orders.xlsx",
@@ -71,13 +71,13 @@
   "warnings": []
  },
  "spec": {
-  "title": "Gordonsville Energy LP – Fuel Oil Orders and Projected Tank Level (Winter 1999/2000)",
-  "summary": "Tracks #2 fuel oil orders from BP Amoco, Citgo and Marathon/Ashland and projects the plant tank level (in gallons) after outstanding orders and deliveries, with the aim of keeping a 4.5 million gallon inventory. Used by the plant fuel buyer, one sheet per period.",
+  "title": "Winter 1999/2000 Fuel Oil Orders and Tank Level Projection",
+  "summary": "Tracks #2 fuel oil orders by supplier (BP Amoco, Citgo, Marathon/Ashland) for the Gordonsville Energy plant and projects the tank level after outstanding deliveries, aiming to keep about 4.5 million gallons in inventory. Used by plant fuel schedulers month by month from fall 1999 to March 2000.",
   "inputs": [
    {
     "cell": "JANUARY 2000!E30",
-    "name": "janTankLevel",
-    "label": "TANK LEVEL READING @ 10:AM (January sheet)",
+    "name": "januaryTankLevel",
+    "label": "Tank level reading @ 10 AM (January)",
     "kind": "number",
     "value": 3417000,
     "unit": "gal",
@@ -86,8 +86,8 @@
    },
    {
     "cell": "JANUARY 2000!E33",
-    "name": "janDeliveredInMonth",
-    "label": "DELIVERED IN JAN. 00 (negative)",
+    "name": "januaryDelivered",
+    "label": "Delivered in Jan. 00 (negative)",
     "kind": "number",
     "value": -291807,
     "unit": "gal",
@@ -96,8 +96,8 @@
    },
    {
     "cell": "JANUARY 2000!E34",
-    "name": "janDeliveredYesterday",
-    "label": "DELIVERED YESTERDAY, THRU 12:MID (negative)",
+    "name": "januaryDeliveredYesterday",
+    "label": "Delivered yesterday thru 12 midnight (negative)",
     "kind": "number",
     "value": 0,
     "unit": "gal",
@@ -106,8 +106,8 @@
    },
    {
     "cell": "JANUARY 2000!E5",
-    "name": "janCitgoOrder1",
-    "label": "CITGO order CIT-003",
+    "name": "januaryCitgoOrder1",
+    "label": "Citgo order CIT-003",
     "kind": "number",
     "value": 150000,
     "unit": "gal",
@@ -116,8 +116,8 @@
    },
    {
     "cell": "JANUARY 2000!E6",
-    "name": "janCitgoOrder2",
-    "label": "CITGO order CIT-004",
+    "name": "januaryCitgoOrder2",
+    "label": "Citgo order CIT-004",
     "kind": "number",
     "value": 240000,
     "unit": "gal",
@@ -126,8 +126,8 @@
    },
    {
     "cell": "JANUARY 2000!E7",
-    "name": "janCitgoOrder3",
-    "label": "CITGO order CIT-005",
+    "name": "januaryCitgoOrder3",
+    "label": "Citgo order CIT-005",
     "kind": "number",
     "value": 90000,
     "unit": "gal",
@@ -136,8 +136,8 @@
    },
    {
     "cell": "JANUARY 2000!E9",
-    "name": "janCitgoOrder4",
-    "label": "CITGO order CIT-006",
+    "name": "januaryCitgoOrder4",
+    "label": "Citgo order CIT-006",
     "kind": "number",
     "value": 120000,
     "unit": "gal",
@@ -146,8 +146,8 @@
    },
    {
     "cell": "JANUARY 2000!B8",
-    "name": "janBpAmocoOrder",
-    "label": "BP AMOCO order BPA-001",
+    "name": "januaryBpAmocoOrder",
+    "label": "BP Amoco order BPA-001",
     "kind": "number",
     "value": 165000,
     "unit": "gal",
@@ -156,8 +156,8 @@
    },
    {
     "cell": "JANUARY 2000!H4",
-    "name": "janMarathonOrder",
-    "label": "MARATHON/ASHLAND order MAP-002",
+    "name": "januaryMarathonOrder",
+    "label": "Marathon/Ashland order MAP-002",
     "kind": "number",
     "value": 120000,
     "unit": "gal",
@@ -166,8 +166,8 @@
    },
    {
     "cell": "FEBRUARY 2000!E30",
-    "name": "febTankLevel",
-    "label": "TANK LEVEL READING @ 10:AM (February sheet)",
+    "name": "februaryTankLevel",
+    "label": "Tank level reading @ 10 AM (February)",
     "kind": "number",
     "value": 3268000,
     "unit": "gal",
@@ -175,19 +175,9 @@
     "max": 5000000
    },
    {
-    "cell": "FEBRUARY 2000!H5",
-    "name": "febMarathonOrder",
-    "label": "MARATHON/ASHLAND order MAR-003",
-    "kind": "number",
-    "value": 75000,
-    "unit": "gal",
-    "min": 0,
-    "max": 300000
-   },
-   {
     "cell": "FEBRUARY 2000!E34",
-    "name": "febDeliveredInMonth",
-    "label": "DELIVERED IN FEB. 00 (negative)",
+    "name": "februaryDelivered",
+    "label": "Delivered in Feb. 00 (negative)",
     "kind": "number",
     "value": -545621,
     "unit": "gal",
@@ -196,8 +186,8 @@
    },
    {
     "cell": "FEBRUARY 2000!E36",
-    "name": "febDeliveredSinceMidnight",
-    "label": "DELIVERED 12:AM - 10:AM (negative)",
+    "name": "februaryDeliveredMorning",
+    "label": "Delivered 12 AM - 10 AM",
     "kind": "number",
     "value": 0,
     "unit": "gal",
@@ -205,9 +195,19 @@
     "max": 0
    },
    {
+    "cell": "FEBRUARY 2000!H5",
+    "name": "februaryMarathonOrder",
+    "label": "Marathon/Ashland order MAR-003",
+    "kind": "number",
+    "value": 75000,
+    "unit": "gal",
+    "min": 0,
+    "max": 300000
+   },
+   {
     "cell": "MARCH 2000!E30",
-    "name": "marTankLevel",
-    "label": "TANK LEVEL READING @ 10:AM (March sheet)",
+    "name": "marchTankLevel",
+    "label": "Tank level reading @ 10 AM (March)",
     "kind": "number",
     "value": 0,
     "unit": "gal",
@@ -216,8 +216,8 @@
    },
    {
     "cell": "MARCH 2000!E34",
-    "name": "marDeliveredYesterday",
-    "label": "DELIVERED YESTERDAY, THRU 12:MID (negative)",
+    "name": "marchDeliveredYesterday",
+    "label": "Delivered yesterday thru 12 midnight (negative)",
     "kind": "number",
     "value": -22500,
     "unit": "gal",
@@ -226,8 +226,8 @@
    },
    {
     "cell": "MARCH 2000!E35",
-    "name": "marDeliveredSinceMidnight",
-    "label": "DELIVERED 12:AM - 10:AM (negative)",
+    "name": "marchDeliveredMorning",
+    "label": "Delivered 12 AM - 10 AM",
     "kind": "number",
     "value": 0,
     "unit": "gal",
@@ -237,7 +237,7 @@
    {
     "cell": "FALL 1999 ENDING!D30",
     "name": "fallTankLevel",
-    "label": "TANK LEVEL READING @ 10:AM (Fall 1999 sheet)",
+    "label": "Tank level reading @ 10 AM (December 99)",
     "kind": "number",
     "value": 4713000,
     "unit": "gal",
@@ -246,8 +246,8 @@
    },
    {
     "cell": "FALL 1999 ENDING!D33",
-    "name": "fallDeliveredInPeriod",
-    "label": "DELIVERED IN DEC.'99 (negative)",
+    "name": "fallDelivered",
+    "label": "Delivered in Dec. 99 (negative)",
     "kind": "number",
     "value": -322823,
     "unit": "gal",
@@ -257,7 +257,7 @@
    {
     "cell": "FALL 1999 ENDING!D34",
     "name": "fallDeliveredYesterday",
-    "label": "DELIVERED YESTERDAY, THRU 12:MID (negative)",
+    "label": "Delivered yesterday thru 12 midnight (negative)",
     "kind": "number",
     "value": -22500,
     "unit": "gal",
@@ -266,8 +266,8 @@
    },
    {
     "cell": "FALL 1999 ENDING!D35",
-    "name": "fallDeliveredSinceMidnight",
-    "label": "DELIVERED 12:AM - 10:AM (negative)",
+    "name": "fallDeliveredMorning",
+    "label": "Delivered 12 AM - 10 AM",
     "kind": "number",
     "value": 0,
     "unit": "gal",
@@ -277,7 +277,7 @@
    {
     "cell": "FALL 1999 ENDING!F7",
     "name": "fallMarathonOrder",
-    "label": "MARATHON/ASHLAND order MAP-001",
+    "label": "Marathon/Ashland order MAP-001",
     "kind": "number",
     "value": 150000,
     "unit": "gal",
@@ -288,79 +288,81 @@
   "outputs": [
    {
     "cell": "FEBRUARY 2000!E37",
-    "name": "febProjectedTankLevel",
-    "label": "PROJECTED TANK LEVEL (at completion), February",
+    "name": "februaryProjectedTankLevel",
+    "label": "Projected tank level at completion (February)",
     "unit": "gal"
    },
    {
     "cell": "JANUARY 2000!E36",
-    "name": "janProjectedTankLevel",
-    "label": "PROJECTED TANK LEVEL (at completion), January",
+    "name": "januaryProjectedTankLevel",
+    "label": "Projected tank level at completion (January)",
     "unit": "gal"
    },
    {
     "cell": "MARCH 2000!E36",
-    "name": "marProjectedTankLevel",
-    "label": "PROJECTED TANK LEVEL (at completion), March",
+    "name": "marchProjectedTankLevel",
+    "label": "Projected tank level at completion (March)",
     "unit": "gal"
    },
    {
     "cell": "FALL 1999 ENDING!D36",
     "name": "fallProjectedTankLevel",
-    "label": "PROJECTED TANK LEVEL (at completion), Fall 1999",
+    "label": "Projected tank level at completion (Fall 99)",
     "unit": "gal"
    },
    {
-    "cell": "FEBRUARY 2000!E31",
-    "name": "febTotalOrdered",
-    "label": "TOTAL ORDERED THRU FEBRUARY",
+    "cell": "FEBRUARY 2000!E32",
+    "name": "outstandingFromJanuary",
+    "label": "Total outstanding from January",
     "unit": "gal"
    },
    {
     "cell": "JANUARY 2000!E31",
-    "name": "janTotalOrdered",
-    "label": "TOTAL ORDERED THRU JANUARY",
+    "name": "januaryTotalOrdered",
+    "label": "Total ordered in January",
     "unit": "gal"
    }
   ],
   "blocks": [
    {
-    "title": "Orders by supplier",
+    "title": "Total ordered",
     "cells": [
      "JANUARY 2000!B26",
      "JANUARY 2000!E26",
      "JANUARY 2000!H26",
-     "FEBRUARY 2000!H26",
-     "FALL 1999 ENDING!D26"
-    ],
-    "explanation": "Each sheet sums the order volumes placed with BP Amoco, Citgo and Marathon/Ashland (rows 4-25) into a total ordered per supplier."
-   },
-   {
-    "title": "Total ordered",
-    "cells": [
      "JANUARY 2000!E31",
      "FEBRUARY 2000!E31",
      "MARCH 2000!E31",
      "FALL 1999 ENDING!D31"
     ],
-    "explanation": "Adds the three suppliers' totals to give all gallons ordered in the period."
+    "explanation": "Sums the orders placed with BP Amoco, Citgo and Marathon/Ashland in each month sheet to give the total gallons ordered."
    },
    {
-    "title": "Outstanding carried from prior month",
+    "title": "Outstanding carry-over",
     "cells": [
      "FEBRUARY 2000!E32"
     ],
-    "explanation": "The February sheet carries forward the January orders not yet delivered (January ordered plus January delivered and yesterday's deliveries)."
+    "explanation": "Gallons ordered in January but not yet delivered, calculated from the January sheet (orders plus deliveries) and carried into February."
    },
    {
-    "title": "Possible over-delivery check",
+    "title": "Possible over delivery",
     "cells": [
      "JANUARY 2000!E32",
      "FEBRUARY 2000!E33",
      "MARCH 2000!E32",
      "FALL 1999 ENDING!D32"
     ],
-    "explanation": "If deliveries exceed what was ordered, the gap between the tank reading and the computed level is flagged as possible over-delivery."
+    "explanation": "If deliveries exceed what was ordered, the difference between the tank reading and the expected level is flagged as a possible over delivery; otherwise zero."
+   },
+   {
+    "title": "Expected tank level",
+    "cells": [
+     "JANUARY 2000!A32",
+     "FEBRUARY 2000!A33",
+     "MARCH 2000!A32",
+     "FALL 1999 ENDING!A32"
+    ],
+    "explanation": "Adds the tank reading, orders and deliveries (negative) to show the expected level for each month."
    },
    {
     "title": "Projected tank level",
@@ -368,38 +370,38 @@
      "JANUARY 2000!E36",
      "FEBRUARY 2000!E37",
      "MARCH 2000!E36",
-     "FALL 1999 ENDING!D36",
-     "JANUARY 2000!A32",
-     "FEBRUARY 2000!A33",
-     "MARCH 2000!A32",
-     "FALL 1999 ENDING!A32"
+     "FALL 1999 ENDING!D36"
     ],
-    "explanation": "Starts from the 10 AM tank reading, adds outstanding orders and any over-delivery, and subtracts deliveries (entered as negatives) to project the tank level at completion."
+    "explanation": "Tank reading plus ordered gallons, over-delivery adjustment and deliveries gives the projected tank level once all orders are delivered."
    },
    {
-    "title": "Date helpers",
+    "title": "Dates",
     "cells": [
      "JANUARY 2000!A31",
      "JANUARY 2000!A34",
      "JANUARY 2000!A35",
-     "FEBRUARY 2000!A31",
      "FEBRUARY 2000!A35",
      "FEBRUARY 2000!A36",
      "MARCH 2000!A31",
-     "MARCH 2000!A34",
      "MARCH 2000!A35",
      "FALL 1999 ENDING!A31",
-     "FALL 1999 ENDING!A34",
      "FALL 1999 ENDING!A35"
     ],
-    "explanation": "Derive the day before and the reading day from the tank reading date, to label the delivery lines."
+    "explanation": "Date helpers that derive the previous day and the reading day from the tank reading date."
+   },
+   {
+    "title": "Marathon price",
+    "cells": [
+     "FEBRUARY 2000!J5"
+    ],
+    "explanation": "Cost per gallon for order MAR-003: base price 1.025 plus 0.0522 delivery charge."
    }
   ]
  },
  "specWarnings": [],
- "program": "function calculate(input) {\n  // JANUARY 2000!B26 BP Amoco total\n  const janBp = xl.sum(input.janBpAmocoOrder);\n  // JANUARY 2000!E26 Citgo total\n  const janCitgo = xl.sum(input.janCitgoOrder1, input.janCitgoOrder2, input.janCitgoOrder3, input.janCitgoOrder4);\n  // JANUARY 2000!H26 Marathon total\n  const janMar = xl.sum(input.janMarathonOrder);\n  // JANUARY 2000!E31 total ordered\n  const janTotalOrdered = janBp + janCitgo + janMar;\n  // JANUARY 2000!E35 blank\n  const janE35 = 0;\n  // JANUARY 2000!A32 drive level\n  const janA32 = input.janTankLevel + janTotalOrdered + input.janDeliveredInMonth + input.janDeliveredYesterday + janE35;\n  // JANUARY 2000!E32 possible over delivery\n  const janOver = janTotalOrdered < ((input.janDeliveredInMonth + input.janDeliveredYesterday) * -1) ? input.janTankLevel - janA32 : 0;\n  // JANUARY 2000!E36 projected level\n  const janProjectedTankLevel = input.janTankLevel + janTotalOrdered + janOver + input.janDeliveredInMonth + input.janDeliveredYesterday + janE35;\n\n  // FEBRUARY 2000!H26 Marathon total (B26, E26 empty)\n  const febTotalOrdered = 0 + 0 + xl.sum(input.febMarathonOrder);\n  // FEBRUARY 2000!E32 outstanding from January\n  const febOutstanding = janTotalOrdered + input.janDeliveredInMonth + input.janDeliveredYesterday;\n  // FEBRUARY 2000!E35 delivered yesterday\n  const febDelYesterday = -7500 * 3;\n  // FEBRUARY 2000!A33\n  const febA33 = input.febTankLevel + febTotalOrdered + febOutstanding + input.febDeliveredInMonth + febDelYesterday + input.febDeliveredSinceMidnight;\n  // FEBRUARY 2000!E33 possible over delivery\n  const febOver = (febTotalOrdered + febOutstanding) < ((input.febDeliveredInMonth + febDelYesterday) * -1) ? input.febTankLevel - febA33 : 0;\n  // FEBRUARY 2000!E37 projected level\n  const febProjectedTankLevel = input.febTankLevel + febTotalOrdered + febOutstanding + febOver + input.febDeliveredInMonth + febDelYesterday + input.febDeliveredSinceMidnight;\n\n  // MARCH 2000!E31 total ordered (all empty)\n  const marTotalOrdered = 0;\n  // MARCH 2000!E33 delivered in Feb\n  const marDelMonth = -60135 + -112500;\n  // MARCH 2000!A32\n  const marA32 = input.marTankLevel + marTotalOrdered + marDelMonth + input.marDeliveredYesterday + input.marDeliveredSinceMidnight;\n  // MARCH 2000!E32 possible over delivery\n  const marOver = marTotalOrdered < ((marDelMonth + input.marDeliveredYesterday) * -1) ? input.marTankLevel - marA32 : 0;\n  // MARCH 2000!E36 projected level\n  const marProjectedTankLevel = input.marTankLevel + marTotalOrdered + marOver + marDelMonth + input.marDeliveredYesterday + input.marDeliveredSinceMidnight;\n\n  // FALL 1999 ENDING!D26 Citgo total (D6 = 7500*25)\n  const fallCitgo = 7500 * 25;\n  // FALL 1999 ENDING!F26 Marathon total\n  const fallMar = xl.sum(input.fallMarathonOrder);\n  // FALL 1999 ENDING!D31 total ordered\n  const fallTotalOrdered = 0 + fallCitgo + fallMar;\n  // FALL 1999 ENDING!A32\n  const fallA32 = input.fallTankLevel + fallTotalOrdered + input.fallDeliveredInPeriod + input.fallDeliveredYesterday + input.fallDeliveredSinceMidnight;\n  // FALL 1999 ENDING!D32 possible over delivery\n  const fallOver = fallTotalOrdered < ((input.fallDeliveredInPeriod + input.fallDeliveredYesterday) * -1) ? input.fallTankLevel - fallA32 : 0;\n  // FALL 1999 ENDING!D36 projected level\n  const fallProjectedTankLevel = input.fallTankLevel + fallTotalOrdered + fallOver + input.fallDeliveredInPeriod + input.fallDeliveredYesterday + input.fallDeliveredSinceMidnight;\n\n  return { febProjectedTankLevel, janProjectedTankLevel, marProjectedTankLevel, fallProjectedTankLevel, febTotalOrdered, janTotalOrdered };\n}",
- "programNotes": "The over-delivery check adds back (tank - computed level), which cancels the deliveries, so the projected level can equal the raw tank reading (e.g. Fall 1999 = 4,713,000). The March sheet has a blank tank level and its own hardcoded deliveries (-60135 + -112500), and does not carry over from February.",
- "firstDraftProgram": "function calculate(input) {\n  // JANUARY 2000!B26 BP Amoco total\n  const janBp = xl.sum(input.janBpAmocoOrder);\n  // JANUARY 2000!E26 Citgo total\n  const janCitgo = xl.sum(input.janCitgoOrder1, input.janCitgoOrder2, input.janCitgoOrder3, input.janCitgoOrder4);\n  // JANUARY 2000!H26 Marathon total\n  const janMar = xl.sum(input.janMarathonOrder);\n  // JANUARY 2000!E31 total ordered\n  const janTotalOrdered = janBp + janCitgo + janMar;\n  // JANUARY 2000!E35 blank\n  const janE35 = 0;\n  // JANUARY 2000!A32 drive level\n  const janA32 = input.janTankLevel + janTotalOrdered + input.janDeliveredInMonth + input.janDeliveredYesterday + janE35;\n  // JANUARY 2000!E32 possible over delivery\n  const janOver = janTotalOrdered < ((input.janDeliveredInMonth + input.janDeliveredYesterday) * -1) ? input.janTankLevel - janA32 : 0;\n  // JANUARY 2000!E36 projected level\n  const janProjectedTankLevel = input.janTankLevel + janTotalOrdered + janOver + input.janDeliveredInMonth + input.janDeliveredYesterday + janE35;\n\n  // FEBRUARY 2000!H26 Marathon total (B26, E26 empty)\n  const febTotalOrdered = 0 + 0 + xl.sum(input.febMarathonOrder);\n  // FEBRUARY 2000!E32 outstanding from January\n  const febOutstanding = janTotalOrdered + input.janDeliveredInMonth + input.janDeliveredYesterday;\n  // FEBRUARY 2000!E35 delivered yesterday\n  const febDelYesterday = -7500 * 3;\n  // FEBRUARY 2000!A33\n  const febA33 = input.febTankLevel + febTotalOrdered + febOutstanding + input.febDeliveredInMonth + febDelYesterday + input.febDeliveredSinceMidnight;\n  // FEBRUARY 2000!E33 possible over delivery\n  const febOver = (febTotalOrdered + febOutstanding) < ((input.febDeliveredInMonth + febDelYesterday) * -1) ? input.febTankLevel - febA33 : 0;\n  // FEBRUARY 2000!E37 projected level\n  const febProjectedTankLevel = input.febTankLevel + febTotalOrdered + febOutstanding + febOver + input.febDeliveredInMonth + febDelYesterday + input.febDeliveredSinceMidnight;\n\n  // MARCH 2000!E31 total ordered (all empty)\n  const marTotalOrdered = 0;\n  // MARCH 2000!E33 delivered in Feb\n  const marDelMonth = -60135 + -112500;\n  // MARCH 2000!A32\n  const marA32 = input.marTankLevel + marTotalOrdered + marDelMonth + input.marDeliveredYesterday + input.marDeliveredSinceMidnight;\n  // MARCH 2000!E32 possible over delivery\n  const marOver = marTotalOrdered < ((marDelMonth + input.marDeliveredYesterday) * -1) ? input.marTankLevel - marA32 : 0;\n  // MARCH 2000!E36 projected level\n  const marProjectedTankLevel = input.marTankLevel + marTotalOrdered + marOver + marDelMonth + input.marDeliveredYesterday + input.marDeliveredSinceMidnight;\n\n  // FALL 1999 ENDING!D26 Citgo total (D6 = 7500*25)\n  const fallCitgo = 7500 * 25;\n  // FALL 1999 ENDING!F26 Marathon total\n  const fallMar = xl.sum(input.fallMarathonOrder);\n  // FALL 1999 ENDING!D31 total ordered\n  const fallTotalOrdered = 0 + fallCitgo + fallMar;\n  // FALL 1999 ENDING!A32\n  const fallA32 = input.fallTankLevel + fallTotalOrdered + input.fallDeliveredInPeriod + input.fallDeliveredYesterday + input.fallDeliveredSinceMidnight;\n  // FALL 1999 ENDING!D32 possible over delivery\n  const fallOver = fallTotalOrdered < ((input.fallDeliveredInPeriod + input.fallDeliveredYesterday) * -1) ? input.fallTankLevel - fallA32 : 0;\n  // FALL 1999 ENDING!D36 projected level\n  const fallProjectedTankLevel = input.fallTankLevel + fallTotalOrdered + fallOver + input.fallDeliveredInPeriod + input.fallDeliveredYesterday + input.fallDeliveredSinceMidnight;\n\n  return { febProjectedTankLevel, janProjectedTankLevel, marProjectedTankLevel, fallProjectedTankLevel, febTotalOrdered, janTotalOrdered };\n}",
+ "program": "function calculate(input) {\n  // JANUARY 2000!B26, E26, H26 sums of order columns\n  const janB = input.januaryBpAmocoOrder;\n  const janE = input.januaryCitgoOrder1 + input.januaryCitgoOrder2 + input.januaryCitgoOrder3 + input.januaryCitgoOrder4;\n  const janH = input.januaryMarathonOrder;\n  // JANUARY 2000!E31 total ordered\n  const janTotal = janB + janE + janH;\n  // JANUARY 2000!E35 blank\n  const janMorning = 0;\n  // JANUARY 2000!A32 expected level\n  const janExpected = input.januaryTankLevel + janTotal + input.januaryDelivered + input.januaryDeliveredYesterday + janMorning;\n  // JANUARY 2000!E32 possible over delivery\n  const janOver = janTotal < ((input.januaryDelivered + input.januaryDeliveredYesterday) * -1) ? input.januaryTankLevel - janExpected : 0;\n  // JANUARY 2000!E36 projected\n  const janProjected = input.januaryTankLevel + janTotal + janOver + input.januaryDelivered + input.januaryDeliveredYesterday + janMorning;\n\n  // FEBRUARY 2000!E32 outstanding from January\n  const outstanding = janTotal + input.januaryDelivered + input.januaryDeliveredYesterday;\n  // FEBRUARY 2000!H26 / E31 total ordered\n  const febTotal = input.februaryMarathonOrder;\n  // FEBRUARY 2000!E35 delivered yesterday constant\n  const febYesterday = -7500 * 3;\n  // FEBRUARY 2000!A33 expected level (E36 is the morning input)\n  const febExpected = input.februaryTankLevel + febTotal + outstanding + input.februaryDelivered + febYesterday + input.februaryDeliveredMorning;\n  // FEBRUARY 2000!E33 possible over delivery\n  const febOver = (febTotal + outstanding) < ((input.februaryDelivered + febYesterday) * -1) ? input.februaryTankLevel - febExpected : 0;\n  // FEBRUARY 2000!E37 projected\n  const febProjected = input.februaryTankLevel + febTotal + outstanding + febOver + input.februaryDelivered + febYesterday + input.februaryDeliveredMorning;\n\n  // MARCH 2000!E31 total ordered (all blank)\n  const marTotal = 0;\n  // MARCH 2000!E33 delivered constant\n  const marDelivered = -60135 + -112500;\n  // MARCH 2000!A32 expected\n  const marExpected = input.marchTankLevel + marTotal + marDelivered + input.marchDeliveredYesterday + input.marchDeliveredMorning;\n  // MARCH 2000!E32 over delivery\n  const marOver = marTotal < ((marDelivered + input.marchDeliveredYesterday) * -1) ? input.marchTankLevel - marExpected : 0;\n  // MARCH 2000!E36 projected\n  const marProjected = input.marchTankLevel + marTotal + marOver + marDelivered + input.marchDeliveredYesterday + input.marchDeliveredMorning;\n\n  // FALL 1999 ENDING!D26 Citgo 7500*25, F26 Marathon\n  const fallTotal = 0 + 7500 * 25 + input.fallMarathonOrder;\n  // FALL 1999 ENDING!A32 expected\n  const fallExpected = input.fallTankLevel + fallTotal + input.fallDelivered + input.fallDeliveredYesterday + input.fallDeliveredMorning;\n  // FALL 1999 ENDING!D32 over delivery\n  const fallOver = fallTotal < ((input.fallDelivered + input.fallDeliveredYesterday) * -1) ? input.fallTankLevel - fallExpected : 0;\n  // FALL 1999 ENDING!D36 projected\n  const fallProjected = input.fallTankLevel + fallTotal + fallOver + input.fallDelivered + input.fallDeliveredYesterday + input.fallDeliveredMorning;\n\n  return {\n    februaryProjectedTankLevel: febProjected,\n    januaryProjectedTankLevel: janProjected,\n    marchProjectedTankLevel: marProjected,\n    fallProjectedTankLevel: fallProjected,\n    outstandingFromJanuary: outstanding,\n    januaryTotalOrdered: janTotal\n  };\n}",
+ "programNotes": "February's sheet has shifted rows (delivered in Feb is E34, yesterday is a hardcoded -22500, morning is E36); March's delivered-in-Feb is hardcoded -172635 and the sheets' over-delivery logic is reproduced as-is, including the odd March result where the projection cancels to the tank reading.",
+ "firstDraftProgram": "function calculate(input) {\n  // JANUARY 2000!B26, E26, H26 sums of order columns\n  const janB = input.januaryBpAmocoOrder;\n  const janE = input.januaryCitgoOrder1 + input.januaryCitgoOrder2 + input.januaryCitgoOrder3 + input.januaryCitgoOrder4;\n  const janH = input.januaryMarathonOrder;\n  // JANUARY 2000!E31 total ordered\n  const janTotal = janB + janE + janH;\n  // JANUARY 2000!E35 blank\n  const janMorning = 0;\n  // JANUARY 2000!A32 expected level\n  const janExpected = input.januaryTankLevel + janTotal + input.januaryDelivered + input.januaryDeliveredYesterday + janMorning;\n  // JANUARY 2000!E32 possible over delivery\n  const janOver = janTotal < ((input.januaryDelivered + input.januaryDeliveredYesterday) * -1) ? input.januaryTankLevel - janExpected : 0;\n  // JANUARY 2000!E36 projected\n  const janProjected = input.januaryTankLevel + janTotal + janOver + input.januaryDelivered + input.januaryDeliveredYesterday + janMorning;\n\n  // FEBRUARY 2000!E32 outstanding from January\n  const outstanding = janTotal + input.januaryDelivered + input.januaryDeliveredYesterday;\n  // FEBRUARY 2000!H26 / E31 total ordered\n  const febTotal = input.februaryMarathonOrder;\n  // FEBRUARY 2000!E35 delivered yesterday constant\n  const febYesterday = -7500 * 3;\n  // FEBRUARY 2000!A33 expected level (E36 is the morning input)\n  const febExpected = input.februaryTankLevel + febTotal + outstanding + input.februaryDelivered + febYesterday + input.februaryDeliveredMorning;\n  // FEBRUARY 2000!E33 possible over delivery\n  const febOver = (febTotal + outstanding) < ((input.februaryDelivered + febYesterday) * -1) ? input.februaryTankLevel - febExpected : 0;\n  // FEBRUARY 2000!E37 projected\n  const febProjected = input.februaryTankLevel + febTotal + outstanding + febOver + input.februaryDelivered + febYesterday + input.februaryDeliveredMorning;\n\n  // MARCH 2000!E31 total ordered (all blank)\n  const marTotal = 0;\n  // MARCH 2000!E33 delivered constant\n  const marDelivered = -60135 + -112500;\n  // MARCH 2000!A32 expected\n  const marExpected = input.marchTankLevel + marTotal + marDelivered + input.marchDeliveredYesterday + input.marchDeliveredMorning;\n  // MARCH 2000!E32 over delivery\n  const marOver = marTotal < ((marDelivered + input.marchDeliveredYesterday) * -1) ? input.marchTankLevel - marExpected : 0;\n  // MARCH 2000!E36 projected\n  const marProjected = input.marchTankLevel + marTotal + marOver + marDelivered + input.marchDeliveredYesterday + input.marchDeliveredMorning;\n\n  // FALL 1999 ENDING!D26 Citgo 7500*25, F26 Marathon\n  const fallTotal = 0 + 7500 * 25 + input.fallMarathonOrder;\n  // FALL 1999 ENDING!A32 expected\n  const fallExpected = input.fallTankLevel + fallTotal + input.fallDelivered + input.fallDeliveredYesterday + input.fallDeliveredMorning;\n  // FALL 1999 ENDING!D32 over delivery\n  const fallOver = fallTotal < ((input.fallDelivered + input.fallDeliveredYesterday) * -1) ? input.fallTankLevel - fallExpected : 0;\n  // FALL 1999 ENDING!D36 projected\n  const fallProjected = input.fallTankLevel + fallTotal + fallOver + input.fallDelivered + input.fallDeliveredYesterday + input.fallDeliveredMorning;\n\n  return {\n    februaryProjectedTankLevel: febProjected,\n    januaryProjectedTankLevel: janProjected,\n    marchProjectedTankLevel: marProjected,\n    fallProjectedTankLevel: fallProjected,\n    outstandingFromJanuary: outstanding,\n    januaryTotalOrdered: janTotal\n  };\n}",
  "rounds": [
   {
    "round": 0,
@@ -419,12 +421,12 @@
    "rel": 1e-9
   },
   "perOutput": {
-   "febProjectedTankLevel": 0,
-   "janProjectedTankLevel": 0,
-   "marProjectedTankLevel": 0,
+   "februaryProjectedTankLevel": 0,
+   "januaryProjectedTankLevel": 0,
+   "marchProjectedTankLevel": 0,
    "fallProjectedTankLevel": 0,
-   "febTotalOrdered": 0,
-   "janTotalOrdered": 0
+   "outstandingFromJanuary": 0,
+   "januaryTotalOrdered": 0
   },
   "byKind": {
    "observed": {
@@ -441,7 +443,7 @@
    }
   },
   "unsupportedFunctions": [],
-  "ms": 2096
+  "ms": 2399
  },
  "issues": [],
  "intentional": [
@@ -451,11 +453,14 @@
    "cell": "JANUARY 2000!A32",
    "severity": "risk",
    "evidence": "JANUARY 2000!A32 (=E30+E31+E33+E34+E35) uses JANUARY 2000!E35, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
+   "cells": [
+    "JANUARY 2000!A32"
+   ],
    "verdict": "intentional",
-   "title": "Drive-to-target formula references empty spare row",
-   "why": "A32 adds an empty optional row E35 that counts as zero, which is a normal spare line in this layout and does not change the result of 4010193 shown for the drive to the 4.5 million gallon target.",
+   "title": "Empty optional line E35 counts as zero",
+   "why": "JANUARY 2000!E35 is an unused input line in the tank-level sum (A32 = 4010193), so treating it as 0 is fine until someone enters a value there, and the formula already picks it up.",
    "triaged": true,
-   "triageModel": "claude-haiku-5-5"
+   "triageModel": "claude-sonnet-5-5"
   },
   {
    "id": "ref-to-blank:JANUARY 2000!E36",
@@ -463,11 +468,14 @@
    "cell": "JANUARY 2000!E36",
    "severity": "risk",
    "evidence": "JANUARY 2000!E36 (=E30+E31+E32+E33+E34+E35) uses JANUARY 2000!E35, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
+   "cells": [
+    "JANUARY 2000!E36"
+   ],
    "verdict": "intentional",
-   "title": "Projected tank level includes empty spare row",
-   "why": "E36 sums E30 through E35 where E35 is an empty optional line meant to be zero, so the projected tank level of 4010193 gallons is not affected today.",
+   "title": "Projected tank level includes empty E35 line",
+   "why": "JANUARY 2000!E36 already adds E35, which is an optional blank input treated as 0, so the projected level of 4010193 will update correctly if a value is entered.",
    "triaged": true,
-   "triageModel": "claude-haiku-5-5"
+   "triageModel": "claude-sonnet-5-5"
   }
  ],
  "status": "proved",
@@ -476,30 +484,30 @@
   {
    "stage": "understand",
    "model": "claude-sonnet-5-5",
-   "ms": 17727,
-   "usd": 0.045862,
+   "ms": 16791,
+   "usd": 0.044392,
    "inputTokens": 6806,
-   "outputTokens": 3208,
+   "outputTokens": 3061,
    "replayed": false
   },
   {
    "stage": "translate",
    "model": "claude-sonnet-5-5",
-   "ms": 10991,
-   "usd": 0.031188,
-   "inputTokens": 5594,
-   "outputTokens": 1982,
+   "ms": 10263,
+   "usd": 0.028696,
+   "inputTokens": 5443,
+   "outputTokens": 1763,
    "replayed": false
   },
   {
    "stage": "explain",
-   "model": "claude-haiku-5-5",
-   "ms": 5357,
-   "usd": 0.000223,
-   "inputTokens": 956,
-   "outputTokens": 238,
+   "model": "claude-sonnet-5-5",
+   "ms": 9393,
+   "usd": 0.007682,
+   "inputTokens": 2582,
+   "outputTokens": 243,
    "replayed": false
   }
  ],
- "savedAt": "2026-12-02T10:23:14.165Z"
+ "savedAt": "2026-12-02T10:33:49.477Z"
 }

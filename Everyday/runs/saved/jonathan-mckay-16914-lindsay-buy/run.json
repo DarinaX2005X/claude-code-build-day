@@ -1,0 +1,536 @@
+{
+ "toolId": "jonathan-mckay-16914-lindsay-buy",
+ "version": 1,
+ "createdAt": "2026-12-02T10:38:51.667Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.074282,
+  "inputTokens": 13616,
+  "outputTokens": 4670,
+  "cacheReadTokens": 3495,
+  "cacheWriteTokens": 0,
+  "calls": 2
+ },
+ "timing": {
+  "totalMs": 69760,
+  "stages": {
+   "parse": 7,
+   "graph": 8,
+   "understand": 25122,
+   "prepare": 263,
+   "translate": 17974,
+   "prove": 26371,
+   "audit": 14
+  },
+  "claudeMs": 43095
+ },
+ "workbookMeta": {
+  "fileName": "jonathan_mckay__16914__Lindsay- Buy.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "EDC-ECC",
+    "ref": "A1:Q37",
+    "cells": 148,
+    "formulas": 69
+   },
+   {
+    "name": "EDC-Lindsay Park",
+    "ref": "A1:Q37",
+    "cells": 148,
+    "formulas": 69
+   }
+  ],
+  "formulaCells": 138,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Enron Direct Deal Sheet – Gas Volumes and Fuel (ECC Buy / Lindsay Park Sell)",
+  "summary": "Calculates the term length of a gas deal and the monthly and total volumes with fuel for Rate 13, for a buy deal with ECC and a matching sell deal with Lindsay Park. Used by originators to size the deal volumes including the fuel rate.",
+  "inputs": [
+   {
+    "cell": "EDC-ECC!B6",
+    "name": "dealStartDate",
+    "label": "Deal Start Date:",
+    "kind": "number",
+    "value": 37104,
+    "unit": "date",
+    "min": 18552,
+    "max": 55656
+   },
+   {
+    "cell": "EDC-ECC!B7",
+    "name": "dealEndDate",
+    "label": "Deal End Date:",
+    "kind": "number",
+    "value": 37468,
+    "unit": "date",
+    "min": 18734,
+    "max": 56202
+   },
+   {
+    "cell": "EDC-ECC!B10",
+    "name": "fuelRate",
+    "label": "Fuel Rate %:",
+    "kind": "percent",
+    "value": 0.01561,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "EDC-ECC!D15",
+    "name": "rate13VolumeJanuary",
+    "label": "Rate 13 Volume – January",
+    "kind": "number",
+    "value": 6869,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-ECC!D16",
+    "name": "rate13VolumeFebruary",
+    "label": "Rate 13 Volume – February",
+    "kind": "number",
+    "value": 5642,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-ECC!D17",
+    "name": "rate13VolumeMarch",
+    "label": "Rate 13 Volume – March",
+    "kind": "number",
+    "value": 5136,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-ECC!D18",
+    "name": "rate13VolumeApril",
+    "label": "Rate 13 Volume – April",
+    "kind": "number",
+    "value": 3905,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-ECC!D19",
+    "name": "rate13VolumeMay",
+    "label": "Rate 13 Volume – May",
+    "kind": "number",
+    "value": 2415,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-ECC!D20",
+    "name": "rate13VolumeJune",
+    "label": "Rate 13 Volume – June",
+    "kind": "number",
+    "value": 1840,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-ECC!D21",
+    "name": "rate13VolumeJuly",
+    "label": "Rate 13 Volume – July",
+    "kind": "number",
+    "value": 1443,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-ECC!D22",
+    "name": "rate13VolumeAugust",
+    "label": "Rate 13 Volume – August",
+    "kind": "number",
+    "value": 1399,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-ECC!D23",
+    "name": "rate13VolumeSeptember",
+    "label": "Rate 13 Volume – September",
+    "kind": "number",
+    "value": 1897,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-ECC!D24",
+    "name": "rate13VolumeOctober",
+    "label": "Rate 13 Volume – October",
+    "kind": "number",
+    "value": 3371,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-ECC!D25",
+    "name": "rate13VolumeNovember",
+    "label": "Rate 13 Volume – November",
+    "kind": "number",
+    "value": 3968,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-ECC!D26",
+    "name": "rate13VolumeDecember",
+    "label": "Rate 13 Volume – December",
+    "kind": "number",
+    "value": 4791,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-Lindsay Park!B6",
+    "name": "lpDealStartDate",
+    "label": "Deal Start Date:",
+    "kind": "number",
+    "value": 37104,
+    "unit": "date",
+    "min": 18552,
+    "max": 55656
+   },
+   {
+    "cell": "EDC-Lindsay Park!B7",
+    "name": "lpDealEndDate",
+    "label": "Deal End Date:",
+    "kind": "number",
+    "value": 37468,
+    "unit": "date",
+    "min": 18734,
+    "max": 56202
+   },
+   {
+    "cell": "EDC-Lindsay Park!B10",
+    "name": "lpFuelRate",
+    "label": "Fuel Rate %:",
+    "kind": "percent",
+    "value": 0.01561,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "EDC-Lindsay Park!D15",
+    "name": "lpRate13VolumeJanuary",
+    "label": "Rate 13 Volume – January",
+    "kind": "number",
+    "value": 6869,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-Lindsay Park!D16",
+    "name": "lpRate13VolumeFebruary",
+    "label": "Rate 13 Volume – February",
+    "kind": "number",
+    "value": 5642,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-Lindsay Park!D17",
+    "name": "lpRate13VolumeMarch",
+    "label": "Rate 13 Volume – March",
+    "kind": "number",
+    "value": 5136,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-Lindsay Park!D18",
+    "name": "lpRate13VolumeApril",
+    "label": "Rate 13 Volume – April",
+    "kind": "number",
+    "value": 3905,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-Lindsay Park!D19",
+    "name": "lpRate13VolumeMay",
+    "label": "Rate 13 Volume – May",
+    "kind": "number",
+    "value": 2415,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-Lindsay Park!D20",
+    "name": "lpRate13VolumeJune",
+    "label": "Rate 13 Volume – June",
+    "kind": "number",
+    "value": 1840,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-Lindsay Park!D21",
+    "name": "lpRate13VolumeJuly",
+    "label": "Rate 13 Volume – July",
+    "kind": "number",
+    "value": 1443,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-Lindsay Park!D22",
+    "name": "lpRate13VolumeAugust",
+    "label": "Rate 13 Volume – August",
+    "kind": "number",
+    "value": 1399,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-Lindsay Park!D23",
+    "name": "lpRate13VolumeSeptember",
+    "label": "Rate 13 Volume – September",
+    "kind": "number",
+    "value": 1897,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-Lindsay Park!D24",
+    "name": "lpRate13VolumeOctober",
+    "label": "Rate 13 Volume – October",
+    "kind": "number",
+    "value": 3371,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-Lindsay Park!D25",
+    "name": "lpRate13VolumeNovember",
+    "label": "Rate 13 Volume – November",
+    "kind": "number",
+    "value": 3968,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "EDC-Lindsay Park!D26",
+    "name": "lpRate13VolumeDecember",
+    "label": "Rate 13 Volume – December",
+    "kind": "number",
+    "value": 4791,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "EDC-ECC!I28",
+    "name": "eccRate13TotalWithFuel",
+    "label": "Rate 13 Total (ECC, Buy)",
+    "unit": "GJ"
+   },
+   {
+    "cell": "EDC-ECC!F28",
+    "name": "eccRate13FuelTotal",
+    "label": "Rate 13 Fuel total (ECC)",
+    "unit": "GJ"
+   },
+   {
+    "cell": "EDC-ECC!D28",
+    "name": "eccRate13VolumeTotal",
+    "label": "Rate 13 Volume total (ECC)",
+    "unit": "GJ"
+   },
+   {
+    "cell": "EDC-ECC!B8",
+    "name": "eccTermMonths",
+    "label": "Term Duration (months):",
+    "unit": "months"
+   },
+   {
+    "cell": "EDC-Lindsay Park!I28",
+    "name": "lpRate13TotalWithFuel",
+    "label": "Rate 13 Total (Lindsay Park, Sell)",
+    "unit": "GJ"
+   },
+   {
+    "cell": "EDC-Lindsay Park!F28",
+    "name": "lpRate13FuelTotal",
+    "label": "Rate 13 Fuel total (Lindsay Park)",
+    "unit": "GJ"
+   },
+   {
+    "cell": "EDC-Lindsay Park!D28",
+    "name": "lpRate13VolumeTotal",
+    "label": "Rate 13 Volume total (Lindsay Park)",
+    "unit": "GJ"
+   },
+   {
+    "cell": "EDC-Lindsay Park!B8",
+    "name": "lpTermMonths",
+    "label": "Term Duration (months):",
+    "unit": "months"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Term duration",
+    "cells": [
+     "EDC-ECC!B8",
+     "EDC-Lindsay Park!B8"
+    ],
+    "explanation": "Converts the days between the deal start (B6) and end date (B7) into months by dividing by 365/12 and rounding."
+   },
+   {
+    "title": "Start month marker",
+    "cells": [
+     "EDC-ECC!P1:Q1",
+     "EDC-ECC!A15:A26",
+     "EDC-Lindsay Park!P1:Q1",
+     "EDC-Lindsay Park!A15:A26"
+    ],
+    "explanation": "Finds the month name of the deal start date using the month lookup list (N1:O12) and flags that month with 'Start Month' in column A."
+   },
+   {
+    "title": "Fuel on monthly volumes",
+    "cells": [
+     "EDC-ECC!E15:F26",
+     "EDC-Lindsay Park!E15:F26"
+    ],
+    "explanation": "Multiplies each month's Rate 11 and Rate 13 volume by the fuel rate in B10 to get the fuel quantity."
+   },
+   {
+    "title": "Monthly totals including fuel",
+    "cells": [
+     "EDC-ECC!G15:G26",
+     "EDC-ECC!I15:I26",
+     "EDC-Lindsay Park!G15:G26",
+     "EDC-Lindsay Park!I15:I26"
+    ],
+    "explanation": "Adds fuel to the volume for each month and rounds to whole units, for Rate 11 (G) and Rate 13 (I)."
+   },
+   {
+    "title": "Annual totals",
+    "cells": [
+     "EDC-ECC!C28:I28",
+     "EDC-Lindsay Park!C28:I28"
+    ],
+    "explanation": "Sums the twelve months for each volume, fuel and total column to give deal totals."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Build the ECC (buy) deal from its own inputs\n  function deal(startDate, endDate, fuelRate, volumes, sheet) {\n    // B8 term duration in months\n    const termMonths = xl.round((xl.num(endDate) - xl.num(startDate)) / (365 / 12), 0);\n    let volumeTotal = 0;\n    let fuelTotal = 0;\n    let totalWithFuel = 0;\n    for (let i = 0; i < 12; i++) {\n      const vol = xl.num(volumes[i]);\n      // F15:F26 fuel = volume * fuel rate\n      const fuel = vol * xl.num(fuelRate);\n      // I15:I26 monthly total rounded to whole units\n      const total = xl.round(fuel + vol, 0);\n      volumeTotal += vol;\n      fuelTotal += fuel;\n      totalWithFuel += total;\n    }\n    // Row 28 totals: D28, F28, I28\n    return { termMonths, volumeTotal, fuelTotal, totalWithFuel };\n  }\n  const ecc = deal(input.dealStartDate, input.dealEndDate, input.fuelRate, [\n    input.rate13VolumeJanuary, input.rate13VolumeFebruary, input.rate13VolumeMarch,\n    input.rate13VolumeApril, input.rate13VolumeMay, input.rate13VolumeJune,\n    input.rate13VolumeJuly, input.rate13VolumeAugust, input.rate13VolumeSeptember,\n    input.rate13VolumeOctober, input.rate13VolumeNovember, input.rate13VolumeDecember\n  ], 'ECC');\n  // Lindsay Park sheet is an independent copy with its own inputs\n  const lp = deal(input.lpDealStartDate, input.lpDealEndDate, input.lpFuelRate, [\n    input.lpRate13VolumeJanuary, input.lpRate13VolumeFebruary, input.lpRate13VolumeMarch,\n    input.lpRate13VolumeApril, input.lpRate13VolumeMay, input.lpRate13VolumeJune,\n    input.lpRate13VolumeJuly, input.lpRate13VolumeAugust, input.lpRate13VolumeSeptember,\n    input.lpRate13VolumeOctober, input.lpRate13VolumeNovember, input.lpRate13VolumeDecember\n  ], 'LP');\n  return {\n    eccRate13TotalWithFuel: ecc.totalWithFuel,\n    eccRate13FuelTotal: ecc.fuelTotal,\n    eccRate13VolumeTotal: ecc.volumeTotal,\n    eccTermMonths: ecc.termMonths,\n    lpRate13TotalWithFuel: lp.totalWithFuel,\n    lpRate13FuelTotal: lp.fuelTotal,\n    lpRate13VolumeTotal: lp.volumeTotal,\n    lpTermMonths: lp.termMonths\n  };\n}",
+ "programNotes": "Each month's total with fuel is rounded individually before summing, while the fuel total is the sum of unrounded fuel. The Lindsay Park sheet has its own independent inputs rather than linking to ECC.",
+ "firstDraftProgram": "function calculate(input) {\n  // Build the ECC (buy) deal from its own inputs\n  function deal(startDate, endDate, fuelRate, volumes, sheet) {\n    // B8 term duration in months\n    const termMonths = xl.round((xl.num(endDate) - xl.num(startDate)) / (365 / 12), 0);\n    let volumeTotal = 0;\n    let fuelTotal = 0;\n    let totalWithFuel = 0;\n    for (let i = 0; i < 12; i++) {\n      const vol = xl.num(volumes[i]);\n      // F15:F26 fuel = volume * fuel rate\n      const fuel = vol * xl.num(fuelRate);\n      // I15:I26 monthly total rounded to whole units\n      const total = xl.round(fuel + vol, 0);\n      volumeTotal += vol;\n      fuelTotal += fuel;\n      totalWithFuel += total;\n    }\n    // Row 28 totals: D28, F28, I28\n    return { termMonths, volumeTotal, fuelTotal, totalWithFuel };\n  }\n  const ecc = deal(input.dealStartDate, input.dealEndDate, input.fuelRate, [\n    input.rate13VolumeJanuary, input.rate13VolumeFebruary, input.rate13VolumeMarch,\n    input.rate13VolumeApril, input.rate13VolumeMay, input.rate13VolumeJune,\n    input.rate13VolumeJuly, input.rate13VolumeAugust, input.rate13VolumeSeptember,\n    input.rate13VolumeOctober, input.rate13VolumeNovember, input.rate13VolumeDecember\n  ], 'ECC');\n  // Lindsay Park sheet is an independent copy with its own inputs\n  const lp = deal(input.lpDealStartDate, input.lpDealEndDate, input.lpFuelRate, [\n    input.lpRate13VolumeJanuary, input.lpRate13VolumeFebruary, input.lpRate13VolumeMarch,\n    input.lpRate13VolumeApril, input.lpRate13VolumeMay, input.lpRate13VolumeJune,\n    input.lpRate13VolumeJuly, input.lpRate13VolumeAugust, input.lpRate13VolumeSeptember,\n    input.lpRate13VolumeOctober, input.lpRate13VolumeNovember, input.lpRate13VolumeDecember\n  ], 'LP');\n  return {\n    eccRate13TotalWithFuel: ecc.totalWithFuel,\n    eccRate13FuelTotal: ecc.fuelTotal,\n    eccRate13VolumeTotal: ecc.volumeTotal,\n    eccTermMonths: ecc.termMonths,\n    lpRate13TotalWithFuel: lp.totalWithFuel,\n    lpRate13FuelTotal: lp.fuelTotal,\n    lpRate13VolumeTotal: lp.volumeTotal,\n    lpTermMonths: lp.termMonths\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "eccRate13TotalWithFuel": 0,
+   "eccRate13FuelTotal": 0,
+   "eccRate13VolumeTotal": 0,
+   "eccTermMonths": 0,
+   "lpRate13TotalWithFuel": 0,
+   "lpRate13FuelTotal": 0,
+   "lpRate13VolumeTotal": 0,
+   "lpTermMonths": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 113,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9886,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 26081
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 25122,
+   "usd": 0.050372,
+   "inputTokens": 7561,
+   "outputTokens": 3508,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 17973,
+   "usd": 0.02391,
+   "inputTokens": 6055,
+   "outputTokens": 1162,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:38:51.668Z"
+}

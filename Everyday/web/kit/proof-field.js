@@ -100,10 +100,10 @@ export function mountProofField(target, options = {}) {
 
     const n = Math.max(1, caseCount());
     if (o.layout === 'ribbon') {
-      pitch = Math.max(4, H / o.rows); rows = o.rows; cols = Math.ceil(W / pitch);
+      pitch = Math.max(4, H / o.rows); rows = Math.max(1, o.rows); cols = Math.max(1, Math.ceil(W / pitch));
     } else if (o.cell) {
       hdrW = o.frame ? (W < 768 ? 28 : 40) : 0; hdrH = o.frame ? (W < 768 ? 20 : 26) : 0;
-      pitch = o.cell; cols = Math.ceil((W - hdrW) / pitch); rows = Math.ceil((H - hdrH) / pitch);
+      pitch = o.cell; cols = Math.max(1, Math.ceil((W - hdrW) / pitch)); rows = Math.max(1, Math.ceil((H - hdrH) / pitch));
     } else {
       pitch = Math.min(o.maxCell, Math.sqrt((W * H) / n));
       for (let i = 0; i < 40; i++) {

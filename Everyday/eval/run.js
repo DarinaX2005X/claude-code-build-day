@@ -16,9 +16,10 @@ const opt = (name, def) => {
 const limit = Number(opt('limit', 1000));
 const only = opt('only', '');
 const concurrency = Number(opt('concurrency', 3));
+const featured = Number(opt('featured', 0));
 
 const exts = new Set(['.xls', '.xlsx', '.xlsm', '.ods', '.csv']);
-const setDir = path.join(root, 'data', 'enron', 'models');
+const setDir = path.resolve(root, opt('dir', path.join('data', 'enron', 'models')));
 const files = fs.readdirSync(setDir)
   .filter((f) => exts.has(path.extname(f).toLowerCase()))
   .filter((f) => !only || f.includes(only))
@@ -35,7 +36,7 @@ async function one(file) {
     const run = await runPipeline({ buffer, fileName: file, toolId: slug }, () => {});
     const dir = path.join(root, 'runs', 'saved', slug);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'run.json'), JSON.stringify({ ...run, source: 'saved', savedAt: new Date().toISOString() }, null, 1));
+    fs.writeFileSync(path.join(dir, 'run.json'), JSON.stringify({ ...run, source: 'saved', savedAt: new Date().toISOString(), ...(featured ? { featured } : {}) }, null, 1));
     fs.copyFileSync(path.join(setDir, file), path.join(dir, file));
     const first = run.rounds?.[0];
     return {
@@ -91,6 +92,7 @@ async function main() {
     usd: +results.reduce((s, r) => s + (r.usd || 0), 0).toFixed(3),
     medianSeconds: median(ok.map((r) => r.ms / 1000)),
   };
+  if (opt('dir', null)) return; // ad-hoc runs on other folders do not overwrite the example-set results
   fs.writeFileSync(path.join(root, 'eval', 'results.json'), JSON.stringify({ summary, results }, null, 1));
   console.log(JSON.stringify(summary, null, 1));
 }

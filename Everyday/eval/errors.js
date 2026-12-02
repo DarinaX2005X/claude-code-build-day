@@ -14,10 +14,13 @@ const truth = JSON.parse(fs.readFileSync(path.join(dir, 'ground-truth.json'), 'u
 
 // "F28:G28" -> set of "F28","G28"; single cell -> itself.
 function cellsOf(ref) {
-  const r = XLSX.utils.decode_range(ref.replace(/\$/g, ''));
+  // The corpus lists several ranges as "B30:C35; B42:C47" and sometimes ends with "etc.".
   const out = new Set();
-  for (let R = r.s.r; R <= r.e.r && out.size < 5000; R++)
-    for (let C = r.s.c; C <= r.e.c; C++) out.add(XLSX.utils.encode_cell({ r: R, c: C }));
+  for (const part of ref.split(/[;,]/).map((p) => p.trim().replace(/\$/g, '')).filter((p) => /^[A-Z]+\d+(:[A-Z]+\d+)?$/.test(p))) {
+    const r = XLSX.utils.decode_range(part);
+    for (let R = r.s.r; R <= r.e.r && out.size < 5000; R++)
+      for (let C = r.s.c; C <= r.e.c && out.size < 5000; C++) out.add(XLSX.utils.encode_cell({ r: R, c: C }));
+  }
   return out;
 }
 
@@ -50,9 +53,9 @@ for (const t of truth) {
   if (!t.file) { rows.push({ nr: t.error_nr, skipped: 'no original file in corpus' }); continue; }
   const { issues, error, ms } = auditFile(t.file);
   const target = cellsOf(t.cell);
-  const onSheet = issues.filter((i) => i.cell.split('!')[0] === t.sheet);
-  const exact = onSheet.find((i) => target.has(i.cell.split('!')[1]));
-  const adjacent = !exact && onSheet.find((i) => [...target].some((c) => near(c, i.cell.split('!')[1])));
+  const cellsOfIssue = (i) => (i.cells || [i.cell]).filter((a) => a.split('!')[0] === t.sheet).map((a) => a.split('!')[1]);
+  const exact = issues.find((i) => cellsOfIssue(i).some((c) => target.has(c)));
+  const adjacent = !exact && issues.find((i) => cellsOfIssue(i).some((c) => [...target].some((x) => near(x, c))));
   rows.push({
     nr: t.error_nr, file: t.file, cell: `${t.sheet}!${t.cell}`, truth: t.description,
     found: exact ? 'exact' : adjacent ? 'adjacent' : 'missed',

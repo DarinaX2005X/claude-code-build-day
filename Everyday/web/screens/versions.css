@@ -18,3 +18,4 @@
 .vr-list > * + * { margin-top: var(--sp-5); }
 .vr-state { padding-block: var(--sp-7); }
 .vr .tr-head { margin-bottom: 0; }
+.vr-state { padding-block: var(--sp-5); }

@@ -1,0 +1,372 @@
+{
+ "toolId": "jeff-dasovich-14027-winterpriceproj",
+ "version": 1,
+ "createdAt": "2026-12-02T10:36:18.623Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.060664,
+  "inputTokens": 12517,
+  "outputTokens": 3528,
+  "cacheReadTokens": 3495,
+  "cacheWriteTokens": 0,
+  "calls": 2
+ },
+ "timing": {
+  "totalMs": 22628,
+  "stages": {
+   "parse": 9,
+   "graph": 6,
+   "understand": 10554,
+   "prepare": 160,
+   "translate": 9382,
+   "prove": 2511,
+   "audit": 6
+  },
+  "claudeMs": 19934
+ },
+ "workbookMeta": {
+  "fileName": "jeff_dasovich__14027__WinterPriceProj.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Sheet1",
+    "ref": "A1:I82",
+    "cells": 259,
+    "formulas": 69
+   },
+   {
+    "name": "Sheet2",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 69,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Winter Natural Gas Prices: Impact of Projected Wellhead Prices",
+  "summary": "Projects delivered winter natural gas prices (residential, commercial, industrial) for the National Average, Connecticut, Virginia, Illinois and Texas. It applies the NYMEX futures price as the new wellhead price and shows the percentage increase over the current average winter price.",
+  "inputs": [
+   {
+    "cell": "Sheet1!B28",
+    "name": "nymexFuturesPrice",
+    "label": "NYMEX Futures Price 2/",
+    "kind": "number",
+    "value": 5.183,
+    "unit": "USD/MMBtu",
+    "min": 2,
+    "max": 10
+   },
+   {
+    "cell": "Sheet1!B9",
+    "name": "wellheadNovember",
+    "label": "Wellhead Price, November",
+    "kind": "number",
+    "value": 2.44,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 6
+   },
+   {
+    "cell": "Sheet1!B10",
+    "name": "wellheadDecember",
+    "label": "Wellhead Price, December",
+    "kind": "number",
+    "value": 2.03,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 6
+   },
+   {
+    "cell": "Sheet1!B11",
+    "name": "wellheadJanuary",
+    "label": "Wellhead Price, January",
+    "kind": "number",
+    "value": 2.12,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 6
+   },
+   {
+    "cell": "Sheet1!B12",
+    "name": "wellheadFebruary",
+    "label": "Wellhead Price, February",
+    "kind": "number",
+    "value": 2.3,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 6
+   },
+   {
+    "cell": "Sheet1!B13",
+    "name": "wellheadMarch",
+    "label": "Wellhead Price, March",
+    "kind": "number",
+    "value": 2.36,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 6
+   },
+   {
+    "cell": "Sheet1!C9",
+    "name": "nationalResidentialNovember",
+    "label": "National Residential Price, November",
+    "kind": "number",
+    "value": 7.09,
+    "unit": "USD/MMBtu",
+    "min": 3,
+    "max": 12
+   },
+   {
+    "cell": "Sheet1!D9",
+    "name": "nationalCommercialNovember",
+    "label": "National Commercial Price, November",
+    "kind": "number",
+    "value": 5.46,
+    "unit": "USD/MMBtu",
+    "min": 3,
+    "max": 10
+   },
+   {
+    "cell": "Sheet1!E9",
+    "name": "nationalIndustrialNovember",
+    "label": "National Industrial Price, November",
+    "kind": "number",
+    "value": 3.45,
+    "unit": "USD/MMBtu",
+    "min": 2,
+    "max": 8
+   },
+   {
+    "cell": "Sheet1!C20",
+    "name": "connecticutResidentialNovember",
+    "label": "Connecticut Residential Price, November",
+    "kind": "number",
+    "value": 10.89,
+    "unit": "USD/MMBtu",
+    "min": 5,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!C35",
+    "name": "virginiaResidentialNovember",
+    "label": "Virginia Residential Price, November",
+    "kind": "number",
+    "value": 9.57,
+    "unit": "USD/MMBtu",
+    "min": 4,
+    "max": 14
+   },
+   {
+    "cell": "Sheet1!C50",
+    "name": "illinoisResidentialNovember",
+    "label": "Illinois Residential Price, November",
+    "kind": "number",
+    "value": 6.31,
+    "unit": "USD/MMBtu",
+    "min": 3,
+    "max": 10
+   },
+   {
+    "cell": "Sheet1!C65",
+    "name": "texasResidentialNovember",
+    "label": "Texas Residential Price, November",
+    "kind": "number",
+    "value": 7.26,
+    "unit": "USD/MMBtu",
+    "min": 3,
+    "max": 10
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Sheet1!C18",
+    "name": "nationalResidentialIncrease",
+    "label": "Percentage Increase, National Residential",
+    "unit": "%"
+   },
+   {
+    "cell": "Sheet1!D18",
+    "name": "nationalCommercialIncrease",
+    "label": "Percentage Increase, National Commercial",
+    "unit": "%"
+   },
+   {
+    "cell": "Sheet1!E18",
+    "name": "nationalIndustrialIncrease",
+    "label": "Percentage Increase, National Industrial",
+    "unit": "%"
+   },
+   {
+    "cell": "Sheet1!C29",
+    "name": "connecticutResidentialIncrease",
+    "label": "Percentage Increase, Connecticut Residential",
+    "unit": "%"
+   },
+   {
+    "cell": "Sheet1!C44",
+    "name": "virginiaResidentialIncrease",
+    "label": "Percentage Increase, Virginia Residential",
+    "unit": "%"
+   },
+   {
+    "cell": "Sheet1!C59",
+    "name": "illinoisResidentialIncrease",
+    "label": "Percentage Increase, Illinois Residential",
+    "unit": "%"
+   },
+   {
+    "cell": "Sheet1!C74",
+    "name": "texasResidentialIncrease",
+    "label": "Percentage Increase, Texas Residential",
+    "unit": "%"
+   },
+   {
+    "cell": "Sheet1!E74",
+    "name": "texasIndustrialIncrease",
+    "label": "Percentage Increase, Texas Industrial",
+    "unit": "%"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Average winter price",
+    "cells": [
+     "Sheet1!B15:E15",
+     "Sheet1!B26:E26",
+     "Sheet1!B41:E41",
+     "Sheet1!B56:E56",
+     "Sheet1!B71:E71"
+    ],
+    "explanation": "Averages the five monthly prices (November to March) for wellhead, residential, commercial and industrial in each region."
+   },
+   {
+    "title": "Wellhead/delivered price ratio",
+    "cells": [
+     "Sheet1!C16:E16",
+     "Sheet1!C27:E27",
+     "Sheet1!C42:E42",
+     "Sheet1!C57:E57",
+     "Sheet1!C72:E72"
+    ],
+    "explanation": "Divides the average wellhead price by each average delivered price to show the share of the delivered price that is the gas commodity."
+   },
+   {
+    "title": "Projected delivered price at NYMEX",
+    "cells": [
+     "Sheet1!B17:E17",
+     "Sheet1!C28:E28",
+     "Sheet1!B43:E43",
+     "Sheet1!B58:E58",
+     "Sheet1!B73:E73"
+    ],
+    "explanation": "Keeps the non-commodity part of the delivered price (average times one minus the ratio) and adds the NYMEX futures price from B28 as the new wellhead cost."
+   },
+   {
+    "title": "Percentage increase",
+    "cells": [
+     "Sheet1!C18:E18",
+     "Sheet1!C29:E29",
+     "Sheet1!C44:E44",
+     "Sheet1!C59:E59",
+     "Sheet1!C74:E74"
+    ],
+    "explanation": "Compares the projected delivered price with the current average winter price to give the percentage increase for each customer class and region."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Sheet1!B15 national average wellhead (uses inputs)\n  const natWell = (input.wellheadNovember + input.wellheadDecember + input.wellheadJanuary + input.wellheadFebruary + input.wellheadMarch) / 5;\n  // Sheet1!B26/B41/B56/B71 regional wellhead averages use hardcoded constants, not the wellhead inputs\n  const regWell = (2.44 + 2.03 + 2.12 + 2.3 + 2.36) / 5;\n  // Sheet1!B28 NYMEX price\n  const nymex = input.nymexFuturesPrice;\n\n  function increase(wellAvg, avg) {\n    // ratio row e.g. Sheet1!C16\n    const ratio = wellAvg / avg;\n    // projected delivered price e.g. Sheet1!C17\n    const proj = avg * (1 - ratio) + nymex;\n    // percentage increase e.g. Sheet1!C18\n    return proj / avg - 1;\n  }\n\n  // Sheet1!C15:E15 national averages\n  const natRes = (input.nationalResidentialNovember + 6.48 + 6.3 + 6.45 + 6.82) / 5;\n  const natCom = (input.nationalCommercialNovember + 5.46 + 5.38 + 5.44 + 5.15) / 5;\n  const natInd = (input.nationalIndustrialNovember + 3.26 + 3.28 + 3.44 + 3.35) / 5;\n  // Sheet1!C26 Connecticut\n  const ct = (input.connecticutResidentialNovember + 11.04 + 10.49 + 10.51 + 10.54) / 5;\n  // Sheet1!C41 Virginia\n  const va = (input.virginiaResidentialNovember + 8.16 + 7.65 + 7.78 + 8.32) / 5;\n  // Sheet1!C56 Illinois\n  const il = (input.illinoisResidentialNovember + 5.39 + 5.12 + 5.32 + 5.71) / 5;\n  // Sheet1!C71 Texas residential\n  const txRes = (input.texasResidentialNovember + 5.53 + 5.26 + 5.49 + 6.2) / 5;\n  // Sheet1!E71 Texas industrial (all constants)\n  const txInd = (3.1 + 2.37 + 2.55 + 2.72 + 2.8) / 5;\n\n  return {\n    nationalResidentialIncrease: increase(natWell, natRes),\n    nationalCommercialIncrease: increase(natWell, natCom),\n    nationalIndustrialIncrease: increase(natWell, natInd),\n    connecticutResidentialIncrease: increase(regWell, ct),\n    virginiaResidentialIncrease: increase(regWell, va),\n    illinoisResidentialIncrease: increase(regWell, il),\n    texasResidentialIncrease: increase(regWell, txRes),\n    texasIndustrialIncrease: increase(regWell, txInd)\n  };\n}",
+ "programNotes": "Regional blocks (CT, VA, IL, TX) use hardcoded wellhead prices rather than the wellhead inputs, so only the national block responds to wellhead month inputs; all regions use the NYMEX input. Averages divide the five-month sum by 5.",
+ "firstDraftProgram": "function calculate(input) {\n  // Sheet1!B15 national average wellhead (uses inputs)\n  const natWell = (input.wellheadNovember + input.wellheadDecember + input.wellheadJanuary + input.wellheadFebruary + input.wellheadMarch) / 5;\n  // Sheet1!B26/B41/B56/B71 regional wellhead averages use hardcoded constants, not the wellhead inputs\n  const regWell = (2.44 + 2.03 + 2.12 + 2.3 + 2.36) / 5;\n  // Sheet1!B28 NYMEX price\n  const nymex = input.nymexFuturesPrice;\n\n  function increase(wellAvg, avg) {\n    // ratio row e.g. Sheet1!C16\n    const ratio = wellAvg / avg;\n    // projected delivered price e.g. Sheet1!C17\n    const proj = avg * (1 - ratio) + nymex;\n    // percentage increase e.g. Sheet1!C18\n    return proj / avg - 1;\n  }\n\n  // Sheet1!C15:E15 national averages\n  const natRes = (input.nationalResidentialNovember + 6.48 + 6.3 + 6.45 + 6.82) / 5;\n  const natCom = (input.nationalCommercialNovember + 5.46 + 5.38 + 5.44 + 5.15) / 5;\n  const natInd = (input.nationalIndustrialNovember + 3.26 + 3.28 + 3.44 + 3.35) / 5;\n  // Sheet1!C26 Connecticut\n  const ct = (input.connecticutResidentialNovember + 11.04 + 10.49 + 10.51 + 10.54) / 5;\n  // Sheet1!C41 Virginia\n  const va = (input.virginiaResidentialNovember + 8.16 + 7.65 + 7.78 + 8.32) / 5;\n  // Sheet1!C56 Illinois\n  const il = (input.illinoisResidentialNovember + 5.39 + 5.12 + 5.32 + 5.71) / 5;\n  // Sheet1!C71 Texas residential\n  const txRes = (input.texasResidentialNovember + 5.53 + 5.26 + 5.49 + 6.2) / 5;\n  // Sheet1!E71 Texas industrial (all constants)\n  const txInd = (3.1 + 2.37 + 2.55 + 2.72 + 2.8) / 5;\n\n  return {\n    nationalResidentialIncrease: increase(natWell, natRes),\n    nationalCommercialIncrease: increase(natWell, natCom),\n    nationalIndustrialIncrease: increase(natWell, natInd),\n    connecticutResidentialIncrease: increase(regWell, ct),\n    virginiaResidentialIncrease: increase(regWell, va),\n    illinoisResidentialIncrease: increase(regWell, il),\n    texasResidentialIncrease: increase(regWell, txRes),\n    texasIndustrialIncrease: increase(regWell, txInd)\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "nationalResidentialIncrease": 0,
+   "nationalCommercialIncrease": 0,
+   "nationalIndustrialIncrease": 0,
+   "connecticutResidentialIncrease": 0,
+   "virginiaResidentialIncrease": 0,
+   "illinoisResidentialIncrease": 0,
+   "texasResidentialIncrease": 0,
+   "texasIndustrialIncrease": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 47,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9952,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 2508
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 10553,
+   "usd": 0.036072,
+   "inputTokens": 7496,
+   "outputTokens": 2091,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 9381,
+   "usd": 0.024592,
+   "inputTokens": 5021,
+   "outputTokens": 1437,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:36:18.624Z"
+}

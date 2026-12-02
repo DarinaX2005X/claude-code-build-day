@@ -1,0 +1,794 @@
+{
+ "toolId": "jonathan-mckay-16918-coda-buy",
+ "version": 1,
+ "createdAt": "2026-12-02T10:40:15.184Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.07888,
+  "inputTokens": 15911,
+  "outputTokens": 4662,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 132169,
+  "stages": {
+   "parse": 9,
+   "graph": 7,
+   "understand": 49236,
+   "prepare": 1034,
+   "translate": 33868,
+   "prove": 21459,
+   "audit": 9956,
+   "explain": 16600
+  },
+  "claudeMs": 99701
+ },
+ "workbookMeta": {
+  "fileName": "jonathan_mckay__16918__CODA - Buy.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Enron Direct Deal Sheet",
+    "ref": "A1:R37",
+    "cells": 200,
+    "formulas": 108
+   }
+  ],
+  "formulaCells": 108,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Enron Direct Deal Sheet",
+  "summary": "Calculates the term and monthly gas volumes with fuel for a direct buy deal. It converts Rate 13 total volumes into base volumes and fuel, and checks the volumes against whole-day daily rates for a hedge adjustment.",
+  "inputs": [
+   {
+    "cell": "Enron Direct Deal Sheet!B6",
+    "name": "dealStartDate",
+    "label": "Deal Start Date:",
+    "kind": "number",
+    "value": 37165,
+    "unit": "date",
+    "min": 36800,
+    "max": 38000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!B7",
+    "name": "dealEndDate",
+    "label": "Deal End Date:",
+    "kind": "number",
+    "value": 37529,
+    "unit": "date",
+    "min": 36800,
+    "max": 38500
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!B10",
+    "name": "fuelRate",
+    "label": "Fuel Rate %:",
+    "kind": "percent",
+    "value": 0.01561,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!I15",
+    "name": "rate13TotalJan",
+    "label": "Rate 13 Total - January",
+    "kind": "number",
+    "value": 6014,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!I16",
+    "name": "rate13TotalFeb",
+    "label": "Rate 13 Total - February",
+    "kind": "number",
+    "value": 4284,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!I17",
+    "name": "rate13TotalMar",
+    "label": "Rate 13 Total - March",
+    "kind": "number",
+    "value": 4030,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!I18",
+    "name": "rate13TotalApr",
+    "label": "Rate 13 Total - April",
+    "kind": "number",
+    "value": 2610,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!I19",
+    "name": "rate13TotalMay",
+    "label": "Rate 13 Total - May",
+    "kind": "number",
+    "value": 2015,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!I20",
+    "name": "rate13TotalJun",
+    "label": "Rate 13 Total - June",
+    "kind": "number",
+    "value": 930,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!I21",
+    "name": "rate13TotalJul",
+    "label": "Rate 13 Total - July",
+    "kind": "number",
+    "value": 992,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!I22",
+    "name": "rate13TotalAug",
+    "label": "Rate 13 Total - August",
+    "kind": "number",
+    "value": 1116,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!I23",
+    "name": "rate13TotalSep",
+    "label": "Rate 13 Total - September",
+    "kind": "number",
+    "value": 2010,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!I24",
+    "name": "rate13TotalOct",
+    "label": "Rate 13 Total - October",
+    "kind": "number",
+    "value": 3503,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!I25",
+    "name": "rate13TotalNov",
+    "label": "Rate 13 Total - November",
+    "kind": "number",
+    "value": 4950,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!I26",
+    "name": "rate13TotalDec",
+    "label": "Rate 13 Total - December",
+    "kind": "number",
+    "value": 5425,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!K15",
+    "name": "hedgeVolumeJan",
+    "label": "Adjustment to hedge - January",
+    "kind": "number",
+    "value": 6003,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!K16",
+    "name": "hedgeVolumeFeb",
+    "label": "Adjustment to hedge - February",
+    "kind": "number",
+    "value": 4296,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!K17",
+    "name": "hedgeVolumeMar",
+    "label": "Adjustment to hedge - March",
+    "kind": "number",
+    "value": 4041,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!K18",
+    "name": "hedgeVolumeApr",
+    "label": "Adjustment to hedge - April",
+    "kind": "number",
+    "value": 2620,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!K19",
+    "name": "hedgeVolumeMay",
+    "label": "Adjustment to hedge - May",
+    "kind": "number",
+    "value": 2027,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!K20",
+    "name": "hedgeVolumeJun",
+    "label": "Adjustment to hedge - June",
+    "kind": "number",
+    "value": 921,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!K21",
+    "name": "hedgeVolumeJul",
+    "label": "Adjustment to hedge - July",
+    "kind": "number",
+    "value": 1004,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!K22",
+    "name": "hedgeVolumeAug",
+    "label": "Adjustment to hedge - August",
+    "kind": "number",
+    "value": 1111,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!K23",
+    "name": "hedgeVolumeSep",
+    "label": "Adjustment to hedge - September",
+    "kind": "number",
+    "value": 2086,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!K24",
+    "name": "hedgeVolumeOct",
+    "label": "Adjustment to hedge - October",
+    "kind": "number",
+    "value": 3495,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!K25",
+    "name": "hedgeVolumeNov",
+    "label": "Adjustment to hedge - November",
+    "kind": "number",
+    "value": 4955,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!K26",
+    "name": "hedgeVolumeDec",
+    "label": "Adjustment to hedge - December",
+    "kind": "number",
+    "value": 5430,
+    "unit": "GJ",
+    "min": 0,
+    "max": 10000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Enron Direct Deal Sheet!B8",
+    "name": "termMonths",
+    "label": "Term Duration (months):",
+    "unit": "months"
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!D28",
+    "name": "totalRate13Volume",
+    "label": "Rate 13 Volume TOTAL",
+    "unit": "GJ"
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!F28",
+    "name": "totalRate13Fuel",
+    "label": "Rate 13 Fuel TOTAL",
+    "unit": "GJ"
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!K28",
+    "name": "totalHedgeAdjustment",
+    "label": "Adjustment to hedge TOTAL",
+    "unit": "GJ"
+   },
+   {
+    "cell": "Enron Direct Deal Sheet!N28",
+    "name": "roundingDifference",
+    "label": "Whole-day volume minus Rate 13 total",
+    "unit": "GJ"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Term duration and start month",
+    "cells": [
+     "Enron Direct Deal Sheet!B8",
+     "Enron Direct Deal Sheet!Q1:R1",
+     "Enron Direct Deal Sheet!A15:A26"
+    ],
+    "explanation": "Term in months is computed from start and end dates (B8). The start month name is looked up (Q1, R1) and flagged in column A."
+   },
+   {
+    "title": "Rate 13 volume and fuel",
+    "cells": [
+     "Enron Direct Deal Sheet!D15:F26",
+     "Enron Direct Deal Sheet!G15:G26",
+     "Enron Direct Deal Sheet!C28:G28"
+    ],
+    "explanation": "Each month's Rate 13 total is divided by (1 + fuel rate) to get base volume (D). Fuel is base volume times fuel rate (F). Totals are in row 28."
+   },
+   {
+    "title": "Hedge adjustment to whole days",
+    "cells": [
+     "Enron Direct Deal Sheet!L15:N26",
+     "Enron Direct Deal Sheet!N27:N28",
+     "Enron Direct Deal Sheet!K28"
+    ],
+    "explanation": "Hedge volumes (K) are divided by days in the month, rounded to a whole daily rate, and multiplied back (N). The difference to the Rate 13 total is checked in N28."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Enron Direct Deal Sheet!B8 term in months\n  const termMonths = xl.round((input.dealEndDate - input.dealStartDate) / (365 / 12), 0);\n  const fuel = input.fuelRate;\n  const r13 = [input.rate13TotalJan, input.rate13TotalFeb, input.rate13TotalMar, input.rate13TotalApr, input.rate13TotalMay, input.rate13TotalJun, input.rate13TotalJul, input.rate13TotalAug, input.rate13TotalSep, input.rate13TotalOct, input.rate13TotalNov, input.rate13TotalDec];\n  const hedge = [input.hedgeVolumeJan, input.hedgeVolumeFeb, input.hedgeVolumeMar, input.hedgeVolumeApr, input.hedgeVolumeMay, input.hedgeVolumeJun, input.hedgeVolumeJul, input.hedgeVolumeAug, input.hedgeVolumeSep, input.hedgeVolumeOct, input.hedgeVolumeNov, input.hedgeVolumeDec];\n  // Enron Direct Deal Sheet!L15:L26 divisors (days in month)\n  const daysDiv = [31, 28, 31, 30, 31, 30, 31, 31, 31, 31, 30, 31];\n  // Enron Direct Deal Sheet!N15:N26 multipliers; N23 uses 30 (quirk)\n  const daysMul = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];\n  let totalRate13Volume = 0;\n  let totalRate13Fuel = 0;\n  let totalHedgeAdjustment = 0;\n  let wholeDayTotal = 0;\n  let rate13Sum = 0;\n  for (let i = 0; i < 12; i++) {\n    // Enron Direct Deal Sheet!D15:D26 base volume\n    const base = xl.round(r13[i] / (1 + fuel), 0);\n    // Enron Direct Deal Sheet!F15:F26 fuel\n    const f = xl.round(base * fuel, 0);\n    // Enron Direct Deal Sheet!L:M daily rate rounded\n    const daily = xl.round(hedge[i] / daysDiv[i], 0);\n    // Enron Direct Deal Sheet!N15:N26 whole-day volume\n    wholeDayTotal += daily * daysMul[i];\n    totalRate13Volume += base;\n    totalRate13Fuel += f;\n    totalHedgeAdjustment += hedge[i];\n    rate13Sum += r13[i];\n  }\n  // Enron Direct Deal Sheet!N28 = N27 - I28\n  const roundingDifference = wholeDayTotal - rate13Sum;\n  return { termMonths, totalRate13Volume, totalRate13Fuel, totalHedgeAdjustment, roundingDifference };\n}",
+ "programNotes": "September's whole-day volume (N23) multiplies by 30 although the daily rate divides by 31, so the check in N28 is only zero by coincidence of that quirk. Each row rounds base volume and fuel separately before totalling.",
+ "firstDraftProgram": "function calculate(input) {\n  // Enron Direct Deal Sheet!B8 term in months\n  const termMonths = xl.round((input.dealEndDate - input.dealStartDate) / (365 / 12), 0);\n  const fuel = input.fuelRate;\n  const r13 = [input.rate13TotalJan, input.rate13TotalFeb, input.rate13TotalMar, input.rate13TotalApr, input.rate13TotalMay, input.rate13TotalJun, input.rate13TotalJul, input.rate13TotalAug, input.rate13TotalSep, input.rate13TotalOct, input.rate13TotalNov, input.rate13TotalDec];\n  const hedge = [input.hedgeVolumeJan, input.hedgeVolumeFeb, input.hedgeVolumeMar, input.hedgeVolumeApr, input.hedgeVolumeMay, input.hedgeVolumeJun, input.hedgeVolumeJul, input.hedgeVolumeAug, input.hedgeVolumeSep, input.hedgeVolumeOct, input.hedgeVolumeNov, input.hedgeVolumeDec];\n  // Enron Direct Deal Sheet!L15:L26 divisors (days in month)\n  const daysDiv = [31, 28, 31, 30, 31, 30, 31, 31, 31, 31, 30, 31];\n  // Enron Direct Deal Sheet!N15:N26 multipliers; N23 uses 30 (quirk)\n  const daysMul = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];\n  let totalRate13Volume = 0;\n  let totalRate13Fuel = 0;\n  let totalHedgeAdjustment = 0;\n  let wholeDayTotal = 0;\n  let rate13Sum = 0;\n  for (let i = 0; i < 12; i++) {\n    // Enron Direct Deal Sheet!D15:D26 base volume\n    const base = xl.round(r13[i] / (1 + fuel), 0);\n    // Enron Direct Deal Sheet!F15:F26 fuel\n    const f = xl.round(base * fuel, 0);\n    // Enron Direct Deal Sheet!L:M daily rate rounded\n    const daily = xl.round(hedge[i] / daysDiv[i], 0);\n    // Enron Direct Deal Sheet!N15:N26 whole-day volume\n    wholeDayTotal += daily * daysMul[i];\n    totalRate13Volume += base;\n    totalRate13Fuel += f;\n    totalHedgeAdjustment += hedge[i];\n    rate13Sum += r13[i];\n  }\n  // Enron Direct Deal Sheet!N28 = N27 - I28\n  const roundingDifference = wholeDayTotal - rate13Sum;\n  return { termMonths, totalRate13Volume, totalRate13Fuel, totalHedgeAdjustment, roundingDifference };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "termMonths": 0,
+   "totalRate13Volume": 0,
+   "totalRate13Fuel": 0,
+   "totalHedgeAdjustment": 0,
+   "roundingDifference": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 108,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9891,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 21103
+ },
+ "issues": [
+  {
+   "id": "inconsistent-formula:Enron Direct Deal Sheet!N21",
+   "kind": "inconsistent-formula",
+   "cell": "Enron Direct Deal Sheet!N21",
+   "severity": "money",
+   "evidence": "Enron Direct Deal Sheet!N21 has =M21*31, but the cells above and below (N20, N22) follow the pattern =M21*30. Today it gives 992; with the pattern it would give 960.",
+   "fix": {
+    "cell": "Enron Direct Deal Sheet!N21",
+    "formula": "M21*30"
+   },
+   "cells": [
+    "Enron Direct Deal Sheet!N21"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "termMonths": 0,
+     "totalRate13Volume": 0,
+     "totalRate13Fuel": 0,
+     "totalHedgeAdjustment": 0,
+     "roundingDifference": 0.996
+    },
+    "example": {
+     "inputs": {
+      "dealStartDate": 37165,
+      "dealEndDate": 37529,
+      "fuelRate": 0.01561,
+      "rate13TotalJan": 6014,
+      "rate13TotalFeb": 4284,
+      "rate13TotalMar": 4030,
+      "rate13TotalApr": 2610,
+      "rate13TotalMay": 2015,
+      "rate13TotalJun": 930,
+      "rate13TotalJul": 992,
+      "rate13TotalAug": 1116,
+      "rate13TotalSep": 2010,
+      "rate13TotalOct": 3503,
+      "rate13TotalNov": 4950,
+      "rate13TotalDec": 5425,
+      "hedgeVolumeJan": 6003,
+      "hedgeVolumeFeb": 4296,
+      "hedgeVolumeMar": 4041,
+      "hedgeVolumeApr": 2620,
+      "hedgeVolumeMay": 2027,
+      "hedgeVolumeJun": 921,
+      "hedgeVolumeJul": 1004,
+      "hedgeVolumeAug": 1111,
+      "hedgeVolumeSep": 2086,
+      "hedgeVolumeOct": 3495,
+      "hedgeVolumeNov": 4955,
+      "hedgeVolumeDec": 5430
+     },
+     "output": "roundingDifference",
+     "before": 0,
+     "after": -32
+    },
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Day count in N21 may not match month",
+   "why": "N21 multiplies by 31 while the neighbouring N20 uses 30, which is fine if that month has 31 days, so someone should confirm the month and that L21 (=K21/31) agrees.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "inconsistent-formula:Enron Direct Deal Sheet!L16",
+   "kind": "inconsistent-formula",
+   "cell": "Enron Direct Deal Sheet!L16",
+   "severity": "money",
+   "evidence": "Enron Direct Deal Sheet!L16 has =K16/28, but the cells above and below (L15, L17) follow the pattern =K16/31. Today it gives 153.42857143; with the pattern it would give 138.58064516.",
+   "fix": {
+    "cell": "Enron Direct Deal Sheet!L16",
+    "formula": "K16/31"
+   },
+   "cells": [
+    "Enron Direct Deal Sheet!L16"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "termMonths": 0,
+     "totalRate13Volume": 0,
+     "totalRate13Fuel": 0,
+     "totalHedgeAdjustment": 0,
+     "roundingDifference": 0.98
+    },
+    "example": {
+     "inputs": {
+      "dealStartDate": 37165,
+      "dealEndDate": 37529,
+      "fuelRate": 0.01561,
+      "rate13TotalJan": 6014,
+      "rate13TotalFeb": 4284,
+      "rate13TotalMar": 4030,
+      "rate13TotalApr": 2610,
+      "rate13TotalMay": 2015,
+      "rate13TotalJun": 930,
+      "rate13TotalJul": 992,
+      "rate13TotalAug": 1116,
+      "rate13TotalSep": 2010,
+      "rate13TotalOct": 3503,
+      "rate13TotalNov": 4950,
+      "rate13TotalDec": 5425,
+      "hedgeVolumeJan": 6003,
+      "hedgeVolumeFeb": 4296,
+      "hedgeVolumeMar": 4041,
+      "hedgeVolumeApr": 2620,
+      "hedgeVolumeMay": 2027,
+      "hedgeVolumeJun": 921,
+      "hedgeVolumeJul": 1004,
+      "hedgeVolumeAug": 1111,
+      "hedgeVolumeSep": 2086,
+      "hedgeVolumeOct": 3495,
+      "hedgeVolumeNov": 4955,
+      "hedgeVolumeDec": 5430
+     },
+     "output": "roundingDifference",
+     "before": 0,
+     "after": -392
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "February row divides by 28 days",
+   "why": "L16 uses 28 because that month is February, so dividing the hedge adjustment in K16 by the real days in the month is correct.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Enron Direct Deal Sheet!N16",
+   "kind": "inconsistent-formula",
+   "cell": "Enron Direct Deal Sheet!N16",
+   "severity": "money",
+   "evidence": "Enron Direct Deal Sheet!N16 has =M16*28, but the cells above and below (N15, N17) follow the pattern =M16*31. Today it gives 4284; with the pattern it would give 4743.",
+   "fix": {
+    "cell": "Enron Direct Deal Sheet!N16",
+    "formula": "M16*31"
+   },
+   "cells": [
+    "Enron Direct Deal Sheet!N16"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "termMonths": 0,
+     "totalRate13Volume": 0,
+     "totalRate13Fuel": 0,
+     "totalHedgeAdjustment": 0,
+     "roundingDifference": 0.992
+    },
+    "example": {
+     "inputs": {
+      "dealStartDate": 37165,
+      "dealEndDate": 37529,
+      "fuelRate": 0.01561,
+      "rate13TotalJan": 6014,
+      "rate13TotalFeb": 4284,
+      "rate13TotalMar": 4030,
+      "rate13TotalApr": 2610,
+      "rate13TotalMay": 2015,
+      "rate13TotalJun": 930,
+      "rate13TotalJul": 992,
+      "rate13TotalAug": 1116,
+      "rate13TotalSep": 2010,
+      "rate13TotalOct": 3503,
+      "rate13TotalNov": 4950,
+      "rate13TotalDec": 5425,
+      "hedgeVolumeJan": 6003,
+      "hedgeVolumeFeb": 4296,
+      "hedgeVolumeMar": 4041,
+      "hedgeVolumeApr": 2620,
+      "hedgeVolumeMay": 2027,
+      "hedgeVolumeJun": 921,
+      "hedgeVolumeJul": 1004,
+      "hedgeVolumeAug": 1111,
+      "hedgeVolumeSep": 2086,
+      "hedgeVolumeOct": 3495,
+      "hedgeVolumeNov": 4955,
+      "hedgeVolumeDec": 5430
+     },
+     "output": "roundingDifference",
+     "before": 0,
+     "after": 459
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "February row multiplies by 28 days",
+   "why": "N16 uses 28 to match the days in that month and agrees with the 28 in L16, so the whole-day volume is right.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Enron Direct Deal Sheet!L18",
+   "kind": "inconsistent-formula",
+   "cell": "Enron Direct Deal Sheet!L18",
+   "severity": "money",
+   "evidence": "Enron Direct Deal Sheet!L18 has =K18/30, but the cells above and below (L17, L19) follow the pattern =K18/31. Today it gives 87.333333333; with the pattern it would give 84.516129032. The same pattern repeats in 2 more cell(s): Enron Direct Deal Sheet!L20, Enron Direct Deal Sheet!L25.",
+   "fix": {
+    "cell": "Enron Direct Deal Sheet!L18",
+    "formula": "K18/31"
+   },
+   "cells": [
+    "Enron Direct Deal Sheet!L18",
+    "Enron Direct Deal Sheet!L20",
+    "Enron Direct Deal Sheet!L25"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "termMonths": 0,
+     "totalRate13Volume": 0,
+     "totalRate13Fuel": 0,
+     "totalHedgeAdjustment": 0,
+     "roundingDifference": 0.964
+    },
+    "example": {
+     "inputs": {
+      "dealStartDate": 37165,
+      "dealEndDate": 37529,
+      "fuelRate": 0.01561,
+      "rate13TotalJan": 6014,
+      "rate13TotalFeb": 4284,
+      "rate13TotalMar": 4030,
+      "rate13TotalApr": 2610,
+      "rate13TotalMay": 2015,
+      "rate13TotalJun": 930,
+      "rate13TotalJul": 992,
+      "rate13TotalAug": 1116,
+      "rate13TotalSep": 2010,
+      "rate13TotalOct": 3503,
+      "rate13TotalNov": 4950,
+      "rate13TotalDec": 5425,
+      "hedgeVolumeJan": 6003,
+      "hedgeVolumeFeb": 4296,
+      "hedgeVolumeMar": 4041,
+      "hedgeVolumeApr": 2620,
+      "hedgeVolumeMay": 2027,
+      "hedgeVolumeJun": 921,
+      "hedgeVolumeJul": 1004,
+      "hedgeVolumeAug": 1111,
+      "hedgeVolumeSep": 2086,
+      "hedgeVolumeOct": 3495,
+      "hedgeVolumeNov": 4955,
+      "hedgeVolumeDec": 5430
+     },
+     "output": "roundingDifference",
+     "before": 0,
+     "after": -60
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "30-day months divide by 30",
+   "why": "L18 divides by 30 because that month has 30 days, so the varying day counts follow the calendar and are not a mistake.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Enron Direct Deal Sheet!N18",
+   "kind": "inconsistent-formula",
+   "cell": "Enron Direct Deal Sheet!N18",
+   "severity": "money",
+   "evidence": "Enron Direct Deal Sheet!N18 has =M18*30, but the cells above and below (N17, N19) follow the pattern =M18*31. Today it gives 2610; with the pattern it would give 2697. The same pattern repeats in 3 more cell(s): Enron Direct Deal Sheet!N20, Enron Direct Deal Sheet!N23, Enron Direct Deal Sheet!N25.",
+   "fix": {
+    "cell": "Enron Direct Deal Sheet!N18",
+    "formula": "M18*31"
+   },
+   "cells": [
+    "Enron Direct Deal Sheet!N18",
+    "Enron Direct Deal Sheet!N20",
+    "Enron Direct Deal Sheet!N23",
+    "Enron Direct Deal Sheet!N25"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "termMonths": 0,
+     "totalRate13Volume": 0,
+     "totalRate13Fuel": 0,
+     "totalHedgeAdjustment": 0,
+     "roundingDifference": 0.995
+    },
+    "example": {
+     "inputs": {
+      "dealStartDate": 37165,
+      "dealEndDate": 37529,
+      "fuelRate": 0.01561,
+      "rate13TotalJan": 6014,
+      "rate13TotalFeb": 4284,
+      "rate13TotalMar": 4030,
+      "rate13TotalApr": 2610,
+      "rate13TotalMay": 2015,
+      "rate13TotalJun": 930,
+      "rate13TotalJul": 992,
+      "rate13TotalAug": 1116,
+      "rate13TotalSep": 2010,
+      "rate13TotalOct": 3503,
+      "rate13TotalNov": 4950,
+      "rate13TotalDec": 5425,
+      "hedgeVolumeJan": 6003,
+      "hedgeVolumeFeb": 4296,
+      "hedgeVolumeMar": 4041,
+      "hedgeVolumeApr": 2620,
+      "hedgeVolumeMay": 2027,
+      "hedgeVolumeJun": 921,
+      "hedgeVolumeJul": 1004,
+      "hedgeVolumeAug": 1111,
+      "hedgeVolumeSep": 2086,
+      "hedgeVolumeOct": 3495,
+      "hedgeVolumeNov": 4955,
+      "hedgeVolumeDec": 5430
+     },
+     "output": "roundingDifference",
+     "before": 0,
+     "after": 87
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "30-day months multiply by 30",
+   "why": "N18 multiplies by 30 to match the 30-day month used in L18, so the day counts are consistent with the calendar.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 49235,
+   "usd": 0.041358,
+   "inputTokens": 5584,
+   "outputTokens": 3002,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 33867,
+   "usd": 0.023644,
+   "inputTokens": 6032,
+   "outputTokens": 1140,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 16599,
+   "usd": 0.013878,
+   "inputTokens": 4295,
+   "outputTokens": 520,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:40:15.185Z"
+}

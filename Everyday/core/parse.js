@@ -33,10 +33,17 @@ function sniff(buf, fileName) {
   }
   if (startsWith(buf, CFB)) return 'xls';
   const head = buf.subarray(0, 4096).toString('utf8');
-  if (/^\s*<\?xml|^\s*<(html|table|Workbook)/i.test(head)) return ext === 'ods' ? 'ods' : 'xls';
+  const markup = /^\s*<\?xml|^\s*<(html|table|Workbook)/i.test(head);
+  // A binary extension without its container signature is damaged, even if the bytes look like text.
+  if (['xlsx', 'xlsm', 'xltx', 'xltm', 'ods'].includes(ext) && !(ext === 'ods' && markup)) throw damaged();
+  if (ext === 'xls' && !markup) throw damaged();
+  if (markup) return ext === 'ods' ? 'ods' : 'xls';
   if (looksLikeText(buf)) return 'csv';
   return null;
 }
+
+const DAMAGED_MESSAGE = 'This file is damaged or is not really an Excel workbook.';
+const damaged = (cause) => new SheetError('damaged', DAMAGED_MESSAGE, cause);
 
 function looksLikeText(buf) {
   const sample = buf.subarray(0, 8192);
@@ -106,6 +113,7 @@ function readWithSheetJS(buf, format) {
     const msg = String(err && err.message);
     // "Unsupported ZIP encryption" comes from damaged zips; real Office encryption says password.
     if (/password/i.test(msg)) throw new SheetError('encrypted', 'The file is password-protected. Please remove the password in Excel (File → Info → Protect Workbook) and upload again.', err);
+    if (format !== 'csv') throw damaged(err); // a zip/OLE container that does not open: truncated or corrupt
     throw new SheetError('not-a-spreadsheet', 'We could not read this file as a spreadsheet. It may be damaged or in an unsupported format.', err);
   }
 }

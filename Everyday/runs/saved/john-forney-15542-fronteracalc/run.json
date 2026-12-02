@@ -1,0 +1,861 @@
+{
+ "toolId": "john-forney-15542-fronteracalc",
+ "version": 1,
+ "createdAt": "2026-12-02T10:37:32.996Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.114094,
+  "inputTokens": 21753,
+  "outputTokens": 7015,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 64960,
+  "stages": {
+   "parse": 19,
+   "graph": 10,
+   "understand": 24428,
+   "prepare": 331,
+   "translate": 22222,
+   "prove": 5881,
+   "audit": 3494,
+   "explain": 8575
+  },
+  "claudeMs": 55220
+ },
+ "workbookMeta": {
+  "fileName": "john_forney__15542__fronteracalc.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "frontera's calc",
+    "ref": "A1:G29",
+    "cells": 51,
+    "formulas": 9
+   },
+   {
+    "name": "frontcalc",
+    "ref": "A3:V43",
+    "cells": 260,
+    "formulas": 105
+   },
+   {
+    "name": "frontswap",
+    "ref": "A3:W43",
+    "cells": 169,
+    "formulas": 72
+   }
+  ],
+  "formulaCells": 186,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Frontera Generation Revenue and Option Calc",
+  "summary": "Estimates the profit or loss of running the Frontera power plant against options and daily sales: revenue, variable O&M, gas and start-up costs. It also compares generation cost with call option cost and swap scenarios, for energy traders.",
+  "inputs": [
+   {
+    "cell": "frontera's calc!C13",
+    "name": "optionPrice",
+    "label": "Options price",
+    "kind": "number",
+    "value": 21.89,
+    "unit": "USD/MWh",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "frontera's calc!D13",
+    "name": "optionMWh",
+    "label": "Options MWs",
+    "kind": "number",
+    "value": 2400,
+    "unit": "MWh",
+    "min": 0,
+    "max": 6000
+   },
+   {
+    "cell": "frontera's calc!C14",
+    "name": "otherSalePrice",
+    "label": "Other sales price",
+    "kind": "number",
+    "value": 25,
+    "unit": "USD/MWh",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "frontera's calc!D14",
+    "name": "otherSaleMWh",
+    "label": "Other sales MWs",
+    "kind": "number",
+    "value": 4800,
+    "unit": "MWh",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "frontera's calc!C16",
+    "name": "vomRate",
+    "label": "VOM rate",
+    "kind": "number",
+    "value": 2.75,
+    "unit": "USD/MWh",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "frontera's calc!D16",
+    "name": "vomMWh",
+    "label": "VOM MWs",
+    "kind": "number",
+    "value": 7440,
+    "unit": "MWh",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "frontera's calc!C18",
+    "name": "gasPrice",
+    "label": "Gas price (HSC + .10)",
+    "kind": "number",
+    "value": 2.58,
+    "unit": "USD/mmbtu",
+    "min": 0,
+    "max": 6
+   },
+   {
+    "cell": "frontera's calc!D18",
+    "name": "gasMWh",
+    "label": "Gas generation MWs",
+    "kind": "number",
+    "value": 7200,
+    "unit": "MWh",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "frontera's calc!E18",
+    "name": "productionHeatRate",
+    "label": "Production heat rate",
+    "kind": "number",
+    "value": 7.7,
+    "unit": "mmbtu/MWh",
+    "min": 6,
+    "max": 10
+   },
+   {
+    "cell": "frontera's calc!C23",
+    "name": "startupSalesPrice",
+    "label": "Start-up sales price",
+    "kind": "number",
+    "value": 7,
+    "unit": "USD/MWh",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "frontera's calc!D23",
+    "name": "startupSalesMWh",
+    "label": "Start-up sales MWs",
+    "kind": "number",
+    "value": 425,
+    "unit": "MWh",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "cell": "frontera's calc!C24",
+    "name": "startupGasPrice",
+    "label": "Start-up gas price",
+    "kind": "number",
+    "value": 2.58,
+    "unit": "USD/mmbtu",
+    "min": 0,
+    "max": 6
+   },
+   {
+    "cell": "frontera's calc!D24",
+    "name": "startupGasMWh",
+    "label": "Start-up gas MWs",
+    "kind": "number",
+    "value": 425,
+    "unit": "MWh",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "cell": "frontera's calc!E24",
+    "name": "startupHeatRate",
+    "label": "Start-up heat rate",
+    "kind": "number",
+    "value": 18,
+    "unit": "mmbtu/MWh",
+    "min": 10,
+    "max": 30
+   },
+   {
+    "cell": "frontcalc!B10",
+    "name": "hscGasCost",
+    "label": "HSC Gas Cost",
+    "kind": "number",
+    "value": 2.33,
+    "unit": "USD/mmbtu",
+    "min": 0,
+    "max": 6
+   },
+   {
+    "cell": "frontcalc!B11",
+    "name": "heatRate",
+    "label": "heat rate",
+    "kind": "number",
+    "value": 7.7,
+    "unit": "mmbtu/MWh",
+    "min": 6,
+    "max": 10
+   },
+   {
+    "cell": "frontcalc!B12",
+    "name": "gasTransport",
+    "label": "gas transport",
+    "kind": "number",
+    "value": 0.12,
+    "unit": "USD/mmbtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "frontcalc!B15",
+    "name": "omCost",
+    "label": "O&M",
+    "kind": "number",
+    "value": 2.75,
+    "unit": "USD/MWh",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "frontcalc!E10",
+    "name": "startupMmbtu",
+    "label": "Start-up mmbtu",
+    "kind": "number",
+    "value": -425,
+    "unit": "mmbtu",
+    "min": -1000,
+    "max": 0
+   },
+   {
+    "cell": "frontcalc!B21",
+    "name": "optionHeatRate",
+    "label": "Option heat rate",
+    "kind": "number",
+    "value": 7.7,
+    "unit": "mmbtu/MWh",
+    "min": 6,
+    "max": 10
+   },
+   {
+    "cell": "frontcalc!B22",
+    "name": "optionTransport",
+    "label": "Option transport",
+    "kind": "number",
+    "value": 0.07,
+    "unit": "USD/mmbtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "frontcalc!B25",
+    "name": "optionOmCost",
+    "label": "Option O&M",
+    "kind": "number",
+    "value": 2.25,
+    "unit": "USD/MWh",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "frontcalc!I14",
+    "name": "proposedSaleMWHE7",
+    "label": "Proposed daily sale HE7",
+    "kind": "number",
+    "value": 250,
+    "unit": "MW",
+    "min": 0,
+    "max": 500
+   },
+   {
+    "cell": "frontcalc!J14",
+    "name": "dailySalePriceHE7",
+    "label": "Daily sale price HE7",
+    "kind": "number",
+    "value": 22.75,
+    "unit": "USD/MWh",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "frontcalc!L14",
+    "name": "optionsMWHE7",
+    "label": "Options MW HE7",
+    "kind": "number",
+    "value": 200,
+    "unit": "MW",
+    "min": 0,
+    "max": 500
+   },
+   {
+    "cell": "frontcalc!O14",
+    "name": "actualGenerationHE7",
+    "label": "Actual generation HE7",
+    "kind": "number",
+    "value": 450,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "frontcalc!T14",
+    "name": "scheduledGenerationHE7",
+    "label": "Scheduled generation HE7",
+    "kind": "number",
+    "value": 300,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "frontcalc!U14",
+    "name": "actualGenerationSwapHE7",
+    "label": "Actual generation HE7 (swap)",
+    "kind": "number",
+    "value": 30,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "frontswap!B10",
+    "name": "swapHscGasCost",
+    "label": "HSC Gas Cost (swap)",
+    "kind": "number",
+    "value": 1.9,
+    "unit": "USD/mmbtu",
+    "min": 0,
+    "max": 6
+   },
+   {
+    "cell": "frontswap!B11",
+    "name": "swapHeatRate",
+    "label": "heat rate (swap)",
+    "kind": "number",
+    "value": 7.7,
+    "unit": "mmbtu/MWh",
+    "min": 6,
+    "max": 10
+   },
+   {
+    "cell": "frontswap!B12",
+    "name": "swapGasTransport",
+    "label": "gas transport (swap)",
+    "kind": "number",
+    "value": 0.22,
+    "unit": "USD/mmbtu",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "frontswap!B15",
+    "name": "swapOmCost",
+    "label": "O&M (swap)",
+    "kind": "number",
+    "value": 2.75,
+    "unit": "USD/MWh",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "frontswap!L14",
+    "name": "swapDailySaleMWHE7",
+    "label": "Daily sale MW HE7",
+    "kind": "number",
+    "value": 340,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "frontswap!M14",
+    "name": "swapDailySalePriceHE7",
+    "label": "Daily sale price HE7",
+    "kind": "number",
+    "value": 21,
+    "unit": "USD/MWh",
+    "min": 0,
+    "max": 60
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "frontera's calc!G29",
+    "name": "grandTotal",
+    "label": "Grand Total",
+    "unit": "USD"
+   },
+   {
+    "cell": "frontera's calc!G19",
+    "name": "revenueSubtotal",
+    "label": "Revenue subtotal",
+    "unit": "USD"
+   },
+   {
+    "cell": "frontera's calc!G25",
+    "name": "startupSubtotal",
+    "label": "Start-up subtotal",
+    "unit": "USD"
+   },
+   {
+    "cell": "frontcalc!S15",
+    "name": "profitAndLoss",
+    "label": "P&L",
+    "unit": "USD"
+   },
+   {
+    "cell": "frontcalc!B16",
+    "name": "costToGenerate",
+    "label": "Cost to Gen",
+    "unit": "USD/MWh"
+   },
+   {
+    "cell": "frontcalc!B26",
+    "name": "callOptionCost",
+    "label": "Call Option",
+    "unit": "USD/MWh"
+   },
+   {
+    "cell": "frontswap!J38",
+    "name": "swapScenarioOne",
+    "label": "Scenario I",
+    "unit": "USD"
+   },
+   {
+    "cell": "frontswap!L40",
+    "name": "swapScenarioTwo",
+    "label": "Scenario II",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Revenue and variable costs",
+    "cells": [
+     "frontera's calc!G13:G18",
+     "frontera's calc!G19"
+    ],
+    "explanation": "Revenue from options and other sales less variable O&M and gas cost (price × MW × heat rate), giving a subtotal in G19."
+   },
+   {
+    "title": "Start-up costs and grand total",
+    "cells": [
+     "frontera's calc!G23:G25",
+     "frontera's calc!G29"
+    ],
+    "explanation": "Start-up sales revenue less start-up gas cost gives G25, which is added to the subtotal to give the Grand Total in G29."
+   },
+   {
+    "title": "Cost to generate",
+    "cells": [
+     "frontcalc!B14:B16",
+     "frontcalc!E11"
+    ],
+    "explanation": "Gas plus transport times heat rate plus O&M gives the cost per MWh to generate; start-up gas cost is mmbtu times HSC."
+   },
+   {
+    "title": "Call option cost",
+    "cells": [
+     "frontcalc!B20:B26"
+    ],
+    "explanation": "Same build-up of gas, transport, heat rate and O&M, giving the cost per MWh of the call option."
+   },
+   {
+    "title": "Hourly revenue and expense",
+    "cells": [
+     "frontcalc!K14:K29",
+     "frontcalc!M14:N29",
+     "frontcalc!P14:Q29",
+     "frontcalc!K32:Q32",
+     "frontcalc!S15",
+     "frontcalc!V14:V32"
+    ],
+    "explanation": "By hour, computes daily sale revenue, option value and generation expense, totals them, and derives P&L and the scheduled versus actual swap difference."
+   },
+   {
+    "title": "Swap scenarios",
+    "cells": [
+     "frontswap!K9:K13",
+     "frontswap!N14:R30",
+     "frontswap!I32:R32",
+     "frontswap!J36:J38",
+     "frontswap!L40"
+    ],
+    "explanation": "Values the financial swap and daily sale hours, then compares Scenario I and Scenario II results. frontcalc Scenario II contains a broken reference (#REF!)."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // frontera's calc!G13 options revenue\n  const optionsRev = input.optionPrice * input.optionMWh;\n  // frontera's calc!G14 other sales revenue\n  const otherRev = input.otherSalePrice * input.otherSaleMWh;\n  // frontera's calc!G16 variable O&M\n  const vom = input.vomRate * input.vomMWh * -1;\n  // frontera's calc!G18 gas cost\n  const gasCost = input.gasPrice * input.gasMWh * input.productionHeatRate * -1;\n  // frontera's calc!G19 subtotal\n  const revenueSubtotal = xl.sum(optionsRev, otherRev, vom, gasCost);\n  // frontera's calc!G23 start-up sales\n  const startupSales = input.startupSalesPrice * input.startupSalesMWh;\n  // frontera's calc!G24 start-up gas\n  const startupGas = input.startupGasPrice * input.startupGasMWh * input.startupHeatRate * -1;\n  // frontera's calc!G25 start-up subtotal\n  const startupSubtotal = xl.sum(startupSales, startupGas);\n  // frontera's calc!G29 grand total\n  const grandTotal = revenueSubtotal + startupSubtotal;\n\n  // frontcalc!B14 gas plus transport times heat rate\n  const genGas = (input.hscGasCost + input.gasTransport) * input.heatRate;\n  // frontcalc!B16 cost to gen\n  const costToGenerate = genGas + input.omCost;\n  // frontcalc!B20 = B10\n  const optGas = input.hscGasCost;\n  // frontcalc!B24 option gas build-up\n  const optBuild = (optGas + input.optionTransport) * input.optionHeatRate;\n  // frontcalc!B26 call option\n  const callOptionCost = optBuild + input.optionOmCost;\n\n  // frontcalc!K14:K29 daily sale revenue (row 14 input, rows 15-29 constants 250 x 22.75, 15 rows)\n  const K32 = input.dailySalePriceHE7 * input.proposedSaleMWHE7 + 15 * (22.75 * 250);\n  // frontcalc!N14:N29 option value (row 14 input MW, rows 15-29 are 200 MW)\n  const N32 = callOptionCost * input.optionsMWHE7 + 15 * (callOptionCost * 200);\n  // frontcalc!Q14:Q29 generation expense (row 14 input, others 450 MW)\n  const Q32 = costToGenerate * input.actualGenerationHE7 + 15 * (costToGenerate * 450);\n  // frontcalc!S15 P&L\n  const profitAndLoss = (N32 + K32) - Q32;\n\n  // frontswap!B14 gas build-up\n  const sGas = (input.swapHscGasCost + input.swapGasTransport) * input.swapHeatRate;\n  // frontswap!B16 cost to gen\n  const sCost = sGas + input.swapOmCost;\n  // frontswap!N14:N29 daily sale value\n  const sN32 = input.swapDailySalePriceHE7 * input.swapDailySaleMWHE7 + 15 * (21 * 340);\n  // frontswap!L32 total daily sale MW\n  const sL32 = input.swapDailySaleMWHE7 + 15 * 340;\n  // frontswap!I32 swap MW total (30+30+135+200+280)\n  const sI32 = 30 + 30 + 135 + 200 + 280;\n  // frontswap!O14:O18 (O14=L14-I9, O15=L15-I10, O16=240, O17=L17-I12, O18=L18-I13)\n  const O14 = input.swapDailySaleMWHE7 - 30;\n  const sO32 = O14 + (340 - 30) + 240 + (340 - 200) + (340 - 280);\n  // frontswap!P32 = P14*O32\n  const sP32 = 20 * sO32;\n  // frontswap!Q14 = L14-O14; Q15..Q18; Q19:Q29 = 340 x 11; Q30 = 0\n  const Q14 = input.swapDailySaleMWHE7 - O14;\n  const sQ32 = Q14 + 30 + 100 + 200 + 280 + 11 * 340 + 0;\n  // frontswap!R32 = Q32*R30\n  const sR32 = sQ32 * sCost;\n  // frontswap!J36\n  const J36 = sL32 * (input.swapDailySalePriceHE7 - sCost);\n  // frontswap!J37 uses J9 = 4\n  const J37 = (4 - sCost) * sI32;\n  // frontswap!J38 scenario I\n  const swapScenarioOne = J36 + J37;\n  // frontswap!L40 scenario II\n  const swapScenarioTwo = sN32 - sP32 - sR32;\n\n  return { grandTotal, revenueSubtotal, startupSubtotal, profitAndLoss, costToGenerate, callOptionCost, swapScenarioOne, swapScenarioTwo };\n}",
+ "programNotes": "Hourly rows 15-29 are hardcoded constants (only the HE7 row responds to inputs), and the swap O/Q columns mix formulas, constants and blanks; the HE7 swap MW affects O14 and Q14 so Q14 is always 30. Inputs T14/U14 and the frontcalc B14 I column duplicates don't reach any output.",
+ "firstDraftProgram": "function calculate(input) {\n  // frontera's calc!G13 options revenue\n  const optionsRev = input.optionPrice * input.optionMWh;\n  // frontera's calc!G14 other sales revenue\n  const otherRev = input.otherSalePrice * input.otherSaleMWh;\n  // frontera's calc!G16 variable O&M\n  const vom = input.vomRate * input.vomMWh * -1;\n  // frontera's calc!G18 gas cost\n  const gasCost = input.gasPrice * input.gasMWh * input.productionHeatRate * -1;\n  // frontera's calc!G19 subtotal\n  const revenueSubtotal = xl.sum(optionsRev, otherRev, vom, gasCost);\n  // frontera's calc!G23 start-up sales\n  const startupSales = input.startupSalesPrice * input.startupSalesMWh;\n  // frontera's calc!G24 start-up gas\n  const startupGas = input.startupGasPrice * input.startupGasMWh * input.startupHeatRate * -1;\n  // frontera's calc!G25 start-up subtotal\n  const startupSubtotal = xl.sum(startupSales, startupGas);\n  // frontera's calc!G29 grand total\n  const grandTotal = revenueSubtotal + startupSubtotal;\n\n  // frontcalc!B14 gas plus transport times heat rate\n  const genGas = (input.hscGasCost + input.gasTransport) * input.heatRate;\n  // frontcalc!B16 cost to gen\n  const costToGenerate = genGas + input.omCost;\n  // frontcalc!B20 = B10\n  const optGas = input.hscGasCost;\n  // frontcalc!B24 option gas build-up\n  const optBuild = (optGas + input.optionTransport) * input.optionHeatRate;\n  // frontcalc!B26 call option\n  const callOptionCost = optBuild + input.optionOmCost;\n\n  // frontcalc!K14:K29 daily sale revenue (row 14 input, rows 15-29 constants 250 x 22.75, 15 rows)\n  const K32 = input.dailySalePriceHE7 * input.proposedSaleMWHE7 + 15 * (22.75 * 250);\n  // frontcalc!N14:N29 option value (row 14 input MW, rows 15-29 are 200 MW)\n  const N32 = callOptionCost * input.optionsMWHE7 + 15 * (callOptionCost * 200);\n  // frontcalc!Q14:Q29 generation expense (row 14 input, others 450 MW)\n  const Q32 = costToGenerate * input.actualGenerationHE7 + 15 * (costToGenerate * 450);\n  // frontcalc!S15 P&L\n  const profitAndLoss = (N32 + K32) - Q32;\n\n  // frontswap!B14 gas build-up\n  const sGas = (input.swapHscGasCost + input.swapGasTransport) * input.swapHeatRate;\n  // frontswap!B16 cost to gen\n  const sCost = sGas + input.swapOmCost;\n  // frontswap!N14:N29 daily sale value\n  const sN32 = input.swapDailySalePriceHE7 * input.swapDailySaleMWHE7 + 15 * (21 * 340);\n  // frontswap!L32 total daily sale MW\n  const sL32 = input.swapDailySaleMWHE7 + 15 * 340;\n  // frontswap!I32 swap MW total (30+30+135+200+280)\n  const sI32 = 30 + 30 + 135 + 200 + 280;\n  // frontswap!O14:O18 (O14=L14-I9, O15=L15-I10, O16=240, O17=L17-I12, O18=L18-I13)\n  const O14 = input.swapDailySaleMWHE7 - 30;\n  const sO32 = O14 + (340 - 30) + 240 + (340 - 200) + (340 - 280);\n  // frontswap!P32 = P14*O32\n  const sP32 = 20 * sO32;\n  // frontswap!Q14 = L14-O14; Q15..Q18; Q19:Q29 = 340 x 11; Q30 = 0\n  const Q14 = input.swapDailySaleMWHE7 - O14;\n  const sQ32 = Q14 + 30 + 100 + 200 + 280 + 11 * 340 + 0;\n  // frontswap!R32 = Q32*R30\n  const sR32 = sQ32 * sCost;\n  // frontswap!J36\n  const J36 = sL32 * (input.swapDailySalePriceHE7 - sCost);\n  // frontswap!J37 uses J9 = 4\n  const J37 = (4 - sCost) * sI32;\n  // frontswap!J38 scenario I\n  const swapScenarioOne = J36 + J37;\n  // frontswap!L40 scenario II\n  const swapScenarioTwo = sN32 - sP32 - sR32;\n\n  return { grandTotal, revenueSubtotal, startupSubtotal, profitAndLoss, costToGenerate, callOptionCost, swapScenarioOne, swapScenarioTwo };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "grandTotal": 0,
+   "revenueSubtotal": 0,
+   "startupSubtotal": 0,
+   "profitAndLoss": 0,
+   "costToGenerate": 0,
+   "callOptionCost": 0,
+   "swapScenarioOne": 0,
+   "swapScenarioTwo": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 129,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9870,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 5880
+ },
+ "issues": [
+  {
+   "id": "hardcoded-in-formula-run:frontswap!O16",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "frontswap!O16",
+   "severity": "money",
+   "evidence": "frontswap!O16 holds the typed number 240, while the cells above and below (O15, O17) calculate it with a formula. The same formula here (=L16-I11) would give 205.",
+   "fix": {
+    "cell": "frontswap!O16",
+    "formula": "L16-I11"
+   },
+   "cells": [
+    "frontswap!O16"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "grandTotal": 0,
+     "revenueSubtotal": 0,
+     "startupSubtotal": 0,
+     "profitAndLoss": 0,
+     "costToGenerate": 0,
+     "callOptionCost": 0,
+     "swapScenarioOne": 0,
+     "swapScenarioTwo": 1
+    },
+    "example": {
+     "inputs": {
+      "optionPrice": 21.89,
+      "optionMWh": 2400,
+      "otherSalePrice": 25,
+      "otherSaleMWh": 4800,
+      "vomRate": 2.75,
+      "vomMWh": 7440,
+      "gasPrice": 2.58,
+      "gasMWh": 7200,
+      "productionHeatRate": 7.7,
+      "startupSalesPrice": 7,
+      "startupSalesMWh": 425,
+      "startupGasPrice": 2.58,
+      "startupGasMWh": 425,
+      "startupHeatRate": 18,
+      "hscGasCost": 2.33,
+      "heatRate": 7.7,
+      "gasTransport": 0.12,
+      "omCost": 2.75,
+      "startupMmbtu": -425,
+      "optionHeatRate": 7.7,
+      "optionTransport": 0.07,
+      "optionOmCost": 2.25,
+      "proposedSaleMWHE7": 250,
+      "dailySalePriceHE7": 22.75,
+      "optionsMWHE7": 200,
+      "actualGenerationHE7": 450,
+      "scheduledGenerationHE7": 300,
+      "actualGenerationSwapHE7": 30,
+      "swapHscGasCost": 1.9,
+      "swapHeatRate": 7.7,
+      "swapGasTransport": 0.22,
+      "swapOmCost": 2.75,
+      "swapDailySaleMWHE7": 340,
+      "swapDailySalePriceHE7": 21
+     },
+     "output": "swapScenarioTwo",
+     "before": 9495.88,
+     "after": 10195.88
+    },
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Typed 240 where a formula belongs",
+   "why": "frontswap!O16 is a typed 240 while neighbours calculate L-I, so it should be 205 and will not update; this changes Scenario II.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:frontswap!P32",
+   "kind": "inconsistent-formula",
+   "cell": "frontswap!P32",
+   "severity": "money",
+   "evidence": "frontswap!P32 has =P14*O32, but the cells left and right (O32, Q32) follow the pattern =SUM(P14:P31). Today it gives 21200; with the pattern it would give 100.",
+   "fix": {
+    "cell": "frontswap!P32",
+    "formula": "SUM(P14:P31)"
+   },
+   "cells": [
+    "frontswap!P32"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "grandTotal": 0,
+     "revenueSubtotal": 0,
+     "startupSubtotal": 0,
+     "profitAndLoss": 0,
+     "costToGenerate": 0,
+     "callOptionCost": 0,
+     "swapScenarioOne": 0,
+     "swapScenarioTwo": 1
+    },
+    "example": {
+     "inputs": {
+      "optionPrice": 21.89,
+      "optionMWh": 2400,
+      "otherSalePrice": 25,
+      "otherSaleMWh": 4800,
+      "vomRate": 2.75,
+      "vomMWh": 7440,
+      "gasPrice": 2.58,
+      "gasMWh": 7200,
+      "productionHeatRate": 7.7,
+      "startupSalesPrice": 7,
+      "startupSalesMWh": 425,
+      "startupGasPrice": 2.58,
+      "startupGasMWh": 425,
+      "startupHeatRate": 18,
+      "hscGasCost": 2.33,
+      "heatRate": 7.7,
+      "gasTransport": 0.12,
+      "omCost": 2.75,
+      "startupMmbtu": -425,
+      "optionHeatRate": 7.7,
+      "optionTransport": 0.07,
+      "optionOmCost": 2.25,
+      "proposedSaleMWHE7": 250,
+      "dailySalePriceHE7": 22.75,
+      "optionsMWHE7": 200,
+      "actualGenerationHE7": 450,
+      "scheduledGenerationHE7": 300,
+      "actualGenerationSwapHE7": 30,
+      "swapHscGasCost": 1.9,
+      "swapHeatRate": 7.7,
+      "swapGasTransport": 0.22,
+      "swapOmCost": 2.75,
+      "swapDailySaleMWHE7": 340,
+      "swapDailySalePriceHE7": 21
+     },
+     "output": "swapScenarioTwo",
+     "before": 9495.88,
+     "after": 30595.88
+    },
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Total multiplies instead of summing",
+   "why": "frontswap!P32 is =P14*O32 giving 21200 while its neighbours sum their columns (the pattern would give 100), which changes Scenario II.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "error-value:frontcalc!L40",
+   "kind": "error-value",
+   "cell": "frontcalc!L40",
+   "severity": "money",
+   "evidence": "frontcalc!L40 (=N32-#REF!-P32) shows #REF! in the saved file.",
+   "cells": [
+    "frontcalc!L40"
+   ],
+   "verdict": "error",
+   "title": "Scenario II shows #REF! error",
+   "why": "frontcalc!L40 (=N32-#REF!-P32) points to a deleted cell and shows #REF!, so Scenario II gives no usable number.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:frontswap!Q16",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "frontswap!Q16",
+   "severity": "risk",
+   "evidence": "frontswap!Q16 holds the typed number 100, while the cells above and below (Q15, Q17) calculate it with a formula. The same formula here (=L16-O16) would give 100 (the same today, but it will not update when inputs change).",
+   "fix": {
+    "cell": "frontswap!Q16",
+    "formula": "L16-O16"
+   },
+   "cells": [
+    "frontswap!Q16"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "grandTotal": 0,
+     "revenueSubtotal": 0,
+     "startupSubtotal": 0,
+     "profitAndLoss": 0,
+     "costToGenerate": 0,
+     "callOptionCost": 0,
+     "swapScenarioOne": 0,
+     "swapScenarioTwo": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Typed 100 where a formula belongs",
+   "why": "frontswap!Q16 is a typed 100 where neighbours use L-O; it matches today but will not update when inputs change, and it is also tied to the typed O16.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "sum-misses-row:frontswap!K32",
+   "kind": "sum-misses-row",
+   "cell": "frontswap!K32",
+   "severity": "money",
+   "evidence": "frontswap!K32 adds up K12:K31, but frontswap!K11 right above it holds 540 and is left out. Total now 1920; including it gives 2460.",
+   "fix": {
+    "cell": "frontswap!K32",
+    "formula": "SUM(K11:K31)"
+   },
+   "cells": [
+    "frontswap!K32"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "grandTotal": 0,
+     "revenueSubtotal": 0,
+     "startupSubtotal": 0,
+     "profitAndLoss": 0,
+     "costToGenerate": 0,
+     "callOptionCost": 0,
+     "swapScenarioOne": 0,
+     "swapScenarioTwo": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Total starts below first data row",
+   "why": "frontswap!K32 sums K12:K31 and leaves out K11 (540), but the neighbouring totals start at different rows, so someone should confirm whether HE4 belongs in the total.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "ref-to-blank:frontcalc!P32",
+   "kind": "ref-to-blank",
+   "cell": "frontcalc!P32",
+   "severity": "risk",
+   "evidence": "frontcalc!P32 (=O32*P30) uses frontcalc!P30, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
+   "cells": [
+    "frontcalc!P32"
+   ],
+   "verdict": "check",
+   "title": "Total multiplies by an empty cell",
+   "why": "frontcalc!P32 (=O32*P30) uses empty P30 so it returns 0; confirm whether a value was meant to go in P30.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "ref-to-blank:frontswap!Q30",
+   "kind": "ref-to-blank",
+   "cell": "frontswap!Q30",
+   "severity": "risk",
+   "evidence": "frontswap!Q30 (=L30-O30) uses frontswap!L30, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
+   "cells": [
+    "frontswap!Q30"
+   ],
+   "verdict": "intentional",
+   "title": "Unused row gives zero",
+   "why": "frontswap!Q30 (=L30-O30) refers to an empty spare row, so 0 is the expected result for an unused line.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 24426,
+   "usd": 0.051866,
+   "inputTokens": 8443,
+   "outputTokens": 3481,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 22220,
+   "usd": 0.04749,
+   "inputTokens": 9520,
+   "outputTokens": 2827,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 8574,
+   "usd": 0.014738,
+   "inputTokens": 3790,
+   "outputTokens": 707,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:37:32.997Z"
+}

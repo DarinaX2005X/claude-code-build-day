@@ -1,36 +1,35 @@
 {
  "toolId": "chris-germany-2107-vng-nov-trpt2",
  "version": 1,
- "createdAt": "2026-12-02T10:22:48.194Z",
+ "createdAt": "2026-12-02T10:33:23.648Z",
  "source": "saved",
  "claudeMode": "live",
  "models": {
   "understand": "claude-sonnet-5-5",
   "translate": "claude-sonnet-5-5",
   "repair": "claude-sonnet-5-5",
-  "explain": "claude-haiku-5-5"
+  "triage": "claude-sonnet-5-5"
  },
  "cost": {
-  "usd": 0.076963,
-  "inputTokens": 11441,
-  "outputTokens": 5944,
-  "cacheReadTokens": 4320,
+  "usd": 0.073376,
+  "inputTokens": 9648,
+  "outputTokens": 5373,
+  "cacheReadTokens": 3495,
   "cacheWriteTokens": 0,
-  "calls": 3
+  "calls": 2
  },
  "timing": {
-  "totalMs": 39504,
+  "totalMs": 32766,
   "stages": {
-   "parse": 18,
-   "graph": 18,
-   "understand": 20436,
-   "prepare": 284,
-   "translate": 10948,
-   "prove": 2683,
-   "audit": 6,
-   "explain": 4888
+   "parse": 8,
+   "graph": 21,
+   "understand": 19603,
+   "prepare": 420,
+   "translate": 9305,
+   "prove": 3155,
+   "audit": 9
   },
-  "claudeMs": 36269
+  "claudeMs": 28905
  },
  "workbookMeta": {
   "fileName": "chris_germany__2107__VNG NOV-trpt2.xlsx",
@@ -66,305 +65,305 @@
  },
  "spec": {
   "title": "VNG Transport Scenarios",
-  "summary": "Calculates the delivered gas cost to VNG for several pipeline routes (Transco, Gulf, Tennessee to TCO or CNG). Each route adds commodity, surcharge and fuel costs to the gas price, then adds the final TCO or CNG transport leg to VNG. It is for gas traders comparing routes.",
+  "summary": "Calculates the delivered gas cost to VNG for several pipeline routes (Transco, Gulf Transmission, Tennessee) by adding commodity price, transport charges and fuel retention, plus the final leg via TCO or CNG. Used by gas traders to compare total cost per route.",
   "inputs": [
    {
     "cell": "Sheet1!C9",
-    "name": "gasPriceTransco3to5",
-    "label": "Gas price 3 to 5",
+    "name": "gdPriceTranscoZone3To5",
+    "label": "gd price (3 to 5)",
     "kind": "number",
     "value": 4.54,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 3,
     "max": 6
    },
    {
     "cell": "Sheet1!D7",
-    "name": "commodityTransco1to5",
-    "label": "Commodity 1 to 5",
+    "name": "commodityTransco1To5",
+    "label": "comm (1 to 5)",
     "kind": "number",
     "value": 0.0274,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.1
    },
    {
     "cell": "Sheet1!E7",
-    "name": "surchargeTransco1to5",
-    "label": "Surcharge 1 to 5",
+    "name": "surchargeTransco1To5",
+    "label": "s/c (1 to 5)",
     "kind": "number",
     "value": 0.0119,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.05
    },
    {
     "cell": "Sheet1!D8",
-    "name": "commodityTransco2to5",
-    "label": "Commodity 2 to 5",
+    "name": "commodityTransco2To5",
+    "label": "comm (2 to 5)",
     "kind": "number",
     "value": 0.0254,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.1
    },
    {
     "cell": "Sheet1!E8",
-    "name": "surchargeTransco2to5",
-    "label": "Surcharge 2 to 5",
+    "name": "surchargeTransco2To5",
+    "label": "s/c (2 to 5)",
     "kind": "number",
     "value": 0.0119,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.05
    },
    {
     "cell": "Sheet1!D9",
-    "name": "commodityTransco3to5",
-    "label": "Commodity 3 to 5",
+    "name": "commodityTransco3To5",
+    "label": "comm (3 to 5)",
     "kind": "number",
     "value": 0.0228,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.1
    },
    {
     "cell": "Sheet1!E9",
-    "name": "surchargeTransco3to5",
-    "label": "Surcharge 3 to 5",
+    "name": "surchargeTransco3To5",
+    "label": "s/c (3 to 5)",
     "kind": "number",
     "value": 0.0119,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.05
    },
    {
     "cell": "Sheet1!C15",
-    "name": "gasPriceGulfOnToML",
-    "label": "Gas price On - ML",
+    "name": "gdPriceGulfOnToML",
+    "label": "gd price (On - ML)",
     "kind": "number",
     "value": 4.45,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 3,
     "max": 6
    },
    {
     "cell": "Sheet1!D15",
     "name": "commodityGulfOnToML",
-    "label": "Commodity On - ML",
+    "label": "comm (On - ML)",
     "kind": "number",
     "value": 0.0366,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.1
    },
    {
     "cell": "Sheet1!E15",
     "name": "surchargeGulfOnToML",
-    "label": "Surcharge On - ML",
+    "label": "s/c (On - ML)",
     "kind": "number",
     "value": 0.0022,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.05
    },
    {
     "cell": "Sheet1!D16",
     "name": "commodityGulfMLToLeach",
-    "label": "Commodity ML - Leach",
+    "label": "comm (ML - Leach)",
     "kind": "number",
     "value": 0.0192,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.1
    },
    {
     "cell": "Sheet1!E16",
     "name": "surchargeGulfMLToLeach",
-    "label": "Surcharge ML - Leach",
+    "label": "s/c (ML - Leach)",
     "kind": "number",
     "value": 0.0022,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.05
    },
    {
     "cell": "Sheet1!C20",
-    "name": "gasPriceTennToTco0to3",
-    "label": "Gas price 0 to 3 (to TCO)",
+    "name": "gdPriceTenn0To3Cobb",
+    "label": "gd price (0 to 3, Cobb)",
     "kind": "number",
     "value": 4.34,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 3,
     "max": 6
    },
    {
     "cell": "Sheet1!D20",
-    "name": "commodityTennToTco0to3",
-    "label": "Commodity 0 to 3 (to TCO)",
+    "name": "commodityTenn0To3Cobb",
+    "label": "comm (0 to 3, Cobb)",
     "kind": "number",
     "value": 0.05,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.1
    },
    {
     "cell": "Sheet1!E20",
-    "name": "surchargeTennToTco0to3",
-    "label": "Surcharge 0 to 3 (to TCO)",
+    "name": "surchargeTenn0To3Cobb",
+    "label": "s/c (0 to 3, Cobb)",
     "kind": "number",
     "value": 0.0022,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.05
    },
    {
     "cell": "Sheet1!C21",
-    "name": "gasPriceTennToTco1to3",
-    "label": "Gas price 1 to 3 (to TCO)",
+    "name": "gdPriceTenn1To3Cobb",
+    "label": "gd price (1 to 3, Cobb)",
     "kind": "number",
     "value": 4.33,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 3,
     "max": 6
    },
    {
     "cell": "Sheet1!D21",
-    "name": "commodityTennToTco1to3",
-    "label": "Commodity 1 to 3 (to TCO)",
+    "name": "commodityTenn1To3Cobb",
+    "label": "comm (1 to 3, Cobb)",
     "kind": "number",
     "value": 0.05,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.1
    },
    {
     "cell": "Sheet1!E21",
-    "name": "surchargeTennToTco1to3",
-    "label": "Surcharge 1 to 3 (to TCO)",
+    "name": "surchargeTenn1To3Cobb",
+    "label": "s/c (1 to 3, Cobb)",
     "kind": "number",
     "value": 0.0022,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.05
    },
    {
     "cell": "Sheet1!C26",
-    "name": "gasPriceTennToCng0to3",
-    "label": "Gas price 0 to 3 (to CNG)",
+    "name": "gdPriceTenn0To3Cng",
+    "label": "gd price (0 to 3, CNG)",
     "kind": "number",
     "value": 4.34,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 3,
     "max": 6
    },
    {
     "cell": "Sheet1!D26",
-    "name": "commodityTennToCng0to3",
-    "label": "Commodity 0 to 3 (to CNG)",
+    "name": "commodityTenn0To3Cng",
+    "label": "comm (0 to 3, CNG)",
     "kind": "number",
     "value": 0.05,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.1
    },
    {
     "cell": "Sheet1!E26",
-    "name": "surchargeTennToCng0to3",
-    "label": "Surcharge 0 to 3 (to CNG)",
+    "name": "surchargeTenn0To3Cng",
+    "label": "s/c (0 to 3, CNG)",
     "kind": "number",
     "value": 0.0022,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.05
    },
    {
     "cell": "Sheet1!C27",
-    "name": "gasPriceTennToCng1to3",
-    "label": "Gas price 1 to 3 (to CNG)",
+    "name": "gdPriceTenn1To3Cng",
+    "label": "gd price (1 to 3, CNG)",
     "kind": "number",
     "value": 4.37,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 3,
     "max": 6
    },
    {
     "cell": "Sheet1!D27",
-    "name": "commodityTennToCng1to3",
-    "label": "Commodity 1 to 3 (to CNG)",
+    "name": "commodityTenn1To3Cng",
+    "label": "comm (1 to 3, CNG)",
     "kind": "number",
     "value": 0.05,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.1
    },
    {
     "cell": "Sheet1!E27",
-    "name": "surchargeTennToCng1to3",
-    "label": "Surcharge 1 to 3 (to CNG)",
+    "name": "surchargeTenn1To3Cng",
+    "label": "s/c (1 to 3, CNG)",
     "kind": "number",
     "value": 0.0022,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.05
    },
    {
     "cell": "Sheet1!C33",
-    "name": "gasPriceTcoToVng",
-    "label": "Gas price TCO to VNG",
+    "name": "gdPriceTcoToVng",
+    "label": "gd price (TCO to VNG)",
     "kind": "number",
     "value": 4.655,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 3,
     "max": 6
    },
    {
     "cell": "Sheet1!D33",
     "name": "commodityTcoToVng",
-    "label": "Commodity TCO to VNG",
+    "label": "comm (TCO to VNG)",
     "kind": "number",
     "value": 0.0133,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.1
    },
    {
     "cell": "Sheet1!E33",
     "name": "surchargeTcoToVng",
-    "label": "Surcharge TCO to VNG",
+    "label": "s/c (TCO to VNG)",
     "kind": "number",
     "value": 0.0094,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.05
    },
    {
     "cell": "Sheet1!C38",
-    "name": "gasPriceCngToVng",
-    "label": "Gas price CNG to VNG",
+    "name": "gdPriceCngToVng",
+    "label": "gd price (CNG to VNG)",
     "kind": "number",
     "value": 4.68,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 3,
     "max": 6
    },
    {
     "cell": "Sheet1!D38",
     "name": "commodityCngToVng",
-    "label": "Commodity CNG to VNG",
+    "label": "comm (CNG to VNG)",
     "kind": "number",
     "value": 0.0951,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.2
    },
    {
     "cell": "Sheet1!E38",
     "name": "surchargeCngToVng",
-    "label": "Surcharge CNG to VNG",
+    "label": "s/c (CNG to VNG)",
     "kind": "number",
     "value": 0.0022,
-    "unit": "USD/MMBtu",
+    "unit": "USD",
     "min": 0,
     "max": 0.05
    }
@@ -372,109 +371,103 @@
   "outputs": [
    {
     "cell": "Sheet1!L7",
-    "name": "totalCostTransco1to5",
-    "label": "Total Cost Transco 1 to 5",
-    "unit": "USD/MMBtu"
+    "name": "totalCostTransco1To5",
+    "label": "Total Cost (Transco 1 to 5)",
+    "unit": "USD"
    },
    {
     "cell": "Sheet1!L8",
-    "name": "totalCostTransco2to5",
-    "label": "Total Cost Transco 2 to 5",
-    "unit": "USD/MMBtu"
-   },
-   {
-    "cell": "Sheet1!L9",
-    "name": "totalCostTransco3to5",
-    "label": "Total Cost Transco 3 to 5",
-    "unit": "USD/MMBtu"
+    "name": "totalCostTransco2To5",
+    "label": "Total Cost (Transco 2 to 5)",
+    "unit": "USD"
    },
    {
     "cell": "Sheet1!L16",
-    "name": "totalCostGulfLeach",
-    "label": "Total Cost Gulf to Leach",
-    "unit": "USD/MMBtu"
+    "name": "totalCostGulfToLeach",
+    "label": "Total Cost (Gulf to TCO Leach)",
+    "unit": "USD"
    },
    {
     "cell": "Sheet1!L20",
-    "name": "totalCostTennTco0to3",
-    "label": "Total Cost Tenn 0 to 3 to TCO",
-    "unit": "USD/MMBtu"
+    "name": "totalCostTenn0To3Cobb",
+    "label": "Total Cost (Tenn 0 to 3, Cobb)",
+    "unit": "USD"
    },
    {
     "cell": "Sheet1!L21",
-    "name": "totalCostTennTco1to3",
-    "label": "Total Cost Tenn 1 to 3 to TCO",
-    "unit": "USD/MMBtu"
+    "name": "totalCostTenn1To3Cobb",
+    "label": "Total Cost (Tenn 1 to 3, Cobb)",
+    "unit": "USD"
    },
    {
     "cell": "Sheet1!L26",
-    "name": "totalCostTennCng0to3",
-    "label": "Total Cost Tenn 0 to 3 to CNG",
-    "unit": "USD/MMBtu"
+    "name": "totalCostTenn0To3Cng",
+    "label": "Total Cost (Tenn 0 to 3, CNG)",
+    "unit": "USD"
    },
    {
     "cell": "Sheet1!L27",
-    "name": "totalCostTennCng1to3",
-    "label": "Total Cost Tenn 1 to 3 to CNG",
-    "unit": "USD/MMBtu"
+    "name": "totalCostTenn1To3Cng",
+    "label": "Total Cost (Tenn 1 to 3, CNG)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!I33",
+    "name": "totalTcoCost",
+    "label": "Total TCO Cost",
+    "unit": "USD"
    }
   ],
   "blocks": [
    {
     "title": "Transco to TCO (Emporia)",
     "cells": [
-     "Sheet1!C7:C8",
-     "Sheet1!G7:I10",
-     "Sheet1!L7:L10"
+     "Sheet1!C7:L10"
     ],
-    "explanation": "Zone 1, 2 and 3 to 5 gas prices are derived from the 3 to 5 price (C9 less 0.15 and 0.12 for C7 and C8). Fuel retention is grossed up, added with commodity and surcharge to give the Transco cost, then the TCO leg (J) is added for total cost."
+    "explanation": "Zone prices for 1 to 5 and 2 to 5 are derived from the 3 to 5 price (C9) minus a fixed discount. Fuel is grossed up by the fuel retention (G), added to commodity and surcharge to give transport cost (H), then to the gas price (I), plus the TCO cost (J) to give total cost (L). Rows 9 and 10 have incomplete formulas in the sheet."
    },
    {
     "title": "Gulf to TCO (Leach)",
     "cells": [
-     "Sheet1!G15:H16",
-     "Sheet1!C16:C16",
-     "Sheet1!I16:L16"
+     "Sheet1!C15:H15",
+     "Sheet1!C16:L16"
     ],
-    "explanation": "Two Gulf Transmission legs (On to ML, ML to Leach) are chained: the ML price is the On price plus leg 1 cost. Fuel, commodity and surcharge are added, then the TCO leg to give L16."
+    "explanation": "Two legs: On to ML, then ML to Leach. The ML price (C16) is the On price plus first-leg transport (H15). Second-leg fuel and charges are added, then the TCO cost, giving total cost L16."
    },
    {
-    "title": "Tenn to TCO (Cobb)",
+    "title": "Tennessee to TCO (Cobb)",
     "cells": [
-     "Sheet1!G20:I21",
-     "Sheet1!L20:L21"
+     "Sheet1!C20:L21"
     ],
-    "explanation": "Tennessee transport cost for the 0 to 3 and 1 to 3 paths is the gas price plus fuel, commodity and surcharge, plus the TCO to VNG leg (H33)."
+    "explanation": "For each Tennessee zone, fuel is grossed up, added to commodity and surcharge, and added to the gas price. The TCO cost (J) is then added to give total cost."
    },
    {
-    "title": "Tenn to CNG (CW & SW)",
+    "title": "Tennessee to CNG (CW & SW)",
     "cells": [
-     "Sheet1!G26:I27",
-     "Sheet1!J26:J27",
-     "Sheet1!L26:L27"
+     "Sheet1!C26:L27"
     ],
-    "explanation": "The same Tennessee cost build-up as above, but delivered via CNG, so the CNG to VNG leg (H38) is added."
+    "explanation": "Same Tennessee cost build-up as above, but with the CNG-to-VNG cost (H38) added at the end instead of the TCO cost."
    },
    {
     "title": "TCO to VNG",
     "cells": [
-     "Sheet1!G33:I33"
+     "Sheet1!C33:I33"
     ],
-    "explanation": "Final leg from TCO to VNG: fuel gross-up, commodity and surcharge give transport cost H33, used in all TCO routes, and total cost I33."
+    "explanation": "Final leg from TCO to VNG: fuel gross-up, commodity and surcharge give transport cost H33 (reused as the TCO cost in other routes), and I33 is the total TCO cost."
    },
    {
     "title": "CNG to VNG",
     "cells": [
-     "Sheet1!G38:I38"
+     "Sheet1!C38:I38"
     ],
-    "explanation": "Final leg from CNG to VNG: fuel gross-up, commodity and surcharge give transport cost H38, used in the CNG routes, and total cost I38."
+    "explanation": "Final leg from CNG to VNG: transport cost H38 (reused for the CNG routes) and total CNG cost I38."
    }
   ]
  },
  "specWarnings": [],
- "program": "function calculate(input) {\n  // Sheet1!H33 TCO to VNG leg\n  const g33 = input.gasPriceTcoToVng / 0.97816 - input.gasPriceTcoToVng;\n  const h33 = input.commodityTcoToVng + input.surchargeTcoToVng + g33;\n  // Sheet1!H38 CNG to VNG leg\n  const g38 = input.gasPriceCngToVng / 0.9772 - input.gasPriceCngToVng;\n  const h38 = input.commodityCngToVng + input.surchargeCngToVng + g38;\n\n  // Sheet1!C7 derived price\n  const c7 = input.gasPriceTransco3to5 - 0.15;\n  // Sheet1!G7 fuel gross-up\n  const g7 = c7 / 0.9531 - c7;\n  // Sheet1!H7 transport cost\n  const h7 = input.commodityTransco1to5 + input.surchargeTransco1to5 + g7;\n  // Sheet1!L7 total\n  const totalCostTransco1to5 = (h7 + c7) + h33;\n\n  // Sheet1!C8 derived price\n  const c8 = input.gasPriceTransco3to5 - 0.12;\n  // Sheet1!G8\n  const g8 = c8 / 0.9566 - c8;\n  // Sheet1!H8\n  const h8 = input.commodityTransco2to5 + input.surchargeTransco2to5 + g8;\n  // Sheet1!L8\n  const totalCostTransco2to5 = (c8 + h8) + h33;\n\n  // Sheet1!C9\n  const c9 = input.gasPriceTransco3to5;\n  // Sheet1!G9\n  const g9 = c9 / 0.9612 - c9;\n  // Sheet1!H9\n  const h9 = input.commodityTransco3to5 + input.surchargeTransco3to5 + g9;\n  // Sheet1!L9\n  const totalCostTransco3to5 = (c9 + h9) + h33;\n\n  // Sheet1!G15 On-ML fuel\n  const c15 = input.gasPriceGulfOnToML;\n  const g15 = c15 / 0.99397 - c15;\n  // Sheet1!H15\n  const h15 = input.commodityGulfOnToML + input.surchargeGulfOnToML + g15;\n  // Sheet1!C16 ML price\n  const c16 = c15 + h15;\n  // Sheet1!G16\n  const g16 = c16 / 0.9718 - c16;\n  // Sheet1!H16\n  const h16 = input.commodityGulfMLToLeach + input.surchargeGulfMLToLeach + g16;\n  // Sheet1!L16\n  const totalCostGulfLeach = (c16 + h16) + h33;\n\n  // Sheet1!L20\n  const c20 = input.gasPriceTennToTco0to3;\n  const g20 = c20 / 0.9412 - c20;\n  const h20 = input.commodityTennToTco0to3 + input.surchargeTennToTco0to3 + g20;\n  const totalCostTennTco0to3 = (c20 + h20) + h33;\n\n  // Sheet1!L21\n  const c21 = input.gasPriceTennToTco1to3;\n  const g21 = c21 / 0.9501 - c21;\n  const h21 = input.commodityTennToTco1to3 + input.surchargeTennToTco1to3 + g21;\n  const totalCostTennTco1to3 = (c21 + h21) + h33;\n\n  // Sheet1!L26\n  const c26 = input.gasPriceTennToCng0to3;\n  const g26 = c26 / 0.9412 - c26;\n  const h26 = input.commodityTennToCng0to3 + input.surchargeTennToCng0to3 + g26;\n  const totalCostTennCng0to3 = (c26 + h26) + h38;\n\n  // Sheet1!L27\n  const c27 = input.gasPriceTennToCng1to3;\n  const g27 = c27 / 0.9501 - c27;\n  const h27 = input.commodityTennToCng1to3 + input.surchargeTennToCng1to3 + g27;\n  const totalCostTennCng1to3 = (c27 + h27) + h38;\n\n  return { totalCostTransco1to5, totalCostTransco2to5, totalCostTransco3to5, totalCostGulfLeach, totalCostTennTco0to3, totalCostTennTco1to3, totalCostTennCng0to3, totalCostTennCng1to3 };\n}",
- "programNotes": "Each route uses a different hardcoded fuel retention factor; the Transco 1 to 5 and 2 to 5 prices are derived from the 3 to 5 price (minus 0.15 and 0.12). The TCO and CNG final-leg gas prices are their own inputs and do not follow the route price.",
- "firstDraftProgram": "function calculate(input) {\n  // Sheet1!H33 TCO to VNG leg\n  const g33 = input.gasPriceTcoToVng / 0.97816 - input.gasPriceTcoToVng;\n  const h33 = input.commodityTcoToVng + input.surchargeTcoToVng + g33;\n  // Sheet1!H38 CNG to VNG leg\n  const g38 = input.gasPriceCngToVng / 0.9772 - input.gasPriceCngToVng;\n  const h38 = input.commodityCngToVng + input.surchargeCngToVng + g38;\n\n  // Sheet1!C7 derived price\n  const c7 = input.gasPriceTransco3to5 - 0.15;\n  // Sheet1!G7 fuel gross-up\n  const g7 = c7 / 0.9531 - c7;\n  // Sheet1!H7 transport cost\n  const h7 = input.commodityTransco1to5 + input.surchargeTransco1to5 + g7;\n  // Sheet1!L7 total\n  const totalCostTransco1to5 = (h7 + c7) + h33;\n\n  // Sheet1!C8 derived price\n  const c8 = input.gasPriceTransco3to5 - 0.12;\n  // Sheet1!G8\n  const g8 = c8 / 0.9566 - c8;\n  // Sheet1!H8\n  const h8 = input.commodityTransco2to5 + input.surchargeTransco2to5 + g8;\n  // Sheet1!L8\n  const totalCostTransco2to5 = (c8 + h8) + h33;\n\n  // Sheet1!C9\n  const c9 = input.gasPriceTransco3to5;\n  // Sheet1!G9\n  const g9 = c9 / 0.9612 - c9;\n  // Sheet1!H9\n  const h9 = input.commodityTransco3to5 + input.surchargeTransco3to5 + g9;\n  // Sheet1!L9\n  const totalCostTransco3to5 = (c9 + h9) + h33;\n\n  // Sheet1!G15 On-ML fuel\n  const c15 = input.gasPriceGulfOnToML;\n  const g15 = c15 / 0.99397 - c15;\n  // Sheet1!H15\n  const h15 = input.commodityGulfOnToML + input.surchargeGulfOnToML + g15;\n  // Sheet1!C16 ML price\n  const c16 = c15 + h15;\n  // Sheet1!G16\n  const g16 = c16 / 0.9718 - c16;\n  // Sheet1!H16\n  const h16 = input.commodityGulfMLToLeach + input.surchargeGulfMLToLeach + g16;\n  // Sheet1!L16\n  const totalCostGulfLeach = (c16 + h16) + h33;\n\n  // Sheet1!L20\n  const c20 = input.gasPriceTennToTco0to3;\n  const g20 = c20 / 0.9412 - c20;\n  const h20 = input.commodityTennToTco0to3 + input.surchargeTennToTco0to3 + g20;\n  const totalCostTennTco0to3 = (c20 + h20) + h33;\n\n  // Sheet1!L21\n  const c21 = input.gasPriceTennToTco1to3;\n  const g21 = c21 / 0.9501 - c21;\n  const h21 = input.commodityTennToTco1to3 + input.surchargeTennToTco1to3 + g21;\n  const totalCostTennTco1to3 = (c21 + h21) + h33;\n\n  // Sheet1!L26\n  const c26 = input.gasPriceTennToCng0to3;\n  const g26 = c26 / 0.9412 - c26;\n  const h26 = input.commodityTennToCng0to3 + input.surchargeTennToCng0to3 + g26;\n  const totalCostTennCng0to3 = (c26 + h26) + h38;\n\n  // Sheet1!L27\n  const c27 = input.gasPriceTennToCng1to3;\n  const g27 = c27 / 0.9501 - c27;\n  const h27 = input.commodityTennToCng1to3 + input.surchargeTennToCng1to3 + g27;\n  const totalCostTennCng1to3 = (c27 + h27) + h38;\n\n  return { totalCostTransco1to5, totalCostTransco2to5, totalCostTransco3to5, totalCostGulfLeach, totalCostTennTco0to3, totalCostTennTco1to3, totalCostTennCng0to3, totalCostTennCng1to3 };\n}",
+ "program": "function calculate(input) {\n  // Sheet1!H33 TCO transport cost\n  const g33 = input.gdPriceTcoToVng / 0.97816 - input.gdPriceTcoToVng; // Sheet1!G33 fuel gross-up\n  const h33 = input.commodityTcoToVng + input.surchargeTcoToVng + g33; // Sheet1!H33\n  const totalTcoCost = input.gdPriceTcoToVng + h33; // Sheet1!I33\n\n  // Sheet1!G38/H38 CNG transport cost\n  const g38 = input.gdPriceCngToVng / 0.9772 - input.gdPriceCngToVng; // Sheet1!G38\n  const h38 = input.commodityCngToVng + input.surchargeCngToVng + g38; // Sheet1!H38\n\n  // Sheet1!C7 price 1 to 5\n  const c7 = input.gdPriceTranscoZone3To5 - 0.15;\n  const g7 = c7 / 0.9531 - c7; // Sheet1!G7\n  const h7 = input.commodityTransco1To5 + input.surchargeTransco1To5 + g7; // Sheet1!H7\n  const i7 = h7 + c7; // Sheet1!I7\n  const totalCostTransco1To5 = i7 + h33; // Sheet1!L7\n\n  // Sheet1!C8 price 2 to 5\n  const c8 = input.gdPriceTranscoZone3To5 - 0.12;\n  const g8 = c8 / 0.9566 - c8; // Sheet1!G8\n  const h8 = input.commodityTransco2To5 + input.surchargeTransco2To5 + g8; // Sheet1!H8\n  const i8 = c8 + h8; // Sheet1!I8\n  const totalCostTransco2To5 = i8 + h33; // Sheet1!L8\n\n  // Sheet1!G15:H15 Gulf On to ML\n  const c15 = input.gdPriceGulfOnToML;\n  const g15 = c15 / 0.99397 - c15;\n  const h15 = input.commodityGulfOnToML + input.surchargeGulfOnToML + g15;\n  // Sheet1!C16 ML price\n  const c16 = c15 + h15;\n  const g16 = c16 / 0.9718 - c16; // Sheet1!G16\n  const h16 = input.commodityGulfMLToLeach + input.surchargeGulfMLToLeach + g16; // Sheet1!H16\n  const i16 = c16 + h16; // Sheet1!I16\n  const totalCostGulfToLeach = i16 + h33; // Sheet1!L16\n\n  // Sheet1!row 20 Tenn 0 to 3 Cobb\n  const c20 = input.gdPriceTenn0To3Cobb;\n  const g20 = c20 / 0.9412 - c20;\n  const h20 = input.commodityTenn0To3Cobb + input.surchargeTenn0To3Cobb + g20;\n  const totalCostTenn0To3Cobb = c20 + h20 + h33; // Sheet1!L20\n\n  // Sheet1!row 21 Tenn 1 to 3 Cobb\n  const c21 = input.gdPriceTenn1To3Cobb;\n  const g21 = c21 / 0.9501 - c21;\n  const h21 = input.commodityTenn1To3Cobb + input.surchargeTenn1To3Cobb + g21;\n  const totalCostTenn1To3Cobb = c21 + h21 + h33; // Sheet1!L21\n\n  // Sheet1!row 26 Tenn 0 to 3 CNG\n  const c26 = input.gdPriceTenn0To3Cng;\n  const g26 = c26 / 0.9412 - c26;\n  const h26 = input.commodityTenn0To3Cng + input.surchargeTenn0To3Cng + g26;\n  const totalCostTenn0To3Cng = c26 + h26 + h38; // Sheet1!L26\n\n  // Sheet1!row 27 Tenn 1 to 3 CNG\n  const c27 = input.gdPriceTenn1To3Cng;\n  const g27 = c27 / 0.9501 - c27;\n  const h27 = input.commodityTenn1To3Cng + input.surchargeTenn1To3Cng + g27;\n  const totalCostTenn1To3Cng = c27 + h27 + h38; // Sheet1!L27\n\n  return { totalCostTransco1To5, totalCostTransco2To5, totalCostGulfToLeach, totalCostTenn0To3Cobb, totalCostTenn1To3Cobb, totalCostTenn0To3Cng, totalCostTenn1To3Cng, totalTcoCost };\n}",
+ "programNotes": "Hardcoded discounts (0.15, 0.12) and fuel retention factors are reproduced literally; every TCO route reuses H33 (transport only, not I33) and CNG routes reuse H38. Gulf second-leg price is the first-leg price plus its transport cost.",
+ "firstDraftProgram": "function calculate(input) {\n  // Sheet1!H33 TCO transport cost\n  const g33 = input.gdPriceTcoToVng / 0.97816 - input.gdPriceTcoToVng; // Sheet1!G33 fuel gross-up\n  const h33 = input.commodityTcoToVng + input.surchargeTcoToVng + g33; // Sheet1!H33\n  const totalTcoCost = input.gdPriceTcoToVng + h33; // Sheet1!I33\n\n  // Sheet1!G38/H38 CNG transport cost\n  const g38 = input.gdPriceCngToVng / 0.9772 - input.gdPriceCngToVng; // Sheet1!G38\n  const h38 = input.commodityCngToVng + input.surchargeCngToVng + g38; // Sheet1!H38\n\n  // Sheet1!C7 price 1 to 5\n  const c7 = input.gdPriceTranscoZone3To5 - 0.15;\n  const g7 = c7 / 0.9531 - c7; // Sheet1!G7\n  const h7 = input.commodityTransco1To5 + input.surchargeTransco1To5 + g7; // Sheet1!H7\n  const i7 = h7 + c7; // Sheet1!I7\n  const totalCostTransco1To5 = i7 + h33; // Sheet1!L7\n\n  // Sheet1!C8 price 2 to 5\n  const c8 = input.gdPriceTranscoZone3To5 - 0.12;\n  const g8 = c8 / 0.9566 - c8; // Sheet1!G8\n  const h8 = input.commodityTransco2To5 + input.surchargeTransco2To5 + g8; // Sheet1!H8\n  const i8 = c8 + h8; // Sheet1!I8\n  const totalCostTransco2To5 = i8 + h33; // Sheet1!L8\n\n  // Sheet1!G15:H15 Gulf On to ML\n  const c15 = input.gdPriceGulfOnToML;\n  const g15 = c15 / 0.99397 - c15;\n  const h15 = input.commodityGulfOnToML + input.surchargeGulfOnToML + g15;\n  // Sheet1!C16 ML price\n  const c16 = c15 + h15;\n  const g16 = c16 / 0.9718 - c16; // Sheet1!G16\n  const h16 = input.commodityGulfMLToLeach + input.surchargeGulfMLToLeach + g16; // Sheet1!H16\n  const i16 = c16 + h16; // Sheet1!I16\n  const totalCostGulfToLeach = i16 + h33; // Sheet1!L16\n\n  // Sheet1!row 20 Tenn 0 to 3 Cobb\n  const c20 = input.gdPriceTenn0To3Cobb;\n  const g20 = c20 / 0.9412 - c20;\n  const h20 = input.commodityTenn0To3Cobb + input.surchargeTenn0To3Cobb + g20;\n  const totalCostTenn0To3Cobb = c20 + h20 + h33; // Sheet1!L20\n\n  // Sheet1!row 21 Tenn 1 to 3 Cobb\n  const c21 = input.gdPriceTenn1To3Cobb;\n  const g21 = c21 / 0.9501 - c21;\n  const h21 = input.commodityTenn1To3Cobb + input.surchargeTenn1To3Cobb + g21;\n  const totalCostTenn1To3Cobb = c21 + h21 + h33; // Sheet1!L21\n\n  // Sheet1!row 26 Tenn 0 to 3 CNG\n  const c26 = input.gdPriceTenn0To3Cng;\n  const g26 = c26 / 0.9412 - c26;\n  const h26 = input.commodityTenn0To3Cng + input.surchargeTenn0To3Cng + g26;\n  const totalCostTenn0To3Cng = c26 + h26 + h38; // Sheet1!L26\n\n  // Sheet1!row 27 Tenn 1 to 3 CNG\n  const c27 = input.gdPriceTenn1To3Cng;\n  const g27 = c27 / 0.9501 - c27;\n  const h27 = input.commodityTenn1To3Cng + input.surchargeTenn1To3Cng + g27;\n  const totalCostTenn1To3Cng = c27 + h27 + h38; // Sheet1!L27\n\n  return { totalCostTransco1To5, totalCostTransco2To5, totalCostGulfToLeach, totalCostTenn0To3Cobb, totalCostTenn1To3Cobb, totalCostTenn0To3Cng, totalCostTenn1To3Cng, totalTcoCost };\n}",
  "rounds": [
   {
    "round": 0,
@@ -494,14 +487,14 @@
    "rel": 1e-9
   },
   "perOutput": {
-   "totalCostTransco1to5": 0,
-   "totalCostTransco2to5": 0,
-   "totalCostTransco3to5": 0,
-   "totalCostGulfLeach": 0,
-   "totalCostTennTco0to3": 0,
-   "totalCostTennTco1to3": 0,
-   "totalCostTennCng0to3": 0,
-   "totalCostTennCng1to3": 0
+   "totalCostTransco1To5": 0,
+   "totalCostTransco2To5": 0,
+   "totalCostGulfToLeach": 0,
+   "totalCostTenn0To3Cobb": 0,
+   "totalCostTenn1To3Cobb": 0,
+   "totalCostTenn0To3Cng": 0,
+   "totalCostTenn1To3Cng": 0,
+   "totalTcoCost": 0
   },
   "byKind": {
    "observed": {
@@ -518,46 +511,9 @@
    }
   },
   "unsupportedFunctions": [],
-  "ms": 2681
+  "ms": 3153
  },
- "issues": [
-  {
-   "id": "ref-to-blank:Sheet1!G10",
-   "kind": "ref-to-blank",
-   "cell": "Sheet1!G10",
-   "severity": "risk",
-   "evidence": "Sheet1!G10 (=D10/0.9612-D10) uses Sheet1!D10, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
-   "verdict": "check",
-   "title": "GSS (3) to 5 row reads an empty input",
-   "why": "G10 calculates from an empty D10, so it shows 0 while its neighbours G8 and G9 show real values; if D10 should hold a price, this route's cost is understated.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "ref-to-blank:Sheet1!H10",
-   "kind": "ref-to-blank",
-   "cell": "Sheet1!H10",
-   "severity": "risk",
-   "evidence": "Sheet1!H10 (=SUM(D10+E10+G10)) uses Sheet1!D10, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
-   "verdict": "check",
-   "title": "TRCO transport cost reads an empty input",
-   "why": "H10 sums empty D10 plus G10, giving 0 while H8 and H9 carry transport costs, so the TRCO leg may be missing from the total if D10 was meant to be filled.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "ref-to-blank:Sheet1!I10",
-   "kind": "ref-to-blank",
-   "cell": "Sheet1!I10",
-   "severity": "risk",
-   "evidence": "Sheet1!I10 (=C10+H10) uses Sheet1!C10, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
-   "verdict": "check",
-   "title": "Total TRCO cost depends on empty cell",
-   "why": "I10 adds empty C10 to H10, so the Total TRCO Cost shows 0 instead of a real figure, and this feeds the route totals if the row is in use.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  }
- ],
+ "issues": [],
  "intentional": [],
  "status": "proved",
  "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
@@ -565,30 +521,21 @@
   {
    "stage": "understand",
    "model": "claude-sonnet-5-5",
-   "ms": 20436,
-   "usd": 0.046622,
+   "ms": 19602,
+   "usd": 0.043722,
    "inputTokens": 3876,
-   "outputTokens": 3870,
+   "outputTokens": 3580,
    "replayed": false
   },
   {
    "stage": "translate",
    "model": "claude-sonnet-5-5",
-   "ms": 10946,
-   "usd": 0.030032,
-   "inputTokens": 6251,
-   "outputTokens": 1735,
-   "replayed": false
-  },
-  {
-   "stage": "explain",
-   "model": "claude-haiku-5-5",
-   "ms": 4887,
-   "usd": 0.000309,
-   "inputTokens": 1314,
-   "outputTokens": 339,
+   "ms": 9303,
+   "usd": 0.029654,
+   "inputTokens": 5772,
+   "outputTokens": 1793,
    "replayed": false
   }
  ],
- "savedAt": "2026-12-02T10:22:48.195Z"
+ "savedAt": "2026-12-02T10:33:23.649Z"
 }

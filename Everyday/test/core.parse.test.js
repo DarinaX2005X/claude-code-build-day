@@ -57,8 +57,8 @@ test('rejects empty, random, oversized and encrypted files with a user message',
   assert.equal(code(() => parseWorkbook(Buffer.alloc(0), 'a.xlsx')), 'empty');
   const random = Buffer.alloc(4096);
   for (let i = 0; i < random.length; i++) random[i] = (i * 7919 + 13) % 256;
-  assert.equal(code(() => parseWorkbook(random, 'a.xlsx')), 'not-a-spreadsheet');
-  assert.equal(code(() => parseWorkbook(Buffer.concat([Buffer.from([0x50, 0x4b, 3, 4]), random]), 'a.xlsx')), 'not-a-spreadsheet');
+  assert.equal(code(() => parseWorkbook(random, 'a.bin')), 'not-a-spreadsheet');
+  assert.equal(code(() => parseWorkbook(random, 'a.xlsx')), 'damaged');
   assert.equal(code(() => parseWorkbook(Buffer.alloc(9 * 1024 * 1024, 65), 'a.csv')), 'too-large');
 
   const cfb = XLSX.CFB.utils.cfb_new();
@@ -73,4 +73,24 @@ test('rejects workbooks with too many cells', () => {
   for (let r = 0; r < 501; r++) rows.push(Array.from({ length: 400 }, (_, c) => r + c));
   const csv = Buffer.from(rows.map((r) => r.join(',')).join('\n'));
   assert.equal(code(() => parseWorkbook(csv, 'big.csv')), 'too-large');
+});
+
+test('damaged workbooks: wrong signature, text renamed .xlsx/.xls, truncated zip', () => {
+  const damagedMessage = (buf, name) => {
+    try { parseWorkbook(buf, name); } catch (err) {
+      assert.equal(err.code, 'damaged', `${name}: ${err.code}`);
+      assert.equal(err.userMessage, 'This file is damaged or is not really an Excel workbook.');
+      return;
+    }
+    assert.fail(`${name} parsed`);
+  };
+  const ok = loadFixture('pricing.xlsx');
+  damagedMessage(Buffer.from('Name,Amount\nA,10\n'), 'renamed.xlsx');
+  damagedMessage(Buffer.from('Name,Amount\nA,10\n'), 'renamed.xls');
+  damagedMessage(Buffer.from('Name,Amount\nA,10\n'), 'renamed.ods');
+  damagedMessage(ok.subarray(0, Math.floor(ok.length / 2)), 'truncated.xlsx');
+  damagedMessage(Buffer.concat([Buffer.from([0x50, 0x4b, 3, 4]), Buffer.alloc(500, 7)]), 'garbage.xlsx');
+  // A real workbook with a wrong extension still opens; csv stays csv.
+  assert.equal(parseWorkbook(ok, 'pricing.ods').sheets[0].name, 'Quote');
+  assert.equal(parseWorkbook(loadFixture('values-only.csv'), 'v.csv').format, 'csv');
 });
