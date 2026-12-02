@@ -101,6 +101,36 @@ async function listExamples() {
   return out;
 }
 
+const CACHE = path.join(ROOT, 'data', 'cache');
+const rendering = new Map();
+function renderMissingFigure(slug, file) {
+  const key = `${slug}/${file}`;
+  if (!rendering.has(key)) {
+    rendering.set(key, (async () => {
+      const cached = path.join(CACHE, 'figures', slug, file);
+      if (existsSync(cached)) return fs.readFile(cached);
+      const a = await loadArticle(slug);
+      const fig = a?.figures.find((f) => f.image === file);
+      if (!fig || !a.source.arxivId) return null;
+      const pdfFile = path.join(CACHE, 'pdf', `${a.source.arxivId.replace('/', '_')}.pdf`);
+      let pdf;
+      if (existsSync(pdfFile)) pdf = await fs.readFile(pdfFile);
+      else {
+        pdf = (await fetchArxivPdf(a.source.arxivId)).pdf;
+        await fs.mkdir(path.dirname(pdfFile), { recursive: true });
+        await fs.writeFile(pdfFile, pdf);
+      }
+      const { renderPage, cropPng } = await import('./pipeline/pdf.js');
+      const crop = fig.crop ?? { bbox: [0, 0, 1, 1], pad: 0, scale: 3 };
+      const png = cropPng(await renderPage(pdf, fig.page, crop.scale ?? 3), crop.bbox, crop.pad ?? 0.02);
+      await fs.mkdir(path.dirname(cached), { recursive: true });
+      await fs.writeFile(cached, png);
+      return png;
+    })().finally(() => setTimeout(() => rendering.delete(key), 1000)));
+  }
+  return rendering.get(key);
+}
+
 async function readBody(req, limit) {
   const chunks = [];
   let size = 0;
@@ -234,6 +264,12 @@ const server = http.createServer(async (req, res) => {
     if ((m = p.match(/^\/files\/([^/]+)\/([\w.-]+\.(png|json))$/))) {
       const found = articleDir(m[1]);
       if (found && m[2] !== 'trace.json' && (await serveFile(res, path.join(found.dir, m[2]), { cache: true }))) return;
+      // Figures of papers whose license does not allow redistribution are not committed:
+      // they are cut from the arXiv PDF on first view and cached locally.
+      if (found && /^f\d+\.png$/.test(m[2])) {
+        const png = await renderMissingFigure(m[1], m[2]).catch((e) => { console.error('[figure]', e.message); return null; });
+        if (png) { res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=3600' }); return res.end(png); }
+      }
       return notFoundPage(res);
     }
     if (p.startsWith('/api/')) return fail(res, 404, 'not_found', 'Unknown API route.');

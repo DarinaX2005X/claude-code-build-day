@@ -98,11 +98,11 @@ function simulate(p, rng) { ... return { x: [...], series: { <curveKey>: [...], 
 - Pure computation: no DOM, no network, no timers, no Date, no Math.random, no globals; must finish in under 300 ms. Use a fixed-step RK4 or a fine Euler step for ODEs.
 - Never embed digitized data or the curve itself as numbers; the curve must come from the model.`;
 
-export async function buildSimulation({ read, figure, digitized, feedback, previousCode, transport, signal }) {
+export async function buildSimulation({ read, figure, digitized, image, feedback, previousCode, transport, signal }) {
   const system = `You turn a paper's model into a small, exact, readable browser simulation. ${DATA_RULE}`;
   const modelCurves = figure.curves.filter((c) => c.source === 'model').map((c) => `${c.key} ("${c.label}")`).join(', ');
   const params = figure.params.map((p) => `${p.key} = ${p.value} ${p.unit} — "${p.quote}" [p. ${p.page}]`).join('\n');
-  let text = `Paper: ${read.title}
+  let text = `${image ? 'The image is the original figure you must reproduce. Use it to get units, time origin, ranges and shapes right; the curve itself must come from the model.\n\n' : ''}Paper: ${read.title}
 Mechanism: ${read.mechanism.name}. ${read.mechanism.explanation}
 Equations:\n${read.mechanism.equations.join('\n')}
 
@@ -122,7 +122,8 @@ Also return:
   if (feedback) {
     text += `\n\nYour previous attempt did not match the original figure. Checker report:\n${feedback}\n\nPrevious code:\n${previousCode}\n\nFind the cause (wrong units, time scale, normalisation, initial condition, missing term) and fix it. Keep paperValue equal to the paper's values.`;
   }
-  return askJson({ stage: 'build', system, content: [{ type: 'text', text }], schema: BUILD_SCHEMA, maxTokens: 32000, effort: 'high', transport, signal });
+  const content = image ? [pngBlock(image), { type: 'text', text }] : [{ type: 'text', text }];
+  return askJson({ stage: 'build', system, content, schema: BUILD_SCHEMA, maxTokens: 32000, effort: 'high', transport, signal });
 }
 
 // ---------- 4. Write ----------

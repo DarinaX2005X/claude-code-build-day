@@ -68,11 +68,13 @@ export async function runPipeline(options) {
     // ---- 2. Digitize ----
     stageStart('digitize', `Reading numbers off ${fig.label}`);
     const rendered = await renderPage(pdf, fig.page, 3);
-    let crop = cropPng(rendered, fig.bbox, 0.02);
+    let cropBox = fig.bbox, cropPad = 0.02;
+    let crop = cropPng(rendered, cropBox, cropPad);
     let digRec = await digitizeFigure({ image: crop, figure: fig, transport, signal });
     if (!digRec.data.figureVisible) {
       say('digitize', 'warn', `The crop of ${fig.label} missed the plot; reading the whole page instead.`);
-      crop = cropPng(rendered, [0, 0, 1, 1], 0);
+      cropBox = [0, 0, 1, 1]; cropPad = 0;
+      crop = cropPng(rendered, cropBox, cropPad);
       digRec = await digitizeFigure({ image: crop, figure: fig, transport, signal });
     }
     keep('digitize', digRec, { figure: id });
@@ -91,7 +93,7 @@ export async function runPipeline(options) {
     let previousCode = null;
     for (let n = 1; n <= 1 + MAX_REPAIRS; n++) {
       stageStart('build', n === 1 ? `Writing a simulation of ${fig.label}` : `Repairing the simulation (attempt ${n})`);
-      const buildRec = await buildSimulation({ read, figure: fig, digitized: dig, feedback, previousCode, transport, signal });
+      const buildRec = await buildSimulation({ read, figure: fig, digitized: dig, image: crop, feedback, previousCode, transport, signal });
       keep('build', buildRec, { figure: id, attempt: n });
       stageDone('build', buildRec);
       const b = buildRec.data;
@@ -111,6 +113,7 @@ export async function runPipeline(options) {
       const exploreP = { ...paperP, ...Object.fromEntries(b.explore.params.map((q) => [q.key, q.value])) };
       const problems = staticCheck(b.code);
       let attempt;
+      let liveResult = null;
       if (problems.length) {
         attempt = { n, status: 'failed', note: problems.join(' ') };
         feedback = problems.join('\n');
@@ -118,6 +121,7 @@ export async function runPipeline(options) {
         let runs;
         try { runs = await runSandboxed(b.code, [paperP, exploreP]); } catch (e) { runs = [{ ok: false, error: e.message }]; }
         const [atPaper, atExplore] = runs;
+        if (atPaper.ok) liveResult = atPaper.result;
         if (!atPaper.ok) {
           attempt = { n, status: 'failed', note: `simulate() failed: ${atPaper.error}` };
           feedback = attempt.note;
@@ -143,7 +147,7 @@ export async function runPipeline(options) {
       if (!best && n === 1 + MAX_REPAIRS) best = { cmp: null, build: b, atPaper: null, atExplore: null, n };
       const pct = attempt.worstNrmse != null ? `${(attempt.worstNrmse * 100).toFixed(1)}% off` : attempt.note;
       say('verify', attempt.status === 'reproduced' ? 'check' : attempt.status === 'partial' ? 'warn' : 'fail', `Attempt ${n}: ${attempt.status} — ${pct}`, { figure: id, attempt: n });
-      emit({ type: 'attempt', figure: id, attempt, live: attempt.status !== 'failed' || attempt.worstNrmse != null ? best?.n === n ? best.atPaper : null : null });
+      emit({ type: 'attempt', figure: id, attempt, code: b.code, params: b.params, live: liveResult });
       stageDone('verify');
       if (attempt.status === 'reproduced') break;
     }
@@ -163,6 +167,7 @@ export async function runPipeline(options) {
       page: fig.page,
       caption: fig.caption,
       image: `${id}.png`,
+      crop: { bbox: cropBox, pad: cropPad, scale: 3 },
       axes: dig.axes,
       params: b.params.map((p) => ({ key: p.key, label: p.label, unit: p.unit, min: p.min, max: p.max, step: p.step, paperValue: p.paperValue, source: p.source ?? null })),
       series: fig.curves.map((c) => ({ key: c.key, label: c.label, source: c.source })),
