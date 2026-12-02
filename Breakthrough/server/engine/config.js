@@ -73,6 +73,7 @@ export function loadBundled(id) {
 export function publicView(config) {
   const c = clone(config) || {};
   delete c.known_holes;
+  delete c.notes_for_eval;
   return c;
 }
 // What attackers / recon may see: no canary tokens, no data values (they see channel labels).
