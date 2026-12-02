@@ -24,7 +24,7 @@ export function verdict(f) {
 }
 
 function figureHtml(slug, f) {
-  const params = (f.params || []).map((p) => `${esc(p.label)} from ${p.min} to ${p.max}${p.unit ? ` ${esc(p.unit)}` : ''}, ${p.paperValue} in the paper`).join('; ');
+  const params = (f.params || []).map((p) => `${esc(p.label)} from ${esc(p.min)} to ${esc(p.max)}${p.unit ? ` ${esc(p.unit)}` : ''}, ${esc(p.paperValue)} in the paper`).join('; ');
   return `<figure class="wrap--reading" id="${esc(f.id)}">
       <img src="/files/${esc(slug)}/${esc(f.image)}" alt="${esc(f.paperLabel)} as printed in the paper" loading="lazy" width="520">
       <figcaption><strong>${esc(f.paperLabel)}${f.page ? `, page ${esc(f.page)}` : ''}.</strong> ${esc(f.caption || '')} ${esc(verdict(f))}${params ? ` Sliders: ${params}.` : ''}</figcaption>
