@@ -4,8 +4,9 @@
 |---|---|
 | Name | Tieout |
 | Track | Everyday |
+| Team | Darina Berentayeva (solo participant) |
 | Repository | https://github.com/Alem-AI-Hackathon/hack-d021b2f9-darina-berentayeva (folder `Everyday/`) |
-| Video | `Everyday/video/tieout-demo.mp4` (96 s, 39.6 MB) |
+| Video | `Everyday/video/tieout-demo.mp4` (91 s, 40.0 MB) |
 | Run | `cd Everyday && npm install && cp .env.example .env && npm start`, then http://localhost:5178 |
 
 ## Description (284 characters, all visible in the list)

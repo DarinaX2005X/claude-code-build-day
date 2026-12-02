@@ -1,6 +1,6 @@
 # Tieout demo film
 
-`tieout-demo.mp4`: 96 s, 1920×1080, 60 fps, H.264 + AAC 48 kHz. Everything is made in code: the picture is drawn on one canvas by a pure `renderAt(t)` (`src/film.js`), captured frame by frame with Playwright and encoded with ffmpeg; music and effects are synthesized in Python from the picture's event map (`src/audio.py`). The product shots are real screenshots of Tieout, recorded at 1920×1080 by `src/record.mjs` from a local server.
+`tieout-demo.mp4`: 91 s, 1920×1080, 60 fps, H.264 + AAC 48 kHz. Everything is made in code: the picture is drawn on one canvas by a pure `renderAt(t)` (`src/film.js`), captured frame by frame with Playwright and encoded with ffmpeg; music and effects are synthesized in Python from the picture's event map (`src/audio.py`). The product shots are real screenshots of Tieout, recorded at 1920×1080 by `src/record.mjs` from a local server.
 
 ## Re-render (one command, from `Everyday/video/`)
 

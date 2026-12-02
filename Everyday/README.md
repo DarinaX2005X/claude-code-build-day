@@ -2,7 +2,7 @@
 
 Tieout is for the person who owns a spreadsheet that money depends on (a price quote, a cost estimate, a commission table) and for the colleagues who use it. I upload the file. Claude reads it and writes a readable program from it. Plain code then proves that the program gives the same answers as the sheet on 10,000 inputs, and points at errors in the sheet itself by cell address. The team gets a form and an API instead of a copy of the file, and a new version of the sheet is proved again with one sentence on what changed.
 
-Track: **Everyday**. Claude Code Build Day Astana, 2 December 2026.
+Track: **Everyday**. Team: **Darina Berentayeva**, solo participant. Claude Code Build Day Astana, 2 December 2026.
 
 <p>
 <img src="docs/readme/chip-node.svg" alt="Node.js 20 or newer, no database">
@@ -37,7 +37,7 @@ Measured on 2 December 2026 with Claude Sonnet 5.5; each number has its file and
 
 https://github.com/user-attachments/assets/d9abfbd7-acf3-41c1-b3fb-f9502b9f55c1
 
-96 s with sound; the same file is in the repository as [video/tieout-demo.mp4](video/tieout-demo.mp4). The first ten seconds show the problem and the main moment; then the real product, with each step labelled by who did it, Claude or code. The film is drawn and scored in code; how it is made is in [video/README.md](video/README.md).
+91 s with sound; the same file is in the repository as [video/tieout-demo.mp4](video/tieout-demo.mp4). The first ten seconds show the problem and the main moment; then the real product, with each step labelled by who did it, Claude or code. The film is drawn and scored in code; how it is made is in [video/README.md](video/README.md).
 
 ## Screenshots
 

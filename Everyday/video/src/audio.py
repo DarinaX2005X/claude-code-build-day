@@ -80,129 +80,153 @@ def sweep(dur, f0, f1, key, v=0.3):
     shape = np.sin(np.pi * np.linspace(0, 1, n)) ** 1.5
     return out * shape * v
 
-# ---------------- music: A minor, 120 BPM, sections follow the picture ----------------
-B = 0.5  # beat
-CH = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 66]]  # Am7 Fmaj7 Cmaj7 G(add)
-ROOT = [45, 41, 48, 43]
-# hook pulse 3.0 - 7.4: kick on beats, bass A
-for k in range(9):
-    tt = 3.0 + k * B
-    if tt < 7.3: put(music, tt, kick(0.6 + 0.04 * k), gain=0.8)
-put(music, 3.0, bass(33, 4.3, 0.3))
-put(music, 0.0, pad([57, 64], 3.0, 0.07, 900, 'hp0'))
-# proof field 7.4 - 9.6: open chord
-put(music, 7.4, pad([57, 60, 64, 71], 2.3, 0.12, 2600, 'hp1'))
-put(music, 7.4, kick(1.0))
-# drop to near silence 9.6 - 12.6: one low drone
-put(music, 9.7, pad([33, 40], 3.0, 0.08, 400, 'drone'))
-# groove 13.5 - 66: bars of 2 s, chord changes every bar, layers change every 4 bars
-G0 = 13.5
-bar = 0
-while G0 + bar * 2 < 66.0:
-    t0 = G0 + bar * 2; ci = bar % 4; sec = bar // 4
-    calm = 35.0 <= t0 < 43.0  # Claude judges: half-time, softer
-    put(music, t0, pad(CH[ci], 2.05, 0.10 if not calm else 0.13, 1500 + 300 * (sec % 3), f'pad{bar}'))
-    for b in range(4):
-        tb = t0 + b * B
-        if tb >= 65.8: break
-        if not calm or b == 0: put(music, tb, kick(0.85), gain=0.75)
-        if not calm and b in (1, 3) and sec >= 1: put(music, tb, snare(0.35, f'sn{bar}{b}'), 0.55)
-        for h in range(2):
-            if sec >= 1 or h == 1: put(music, tb + h * 0.25, hat(0.16 + 0.05 * rng(f'hv{bar}{b}{h}').random(), False, f'h{bar}{b}{h}'), 0.65)
-        put(music, tb, bass(ROOT[ci] - (12 if b % 2 == 0 else 0), 0.45, 0.28 if not calm else 0.18))
-    if sec % 2 == 1 and not calm:
-        for j, m in enumerate([69, 72, 76, 74]):
-            put(music, t0 + 0.25 + j * 0.5, pluck(m + (0 if ci < 2 else -2), 0.35, 0.12), 0.35 + 0.1 * j)
-    bar += 1
-# recap 66 - 76: breakdown, pad and plucks, no drums
-for i in range(5):
-    t0 = 66.5 + i * 2; ci = i % 4
-    put(music, t0, pad(CH[ci], 2.1, 0.12, 1100, f'rp{i}'))
-    put(music, t0, bass(ROOT[ci] - 12, 1.9, 0.18))
-    for j, m in enumerate([76, 72, 69]):
-        put(music, t0 + 0.5 + j * 0.5, pluck(m, 0.6, 0.09, 2200), 0.3 + 0.2 * j)
-# breadth 76 - 87: build, sixteenth hats, snare roll at the end
-for i in range(6):
-    t0 = 76.0 + i * 2 - 0.5; ci = i % 4
-    if t0 + 2 > 87.6: break
-    put(music, t0, pad(CH[ci], 2.05, 0.11, 1800 + i * 300, f'bp{i}'))
-    for b in range(4):
-        tb = t0 + b * B
-        if tb >= 87.4: break
-        put(music, tb, kick(0.9), gain=0.8)
-        if b in (1, 3): put(music, tb, snare(0.4, f'bs{i}{b}'), 0.5)
-        for h in range(4): put(music, tb + h * 0.125, hat(0.12, False, f'bh{i}{b}{h}'), 0.7)
-        put(music, tb, bass(ROOT[ci] - (12 if b % 2 == 0 else 0), 0.45, 0.3))
-for k in range(8): put(music, 86.75 + k * 0.125, snare(0.15 + k * 0.04, f'roll{k}'), 0.5)
-# ending: resolved C major add9 on the logo hit, long tail
-put(music, 87.75, pad([48, 55, 60, 64, 74], 8.0, 0.16, 2400, 'end'))
-put(music, 87.75, bass(36, 4.0, 0.35))
-for j, m in enumerate([72, 76, 79, 84]): put(music, 87.75 + j * 0.12, bell(m, 3.0, 0.12), 0.3 + 0.13 * j)
+# ---------------- music: A minor, 126 BPM, sections from the picture's marks ----------------
+MK = {e['id']: e['time'] for e in ev['events'] if e['kind'] == 'mark'}
+P_PULSE, P_PROOF, P_DROP, P_GROOVE = MK['m-pulse'], MK['m-proof'], MK['m-drop'], MK['m-groove']
+P_CALM, P_CALM_END, P_RECAP, P_BREADTH, P_LOGO = MK['m-calm'], MK['m-calm-end'], MK['m-recap'], MK['m-breadth'], MK['m-logo']
+B = 60 / 126; S16 = B / 4
+CH = [[57, 60, 64, 67], [53, 57, 60, 64], [48, 52, 55, 59], [55, 59, 62, 66]]  # Am7 Fmaj7 Cmaj7 G
+ROOT = [33, 29, 36, 31]
 
-# ---------------- effects from the picture's event map ----------------
+def tick_hat(v, key):
+    """a typewriter-like closed hat: a noise click with a short metal body"""
+    n = int(0.035 * SR); t = np.arange(n) / SR
+    x = hp(noise(n, key), 6000) * env(n, 0.0005, 0.012, 3) + np.sin(2 * np.pi * 3800 * t) * env(n, 0.0005, 0.006, 3) * 0.3
+    return x * v
+
+def clap(v, key):
+    n = int(0.22 * SR); x = np.zeros(n); r = rng(key)
+    for k in range(3):
+        o = int(k * 0.011 * SR); m = n - o
+        x[o:] += bp(r.standard_normal(m), 900, 4200) * env(m, 0.0005, 0.03 if k < 2 else 0.12, 3)
+    return x * v
+
+def seq_note(midi, dur, v, bright):
+    n = int(dur * SR); f = hz(midi)
+    x = (saw(f, n) + 0.4 * saw(f * 2.003, n, 0.7)) * env(n, 0.002, dur * 0.5, 3.5)
+    return lp(x, bright) * v
+
+ARP = [0, 2, 4, 6, 1, 3, 5, 7, 2, 4, 6, 3, 5, 7, 4, 6]
+
+def section_bar(t0, ci, layer, key, bright=2600):
+    """one bar of sixteenth steps; layer says which parts play"""
+    for s in range(16):
+        ts = t0 + s * S16; r = rng(f'{key}{s}')
+        if layer.get('kick') and s % 4 == 0: put(music, ts, kick(0.9), gain=0.8)
+        if layer.get('half') and s == 0: put(music, ts, kick(0.8), gain=0.7)
+        if layer.get('clap') and s in (4, 12): put(music, ts, clap(0.5, f'{key}c{s}'), 0.55)
+        if layer.get('hats') and (s % 2 == 1 or layer.get('hats16')):
+            put(music, ts + r.uniform(0, 0.004), tick_hat(0.10 + (0.06 if s % 4 == 2 else 0) + 0.03 * r.random(), f'{key}h{s}'), 0.62)
+        if layer.get('bass') and (s % 2 == 0 or (layer.get('sync') and s in (3, 11, 14))):
+            put(music, ts, bass(ROOT[ci] + (12 if s in (6, 14) else 0), S16 * 1.8, 0.30))
+        if layer.get('arp'):
+            notes = CH[ci] + [m + 12 for m in CH[ci]]
+            put(music, ts, seq_note(notes[ARP[s]], S16 * 1.6, 0.07 + 0.02 * (s % 4 == 0), bright), 0.3 + 0.4 * (s % 8) / 7)
+
+def groove(ta, tb, layer_fn, key):
+    t = ta; bar = 0
+    while t < tb - 0.05:
+        layer = layer_fn(bar, t)
+        put(music, t, pad(CH[bar % 4], min(4 * B + 0.05, tb - t + 0.3), layer.get('pad', 0.08), layer.get('padcut', 1400), f'{key}p{bar}'))
+        section_bar(t, bar % 4, layer, f'{key}{bar}', layer.get('bright', 2600))
+        t += 4 * B; bar += 1
+
+# opening: a muted bass pulse under the words; drums and the sequence join when the camera dives
+groove(0.0, P_PULSE, lambda b, t: {'bass': True, 'pad': 0.05, 'padcut': 700}, 'op')
+groove(P_PULSE, P_PROOF, lambda b, t: {'kick': True, 'bass': True, 'hats': True, 'arp': True, 'bright': 1200 + 600 * b, 'pad': 0.06}, 'pu')
+groove(P_PROOF, P_DROP, lambda b, t: {'kick': True, 'bass': True, 'hats': True, 'hats16': True, 'clap': True, 'arp': True, 'bright': 3600, 'pad': 0.10, 'padcut': 2600}, 'pr')
+# the error: everything drops out except a low drone and a slow heartbeat
+put(music, P_DROP + 0.1, pad([33, 40], P_GROOVE - P_DROP, 0.08, 400, 'drone'))
+for k in range(int((P_GROOVE - P_DROP) / (2 * B))): put(music, P_DROP + 0.4 + k * 2 * B, kick(0.45), gain=0.6)
+
+def main_layers(b, t):
+    if P_CALM <= t < P_CALM_END: return {'half': True, 'arp': True, 'bright': 1500, 'pad': 0.11, 'padcut': 1200}
+    sec = b // 4
+    return {'kick': True, 'bass': True, 'hats': True, 'hats16': sec % 2 == 1, 'clap': sec >= 1, 'sync': sec % 2 == 1, 'arp': True, 'bright': 2000 + 400 * (sec % 3), 'pad': 0.07}
+
+groove(P_GROOVE, P_RECAP, main_layers, 'mn')
+groove(P_RECAP, P_BREADTH, lambda b, t: {'arp': True, 'bright': 1300, 'pad': 0.12, 'padcut': 1100, 'bass': b % 2 == 1}, 'rc')
+groove(P_BREADTH, P_LOGO - 0.02, lambda b, t: {'kick': True, 'bass': True, 'hats': True, 'hats16': True, 'clap': True, 'sync': True, 'arp': True, 'bright': 2400 + 500 * b, 'pad': 0.09, 'padcut': 2200}, 'br')
+for k in range(8): put(music, P_LOGO - 1.0 + k * 0.125, snare(0.15 + k * 0.04, f'roll{k}'), 0.5)
+put(music, P_LOGO, pad([48, 55, 60, 64, 74], DUR - P_LOGO, 0.16, 2400, 'end'))
+put(music, P_LOGO, bass(24, 4.0, 0.35))
+for j, m in enumerate([72, 76, 79, 84]): put(music, P_LOGO + 0.4 + j * 0.24, seq_note(m, 1.2, 0.07, 3000), 0.3 + 0.13 * j)
+
+# ---------------- effects: a ledger office (adding machine keys, ratchet, stamp, paper) ----------------
+def reson(n, f, decay, v=1.0):
+    t = np.arange(n) / SR
+    return np.sin(2 * np.pi * f * t) * np.exp(-t / decay) * v
+
+def key_clunk(key, pitch=1.0, v=0.5):
+    """an adding machine key: a click, a wooden body, a short metal ring"""
+    n = int(0.12 * SR)
+    x = bp(noise(n, key), 1500, 6000) * env(n, 0.0003, 0.004, 3) * 0.8
+    x += reson(n, 310 * pitch, 0.035) * 0.7 + reson(n, 1120 * pitch, 0.02) * 0.35 + reson(n, 2650 * pitch, 0.012) * 0.2
+    return np.tanh(x * 1.5) * v
+
+def ratchet_total(key, v=0.55):
+    """the total: the crank ratchets, the printer strikes, the paper advances"""
+    out = np.zeros(int(0.9 * SR))
+    for k in range(7):
+        c = key_clunk(key + str(k), 1.4 + 0.08 * k, 0.22)
+        o = int(k * 0.032 * SR); out[o:o + len(c)] += c[: len(out) - o]
+    o = int(0.25 * SR); n = int(0.18 * SR)
+    out[o:o + n] += reson(n, 95, 0.05) * 0.9 + lp(noise(n, key + 's'), 2500) * env(n, 0.0005, 0.03, 3) * 0.7
+    o2 = int(0.36 * SR); n2 = int(0.4 * SR)
+    out[o2:o2 + n2] += bp(noise(n2, key + 'p'), 1800, 6000) * np.abs(np.sin(np.linspace(0, 9 * np.pi, n2))) * np.linspace(1, 0, n2) * 0.18
+    return np.tanh(out * 1.3) * v
+
+def stamp(key, v=0.8):
+    """a rubber stamp in red ink: thud, slap, squelch"""
+    n = int(0.5 * SR); t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * (60 + 80 * np.exp(-t * 30)) * t) * np.exp(-t / 0.12)
+    x += bp(noise(n, key), 900, 4000) * env(n, 0.0003, 0.012, 3) * 0.8
+    x += lp(noise(n, key + 'q'), 600) * env(n, 0.01, 0.09, 3) * 0.5
+    return np.tanh(x * 1.6) * v
+
+def card_flip(key, v=0.12, hi=1.0):
+    n = int(0.03 * SR); lo = rng(key).uniform(700, 1400) * hi
+    return bp(noise(n, key), lo, min(lo * 3.2, 20000)) * env(n, 0.0005, 0.007, 3) * v
+
+def paper_slide(dur, key, v=0.3, up=True):
+    return lp(sweep(dur, 400 if up else 2400, 2400 if up else 400, key, v), 5000)
+
 def fx(e):
     k, t, x, key = e['kind'], e['time'], e.get('x', 0.5), e['id']
-    r = rng(key); dv = 1 + r.uniform(-0.05, 0.05)
+    r = rng(key)
+    if k == 'mark': return
     if k in ('stab', 'stab-hi', 'stab-lo'):
-        base = {'stab': 69, 'stab-hi': 76, 'stab-lo': 57}[k]
-        for m in (base, base + 3, base + 7): put(sfx, t, pluck(m, 0.35, 0.10 * dv, 4200), x)
-        put(sfx, t, kick(0.35), 0.5, 0.6)
-    elif k == 'click':
-        n = int(0.06 * SR); y = bp(noise(n, key), 2500, 6000) * env(n, 0.001, 0.012, 3) * 0.5
-        y += np.sin(2 * np.pi * 160 * np.arange(n) / SR) * env(n, 0.001, 0.03, 3) * 0.4
-        put(sfx, t, y, x)
-    elif k in ('whoosh', 'whoosh-down', 'whoosh-up', 'move'):
-        d = e.get('dur', 0.6) if k != 'move' else 0.5
-        f0, f1 = {'whoosh': (400, 3000), 'whoosh-down': (3000, 300), 'whoosh-up': (300, 3000), 'move': (500, 1500)}[k]
-        put(sfx, t, sweep(d, f0, f1, key, 0.35 if k != 'move' else 0.12), x)
+        p = {'stab': 1.0, 'stab-hi': 1.3, 'stab-lo': 0.75}[k] * r.uniform(0.95, 1.05)
+        put(sfx, t, key_clunk(key, p, 0.55), x); put(sfx, t, kick(0.3), 0.5, 0.5)
+    elif k in ('click', 'land'):
+        put(sfx, t, key_clunk(key, r.uniform(1.1, 1.3) if k == 'click' else r.uniform(0.8, 0.9), 0.4 if k == 'click' else 0.5), x)
+    elif k in ('whoosh', 'whoosh-down', 'whoosh-up', 'move', 'swipe'):
+        d = e.get('dur', 0.6) if k not in ('move', 'swipe') else (0.5 if k == 'move' else 0.45)
+        put(sfx, t, paper_slide(d, key, 0.12 if k == 'move' else 0.3, k != 'whoosh-down'), x)
     elif k == 'ticks':
         n_ = e.get('n', 20); d = e.get('dur', 0.7)
-        for i in range(n_):
-            m = int(0.012 * SR); y = np.sin(2 * np.pi * (1800 + 40 * i) * np.arange(m) / SR) * env(m, 0.0005, 0.004, 3) * 0.12
-            put(sfx, t + d * i / n_, y, x)
-    elif k == 'land':
-        n = int(0.2 * SR); tt = np.arange(n) / SR
-        y = np.sin(2 * np.pi * (120 + 300 * np.exp(-tt * 40)) * tt) * env(n, 0.001, 0.08, 3) * 0.35
-        y[:150] += noise(150, key) * 0.2
-        put(sfx, t, y, x)
-    elif k == 'swarm':
-        d = e.get('dur', 0.8)
-        for i in range(40):
-            m = int(0.02 * SR); y = bp(noise(m, key + str(i)), 1500, 6000) * env(m, 0.001, 0.006, 3) * 0.16
-            put(sfx, t + d * (i / 40) ** 0.7 + r.uniform(0, 0.02), y, r.uniform(0.2, 0.8))
-    elif k == 'swipe':
-        put(sfx, t, sweep(0.45, 600, 2400, key, 0.25), x)
+        for i in range(n_): put(sfx, t + d * i / n_, card_flip(key + str(i), 0.10, 1.3 + i * 0.03), x)
+    elif k in ('swarm', 'tick-cloud'):
+        d = e.get('dur', 0.8); cnt = 40 if k == 'swarm' else 80
+        for i in range(cnt):
+            put(sfx, t + d * (i / cnt) ** (0.7 if k == 'swarm' else 1.0) + r.uniform(0, 0.012), card_flip(key + str(i), 0.09 if k == 'tick-cloud' else 0.12, 0.9 + 0.5 * i / cnt), r.uniform(0.2, 0.85))
     elif k == 'riser-end':
-        d = 1.2; y = sweep(d, 200, 6000, key, 0.22)
-        y *= np.linspace(0.2, 1, len(y)) ** 2
+        d = 1.2; y = sweep(d, 200, 5000, key, 0.2) * np.linspace(0.2, 1, int(d * SR)) ** 2
         put(sfx, t - d, y, x)
-    elif k in ('impact', 'logo-hit'):
-        n = int(1.4 * SR); tt = np.arange(n) / SR
-        y = np.sin(2 * np.pi * (42 + 60 * np.exp(-tt * 12)) * tt) * env(n, 0.002, 0.6, 3) * 0.7
-        y += lp(noise(n, key), 3000) * env(n, 0.001, 0.15, 4) * 0.3
-        if k == 'logo-hit': y += hp(noise(n, key + 's'), 6000) * env(n, 0.01, 1.0, 2) * 0.08
-        put(sfx, t, y, 0.5, 1.0 if k == 'logo-hit' else 0.8)
-    elif k == 'tick-cloud':
-        d = e.get('dur', 1.0)
-        for i in range(70):
-            m = int(0.01 * SR); f = 1400 + 2400 * (i / 70) + r.uniform(-100, 100)
-            y = np.sin(2 * np.pi * f * np.arange(m) / SR) * env(m, 0.0005, 0.003, 3) * 0.07
-            put(sfx, t + d * (i / 70) + r.uniform(0, 0.015), y, r.uniform(0.3, 0.9))
-    elif k in ('chime', 'chime-small'):
-        notes = [76, 81, 84] if k == 'chime' else [81]
-        for j, m in enumerate(notes): put(sfx, t + j * 0.06, bell(m, 1.8, 0.16 if k == 'chime' else 0.1), 0.4 + 0.1 * j)
+    elif k == 'impact':
+        put(sfx, t, stamp(key, 0.55), 0.5)
+    elif k == 'logo-hit':
+        put(sfx, t, stamp(key, 0.85), 0.5); put(sfx, t + 0.05, ratchet_total(key + 't', 0.35), 0.5)
+    elif k == 'chime':
+        put(sfx, t, ratchet_total(key, 0.6), 0.5)
+    elif k == 'chime-small':
+        put(sfx, t, key_clunk(key, 0.7, 0.45), 0.5)
     elif k == 'error':
-        n = int(0.6 * SR); tt = np.arange(n) / SR
-        y = np.sign(np.sin(2 * np.pi * 55 * tt)) * 0.5 + np.sin(2 * np.pi * 58.3 * tt) * 0.5
-        y = np.round(y * 6) / 6
-        y = lp(y, 900) * env(n, 0.003, 0.35, 3) * 0.32
-        put(sfx, t, y, x)
+        put(sfx, t, stamp(key, 0.8), x)
     elif k in ('caption', 'tag'):
-        n = int(0.05 * SR); y = bp(noise(n, key), 900 if k == 'caption' else 2000, 3500) * env(n, 0.001, 0.015, 3) * 0.10
-        put(sfx, t, y, x)
+        put(sfx, t, key_clunk(key, r.uniform(1.6, 1.9), 0.16), x)
     elif k == 'key':
-        n = int(0.04 * SR); y = bp(noise(n, key), r.uniform(1500, 3000), 6000) * env(n, 0.0008, 0.01, 3) * r.uniform(0.18, 0.26)
-        put(sfx, t, y, 0.35)
+        put(sfx, t, key_clunk(key, r.uniform(1.8, 2.2), 0.3), 0.35)
 
 for e in ev['events']: fx(e)
 
