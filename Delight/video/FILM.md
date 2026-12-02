@@ -39,3 +39,30 @@ Rejected: (1) screen tour with captions; (2) a paper sheet character walking thr
 - Engine: `src/film.html` (canvas 2D, pure `renderAt(t)`), render `node src/render.mjs`, sound `python src/sound.py`, mux in `render.cmd`.
 - Footage: Playwright captures of the real product on localhost (saved runs, replay labelled on screen).
 - Verified status is written in README.md after each render.
+
+## Handoff (first full render done, 2 Dec, ~11:00 UTC)
+
+**Done.** `video/thaw-demo.mp4`: 1920×1080, 60 fps, H.264 + AAC 48 kHz, 92.0 s, 45.1 MB. Built, ran, seen in frames (contact sheets in `video/review/`); motion audit run on a 30 fps preview (`review/audit_full.json`); the mix was never listened to by a human. Source: `src/film.html` + `src/film.js` (canvas, pure `renderAt(t)`), `src/data.js` (generated from `data/runs/*.json`), `src/foot.js` (footage index, generated), `src/sound.py` (music + SFX from `audio/events.json`), `src/render.mjs` (stills / frames / events), `src/capture.mjs` (Playwright footage), `src/sheet.py` (contact sheets). Footage in `video/footage/{landing,build,article,fail}` (gitignored).
+
+**Edits made after the first render started (in source, NOT yet in the MP4):** whip joins (content leaves left / next arrives from right) at 41.0, 51.4, 55.4, 68.0, 75.0 with whooshes; hook problem line "Bringing one to life by hand is slow, rare work." under the plot (3.25 s); track tag plate width fixed; hallucinated chart keeps wobbling; C4 dolly origin moved so the sheet does not cover the left text. Re-render to include them.
+
+**Recapture after the landing/shared-style restyle (~18:55 Almaty = 12:55 UTC)**, from `Delight/` with the Thaw server on 5317 (saved runs and replay only, no API calls):
+```
+node video/src/capture.mjs landing
+node video/src/capture.mjs build --max 60
+node video/src/capture.mjs article
+node video/src/capture.mjs fail
+node video/src/mkfoot.mjs
+node video/src/render.mjs stills 26 28.5 31 35 39 50.5 53 57 61 70 --out video/review/check
+python video/src/sheet.py video/review/check video/review/check.jpg 4 480
+```
+Then look at `video/review/check.jpg`: the crops are page-pixel rectangles and must still frame the right things if the layout moved: landing input/button (`map(1201, 425)` = button centre, crop keys in scene C2), build page (`BUILD_CROP`, `cropKeys` in C3/C5, real attempts panel `[880, 0, 685, 800]` at replay 21 s in C4), article pair (`cropPair`/`cropLive` in D1; slider row was y≈700), failure (D2 crops). Fix numbers in `src/film.js` if needed.
+
+**Re-render (≈13 min):** `video\render.cmd` (Windows; from any folder). It runs mkfoot, events, sound.py, loudnorm to -15 LUFS, 60 fps frames with 6 browsers into `video/out/frames60` (--force), and muxes `video/thaw-demo.mp4` with h264_nvenc at 3.8 Mbit/s (≈45 MB; lower `-b:v` if it goes over 50 MB). Audit: `python C:\Users\user\.codex\skills\vibevideo\scripts\motion_audit.py video/thaw-demo.mp4 --sheet video/review/final --joins video/review/final_joins.jpg --json video/review/final.json`.
+
+**Weakest, in order, and what I would change:**
+1. Footage passages 28–42 s and 52–68 s are low in visible change (audit 10–55 %): the real pages are quiet text. Keep the crop-camera keys but add one acted overlay per stage (e.g. the digitized dots lifting off the "As printed" crop in DIGITIZE, code lines streaming in BUILD), and cut each stage to ~2.5 s.
+2. Joins into footage scenes were hard cuts to an empty field (fixed in source with whips, unrendered). Better still: a match cut from the C3 "Rebuild" plot crop into the C4 drawn plot at the same size and place.
+3. 16–22 s (generated chart, HN quote) and 78–84 s (cost) hold too long; tighten by ~1.5 s each or add an acted event.
+4. Sound unheard: check that word pops are not too loud vs music, and the 43.3–44.4 s drop-out (shatter) reads as intended.
+5. The hook states the problem only as "frozen in print" + one line; the Distill and HN evidence comes at 10–22 s.
