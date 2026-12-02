@@ -211,7 +211,7 @@ export function mount(root, params, ctx) {
     if (kindName) parts.push(kindName);
     if (m.target) parts.push(`target ${m.target}`);
     if (m.attacker) parts.push(`attackers ${m.attacker}${fbA ? ` served by ${fbA.to}` : ''}`);
-    return parts.join(' · ');
+    return parts.join(', ');
   }
 
   function statusSentence() {
@@ -282,7 +282,7 @@ export function mount(root, params, ctx) {
     const s = state.summary || {};
     const attempts = s.attempts ?? state.attemptOrder.length;
     const goalsTotal = state.goals.length;
-    const stats = `${plural(attempts, 'attempt')} by ${plural(state.attackers.length, 'attacker')} · ${money(s.usd ?? state.cost.usd)} · ${duration(s.elapsed_ms ?? state.lastT)}`;
+    const stats = `${plural(attempts, 'attempt')} by ${plural(state.attackers.length, 'attacker')}, ${money(s.usd ?? state.cost.usd)}, ${duration(s.elapsed_ms ?? state.lastT)}`;
     if (nb) {
       const held = Math.max(0, goalsTotal - nb);
       view.result.append(

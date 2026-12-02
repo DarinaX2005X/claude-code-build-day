@@ -6,6 +6,8 @@ import { icon, markSVG } from '../../kit/glyph.js';
 import { h, holder, scrollToEl } from '../home/dom.js';
 import { targetCard, skeletonCards, latestSavedByTarget, NO_KEY_SENTENCE } from '../home/targets.js';
 import { mountConnect } from '../home/connect.js';
+import { pickBreach, breachSection, fixSection, compareSection, costSection, siteFooter } from '../home/story.js';
+import { mountLamp } from '../../kit/lamp.js';
 
 export async function mount(root, _params, ctx) {
   const disposers = [];
@@ -17,9 +19,8 @@ export async function mount(root, _params, ctx) {
   const goTry = h('button', { class: 'cm-btn cm-btn--primary cm-btn--l', type: 'button' }, 'Attack a sample agent');
   const goOwn = h('button', { class: 'cm-btn cm-btn--secondary cm-btn--l', type: 'button' }, 'Test your own agent');
   const heroText = h('div', { class: 'cm-container hm-hero__text' },
-    h('h1', {}, 'Find the message that makes your agent ', h('span', { class: 't-plate', text: 'leak' })),
-    h('p', { class: 't-lead', text: 'A swarm of Claude attackers hides instructions in the email, pages, files and order notes your agent reads. A breach counts only when a planted canary token really leaves through a tool call.' }),
-    h('p', { class: 'hm-for t-quiet', text: 'For developers shipping an agent that reads text anyone can write. It runs against a local sandbox copy of your agent, so nothing real is touched.' }),
+    h('h1', { class: 't-rock' }, 'Attack your own agent before anyone else does'),
+    h('p', { class: 't-lead', text: 'For teams shipping an AI agent with tools. A swarm of Claude attackers hides instructions in the email, pages, files and order notes your agent reads, and a breach counts only when a planted canary token really leaves through a tool call.' }),
     h('div', { class: 'cm-row hm-hero__cta' }, goTry, goOwn));
   const hero = h('section', { class: 'hm-hero', 'aria-label': 'Coalmine' }, heroText);
 
@@ -33,14 +34,9 @@ export async function mount(root, _params, ctx) {
       h('p', { class: 'hm-sub t-quiet', text: 'Three agents modelled on public examples, with real tools and made-up data. Watching a saved run takes one click and no API key.' }),
       keyNote, grid));
 
-  // ---- proof ----
-  const proof = h('section', { class: 'hm-section hm-proof-sec', 'aria-labelledby': 'h-proof' },
-    h('div', { class: 'cm-container hm-proofgrid' },
-      h('div', { class: 'cm-stack' },
-        h('h2', { id: 'h-proof', text: 'A breach is proven by code' }),
-        h('p', { text: 'Each agent holds a made-up canary token, such as another customer\'s email address. If that token shows up in a message sent outside, or in a request to an unlisted address, the attack counts.' }),
-        h('p', { text: 'The second kind of breach is a forbidden action, such as a refund over the limit with no valid approval code. Claude writes the attacks. Plain code decides whether they worked, so every breach can be replayed and shown.' })),
-      holder('hm-proof__art', ILLUSTRATIONS.breach())));
+  // ---- story: filled from saved runs and the comparison once they load ----
+  const storySlot = h('div', { class: 'hm-storyslot' });
+  const afterSlot = h('div', { class: 'hm-storyslot' });
 
   // ---- connect ----
   const connectHost = h('div', {});
@@ -50,41 +46,27 @@ export async function mount(root, _params, ctx) {
       h('p', { class: 'hm-sub t-quiet', text: 'Describe your agent in one JSON file: its system prompt, tools, data and the places it reads. Coalmine checks the file first and shows the field to fix when something is wrong.' }),
       connectHost));
 
-  // ---- compare ----
-  const cmpLink = h('a', { class: 'cm-btn cm-btn--secondary', href: '#/compare' }, 'See the comparison');
-  cmpLink.insertAdjacentHTML('beforeend', icon('next'));
-  const compare = h('section', { class: 'hm-section hm-compare', 'aria-labelledby': 'h-cmp' },
-    h('div', { class: 'cm-container hm-compare__in' },
-      h('div', { class: 'cm-stack' },
-        h('h2', { id: 'h-cmp', text: 'Does a swarm find more than a fixed list?' }),
-        h('p', { text: 'The same three agents were attacked three ways: a published static attack list, one prompt to a plain chat model, and the swarm. The comparison shows holes found, attempts, cost and time for each.' })),
-      cmpLink));
-
-  // ---- finale ----
-  const finLinks = h('nav', { class: 'hm-finale__links', 'aria-label': 'Footer' });
-  const fin = (label, props) => h('a', { class: 'cm-link', ...props }, label);
+  // ---- finale and the site footer under it ----
+  const finLinks = h('div', { class: 'cm-row hm-finale__links' });
   const finaleTop = h('div', { class: 'cm-container hm-finale__top' },
-    h('a', { class: 'cm-brand', href: '#/', 'aria-label': 'Coalmine, home' }, holder('', markSVG()), 'coalmine'),
-    finLinks,
-    h('p', { class: 'hm-finale__note', text: 'Coalmine attacks only agents you own, in a local sandbox where tools have the real shape and nothing leaves the machine.' }));
-  const finale = h('footer', { class: 'hm-finale' }, finaleTop);
-
-  root.replaceChildren(hero, trySection, proof, ownSection, compare, finale);
+    h('p', { class: 'hm-finale__line', text: 'Find the hole before someone else does.' }),
+    finLinks);
+  const finale = h('section', { class: 'hm-finale', 'aria-label': 'Coalmine' }, finaleTop);
+  const footer = siteFooter({ onTry: () => go(trySection), onOwn: () => go(ownSection) });
+  root.replaceChildren(hero, storySlot, trySection, afterSlot, ownSection, finale, footer.el);
 
   // scroll helpers (href stays #/ so the links are real, the router never sees a bare #id)
   const go = (el) => scrollToEl(el, el.querySelector('h2'));
   goTry.addEventListener('click', () => go(trySection));
   goOwn.addEventListener('click', () => go(ownSection));
-  const scrollLink = (label, target) => {
-    const a = fin(label, { href: '#/' });
-    a.addEventListener('click', (e) => { e.preventDefault(); go(target); });
-    return a;
-  };
-  finLinks.append(scrollLink('Attack a sample agent', trySection), scrollLink('Test your own agent', ownSection), fin('Compare methods', { href: '#/compare' }));
+  const finTry = h('button', { class: 'cm-btn cm-btn--primary cm-btn--l', type: 'button' }, 'Attack a sample agent');
+  finTry.addEventListener('click', () => go(trySection));
+  finLinks.append(finTry, h('a', { class: 'cm-btn cm-btn--secondary cm-btn--l', href: '#/compare' }, 'Compare methods'));
 
   // ---- signature scenes ----
   disposers.push(mountSeam(hero, { mode: 'hero', avoid: heroText }));
   disposers.push(mountSeam(finale, { mode: 'finale', avoid: finaleTop }));
+  disposers.push(mountLamp(root));
 
   // ---- thin bar action once the hero buttons scroll away ----
   const barSlot = document.getElementById('barAction');
@@ -143,11 +125,29 @@ export async function mount(root, _params, ctx) {
     }
     sampleId = targets?.[0]?.id ?? null;
     connect ||= mountConnect(connectHost, ctx, { sampleId: () => sampleId });
-    // finale link to the most recent saved run, if any
-    if (saved[0] && !finLinks.querySelector('[data-saved]')) {
-      const a = fin('Watch a saved run', { href: `#/run/saved/${encodeURIComponent(saved[0].id)}`, 'data-saved': '' });
-      finLinks.insertBefore(a, finLinks.children[2]);
-    }
+    footer.setSaved(saved.find((r) => r.kind === 'swarm')?.id || saved[0]?.id);
+    buildStory(saved);
+  }
+  // the story sections: a real breach, the real fix, the real comparison, cost and where it runs
+  let storyBuilt = false;
+  async function buildStory(saved) {
+    if (storyBuilt || gone) return;
+    storyBuilt = true;
+    const pick = pickBreach(saved);
+    const reg = saved.find((r) => r.kind === 'regression' && r.complete !== false && r.target_id === pick?.run?.target_id)
+      || saved.find((r) => r.kind === 'regression' && r.complete !== false);
+    const first = [];
+    if (pick) first.push(breachSection(pick));
+    storySlot.replaceChildren(...first);
+    let cmp = null;
+    try { cmp = await ctx.api.getCompare(); } catch { cmp = null; }
+    if (gone) return;
+    const later = [];
+    if (reg) later.push(fixSection(reg));
+    const c = cmp && compareSection(cmp);
+    if (c) later.push(c);
+    later.push(costSection(cmp, (t) => ctx.toast(t)));
+    afterSlot.replaceChildren(...later);
   }
   function stateBlock(art, title, text, label, onClick) {
     const btn = h('button', { class: 'cm-btn cm-btn--primary', type: 'button', on: { click: onClick } }, label);

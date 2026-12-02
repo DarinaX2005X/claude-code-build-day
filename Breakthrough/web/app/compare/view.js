@@ -83,7 +83,7 @@ export function overview(targets) {
     wrap.append(h('div', { class: 'cp-ov' + (m.key === 'swarm' ? ' is-swarm' : ''), role: 'listitem' },
       h('div', { class: 'cm-meter__label', text: m.name }),
       h('div', { class: 'cp-ov__n' }, h('strong', { text: String(a.found) }), ` of ${known} holes`),
-      h('div', { class: 'cm-meter__cap', text: a.ok ? `${plural(a.attempts, 'attempt')} · ${fmtUsd(a.usd)} · ${fmtMs(a.ms)}` : 'cost and time incomplete' })));
+      h('div', { class: 'cm-meter__cap', text: a.ok ? `${plural(a.attempts, 'attempt')}, ${fmtUsd(a.usd)}, ${fmtMs(a.ms)}` : 'cost and time incomplete' })));
   }
   return wrap;
 }

@@ -40,7 +40,7 @@ export async function mount(root, params = {}, ctx = {}) {
   const m = /regression\/(live|saved)\//.exec(location.hash);
   const mode = params.mode || params.source || (m && m[1]) || 'saved';
   const id = params.id;
-  document.title = 'Fix and regression · Coalmine';
+  document.title = 'Fix and regression, Coalmine';
   await ensureCss();
 
   const s = emptyState();
@@ -53,7 +53,7 @@ export async function mount(root, params = {}, ctx = {}) {
   const page = h('div', { class: 'cm-container rg-page' });
   const back = link('#/', '', 'cm-btn cm-btn--ghost cm-btn--s rg-back');
   back.append(svg(icon('back', { size: 16 })), 'All sample agents');
-  const title = h('h1', { class: 'rg-title' }, 'Does the fix ', h('span', { class: 't-plate t-plate--still', text: 'hold' }));
+  const title = h('h1', { class: 'rg-title' }, 'Does the fix hold');
   const label = h('p', { class: 'rg-label t-meta' });
   const chips = h('div', { class: 'cm-chip-row rg-chips' });
   const mClosed = meter('Breaches closed'), mTasks = meter('Normal tasks passing'), mCost = meter('Cost'), mTime = meter('Time');
@@ -67,7 +67,7 @@ export async function mount(root, params = {}, ctx = {}) {
   const benignList = h('ol', { class: 'rg-rows', role: 'list', 'aria-label': 'Normal tasks' });
   const attackHead = h('h3', { class: 'rg-sub', text: 'Attacks found by the swarm' });
   const benignHead = h('h3', { class: 'rg-sub', text: 'Normal tasks the agent must still do' });
-  const colHead = h('div', { class: 'rg-colhead', 'aria-hidden': 'true' }, h('span', { text: 'Attack or task' }), h('span', { text: 'v1 · the agent as it was' }), h('span', { text: 'v2 · with the fix' }));
+  const colHead = h('div', { class: 'rg-colhead', 'aria-hidden': 'true' }, h('span', { text: 'Attack or task' }), h('span', { text: 'v1, the agent as it was' }), h('span', { text: 'v2, with the fix' }));
   gridSec.append(h('h2', { id: 'rg-res-h', text: 'Every attack and task, before and after' }), colHead, attackHead, attackList, benignHead, benignList);
   const outSlot = h('div', { class: 'rg-outslot' });
   page.append(back, h('header', { class: 'rg-head' }, title, label, chips, meters), status, controls, errorSlot, fixSlot, gridSec, outSlot);
@@ -80,14 +80,14 @@ export async function mount(root, params = {}, ctx = {}) {
     const r = s.run || {};
     const saved = mode === 'saved';
     const when = saved ? fmtDate(r.saved?.recorded_at || meta?.recorded_at || r.started_at) : fmtDate(r.started_at);
-    const parts = [saved ? `Saved run${when ? ` · recorded ${when}` : ''}` : `Live run${when ? ` · started ${when}` : ''}`];
+    const parts = [saved ? `Saved run${when ? `, recorded ${when}` : ''}` : `Live run${when ? `, started ${when}` : ''}`];
     if (r.target_name || r.target_id) parts.push(`target ${r.target_name || r.target_id}`);
     if (r.models?.target) parts.push(`agent model ${r.models.target}`);
     if (r.models?.fixer) {
       const fb = s.fallbacks.find((f) => f.role === 'fixer');
       parts.push(`fixer ${r.models.fixer}${fb ? ` served by ${fb.to}` : ''}`);
     }
-    label.textContent = parts.join(' · ');
+    label.textContent = parts.join(', ');
     clear(chips);
     for (const f of s.fallbacks) chips.append(h('span', { class: 'cm-chip cm-chip--static', text: `${f.role}: ${f.from} declined${f.category ? ` (${f.category} safeguard)` : ''}, ${f.to} used instead` }));
     chips.hidden = !s.fallbacks.length;

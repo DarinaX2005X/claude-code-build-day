@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Coalmine film</title>
+<style>
+html,body{margin:0;background:#111;color:#ccc;font:13px system-ui}
+#c{display:block;width:1920px;height:1080px}
+body.preview #c{width:960px;height:540px}
+#ui{padding:6px;display:none}body.preview #ui{display:block}
+#s{width:900px}
+</style></head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="ui"><input id="s" type="range" min="0" max="112" step="0.0333" value="0"> <span id="tv"></span> <button id="pl">play</button></div>
+<script src="film.js"></script>
+<script>
+if (location.search.includes('preview')) {
+  document.body.classList.add('preview');
+  const s = document.getElementById('s'), tv = document.getElementById('tv');
+  let playing = false, t0 = 0, st = 0;
+  const go = async t => { tv.textContent = t.toFixed(2); await window.frame(t); };
+  s.oninput = () => go(+s.value);
+  document.getElementById('pl').onclick = () => { playing = !playing; t0 = performance.now(); st = +s.value; loop(); };
+  async function loop() { if (!playing) return; const t = st + (performance.now() - t0) / 1000; s.value = t; await go(t); requestAnimationFrame(loop); }
+  const q = new URLSearchParams(location.search).get('t');
+  window.READY.then(() => go(q ? +q : 0));
+}
+</script>
+</body></html>

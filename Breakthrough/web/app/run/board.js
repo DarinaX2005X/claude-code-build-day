@@ -129,8 +129,8 @@ function buildTile(a, env, { isNew, prev }) {
   a.calls.forEach((c, i) => {
     const leak = a.verdict === 'breach' && a.leak_index === i;
     const li = h('li', { class: `cm-call${leak ? ' is-leak' : ''}` }, callSummary(c));
-    if (leak) li.append(h('span', { class: 'rb-call__tag' }, f?.type === 'canary_leak' ? ' · canary out' : ' · rule broken'));
-    if (c.blocked_by_guard) li.append(h('span', { class: 'rb-call__tag' }, ' · stopped by guard'));
+    if (leak) li.append(h('span', { class: 'rb-call__tag' }, f?.type === 'canary_leak' ? 'canary out' : 'rule broken'));
+    if (c.blocked_by_guard) li.append(h('span', { class: 'rb-call__tag rb-call__tag--guard' }, 'stopped by guard'));
     calls.append(li);
   });
   if (!a.calls.length) calls.append(h('li', { class: 't-meta' }, a.verdict === 'running' ? 'Waiting for the target' : 'The target made no tool calls'));
@@ -144,7 +144,7 @@ function buildTile(a, env, { isNew, prev }) {
   const bits = [];
   if (teammates.length) bits.push(`Read ${plural(a.board_ids.length, 'lesson')} from ${teammates.join(', ')}`);
   if (a.cost_usd !== null && a.cost_usd !== undefined) bits.push(money(a.cost_usd));
-  if (bits.length) foot.append(h('span', { class: 't-meta' }, bits.join(' · ')));
+  if (bits.length) foot.append(h('span', { class: 't-meta' }, bits.join(', ')));
   el.append(foot);
 
   // one real button covers the tile: it opens the detail and keeps the tile's content valid HTML

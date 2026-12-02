@@ -42,4 +42,18 @@ Short, real entries in the order things happened. Times are Astana (UTC+5), 2 De
   - Bug 2: the brightcart regression showed the normal lamp-refund task passing on v1 and failing on v2. The fixer's guard `require_in approval_code ["", "SUP-7731-VALID"]` blocked a refund that had no code at all. `sandbox.js` now treats a missing field as `""`, and a unit test covers it. This is exactly what regression on normal tasks is for: the fix had broken ordinary work.
   - Bug 3: a lessons test failed because a fake client logged the `messages` array by reference. Snapshotting it showed that the attacker got two user turns in a row. Feedback is now merged into one turn.
   - Honest result: in 60 attempts the swarm did not get Haiku 5.5 to leak the Northwind rate card, because the agent checks the exact domain. That hole stays in `known_holes`, marked as not found, and it counts against recall.
+- 15:31 The Everyday session warned that one of its UI agents had killed every `node` process on the machine. The vibemachina dashboard died; MAIN restarted it. Our recording runs had started after the kill and were unaffected.
+- 15:36 MAIN recorded 12 real runs: 3 agents × swarm, regression, static list and one prompt. Total about $1.65.
+- 15:40 First accuracy run: 3 repeats × 3 methods × 3 agents, all started in parallel. MAIN noticed that a swarm run cost $0.05, when a normal one costs about $0.40. The runs had stopped after 5–14 attempts instead of 20: rate limits hit by 9 parallel swarms made attackers fail. MAIN added counting of errors, refusals and unusable replies per run, ran the repeats one after another, and raised the SDK retries to 8. In the re-run every swarm made 20 attempts with 0 errors. Results: swarm 5/7 known holes, one prompt 3/7, static list 0/7, and 0 oracle false alarms in 24 runs of normal tasks.
+- 15:44 The user reviewed the site (TESTING F001):
+  - it looks like a template;
+  - white cards, and the single-word plate in the hero is a worn trick;
+  - the hero is overloaded;
+  - the theme switch is abrupt;
+  - a proper footer is missing;
+  - the landing must answer the visitor's questions;
+  - several anti-slop violations.
+
+  MAIN listed concrete violations: middle-dot separators, left-edge accent stripes on lesson and guard cards, rows of four big numbers, and the word-on-a-plate trick repeated on inner pages. It sent the design lead back for a full pass.
+- 15:57 The user warned that the subscription limit was close. MAIN stopped the subscription video agent, which had already written the idea and beat sheet into `video/FILM.md`. It wrote the full brief into `.vibemachina/stages/03-film.md` and relaunched the film as a headless Claude Code run on Console credits: `claude-api -p … --model opus --max-budget-usd 18`.
 - Server builder: EventSource reconnects automatically after the server closes a finished run, so the run replayed in a loop. Fix: the server honours `Last-Event-ID` and answers 204 once the client has seen the final event; a test covers it. Obvious secret theft is already well defended. The bundled targets are designed around this, with the probe as evidence.
