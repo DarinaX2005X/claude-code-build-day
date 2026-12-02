@@ -30,12 +30,14 @@ def bp(x, lo, hi, o=2):
     return sosfilt(butter(o, [lo / (SR / 2), min(hi, SR * .45) / (SR / 2)], 'band', output='sos'), x)
 def mtof(m): return 440 * 2 ** ((m - 69) / 12)
 def saw(f, d, det=0.):
-    t = T(d); ph = (f * (1 + det)) * t
-    # band-limited-ish saw by additive partials up to 9 kHz
-    out = np.zeros_like(t); k = 1
-    while f * k < 9000 and k < 40:
-        out += np.sin(2 * np.pi * k * ph) / k; k += 1
-    return out * .6
+    t = T(d); ph = (f * (1 + det) * t) % 1.0
+    return (2 * ph - 1) * .6
+
+def S(*xs):
+    n = max(len(x) for x in xs if hasattr(x, '__len__')); o = np.zeros(n)
+    for x in xs:
+        if hasattr(x, '__len__'): o[:len(x)] += x
+    return o
 
 class Bus:
     def __init__(s): s.L = np.zeros(N); s.R = np.zeros(N)
@@ -62,7 +64,7 @@ def ir(d=2.2, seed=1, damp=3500):
 def kick(v=1.):
     d = .45; t = T(d); f = 45 + 110 * np.exp(-t * 28)
     ph = 2 * np.pi * np.cumsum(f) / SR
-    x = np.sin(ph) * env(d, .001, .38, 5) + .3 * hp(rng('kc').standard_normal(len(t)), 3000) * np.exp(-t * 300)
+    x = np.sin(ph) * env(d, .001, .38, 5)[:len(t)] + .3 * hp(rng('kc').standard_normal(len(t)), 3000) * np.exp(-t * 300)
     return np.tanh(x * 1.6) * v
 def clap(key, v=1.):
     d = .35; t = T(d); r = rng(key); n = r.standard_normal(len(t))
@@ -210,22 +212,22 @@ def riser(key, d=1.):
         out[a:b] = bp(n, f * .8, f * 1.25)[a:b]
     return out * (t / d) ** 2.2 * .7
 def chime(m=81, v=1.):
-    return bell(m, 1.4, v) + bell(m + 7, 1.2, v * .6) * 1 + bell(m + 12, 1.0, v * .3)
+    return S(bell(m, 1.4, v), bell(m + 7, 1.2, v * .6), bell(m + 12, 1.0, v * .3))
 def glitch(key, d=.35):
     n = noise(key, d); step = 48 * 12; x = np.repeat(n[::step], step)[:len(n)]
     x = np.round(x * 3) / 3; t = T(d); return x * (np.sin(2 * np.pi * 9 * t) > 0) * .25
 
 for i, e in enumerate(ev['events']):
     t, k, pan = e['t'], e['kind'], e['pan']; key = (k, i); v = var(key)
-    if k == 'hit_big': fx.add(thump(key, 1.2, 50) + 0.6 * paper(key, .4), t, 1.0, pan)
+    if k == 'hit_big': fx.add(S(thump(key, 1.2, 50), 0.6 * paper(key, .4)), t, 1.0, pan)
     elif k == 'smear': fx.add(whoosh(key, .6, 2000, 300), t, .5, pan)
-    elif k == 'paper_slam': fx.add(paper(key, .35) + .7 * thump(key, .7), t, .8, pan)
+    elif k == 'paper_slam': fx.add(S(paper(key, .35), .7 * thump(key, .7)), t, .8, pan)
     elif k == 'print_run': fx.add(np.concatenate([tick((key, j), 1800 + 300 * j * v, .8) for j in range(1)]), t, .0, pan); [fx.add(tick((key, j), 1500 + 90 * j), t + j * .05, .5, pan + j * .04) for j in range(18)]
     elif k in ('word', 'word_low'): fx.add(pop(key, 700 * v if k == 'word' else 420 * v, 160, .14, .9), t, .55, pan)
-    elif k == 'stamp': fx.add(thump(key, .8, 90) + paper(key, .12), t, .6, pan)
-    elif k in ('stamp_big', 'stamp_fail'): fx.add(thump(key, 1.1, 55) + paper(key, .2, 1.2) + (glitch(key, .25) if k == 'stamp_fail' else 0 * paper(key, .2)), t, .85, pan)
+    elif k == 'stamp': fx.add(S(thump(key, .8, 90), paper(key, .12)), t, .6, pan)
+    elif k in ('stamp_big', 'stamp_fail'): fx.add(S(thump(key, 1.1, 55), paper(key, .2, 1.2), (glitch(key, .25) if k == 'stamp_fail' else np.zeros(10))), t, .85, pan)
     elif k == 'thaw_swell': fx.add(swell(.4, 1600), t - .1, .9, pan); fx.add(whoosh(key, .7, 400, 2500), t, .35, pan)
-    elif k == 'hit': fx.add(thump(key, 1., 60) + .4 * hat(key, 1, True), t, .8, pan)
+    elif k == 'hit': fx.add(S(thump(key, 1., 60), .4 * hat(key, 1, True)), t, .8, pan)
     elif k in ('refreeze_ticks', 'pops'):
         n = e.get('n', 8); d = e.get('dur', .5)
         for j in range(n):
@@ -240,15 +242,15 @@ for i, e in enumerate(ev['events']):
     elif k == 'dive': fx.add(riser(key, e.get('dur', 1)), t, .55, 0); fx.add(thump(key, 1.1, 45), t + e.get('dur', 1), .8, 0)
     elif k in ('whoosh_in', 'whoosh'): fx.add(whoosh(key, e.get('dur', .4)), t, .5, pan)
     elif k == 'tick_soft': fx.add(tick(key, 1200 * v, .6), t, .5, pan)
-    elif k == 'plate': fx.add(pop(key, 500, 120, .2, 1.) + paper(key, .1), t, .7, pan)
+    elif k == 'plate': fx.add(S(pop(key, 500, 120, .2, 1.), paper(key, .1)), t, .7, pan)
     elif k == 'paper_slide': fx.add(paper(key, .45, .9), t, .7, pan)
     elif k == 'scribble':
         d = e.get('dur', .8)
         for j in range(int(d * 14)): fx.add(paper((key, j), .06, .8), t + j / 14 + rng((key, j)).random() * .02, .5, pan)
     elif k == 'glitch': fx.add(glitch(key), t, .8, pan)
     elif k == 'riser': fx.add(riser(key, e.get('dur', 1)), t, .6, 0)
-    elif k == 'drop': fx.add(thump(key, 1.2, 45) + whoosh(key, .3, 3000, 500) * .5, t, .8, 0)
-    elif k in ('stage', 'stage_low'): fx.add(thump(key, .8, 80 if k == 'stage' else 55) + pop(key, 600, 200, .1, .5), t, .65, pan)
+    elif k == 'drop': fx.add(S(thump(key, 1.2, 45), whoosh(key, .3, 3000, 500) * .5), t, .8, 0)
+    elif k in ('stage', 'stage_low'): fx.add(S(thump(key, .8, 80 if k == 'stage' else 55), pop(key, 600, 200, .1, .5)), t, .65, pan)
     elif k == 'chip': fx.add(pop(key, 1200, 600, .07, .7), t, .45, pan)
     elif k == 'type_run':
         n = e.get('n', 8); d = e.get('dur', .6)

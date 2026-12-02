@@ -120,6 +120,21 @@ function mark(x, y, s, color, p = 1) {
   ctx.restore();
 }
 
+
+// floating printed points: the film's material drifting in depth (parallax, blur by depth)
+function motes(t, color, n = 26, seed = 1, spd = 1, a = .5) {
+  ctx.save();
+  for (let i = 0; i < n; i++) {
+    const z = .25 + rnd(i, seed) * .9; const vx = (40 + 160 * z) * spd; const x = ((rnd(i, seed + 1) * (W + 400) + t * vx) % (W + 400)) - 200;
+    const y = rnd(i, seed + 2) * H + Math.sin(t * .7 + i) * 30 * z; const r = 5 + z * 26;
+    ctx.globalAlpha = a * (.25 + .5 * (1 - Math.abs(z - .6))); if (z > .85 || z < .4) ctx.filter = `blur(${(Math.abs(z - .6) * 14).toFixed(1)}px)`; else ctx.filter = 'none';
+    ring(x, y, r, color, 2 + z * 5);
+  }
+  ctx.restore();
+}
+// slow push of a whole layer around a point (reason given at each call)
+function push(t, a, b, z0, z1, ox = 960, oy = 540, dx = 0) { const p = seg(t, a, b); const z = lerp(z0, z1, p); ctx.translate(ox + dx * p, oy); ctx.scale(z, z); ctx.translate(-ox, -oy); }
+
 // ---------- camera ----------
 // screen = C + T + s*(P - C), with rotation r around C
 function cam(cx, cy, s = 1, r = 0) { // look at world (cx,cy) at scale s
@@ -158,7 +173,7 @@ scene(0, 10.4, (t) => {
   field('#1d2733', C.deep, .28, .18, 1.0);
   // camera: start close on the word, pull back; later push to peak, back for slider, dive into dot
   let cx = 960, cy = 540, s = 1, r = 0;
-  const pull = expoOut(seg(t, 0, 1.5)); s = lerp(1.35, 1, pull);
+  const pull = expoOut(seg(t, 0, 1.5)); s = lerp(1.35, 1, pull) * (1 + .07 * smooth(seg(t, 1.9, 4.0))) * (1 + .05 * seg(t, 6.9, 9.2));
   const mI = plotMap(A_P); const pk0 = [mI.x(11), mI.y(.835)]; const ra = -.018; const peak = [960 + Math.cos(ra) * (pk0[0] - 960) - Math.sin(ra) * (pk0[1] - 560), 560 + Math.sin(ra) * (pk0[0] - 960) + Math.cos(ra) * (pk0[1] - 560)];
   // push toward the I peak while it thaws (reason: the curve is acting)
   const push = inOut(seg(t, 3.9, 4.9)) - inOut(seg(t, 5.7, 6.6));
@@ -303,7 +318,9 @@ ev(6.3, 'slide_grow', 960); ev(7.2, 'word', 300); ev(7.38, 'grab', 1000); ev(7.5
 // ---------- B. PROBLEM 10 - 22.2 (inside the dot: rust world) ----------
 scene(10.2, 22.0, (t) => {
   const lt = t - 10.2;
-  field('#a8461f', C.rust2, .35, .3, .95);
+  field('#a8461f', C.rust2, .35 + .1 * Math.sin(t * .4), .3, .95);
+  motes(t, '#f3c9a8', 22, 3, 1.2, .35);
+  push(t, 10.2, 22.0, 1, 1.12, 700, 540, -120);
   // the dot's ring still expanding past the frame at entry
   // we are inside the printed dot: its paper surround and ink ring open past the frame
   const rIn = expoIn(seg(t, 10.2, 10.6)) ; if (rIn < 1) { const R = lerp(355, 1400, rIn);
@@ -391,7 +408,9 @@ ev(19.0, 'word', 300); ev(19.35, 'word', 300); ev(19.6, 'word', 500); ev(19.8, '
 
 // ---------- C1. THESIS 22.2 - 25.6 (teal field from the plate) ----------
 scene(22.0, 25.8, (t) => {
-  field('#0f7f92', '#063540', .5, .45, .9);
+  field('#0f7f92', '#063540', .5 + .1 * Math.sin(t * .5), .45, .9);
+  motes(t, '#9fe3ea', 20, 5, 1.4, .35);
+  push(t, 22.0, 25.6, 1.0, 1.1, 300, 500);
   land('So Thaw checks', 140, 300, F(850, 150), C.paper, t, 22.3, { out: 25.0 });
   land('every live figure', 140, 470, F(420, 150, 'SI'), C.paper, t, 22.8, { out: 25.0 });
   land('against the printed one.', 140, 640, F(850, 128), '#9fe3ea', t, 23.35, { out: 25.0 });
@@ -549,28 +568,57 @@ scene(51.4, 55.6, (t) => {
 });
 ev(51.4, 'paper_slide', 1300); ev(51.6, 'stage', 300); ev(51.75, 'chip', 200); ev(52.0, 'type_run', 300, { n: 8, dur: .6 });
 
-// ---------- D1. READER 55.5 - 68 ----------
+// ---------- D1. READER 55.4 - 68.2: the real article, the real slider ----------
+// crop-camera on a captured frame: crop [x,y,w,h] in page px drawn into screen rect
+function footCrop(name, ft, crop, rect, o = {}) {
+  const im = footFrame(name, ft); const [x, y, w, h] = rect;
+  ctx.save(); ctx.globalAlpha *= (o.a ?? 1);
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 70; ctx.shadowOffsetY = 26; plate(x, y, w, h, 24, '#f2ede3'); ctx.restore();
+  ctx.save(); rrect(x, y, w, h, 24); ctx.clip(); if (im) ctx.drawImage(im, crop[0], crop[1], crop[2], crop[3], x, y, w, h); ctx.restore();
+  ctx.restore();
+  return (px, py) => [x + (px - crop[0]) / crop[2] * w, y + (py - crop[1]) / crop[3] * h];
+}
+const lerp4 = (a, b, p) => a.map((v, i) => lerp(v, b[i], p));
 scene(55.4, 68.2, (t) => {
-  field('#0d5563', C.teal, .5, .3, 1.0);
-  const ft = t - 55.4; const p = expoOut(seg(t, 55.4, 56.1));
-  footSheet('article', ft, { x: lerp(200, 160, p), y: lerp(1100, 70, p), w: 1600, h: 900, rot: lerp(.06, 0, p) });
-  land('The article', 120, 1040, F(850, 70), C.paper, t, 55.9, { out: 60.5 });
+  field('#0d5563', C.teal, .5 + .15 * Math.sin(t * .3), .3, 1.0);
+  motes(t, '#9fe3ea', 14, 9, .8, .25);
+  const A = FOOT.article; const fps = 30;
+  const play = t - 58.4; const fi = clamp(Math.floor(play * fps), 0, (A ? A.n : 1) - 1); const ft = fi / fps;
+  // camera on the page: whole pair -> the live pane and its slider -> back out
+  const cropPair = [400, 20, 1120, 630], cropLive = [560, 110, 940, 529];
+  const inP = inOut(seg(t, 58.0, 59.4)) * (1 - inOut(seg(t, 65.6, 66.8)));
+  const crop = lerp4(cropPair, cropLive, inP);
+  const arrive = expoOut(seg(t, 55.4, 56.2));
+  const rect = [lerp(700, 300, arrive), lerp(1200, 60, arrive), 1520, 855];
+  const map = footCrop('article', Math.max(0, ft), crop, rect);
+  // the cursor that drags the slider (recorded with the footage)
+  if (A && A.mouse && play > 0) { const mp = A.mouse[fi]; if (mp) { const [sx, sy] = map(mp[0], mp[1]); cursor(sx, sy, 1.25, A.down[fi] ? .6 : 0); } }
+  // words: they share the frame with the live pane, never a caption bar
+  land('The paper’s points', 120, 1000, F(850, 76), C.paper, t, 56.1, { out: 58.3 });
+  land('sit on the live curve.', 820, 1000, F(420, 76, 'SI'), '#9fe3ea', t, 56.5, { out: 58.3 });
+  land('Drag a slider:', 90, 1010, F(850, 76), C.paper, t, 59.6, { out: 65.4 });
+  land('the curve leaves the paper,', 660, 1010, F(420, 76, 'SI'), '#9fe3ea', t, 60.4, { out: 63.2 });
+  land('into what it never showed.', 660, 1010, F(420, 76, 'SI'), C.paper, t, 63.4, { out: 65.4 });
+  land('Real reader page · arXiv 2609.21904, Figure 2', 1860, 1050, F(500, 24), '#9fe3ea', t, 56.3, { align: 'right', out: 67.6, rise: 10 });
   grain(t, .04);
 });
-ev(55.4, 'paper_slam', 960);
+ev(55.4, 'paper_slam', 960); ev(56.1, 'word', 400); ev(56.5, 'word_low', 1100); ev(58.0, 'whoosh', 1300, { dur: 1.2 }); ev(59.6, 'word', 300);
+ev(59.45, 'grab', 900); ev(59.6, 'drag', 800, { dur: 2.3 }); ev(60.4, 'word_low', 900); ev(63.4, 'word_low', 900); ev(62.6, 'drag', 1000, { dur: 2.0 }); ev(65.0, 'release', 1100);
 
 // ---------- D2. FAILURES STATED PLAINLY 68 - 75 ----------
 scene(68.0, 75.2, (t) => {
   field('#5a2216', C.rust2, .6, .3, 1.0);
-  const ft = t - 68; const p = expoOut(seg(t, 68, 68.6));
-  footSheet('fail', ft, { x: lerp(1900, 820, p), y: 140, w: 1100, h: 620, rot: lerp(.1, .02, p) });
-  land('When it misses,', 110, 330, F(850, 120), C.paper, t, 68.4, { out: 74.8 });
-  land('it says so.', 110, 480, F(420, 140, 'SI'), '#f6c1b2', t, 68.9, { out: 74.8 });
+  motes(t, '#f6c1b2', 14, 11, .7, .25);
+  const p = expoOut(seg(t, 68, 68.6)); const z = seg(t, 68.6, 75);
+  const crop = lerp4([420, 30, 1100, 619], [430, 30, 900, 506], inOut(z));
+  footCrop('fail', 0, crop, [lerp(1900, 640, p), lerp(240, 110, p), 1220, 686], {});
+  land('When it misses,', 90, 930, F(850, 104), C.paper, t, 68.4, { out: 74.8 });
+  land('it says so.', 950, 930, F(420, 120, 'SI'), '#f6c1b2', t, 68.9, { out: 74.8 });
   const n = window.D.op.notes[0];
-  land('“' + n.split('.')[0] + '.”', 110, 900, F(500, 38), C.paper, t, 69.8, { out: 74.8 });
+  land('“' + n.split('.')[0] + '.”', 90, 1020, F(500, 34), '#f6c1b2', t, 69.8, { out: 74.8, rise: 20 });
   grain(t, .05);
 });
-ev(68.0, 'whoosh_in', 1500, { dur: .5 }); ev(68.4, 'word', 300); ev(68.9, 'word_low', 300); ev(69.8, 'stamp_fail', 900);
+ev(68.0, 'whoosh_in', 1500, { dur: .5 }); ev(68.4, 'word', 300); ev(68.9, 'word_low', 900); ev(69.8, 'stamp_fail', 900);
 
 // ---------- D3. COST AND TIME 75 - 84 ----------
 scene(75.0, 84.2, (t) => {

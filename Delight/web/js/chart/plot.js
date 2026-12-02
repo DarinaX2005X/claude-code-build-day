@@ -222,21 +222,25 @@ export function createPlot(container, { axes = {}, series = [], compact = false 
     drawSeries(ghostPath, ghost);
   }
 
-  const ro = new ResizeObserver((entries) => {
-    const r = entries[0].contentRect;
-    const w = Math.round(r.width), h = Math.round(r.height);
-    if (w === W && h === H) return;
+  const applySize = (w, h) => {
+    w = Math.round(w); h = Math.round(h);
+    if (!w || !h || (w === W && h === H)) return;
     W = w; H = h;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.setAttribute("width", W); svg.setAttribute("height", H);
     drawAll();
-  });
+  };
+  // measure directly too: ResizeObserver only reports on rendered frames, which a
+  // background tab may not produce
+  const measure = () => { if (!W) { const r = area.getBoundingClientRect(); applySize(r.width, r.height); } };
+  const ro = new ResizeObserver((entries) => { const r = entries[0].contentRect; applySize(r.width, r.height); });
   ro.observe(area);
 
   return {
-    setDigitized(map) { digitized = map || {}; if (W) drawDigitized(); },
+    setDigitized(map) { digitized = map || {}; measure(); if (W) drawDigitized(); },
     setLive(result, { asPaper = false } = {}) {
       live = result || null;
+      measure();
       root.dataset.atPaper = String(!!asPaper);
       if (W) drawSeries(livePath, live);
     },

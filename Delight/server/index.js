@@ -25,7 +25,7 @@ function sandboxHash() {
   try {
     const html = readFileSync(path.join(WEB, 'sandbox.html'), 'utf8');
     const m = html.match(/<script>([\s\S]*?)<\/script>/);
-    return m ? ` 'sha256-${crypto.createHash('sha256').update(m[1], 'utf8').digest('base64')}'` : '';
+    return m ? ` 'sha256-${crypto.createHash('sha256').update(m[1].replace(/\r\n?/g, '\n'), 'utf8').digest('base64')}'` : '';
   } catch { return ''; }
 }
 const csp = () => `default-src 'self'; script-src 'self'${sandboxHash()}; worker-src 'self' blob:; frame-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`;
