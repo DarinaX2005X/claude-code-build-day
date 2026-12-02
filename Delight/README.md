@@ -4,7 +4,7 @@ Thaw turns an arXiv paper into a living article. Claude reads the PDF with its f
 
 It is for a researcher who wants a paper understood beyond the few people who read the PDF closely, a lecturer who wants to show a mechanism instead of describing it, and a reader from another field.
 
-Track: **Delight**. Claude Code Build Day Astana, 2 December 2026.
+Track: **Delight**. Claude Code Build Day Astana, 2 December 2026. Team: Darina Berentayeva, solo.
 
 <p>
 <img src="docs/readme/chip-node.svg" alt="Node.js 22.9+, no build step">
@@ -120,6 +120,8 @@ The failures have reasons a reader can check: the opinion-dynamics paper plots s
 | 2102.02916, Kuramoto | analytic order parameter √(1−2/K) | 0.894 at K = 10 (√0.8 = 0.894) |
 | cond-mat/0001432, money | histogram height ≈ 15.5 at m ≈ 0 | 15.5 |
 <!-- /eval -->
+
+**A paper outside the set.** To check that nothing is tuned to the examples, I built [cond-mat/9910332](https://arxiv.org/abs/cond-mat/9910332) (Barabási and Albert, scale-free networks), which the pipeline had never seen, through the server like any user. It chose FIG. 2(A) and 2(C), and both came out **partial**, off by 8.7% and 13.8% of the axis span, and the article says so. The build took 292 s and cost $0.44.
 
 <!-- baseline -->
 **One prompt against Thaw.** For each of the same 14 figures I gave Claude Sonnet 5.5 the whole PDF and one request: "Build an interactive JavaScript simulation that reproduces Figure N of this paper, with the paper's parameters as defaults", with the same code contract. Its code ran in the same sandbox and was compared with the same points ([scripts/baseline.js](scripts/baseline.js), [data/baseline.json](data/baseline.json)).
