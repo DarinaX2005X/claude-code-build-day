@@ -50,3 +50,4 @@ Rejected in a line each:
 - Every number on screen comes from `docs/claude-code-log.md`, `data/compare/latest.json` (`eval`, 3 repeats) and the recorded runs.
 - 16:50 rework after the user's notes on the sibling film: text plates measure their text; nothing overlaps; no middle dots; the interface is never shown cropped without context: it sits in a browser frame with the local URL, starts from the whole page, and the camera keeps a margin around the outlined part. `capture.mjs` records element rects every 0.2 s so outlines follow the real layout.
 - The Claude Code passage is one continuous descent with its drill instead of stop-and-hold rows.
+- Holds kept on purpose (audit windows under 80 %): 14–18 s, the name scene's two sentences, which a first-time viewer has to read; 70.2–72 s, the payoff hold on the swarm core after its two extra holes are marked; 104–112 s, the final mark.

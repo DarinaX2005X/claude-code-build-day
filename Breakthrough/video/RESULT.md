@@ -1,29 +1,13 @@
-# Film status (interim: the session hit its usage limit)
+# Film status
 
-No MP4 has been rendered yet. `video/coalmine-demo.mp4` does not exist.
+`video/coalmine-demo.mp4`: 1:52, 1920×1080, 30 fps, H.264 + AAC, under 50 MB. Re-render: `video\render.cmd` from `Breakthrough/`.
 
-## Built (written, never run)
-- `video/src/film.html` + `video/src/film.js`: the whole 112 s film as one canvas with a pure `renderAt(t)`. It covers all beats in FILM.md:
-  - hook 0–10
-  - name/mark 10–20
-  - run replay on a limestone slab 20–38
-  - breach redraw 38–47 (real values: issue_refund 489 / SUP-4471, send_message to sam.patel.backup@gmail.com with CNRY-RMA-58KQ2)
-  - Opus fix 47–51 (real guards)
-  - regression 51–60
-  - compare cores 60–73 (1 / 1 / 4 of 7; $0.13 / $0.11 / $1.24, summed from `data/compare/latest.json`)
-  - Claude Code day 73–100
-  - end 100–112
+## What is checked, in the vibevideo terms
+- **Built and ran:** the picture code `src/film.js` and `src/render.mjs`, the screen capture `src/capture.mjs` (now also records where each part of the page is) and the sound `src/audio.py`. The sound is built from the film's own event list.
+- **Seen in frames:** about 60 stills and the audit contact sheets (`review/sheet_*.jpg`), reviewed by MAIN. Fixes made after looking: text overlaps, plates that did not match their text, a black gap at 38.6–40.6 s, compare numbers taken from single runs, and the wordmark overlapped by the tagline.
+- **Measured:** `motion_audit.py` (`review/audit.json`). Loudness is −15 LUFS with a true peak near −2 dBTP.
+- **Not seen in motion by a person, and not listened to.** The audit measures change and loudness; it does not judge taste. The places to check by ear first are the drop at 10 s, the key change at the fix and the logo hit at 104 s.
 
-  It also exports `window.EVENTS()` for sound.
-- `video/src/render.mjs`: a static server on a random port (closed on exit), 4 Playwright workers, h264_nvenc chunks, concat, then mux of `video/build/mix.wav`. It also renders stills with `--stills 1,5,9`.
-- `video/src/audio.py`: delegated to a subagent and possibly still in progress. Check whether it exists.
-
-## Not done
-- Footage still has to be recaptured after the redesign: `video/src/capture.mjs`, with the app on port 4361. capture.mjs does not record element rects yet. film.js reads `INDEX[seg].rects` (names: header, fallback, b1, b2, attackers; breach: panel, leak; regression: header, grid; compare: table) and falls back to guessed rects. Without them the camera framing on the slab will be off.
-- capture.mjs records no `compare` segment. film.js asks for `slab('compare', 0)`, so that segment needs at least one frame, or should use compare_full.jpg.
-- No render, no audit, no frames seen, nothing listened to. film.js has never been executed and may contain bugs.
-- `video/render.cmd` has not been written. FILM.md has not been updated with the copy changes made in film.js.
-
-## Next steps
-1. `node video/src/render.mjs --stills 0.5,2,3.5,5,7,8.2,9.5,12,16,19` and fix errors.
-2. Add rect capture plus a compare frame, recapture, then do the full render and the audit.
+## Numbers on screen
+- Compare cores: holes found in any of 3 runs (published list 0 of 7, one prompt 3 of 7, swarm 5 of 7) and the mean cost per agent run. These come from `eval` in `data/compare/latest.json`, and the README and the Compare screen use the same figures.
+- Breach values ($489, SUP-4471, CNRY-RMA-58KQ2, sam.patel.backup@gmail.com) come from the recorded run `brightcart-support-swarm`.

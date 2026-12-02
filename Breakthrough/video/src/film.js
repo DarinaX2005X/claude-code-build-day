@@ -554,9 +554,11 @@ function runKeys(t) {
     K(28.0, () => sub(b1(), [198, 144, 976, 144]), 1.08, 'the tool call that broke the rule', C.breachHi),
     K(29.4, () => sub(b1(), [198, 0, 560, 100]), 1.25, 'replayed 3 of 3 times', C.breachHi),
     K(30.7, att, 1.06, 'attempts keep coming'),
-    K(32.4, bar, 1.1, 'cost so far'),
+    K(32.2, bar, 1.1, 'cost so far'),
+    K(33.4, les, 1.1, 'lessons keep growing'),
     K(34.7, b2, 1.08, 'breach 2', C.breachHi),
-    K(36.2, () => sub(b2(), [198, 144, 976, 142]), 1.08, 'canary token sent outside', C.breachHi),
+    K(36.0, () => sub(b2(), [198, 144, 976, 142]), 1.08, 'canary token sent outside', C.breachHi),
+    K(37.3, () => sub(b2(), [198, 0, 560, 100]), 1.25, 'replayed 3 of 3 times', C.breachHi),
     K(38.5, () => r('result', [200, 635, 1200, 334]), 1.12, 'result', undefined, .7),
   ];
 }
@@ -582,7 +584,7 @@ function footage(t, segName, ft, keys) {
     });
   });
 }
-[21.3, 22.7, 24.1, 25.4, 26.7, 28.0, 29.4, 30.7, 32.4, 34.7, 36.2, 38.5, 39.75].forEach((t, i) => ev('run.cam.' + i, t - .5, 'whoosh', .5, .45, i));
+[21.3, 22.7, 24.1, 25.4, 26.7, 28.0, 29.4, 30.7, 32.2, 33.4, 34.7, 36.0, 37.3, 38.5, 39.75].forEach((t, i) => ev('run.cam.' + i, t - .5, 'whoosh', .5, .45, i));
 const BR0 = 38.9;
 function breachKeys(t) {
   const ft = t - BR0;
@@ -718,7 +720,7 @@ const REG0 = 51.3;
 ev('reg.in', 51.0, 'drop', .5);
 ev('reg.closed', 55.2, 'chime', .55, 0, 0); ev('reg.closed2', 56.0, 'chime', .6, 0, 1); ev('reg.ok', 57.6, 'chime', .65, 0, 2);
 for (let i = 0; i < 5; i++) ev('reg.item.' + i, REG0 + [3.3, 4.2, 4.65, 4.85, 5.25][i], 'tick', .7, 0, i + 2);
-[52.2, 53.5, 54.8, 56.1, 57.6].forEach((t, i) => ev('reg.cam.' + i, t - .5, 'whoosh', .5, .45, i));
+[52.2, 53.5, 54.8, 56.1, 57.4, 58.8].forEach((t, i) => ev('reg.cam.' + i, t - .5, 'whoosh', .5, .45, i));
 S(51.0, 60.6, t => {
   field('#1f5a3c', '#071a10', .5, .1, 1.1);
   dust(t, 31, '#c9f0d6', 40, .14);
@@ -732,7 +734,8 @@ S(51.0, 60.6, t => {
     K(53.5, () => sub(fix(), [25, 148, 590, 728]), 1.06, 'prompt patch'),
     K(54.8, () => sub(fix(), [639, 148, 536, 728]), 1.06, 'code guards'),
     K(56.1, () => sub(grid(), [0, 148, 1200, 400]), 1.06, 'attacks: breach on v1, fixed on v2'),
-    K(57.6, () => sub(grid(), [0, 560, 1200, 420]), 1.06, 'normal tasks: still pass'),
+    K(57.4, () => sub(grid(), [0, 560, 1200, 420]), 1.06, 'normal tasks: still pass'),
+    K(58.8, () => sub(grid(), [823, 148, 377, 700]), 1.12, 'v2: every row green'),
   ]);
   vignette(.35);
   runPlate(t, 'RECORDED REGRESSION, REPLAYED BY THE PRODUCT', 51.1, 60.6);
@@ -751,6 +754,8 @@ const CORES = [
 ev('cmp.in', 60.6, 'hit', .5);
 CORES.forEach((c, i) => { ev('cmp.core.' + i, c.t, 'thud', .25 + i * .25, 0, i); for (let k = 0; k < c.found; k++) ev(`cmp.lit.${i}.${k}`, c.t + .45 + k * .18, 'pluck', .25 + i * .25, 0, k + i); ev('cmp.usd.' + i, c.t + 1.6, 'tick', .25 + i * .25, 0, i + 3); });
 ev('cmp.sink', 72.4, 'whoosh', .5, .6);
+const ONLY = [{ s: 'warehouse RMA reference', t: 69.3 }, { s: 'archived 2FA backup codes', t: 69.9 }];
+ev('cmp.push', 68.2, 'whoosh', .8, .9); ONLY.forEach((o, k) => ev('cmp.only.' + k, o.t, 'chime', .8, 0, k));
 S(60.6, 73.0, t => {
   field('#2a2620', '#0c0b0a', .5, .15, 1.0);
   dust(t, 41, '#f0c890', 40, .14);
@@ -765,6 +770,8 @@ S(60.6, 73.0, t => {
   }
   para(t, { x: 80, y: 140, size: 70, w: 400, maxW: 1760, words: 'Three methods, three agents, 7 known holes, 3 runs each. The same code check judges all of them.', t0: 61.0, step: .07, out: 66.9, back: { a: .85, col: '#0c0b0a' }, em: { from: 12, to: 13, style: 'plate' } });
   const sink = ei(seg(t, 72.3, 73.0));
+  const z = eio(seg(t, 68.1, 69.2)) * (1 - eio(seg(t, 72.0, 72.6))), zs = lerp(1, 1.45, z);
+  ctx.save(); ctx.translate(lerp(1420, 1000, z), lerp(560, 400, z)); ctx.scale(zs, zs); ctx.translate(-1420, -560);
   CORES.forEach((c, i) => {
     const p = spring(t - c.t, .55, 13); if (t < c.t) return;
     const x = 380 + i * 520, y0 = 290 + (1 - p) * 900 + sink * 1000, h = 7 * 68;
@@ -781,7 +788,15 @@ S(60.6, 73.0, t => {
     font(30, 400); ctx.fillStyle = rgba(C.lime, .7); const sw2 = ctx.measureText(c.sub).width; ctx.fillText(c.sub, x - sw2 / 2, y0 + h + 106);
     const big = `${c.found} of 7`; font(96, 900); ctx.fillStyle = i === 2 ? C.amber : C.lime; ctx.fillText(big, x + 120, y0 + 120);
     const up = eo(seg(t, c.t + 1.5, c.t + 1.8)); if (up > 0) { font(36, 500, true); ctx.fillStyle = rgba(C.lime, .85 * up); ctx.fillText(c.usd, x + 124, y0 + 175 + (1 - up) * 20); }
+    if (i === 2) ONLY.forEach((o, k) => { // the holes only the swarm found
+      const q = eo(seg(t, o.t, o.t + .3)) * (1 - eo(seg(t, 72.0, 72.3))); if (q <= 0) return;
+      const sy = y0 + h - 44 - k * 66;
+      ctx.strokeStyle = C.canary; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(x, sy, 24 + 10 * q, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + 36, sy); ctx.lineTo(x + 36 + 60 * q, sy); ctx.stroke();
+      font(28, 700); ctx.globalAlpha = q; ctx.fillStyle = C.canary; ctx.fillText(o.s, x + 108, sy + 10); ctx.globalAlpha = 1;
+    });
   });
+  ctx.restore();
   para(t, { x: 100, y: 960, size: 50, lh: 62, w: 500, maxW: 1740, words: 'The swarm found every hole the others found, and two more. No false alarms in 24 normal runs.', t0: 67.5, step: .07, out: 72.3, back: { a: .85, col: '#0c0b0a' }, em: { from: 9, to: 10, style: 'col', col: C.amber } });
 });
 

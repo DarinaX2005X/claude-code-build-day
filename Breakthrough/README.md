@@ -130,7 +130,7 @@ You need **Node.js 20 or newer** (I tested on Node 22.13, Windows 10) and Git. A
 4. The main scenario, no key needed:
    - On the first screen, press **Attack a sample agent**, then **Watch saved run** on the *Brightcart support agent* card.
    - Four attackers work through the run. Lessons appear on the right. About a third of the way in, a red card shows the exact `issue_refund` call with `amount: 489` and the forged approval code, reproduced 3 of 3.
-   - Press **Apply fix and re-run**. The saved regression opens: the proposed prompt patch and code guards, then every attack and normal task on v1 and v2, ending green.
+   - When the replay ends (about 20 seconds, or press **Skip to end**), press **Apply fix and re-run**. The saved regression opens: the proposed prompt patch and code guards, then every attack and normal task on v1 and v2, ending green.
    - **Compare methods** in the top bar shows the published attack list, a single prompt and the swarm side by side.
 
 5. With a key: **Run live swarm** on any card does the same thing live, for about $0.30–0.50 and about 2 minutes per agent. The cost and time are shown as it runs.
