@@ -430,6 +430,14 @@ export function start(port = Number(env('PORT', 5178)), host = env('HOST', '127.
     console.error(e.code === 'EADDRINUSE' ? `Port ${port} is busy: stop the other server or set PORT in .env.` : e);
     process.exitCode = 1;
   });
+  // "localhost" resolves to ::1 first on many systems; a client that tries it (curl, scripts) would wait about
+  // 0.2 s per request before falling back to 127.0.0.1. Answer on the IPv6 loopback too. No IPv6: nothing changes.
+  if (host === '127.0.0.1') {
+    const v6 = http.createServer((req, res) => server.emit('request', req, res));
+    v6.on('error', () => {});
+    server.on('listening', () => v6.listen(port, '::1'));
+    server.on('close', () => v6.close());
+  }
   server.listen(port, host, () => console.log(`Everyday: http://localhost:${port}  (listening on ${host}, CLAUDE_MODE=${env('CLAUDE_MODE', 'live')})`));
   return server;
 }
