@@ -1,0 +1,35 @@
+# Tieout
+
+> Tieout turns a spreadsheet (prices, quotes, commissions) into a program that is proved to give the same results as the sheet, a form for the team and a JSON API. Claude reads the sheet, names its inputs and results and writes the program. Plain code, not Claude, runs sheet and program on the same 10,000 inputs, compares the results and lists the errors in the sheet by cell address.
+
+The pages are rendered in the browser. A program does not need them: every page has the same data as JSON.
+
+## Pages
+
+- `/`: upload a sheet or open a saved example
+- `/tool/:id`: the report (proof, errors found in the sheet, inputs and results, the program, the API)
+- `/tool/:id?v=N`: the report of version N
+- `/tool/:id/versions`: what changed between versions of the sheet
+- `/t/:id`: the form for the team
+
+## API
+
+`GET /api` returns this list as JSON. Errors are JSON `{"error": "..."}` with a matching status code.
+
+- `GET /api/health`: server mode, whether an API key is set
+- `GET /api/examples`: saved example runs (open without a key)
+- `POST /api/examples/:slug/open` with body `{}`: returns `toolId`
+- `GET /api/tools`: all tools
+- `GET /api/tools/:id`: the tool with `spec.inputs` and `spec.outputs` (name, cell, unit, range). Open to other origins
+- `POST /api/tools/:id/calculate` with body `{"inputs": {"<name>": <number>}}`: returns `outputs`, `version`, `calcId`, `status`. Inputs left out take the sheet's own value and are listed in `defaulted`. Open to other origins
+- `GET /api/tools/:id/calculations?limit=N`: saved calculations
+- `GET /api/tools/:id/versions`, `GET /api/tools/:id/versions/:n`: the full run with the program, the proof counts and the errors found in the sheet
+- `POST /api/tools` with header `x-file-name` and the workbook bytes as body: starts a run, returns `toolId` and `jobId`; `GET /api/jobs/:id` reports progress
+
+## Example
+
+```sh
+curl -X POST http://localhost:5178/api/examples/southpoint-gas-model-versions/open -H 'content-type: application/json' -d '{}'
+curl http://localhost:5178/api/tools/saved-southpoint-gas-model-versions
+curl -X POST http://localhost:5178/api/tools/saved-southpoint-gas-model-versions/calculate -H 'content-type: application/json' -d '{"inputs": {}}'
+```

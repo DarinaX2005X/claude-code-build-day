@@ -59,6 +59,26 @@ function sameOrigin(origin, host) {
     return (o.protocol === 'http:' || o.protocol === 'https:') && o.host.toLowerCase() === host;
   } catch { return false; }
 }
+// What a program sees at GET /api: the routes, so that a script or an agent can find its way without the pages.
+const API_INDEX = {
+  name: 'Tieout',
+  about: 'Turns a spreadsheet into a program proved to match the sheet, a form for the team and this API.',
+  docs: '/llms.txt',
+  endpoints: [
+    { method: 'GET', path: '/api/health', returns: 'server mode and whether an API key is set' },
+    { method: 'GET', path: '/api/examples', returns: 'saved example runs that open without a key' },
+    { method: 'POST', path: '/api/examples/:slug/open', body: '{}', returns: 'toolId of the opened example' },
+    { method: 'GET', path: '/api/tools', returns: 'all tools' },
+    { method: 'GET', path: '/api/tools/:id', returns: 'the tool with its inputs and results (names, cells, units, ranges)', cors: true },
+    { method: 'POST', path: '/api/tools/:id/calculate', body: '{"inputs": {"<name>": <number>}}', returns: 'outputs, version, calcId, proof status', cors: true },
+    { method: 'GET', path: '/api/tools/:id/calculations', returns: 'saved calculations, newest first' },
+    { method: 'GET', path: '/api/tools/:id/versions', returns: 'versions of the sheet' },
+    { method: 'GET', path: '/api/tools/:id/versions/:n', returns: 'the full run: program, proof, errors found in the sheet' },
+    { method: 'GET', path: '/api/tools/:id/versions/:n/source', returns: 'the uploaded workbook' },
+    { method: 'POST', path: '/api/tools', headers: 'x-file-name', body: 'the workbook bytes', returns: 'toolId and jobId' },
+    { method: 'GET', path: '/api/jobs/:id', returns: 'progress of an upload' },
+  ],
+};
 function sendJson(res, status, body) {
   if (res.headersSent) return;
   const data = JSON.stringify(body);
@@ -277,6 +297,7 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
   async function handleApi(req, res, url) {
     const parts = url.pathname.split('/').filter(Boolean).slice(1); // drop "api"
     const m = req.method;
+    if (parts.length === 0 && (m === 'GET' || m === 'HEAD')) return sendJson(res, 200, API_INDEX);
     if (parts[0] === 'health' && m === 'GET') {
       return sendJson(res, 200, { ok: true, mode: env('CLAUDE_MODE', 'live'), hasKey: !!env('ANTHROPIC_API_KEY', '') });
     }
@@ -290,6 +311,7 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
         return sendJson(res, 202, { toolId: tool.id, jobId: job.id, version: job.version });
       }
       if (parts.length === 1 && m === 'GET') return sendJson(res, 200, { tools: store.listTools().map(({ id, name, fileName, source, createdAt, updatedAt, latestVersion, latestProvedVersion, status, pending, failed }) => ({ id, name, fileName, source, createdAt, updatedAt, latestVersion, latestProvedVersion, status, pending: !!pending, failed: !!failed })) });
+      if (parts.length === 1) throw new HttpError(405, 'Use GET (list tools) or POST (upload a sheet) on /api/tools.');
       const id = parts[1];
       const tool = store.getTool(id);
       if (!tool) throw new HttpError(404, 'No such tool.');
@@ -349,6 +371,7 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
     if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, { error: 'Method not allowed' });
     let rel;
     try { rel = decodeURIComponent(url.pathname); } catch { return sendJson(res, 400, { error: 'Bad path' }); }
+    if (rel === '/favicon.ico') rel = '/assets/favicon.svg';
     const appRoute = rel === '/' || /^\/(t|tool)\/[^/]+\/?$/.test(rel) || /^\/(t|tool)\/[^/]+\/.+$/.test(rel) && !path.extname(rel);
     let file = appRoute ? path.join(WEB, 'index.html') : path.join(WEB, path.normalize(rel));
     if (!file.startsWith(WEB)) return sendJson(res, 403, { error: 'Forbidden' });
@@ -378,7 +401,7 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
       const port = server.address()?.port;
       const host = String(req.headers.host || '').toLowerCase();
       if (!allowedHost(host, port)) return sendJson(res, 403, { error: 'Unknown host. Open the app at http://localhost.' });
-      if (url.pathname.startsWith('/api/')) {
+      if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
         const pub = isPublicApi(req.method === 'OPTIONS' ? String(req.headers['access-control-request-method'] || '').toUpperCase() : req.method, url.pathname);
         const origin = req.headers.origin;
         if (pub) res.corsAllowed = true;

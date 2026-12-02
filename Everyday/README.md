@@ -189,7 +189,7 @@ curl -s -X POST -H "content-type: application/json" -d '{"inputs":{"totalMwHe6":
   http://localhost:5178/api/tools/$ID/calculate
 ```
 
-The answer holds `outputs` (`totalGasUsage`, `totalMwDay`), the `version` and a `calcId`; inputs not listed take the sheet's values. Other routes: `GET /api/tools`, `GET /api/tools/:id`, `GET /api/tools/:id/versions`, `POST /api/tools` and `POST /api/tools/:id/versions` (raw file body, `x-file-name` header), `GET /api/jobs/:id`.
+The answer holds `outputs` (`totalGasUsage`, `totalMwDay`), the `version` and a `calcId`; inputs not listed take the sheet's values. Other routes: `GET /api/tools`, `GET /api/tools/:id`, `GET /api/tools/:id/versions`, `POST /api/tools` and `POST /api/tools/:id/versions` (raw file body, `x-file-name` header), `GET /api/jobs/:id`. For scripts and agents: `GET /api` lists every route as JSON, `/llms.txt` describes the pages and the API in plain text, errors are JSON with a matching status code, and the page without JavaScript says where the JSON is.
 
 ## 5. How I used Claude Code
 
