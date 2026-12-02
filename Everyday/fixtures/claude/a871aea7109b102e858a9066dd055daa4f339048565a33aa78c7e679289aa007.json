@@ -2,8 +2,8 @@
  "stage": "understand",
  "model": "claude-sonnet-5-5",
  "data": {
-  "title": "Quote",
-  "summary": "Calculates a customer quote total from quantity, unit price, region and tax rate, applying a volume discount, regional shipping and tax. Meant for sales colleagues preparing quotes.",
+  "title": "Quote with volume discount, shipping and tax",
+  "summary": "Calculates a customer quote total from quantity, unit price and region, applying a volume discount, regional shipping and tax. Intended for sales staff preparing quotes.",
   "inputs": [
    {
     "cell": "Quote!B1",
@@ -12,14 +12,14 @@
     "unit": "units",
     "kind": "integer",
     "min": 1,
-    "max": 1000,
+    "max": 500,
     "options": []
    },
    {
     "cell": "Quote!B2",
     "name": "unitPrice",
     "label": "Unit price",
-    "unit": "",
+    "unit": "USD",
     "kind": "number",
     "min": 0,
     "max": 100,
@@ -46,7 +46,7 @@
     "unit": "%",
     "kind": "percent",
     "min": 0,
-    "max": 0.3,
+    "max": 0.4,
     "options": []
    }
   ],
@@ -55,25 +55,25 @@
     "cell": "Quote!B10",
     "name": "total",
     "label": "Total",
-    "unit": ""
+    "unit": "USD"
    },
    {
     "cell": "Quote!B6",
     "name": "discountedSubtotal",
     "label": "Discounted",
-    "unit": ""
-   },
-   {
-    "cell": "Quote!B9",
-    "name": "tax",
-    "label": "Tax",
-    "unit": ""
+    "unit": "USD"
    },
    {
     "cell": "Quote!B7",
     "name": "shipping",
     "label": "Shipping",
-    "unit": ""
+    "unit": "USD"
+   },
+   {
+    "cell": "Quote!B9",
+    "name": "tax",
+    "label": "Tax",
+    "unit": "USD"
    }
   ],
   "blocks": [
@@ -82,7 +82,7 @@
     "cells": [
      "Quote!B4"
     ],
-    "explanation": "Multiplies quantity (B1) by unit price (B2) to get the subtotal."
+    "explanation": "Multiplies quantity (B1) by unit price (B2) to get the subtotal before discount."
    },
    {
     "title": "Volume discount",
@@ -90,7 +90,7 @@
      "Quote!B5",
      "Quote!B6"
     ],
-    "explanation": "A 10% discount applies for 100 or more units, 5% for 50 or more, otherwise none (B5). The discount is deducted from the subtotal to give the discounted amount (B6)."
+    "explanation": "Discount rate is 12% for 100 or more units, 5% for 50 or more, otherwise none (B5). It is applied to the subtotal to give the discounted amount (B6)."
    },
    {
     "title": "Shipping",
@@ -98,30 +98,30 @@
      "Quote!B7",
      "Rates!A2:B4"
     ],
-    "explanation": "Looks up the shipping cost for the chosen region (B3) in the Rates table."
+    "explanation": "Looks up the shipping cost for the selected region in the Rates table (EU 15, US 25, UK 20)."
    },
    {
     "title": "Tax",
     "cells": [
      "Quote!B9"
     ],
-    "explanation": "Applies the tax rate (B8) to the discounted amount, rounded to two decimals."
+    "explanation": "Tax is the discounted amount times the tax rate (B8), rounded to two decimals. Shipping is not taxed."
    },
    {
     "title": "Total",
     "cells": [
      "Quote!B10"
     ],
-    "explanation": "Adds the discounted amount, shipping and tax to give the total."
+    "explanation": "Adds the discounted amount (B6), shipping (B7) and tax (B9) to give the final total."
    }
   ]
  },
  "usage": {
-  "input_tokens": 779,
-  "output_tokens": 787,
-  "cache_read_input_tokens": 0,
-  "cache_creation_input_tokens": 1699
+  "input_tokens": 817,
+  "output_tokens": 838,
+  "cache_read_input_tokens": 1699,
+  "cache_creation_input_tokens": 0
  },
- "ms": 5686,
- "recordedAt": "2026-12-02T10:09:07.536Z"
+ "ms": 5641,
+ "recordedAt": "2026-12-02T10:25:51.529Z"
 }

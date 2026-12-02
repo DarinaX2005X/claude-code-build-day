@@ -119,12 +119,19 @@ export function createOracle(workbook, { graph } = {}) {
   const warnings = [];
   let hf;
   const names = namedExpressions(workbook);
+  let invalidFormulas = [];
   try {
     hf = HyperFormula.buildFromSheets(sheets, HF_CONFIG, names);
   } catch (err) {
-    // A bad defined name should not kill the oracle; retry without names.
-    warnings.push(`Defined names skipped: ${err.message}`);
-    hf = HyperFormula.buildFromSheets(sheets, HF_CONFIG);
+    // A bad defined name or one formula HF cannot parse should not kill the oracle.
+    warnings.push(`Rebuilt without defined names: ${err.message}`);
+    try {
+      hf = HyperFormula.buildFromSheets(sheets, HF_CONFIG);
+    } catch (err2) {
+      invalidFormulas = neutraliseInvalidFormulas(workbook, sheets);
+      warnings.push(`${invalidFormulas.length} formula(s) could not be parsed and were frozen at their saved values.`);
+      hf = HyperFormula.buildFromSheets(sheets, HF_CONFIG);
+    }
   }
 
   const sheetIds = new Map(workbook.sheets.map((s) => [s.name, hf.getSheetId(s.name)]));
@@ -157,6 +164,7 @@ export function createOracle(workbook, { graph } = {}) {
     hf,
     warnings,
     unsupported,
+    invalidFormulas,
     setInputs(values) {
       // Only write what changed, and write vertical runs as one block: HF cost is per call.
       const changed = [];
@@ -193,7 +201,12 @@ export function createOracle(workbook, { graph } = {}) {
     /** Evaluate a formula (no cell placement) in the context of a sheet. */
     evaluate(formula, sheetName) {
       const id = sheetIds.get(sheetName) ?? 0;
-      return fromHfValue(hf.calculateFormula(toHfFormula(formula.replace(/^=/, '')), id));
+      try {
+        const v = hf.calculateFormula(toHfFormula(String(formula).replace(/^=/, '')), id);
+        return fromHfValue(Array.isArray(v) ? v[0]?.[0] : v); // array results: top-left, like Excel
+      } catch (err) {
+        return { error: '#ERROR!', type: 'PARSE', message: err.message };
+      }
     },
     /** The precedent chain of a cell with current values, breadth-first, capped. */
     trace(addr, limit = 40) {
@@ -216,6 +229,30 @@ export function createOracle(workbook, { graph } = {}) {
     },
   };
   return oracle;
+}
+
+/** Replace formulas HF cannot parse with their cached value, in place. Returns their addresses. */
+function neutraliseInvalidFormulas(workbook, sheets) {
+  const probe = HyperFormula.buildEmpty(HF_CONFIG);
+  const bad = [];
+  try {
+    for (const s of workbook.sheets) {
+      const rows = sheets[s.name];
+      for (const [a1, cell] of Object.entries(s.cells)) {
+        if (!cell.f) continue;
+        const rc = decodeA1(a1);
+        const text = rows[rc.r][rc.c];
+        let ok = false;
+        try { ok = probe.validateFormula(text); } catch { ok = false; }
+        if (ok) continue;
+        bad.push(`${s.name}!${a1}`);
+        rows[rc.r][rc.c] = typeof cell.v === 'number' || typeof cell.v === 'boolean' ? cell.v : cell.v == null ? null : "'" + cell.v;
+      }
+    }
+  } finally {
+    probe.destroy();
+  }
+  return bad;
 }
 
 /** Group single-cell writes into vertical blocks of consecutive rows. */

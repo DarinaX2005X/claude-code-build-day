@@ -1,0 +1,38 @@
+/* Tieout shell: header, footer, router states. Values come from the kit tokens only. */
+.skip { position: absolute; left: var(--sp-3); top: -64px; z-index: 100; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-control); background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
+.skip:focus { top: var(--sp-3); }
+
+.site-head { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--paper) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--rule); }
+@media (prefers-reduced-transparency: reduce) { .site-head { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.site-head__row { display: flex; align-items: center; gap: var(--sp-4); min-height: 64px; }
+.site-head__logo { display: inline-flex; border-radius: var(--r-control); }
+.site-head__logo .logo { height: 28px; width: auto; }
+.site-head__nav { display: flex; gap: 2px; margin-left: auto; }
+.site-head__nav a { font-size: var(--t-small); font-weight: 600; color: var(--ink-2); text-decoration: none; padding: 10px 12px; border-radius: var(--r-control); white-space: nowrap; transition: background-color var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease); }
+.site-head__nav a:hover { background: var(--surface-sunk); color: var(--ink); }
+.site-head__nav a[aria-current="page"] { color: var(--ink); }
+.site-head__nav a[hidden] { display: none; }
+@media (max-width: 599px) { .site-head__nav a[data-nav="how"] { display: none; } }
+[data-minimal] .site-head__nav { display: none; }
+[data-minimal] .site-head__row > #theme-slot { margin-left: auto; }
+#theme-slot { display: inline-flex; }
+
+#view { outline: none; min-height: 60vh; }
+#view > .route-enter { animation: route-in var(--dur-layout) var(--ease) both; }
+@keyframes route-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* the finale: the proof field as a ribbon of cells, the page stands on the solid green field */
+.site-foot { position: relative; margin-top: var(--sp-9); }
+[data-minimal] .site-foot { display: none; }
+.site-foot__ribbon { position: relative; height: 112px; }
+.site-foot__body { border-radius: 0; }
+.site-foot__row { padding-block: var(--sp-6) var(--sp-7); display: flex; flex-wrap: wrap; gap: var(--sp-5); align-items: flex-end; justify-content: space-between; }
+.site-foot__line { color: var(--on-field-2); max-width: 52ch; }
+.site-foot__total { display: flex; align-items: center; gap: var(--sp-4); padding-top: 10px; border-color: var(--on-field-2); }
+.site-foot__link { color: var(--on-field); font-weight: 600; font-size: var(--t-ui); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; border-radius: var(--r-cell); }
+.site-foot__link:hover { background: color-mix(in srgb, var(--on-field) 16%, transparent); }
+@media (max-width: 599px) { .site-foot__total { width: 100%; justify-content: space-between; } }
+
+/* not found, loading */
+.route-state { padding-block: var(--sp-8); }
+.route-state .state { padding-block: var(--sp-8); }

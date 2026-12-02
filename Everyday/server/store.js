@@ -163,13 +163,18 @@ export function createStore({ liveDir = path.join(ROOT, 'runs', 'live'), savedDi
           proof: run.proof ? { matched: run.proof.matched, total: run.proof.total } : null,
           firstDraft: run.rounds?.[0] ? { matched: run.rounds[0].matched, total: run.rounds[0].total } : null,
           issues: run.issues?.length || 0,
+          errors: (run.issues || []).filter((i) => i.verdict === 'error').length,
+          intentional: run.intentional?.length || 0,
+          createdAt: run.savedAt || run.createdAt,
+          models: run.models,
+          featured: run.featured || 0,
           cost: run.cost,
           totalMs: run.timing?.totalMs,
           inputs: run.spec?.inputs?.length || 0,
           outputs: run.spec?.outputs?.length || 0,
         });
       }
-      return out;
+      return out.sort((a, b) => (b.featured - a.featured) || a.title.localeCompare(b.title));
     },
     openExample(slug) {
       if (!safeId(slug)) return null;

@@ -1,0 +1,414 @@
+{
+ "toolId": "benjamin-rogers-1057-fp-l-operating-margin-comparison",
+ "version": 1,
+ "createdAt": "2026-12-02T10:22:54.734Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "explain": "claude-haiku-5-5"
+ },
+ "cost": {
+  "usd": 0.124058,
+  "inputTokens": 31563,
+  "outputTokens": 7018,
+  "cacheReadTokens": 4320,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 46044,
+  "stages": {
+   "parse": 58,
+   "graph": 41,
+   "understand": 11560,
+   "prepare": 165,
+   "translate": 25305,
+   "prove": 2188,
+   "audit": 22,
+   "explain": 6547
+  },
+  "claudeMs": 43396
+ },
+ "workbookMeta": {
+  "fileName": "benjamin_rogers__1057__FP&L Operating Margin Comparison.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Sheet1",
+    "ref": "A1:Z404",
+    "cells": 953,
+    "formulas": 214
+   },
+   {
+    "name": "Sheet2",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 214,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "FP&L Operating Margin Comparison",
+  "summary": "Compares two 20-year projections of a power plant, the FP&L model and the ENA model (based on a prospectus). It compares revenues, expenses and operating margins by year, and the difference in present value at 9% for management.",
+  "inputs": [
+   {
+    "cell": "Sheet1!F5",
+    "name": "startYear",
+    "label": "First year",
+    "kind": "integer",
+    "value": 2001,
+    "min": 2000,
+    "max": 2030
+   },
+   {
+    "cell": "Sheet1!F8",
+    "name": "fplPpaDemandFirstYear",
+    "label": "PPA Demand (FP&L, 2001)",
+    "kind": "number",
+    "value": 314916.49473066704,
+    "unit": "USD thousand",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "Sheet1!F9",
+    "name": "fplMarketFirstYear",
+    "label": "Market (FP&L, 2001)",
+    "kind": "number",
+    "value": 976.6391450419983,
+    "unit": "USD thousand",
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Sheet1!F10",
+    "name": "fplSteamHedgesFirstYear",
+    "label": "Steam/Hedges (FP&L, 2001)",
+    "kind": "number",
+    "value": 4668.3,
+    "unit": "USD thousand",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Sheet1!F11",
+    "name": "fplInterestFirstYear",
+    "label": "Interest (FP&L, 2001)",
+    "kind": "number",
+    "value": 1645.5984374584996,
+    "unit": "USD thousand",
+    "min": 0,
+    "max": 5000
+   },
+   {
+    "cell": "Sheet1!F18",
+    "name": "enaBellinghamPpaFirstYear",
+    "label": "Bellingham PPA (ENA, 2001)",
+    "kind": "number",
+    "value": 166134.8,
+    "unit": "USD thousand",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "Sheet1!F20",
+    "name": "enaBellinghamSteamFirstYear",
+    "label": "Bellingham Steam/Hedges (ENA, 2001)",
+    "kind": "number",
+    "value": 1626,
+    "unit": "USD thousand",
+    "min": 0,
+    "max": 5000
+   },
+   {
+    "cell": "Sheet1!F27",
+    "name": "enaSayrevilleRevenueFirstYear",
+    "label": "Total Sayreville Revenue (ENA, 2001)",
+    "kind": "number",
+    "value": 151896.8,
+    "unit": "USD thousand",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "Sheet1!F54",
+    "name": "fplTotalExpenseFirstYear",
+    "label": "Total Expense (FP&L, 2001)",
+    "kind": "number",
+    "value": 186780.10636162234,
+    "unit": "USD thousand",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "Sheet1!F60",
+    "name": "enaGasCostFirstYear",
+    "label": "Cost of Gas Used in Generation (ENA, 2001)",
+    "kind": "number",
+    "value": 165394.95966,
+    "unit": "USD thousand",
+    "min": 0,
+    "max": 300000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Sheet1!E87",
+    "name": "pvMarginDifference",
+    "label": "Difference in PV of operating margins (FP&L minus ENA)",
+    "unit": "USD thousand"
+   },
+   {
+    "cell": "Sheet1!F81",
+    "name": "fplOperatingMargin",
+    "label": "FP&L operating margin",
+    "unit": "USD thousand"
+   },
+   {
+    "cell": "Sheet1!F82",
+    "name": "enaOperatingMargin",
+    "label": "ENA operating margin",
+    "unit": "USD thousand"
+   },
+   {
+    "cell": "Sheet1!F33",
+    "name": "revenueComparison",
+    "label": "Revenue Comparison",
+    "unit": "USD thousand"
+   },
+   {
+    "cell": "Sheet1!F74",
+    "name": "expenseComparison",
+    "label": "Expense Comparison",
+    "unit": "USD thousand"
+   },
+   {
+    "cell": "Sheet1!F24",
+    "name": "sayrevillePpaRevenue",
+    "label": "Sayreville PPA",
+    "unit": "USD thousand"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "FP&L revenue",
+    "cells": [
+     "Sheet1!F8:Y12",
+     "Sheet1!F14"
+    ],
+    "explanation": "Sums PPA demand, market, steam/hedges and interest revenue per year into the FP&L total (row 12). Row 14 discounts it at 9%."
+   },
+   {
+    "title": "ENA revenue",
+    "cells": [
+     "Sheet1!F18:Z29",
+     "Sheet1!F31"
+    ],
+    "explanation": "Adds Bellingham revenue (row 21) and Sayreville revenue (row 27) into the consolidated ENA revenue (row 29). Sayreville PPA (row 24) is the total less market and steam. Row 31 gives the PV at 9%."
+   },
+   {
+    "title": "Revenue comparison",
+    "cells": [
+     "Sheet1!F33:Z33"
+    ],
+    "explanation": "Yearly ENA revenue minus FP&L revenue."
+   },
+   {
+    "title": "Expenses",
+    "cells": [
+     "Sheet1!F54:Y54",
+     "Sheet1!E56",
+     "Sheet1!F60:Z70",
+     "Sheet1!E72"
+    ],
+    "explanation": "FP&L total expense is entered by year (row 54). ENA expenses are summed from the cost lines in rows 60–69 into row 70. Each is discounted at 9%."
+   },
+   {
+    "title": "Expense comparison",
+    "cells": [
+     "Sheet1!F74:Y74"
+    ],
+    "explanation": "Yearly ENA expenses minus FP&L expenses."
+   },
+   {
+    "title": "Operating margin and PV difference",
+    "cells": [
+     "Sheet1!F81:Z82",
+     "Sheet1!E85:E87"
+    ],
+    "explanation": "Operating margin is revenue minus expense for each model per year. The PV of each margin is revenue PV minus expense PV, and E87 is the FP&L advantage over ENA."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  function npv(rate, arr) { let s = 0; for (let i = 0; i < arr.length; i++) { s += arr[i] / Math.pow(1 + rate, i + 1); } return s; }\n  // Sheet1!F8:Y11 FP&L revenue lines (first year from input)\n  const ppa = [input.fplPpaDemandFirstYear, 316970.1140317798,336236.0187294425,349315.9266856953,353926.79540736775,365865.5416245862,377103.94714052376,368868.7623171151,392158.1693291528,409581.308656455,329711.2603515608,130704.4626106195,132812.68959512364,126021.62004267666,139860.7823306015,101639.22935478346,10767.966111013224,11066.591925859262,11256.87074336684,10729.351448036938];\n  const mkt = [input.fplMarketFirstYear, 976.6391450419983,976.6391450419983,987.8524480819974,14352.913746422539,15861.039030146152,17281.214211465132,16414.39096481401,19507.644677541,23752.456076372448,81229.3447892004,207482.35791926598,214984.64174684658,210622.91863766633,217143.0672455419,268117.0608500826,355545.36208538146,366878.94316448935,377465.45355150447,366013.988853142];\n  const steam = [input.fplSteamHedgesFirstYear, 4668.3,4736.322377622378,4804.344755244754,5225.300988017726,5355.446981160889,5427.501390927007,4496.401193086958,5280.121428574294,5369.87891800744,4664.557781807911,2805.684500390909,2843.1260331045937,2432.1825535888306,2376.115898412522,2427.2423263392484,2924.2354701240592,3278.6673362487836,3322.0574573095373,2836.2402842010297];\n  const intr = [input.fplInterestFirstYear, 1922.7405428471066,2585.39920531224,3271.5010494036214,1657.841572361289,1592.6922795756493,1703.5788210396117,1794.9093760631633,1721.3177413018525,1637.3169666435674,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351];\n  // Sheet1!F12:Y12 total FP&L revenue\n  const fplRev = ppa.map((v, i) => xl.sum(ppa[i], mkt[i], steam[i], intr[i]));\n  // Sheet1!F14 PV at 9%\n  const fplRevPV = npv(0.09, fplRev);\n  // Sheet1!F18:Y20 Bellingham\n  const bPpa = [input.enaBellinghamPpaFirstYear, 160305.3,180246.6,181557.2,194154.7,203373,210748.7,204596.9,231312.2,234393.4,215775.7,130819.54763956746,133206.47692115017,127223.09392551729,140743.06554543047,107709.78631765189,10702.34370661132,10889.284208036846,11079.490045731814,11273.018256137611];\n  const bSteam = [input.enaBellinghamSteamFirstYear, 1482,2078,2130,2325,2417,2449,1477,2220,2269,2699,1613.5692307692311,1894.9095069033535,2225.303985030092,2613.3057054968776,3068.959007993769,0,0,0,0];\n  // Sheet1!F21 Bellingham total (market row 19 is 0)\n  const bTotal = bPpa.map((v, i) => v + 0 + bSteam[i]);\n  // Sheet1!F27:Y27 Sayreville total revenue\n  const sayTotal = [input.enaSayrevilleRevenueFirstYear, 150583,147997.8,160903.2,162896,165749,169711.5,167630,164095.8,178725.9,115540.2,0,0,0,0,0,0,0,0,0];\n  // Sheet1!F24 Sayreville PPA = total - steam(F26) - market(F25)\n  const sayrevillePpaRevenue = sayTotal[0] - 2747 - 0;\n  // Sheet1!F29:Y29 consolidated ENA revenue\n  const enaRev = sayTotal.map((v, i) => v + bTotal[i]);\n  // Sheet1!F31 PV\n  const enaRevPV = npv(0.09, enaRev);\n  // Sheet1!F33 revenue comparison\n  const revenueComparison = enaRev[0] - fplRev[0];\n  // Sheet1!F54:Y54 FP&L expense\n  const fplExp = [input.fplTotalExpenseFirstYear, 197186.1462408306,198835.48523364982,205793.8479887022,225715.47246132154,231266.0988476829,235266.2608842571,239894.89917212713,246129.33244047302,254858.47223157965,263294.5451662116,270032.48837022675,276008.1019250937,230475.79512625487,232895.91521286507,239235.9643033324,247664.98197163708,250416.7817284302,254549.0148996853,259234.22617613504];\n  // Sheet1!E56 NPV over E54:Y54 (E54 blank is ignored)\n  const fplExpPV = npv(0.09, fplExp);\n  // Sheet1!F60:Z69 ENA cost lines\n  const costs = [\n    [input.enaGasCostFirstYear, 168355.3302,166969.69536,178739.36967,182346.9708,189944.5208,194643.69616000002,198231.37894999998,195730.92336000002,209433.91544999997,179894.515,100997.8075449941,104036.26745183648,60338.06353560991,65296.66711150977,65050.83353001317,8288.943044844875,9293.85188249625,9466.871606871877,9056.309771454002,9768.267643808626],\n    [4791.96,4681.10116513984,4916.557594722741,5152.160282836496,5357.052205036638,5519.035138738938,5663.945556124399,5512.454113561671,5771.681549956274,6029.991557836749,4933.2023708674005,2496.4470347122656,2546.2847732327564,2435.11132245737,2694.044832798571,2092.9712752181304,341.1227617113504,350.4765658731633,360.3678858880073,370.827342691566,286.610995937235],\n    [16836.04,5817.89883486016,6482.442405277259,5891.839717163504,3234.9477949633615,4039.9648612610617,10232.0544438756,6417.545886438329,6402.318450043726,1085.0084421632505,7020.7976291325995,909.0449252819071,3154.3522021809677,5065.320253621139,695.0249309318401,5252.417781362656,356.4739306450483,366.2486736710412,376.5851217792536,387.5152739053426,399.345376525734],\n    [1589,2570,2644.59267331468,2720.024899218988,2796.245489634234,2872.3598113589437,2949.10658539871,3026.426170268481,3104.5597342546016,3183.46601794119,3263.7397736703733,1149.4061133198127,1178.5045304063294,1208.8120039402174,1240.3834558954427,1273.5253444693656,0,0,0,0,0],\n    [1776,1829.3276627606056,1882.422775886601,1936.115483089075,1990.3693486604975,2044.5475721092412,2099.175975525032,2154.212106060222,2209.827627457065,2265.9931712366415,2323.1320825008756,1292.523277832895,1325.2448555212056,1359.3260341237028,1394.828574169579,1432.0970921953053,0,0,0,0,0],\n    [1412,1454.3978940416525,1496.6109006485815,1539.299021464963,1582.4332884620624,1625.5074165643293,1668.9394580187757,1712.695660899231,1756.9125056133876,1801.5666428976003,1846.9946511774983,946.5989980809379,970.5631410767338,995.5230083935004,1021.523831290169,1048.8179949065204,0,0,0,0,0],\n    [4806,4950.308979294747,5093.988660422863,5239.285479575505,5386.100838773847,5532.711504255075,5680.5403932282115,5829.472624845398,5979.972735111855,6131.9612505423975,6286.583777308113,5277.3564538903265,5410.958248269155,5550.111276256114,5695.067705323094,5847.234600498673,0,0,0,0,0],\n    [4402,4534.1781370901945,4665.779875818028,4798.862813377314,4933.336640092067,5067.6229799689645,5203.025137534455,5339.437889007376,5477.286720757884,5616.498839968298,5758.123551333816,2951.082712147513,3025.7924553964463,3103.606432682853,3184.6656553394646,3269.7569501264184,0,0,0,0,0],\n    [978,1007.366246722901,1036.6044340186352,1066.171701836214,1096.0479859177742,1125.8826157223189,1155.965148684393,1186.2722070534335,1216.898321876695,1247.827320647205,1279.2923292150097,655.6471813903381,672.2455750517322,689.5336417909657,707.5427103412079,726.4475913729301,0,0,0,0,0],\n    [1499,2702,2939.8604858899284,2850.888228949464,2909.0730313979484,2899.236662807696,2909.526292499665,2747.930038590452,2999.495947057726,2882.215798126805,2997.2080794238254,2405.7111882588297,2466.6142813731235,2530.0479340424527,2596.127098158686,2665.49319184687,0,0,0,0,0]\n  ];\n  // Sheet1!F70:Z70 total ENA expense\n  const enaExp = costs[0].map((v, i) => xl.sum(costs.map(r => r[i])));\n  // Sheet1!E72 PV over F70:Z70 (21 periods)\n  const enaExpPV = npv(0.09, enaExp);\n  // Sheet1!F74 expense comparison\n  const expenseComparison = enaExp[0] - fplExp[0];\n  // Sheet1!F81, F82 operating margins\n  const fplOperatingMargin = fplRev[0] - fplExp[0];\n  const enaOperatingMargin = enaRev[0] - enaExp[0];\n  // Sheet1!E85:E87 PV margins and difference\n  const fplMarginPV = fplRevPV - fplExpPV;\n  const enaMarginPV = enaRevPV - enaExpPV;\n  const pvMarginDifference = fplMarginPV - enaMarginPV;\n  return { pvMarginDifference, fplOperatingMargin, enaOperatingMargin, revenueComparison, expenseComparison, sayrevillePpaRevenue };\n}",
+ "programNotes": "ENA expense PV (E72) discounts 21 years (F70:Z70) while the other PVs cover 20 years; E56 NPV range starts at blank E54, which Excel skips so periods begin at F. Sayreville PPA subtracts hardcoded steam 2747 and market 0.",
+ "firstDraftProgram": "function calculate(input) {\n  function npv(rate, arr) { let s = 0; for (let i = 0; i < arr.length; i++) { s += arr[i] / Math.pow(1 + rate, i + 1); } return s; }\n  // Sheet1!F8:Y11 FP&L revenue lines (first year from input)\n  const ppa = [input.fplPpaDemandFirstYear, 316970.1140317798,336236.0187294425,349315.9266856953,353926.79540736775,365865.5416245862,377103.94714052376,368868.7623171151,392158.1693291528,409581.308656455,329711.2603515608,130704.4626106195,132812.68959512364,126021.62004267666,139860.7823306015,101639.22935478346,10767.966111013224,11066.591925859262,11256.87074336684,10729.351448036938];\n  const mkt = [input.fplMarketFirstYear, 976.6391450419983,976.6391450419983,987.8524480819974,14352.913746422539,15861.039030146152,17281.214211465132,16414.39096481401,19507.644677541,23752.456076372448,81229.3447892004,207482.35791926598,214984.64174684658,210622.91863766633,217143.0672455419,268117.0608500826,355545.36208538146,366878.94316448935,377465.45355150447,366013.988853142];\n  const steam = [input.fplSteamHedgesFirstYear, 4668.3,4736.322377622378,4804.344755244754,5225.300988017726,5355.446981160889,5427.501390927007,4496.401193086958,5280.121428574294,5369.87891800744,4664.557781807911,2805.684500390909,2843.1260331045937,2432.1825535888306,2376.115898412522,2427.2423263392484,2924.2354701240592,3278.6673362487836,3322.0574573095373,2836.2402842010297];\n  const intr = [input.fplInterestFirstYear, 1922.7405428471066,2585.39920531224,3271.5010494036214,1657.841572361289,1592.6922795756493,1703.5788210396117,1794.9093760631633,1721.3177413018525,1637.3169666435674,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351,1544.335921012351];\n  // Sheet1!F12:Y12 total FP&L revenue\n  const fplRev = ppa.map((v, i) => xl.sum(ppa[i], mkt[i], steam[i], intr[i]));\n  // Sheet1!F14 PV at 9%\n  const fplRevPV = npv(0.09, fplRev);\n  // Sheet1!F18:Y20 Bellingham\n  const bPpa = [input.enaBellinghamPpaFirstYear, 160305.3,180246.6,181557.2,194154.7,203373,210748.7,204596.9,231312.2,234393.4,215775.7,130819.54763956746,133206.47692115017,127223.09392551729,140743.06554543047,107709.78631765189,10702.34370661132,10889.284208036846,11079.490045731814,11273.018256137611];\n  const bSteam = [input.enaBellinghamSteamFirstYear, 1482,2078,2130,2325,2417,2449,1477,2220,2269,2699,1613.5692307692311,1894.9095069033535,2225.303985030092,2613.3057054968776,3068.959007993769,0,0,0,0];\n  // Sheet1!F21 Bellingham total (market row 19 is 0)\n  const bTotal = bPpa.map((v, i) => v + 0 + bSteam[i]);\n  // Sheet1!F27:Y27 Sayreville total revenue\n  const sayTotal = [input.enaSayrevilleRevenueFirstYear, 150583,147997.8,160903.2,162896,165749,169711.5,167630,164095.8,178725.9,115540.2,0,0,0,0,0,0,0,0,0];\n  // Sheet1!F24 Sayreville PPA = total - steam(F26) - market(F25)\n  const sayrevillePpaRevenue = sayTotal[0] - 2747 - 0;\n  // Sheet1!F29:Y29 consolidated ENA revenue\n  const enaRev = sayTotal.map((v, i) => v + bTotal[i]);\n  // Sheet1!F31 PV\n  const enaRevPV = npv(0.09, enaRev);\n  // Sheet1!F33 revenue comparison\n  const revenueComparison = enaRev[0] - fplRev[0];\n  // Sheet1!F54:Y54 FP&L expense\n  const fplExp = [input.fplTotalExpenseFirstYear, 197186.1462408306,198835.48523364982,205793.8479887022,225715.47246132154,231266.0988476829,235266.2608842571,239894.89917212713,246129.33244047302,254858.47223157965,263294.5451662116,270032.48837022675,276008.1019250937,230475.79512625487,232895.91521286507,239235.9643033324,247664.98197163708,250416.7817284302,254549.0148996853,259234.22617613504];\n  // Sheet1!E56 NPV over E54:Y54 (E54 blank is ignored)\n  const fplExpPV = npv(0.09, fplExp);\n  // Sheet1!F60:Z69 ENA cost lines\n  const costs = [\n    [input.enaGasCostFirstYear, 168355.3302,166969.69536,178739.36967,182346.9708,189944.5208,194643.69616000002,198231.37894999998,195730.92336000002,209433.91544999997,179894.515,100997.8075449941,104036.26745183648,60338.06353560991,65296.66711150977,65050.83353001317,8288.943044844875,9293.85188249625,9466.871606871877,9056.309771454002,9768.267643808626],\n    [4791.96,4681.10116513984,4916.557594722741,5152.160282836496,5357.052205036638,5519.035138738938,5663.945556124399,5512.454113561671,5771.681549956274,6029.991557836749,4933.2023708674005,2496.4470347122656,2546.2847732327564,2435.11132245737,2694.044832798571,2092.9712752181304,341.1227617113504,350.4765658731633,360.3678858880073,370.827342691566,286.610995937235],\n    [16836.04,5817.89883486016,6482.442405277259,5891.839717163504,3234.9477949633615,4039.9648612610617,10232.0544438756,6417.545886438329,6402.318450043726,1085.0084421632505,7020.7976291325995,909.0449252819071,3154.3522021809677,5065.320253621139,695.0249309318401,5252.417781362656,356.4739306450483,366.2486736710412,376.5851217792536,387.5152739053426,399.345376525734],\n    [1589,2570,2644.59267331468,2720.024899218988,2796.245489634234,2872.3598113589437,2949.10658539871,3026.426170268481,3104.5597342546016,3183.46601794119,3263.7397736703733,1149.4061133198127,1178.5045304063294,1208.8120039402174,1240.3834558954427,1273.5253444693656,0,0,0,0,0],\n    [1776,1829.3276627606056,1882.422775886601,1936.115483089075,1990.3693486604975,2044.5475721092412,2099.175975525032,2154.212106060222,2209.827627457065,2265.9931712366415,2323.1320825008756,1292.523277832895,1325.2448555212056,1359.3260341237028,1394.828574169579,1432.0970921953053,0,0,0,0,0],\n    [1412,1454.3978940416525,1496.6109006485815,1539.299021464963,1582.4332884620624,1625.5074165643293,1668.9394580187757,1712.695660899231,1756.9125056133876,1801.5666428976003,1846.9946511774983,946.5989980809379,970.5631410767338,995.5230083935004,1021.523831290169,1048.8179949065204,0,0,0,0,0],\n    [4806,4950.308979294747,5093.988660422863,5239.285479575505,5386.100838773847,5532.711504255075,5680.5403932282115,5829.472624845398,5979.972735111855,6131.9612505423975,6286.583777308113,5277.3564538903265,5410.958248269155,5550.111276256114,5695.067705323094,5847.234600498673,0,0,0,0,0],\n    [4402,4534.1781370901945,4665.779875818028,4798.862813377314,4933.336640092067,5067.6229799689645,5203.025137534455,5339.437889007376,5477.286720757884,5616.498839968298,5758.123551333816,2951.082712147513,3025.7924553964463,3103.606432682853,3184.6656553394646,3269.7569501264184,0,0,0,0,0],\n    [978,1007.366246722901,1036.6044340186352,1066.171701836214,1096.0479859177742,1125.8826157223189,1155.965148684393,1186.2722070534335,1216.898321876695,1247.827320647205,1279.2923292150097,655.6471813903381,672.2455750517322,689.5336417909657,707.5427103412079,726.4475913729301,0,0,0,0,0],\n    [1499,2702,2939.8604858899284,2850.888228949464,2909.0730313979484,2899.236662807696,2909.526292499665,2747.930038590452,2999.495947057726,2882.215798126805,2997.2080794238254,2405.7111882588297,2466.6142813731235,2530.0479340424527,2596.127098158686,2665.49319184687,0,0,0,0,0]\n  ];\n  // Sheet1!F70:Z70 total ENA expense\n  const enaExp = costs[0].map((v, i) => xl.sum(costs.map(r => r[i])));\n  // Sheet1!E72 PV over F70:Z70 (21 periods)\n  const enaExpPV = npv(0.09, enaExp);\n  // Sheet1!F74 expense comparison\n  const expenseComparison = enaExp[0] - fplExp[0];\n  // Sheet1!F81, F82 operating margins\n  const fplOperatingMargin = fplRev[0] - fplExp[0];\n  const enaOperatingMargin = enaRev[0] - enaExp[0];\n  // Sheet1!E85:E87 PV margins and difference\n  const fplMarginPV = fplRevPV - fplExpPV;\n  const enaMarginPV = enaRevPV - enaExpPV;\n  const pvMarginDifference = fplMarginPV - enaMarginPV;\n  return { pvMarginDifference, fplOperatingMargin, enaOperatingMargin, revenueComparison, expenseComparison, sayrevillePpaRevenue };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "pvMarginDifference": 0,
+   "fplOperatingMargin": 0,
+   "enaOperatingMargin": 0,
+   "revenueComparison": 0,
+   "expenseComparison": 0,
+   "sayrevillePpaRevenue": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 46,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9953,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 2186
+ },
+ "issues": [
+  {
+   "id": "ref-to-blank:Sheet1!Z33",
+   "kind": "ref-to-blank",
+   "cell": "Sheet1!Z33",
+   "severity": "risk",
+   "evidence": "Sheet1!Z33 (=Z29-Z12) uses Sheet1!Z12, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
+   "verdict": "error",
+   "title": "Revenue comparison year 20 ignores its input",
+   "why": "Z33 subtracts empty cell Z12 while the prior years X33 and Y33 subtract a real input, so the final year of the Revenue Comparison is likely understated.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  },
+  {
+   "id": "ref-to-blank:Sheet1!Z81",
+   "kind": "ref-to-blank",
+   "cell": "Sheet1!Z81",
+   "severity": "risk",
+   "evidence": "Sheet1!Z81 (=Z12-Z54) uses Sheet1!Z12, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
+   "verdict": "error",
+   "title": "FP&L margin final year missing its revenue input",
+   "why": "Z81 subtracts empty cell Z12 while X81 and Y81 use the same row pattern with real values, so the last year of the FP&L operating margin likely overstates the result.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  },
+  {
+   "id": "ref-to-blank:Sheet1!W24",
+   "kind": "ref-to-blank",
+   "cell": "Sheet1!W24",
+   "severity": "risk",
+   "evidence": "Sheet1!W24 (=W27-W26-W25) uses Sheet1!W25, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
+   "verdict": "check",
+   "title": "Empty input row feeds a 20-year projection",
+   "why": "W24 subtracts empty cell W25 and shows 0, while neighbouring cells U24 to Y24 use the same formula pattern, so a missing value in W25 could quietly distort the margin.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  },
+  {
+   "id": "ref-to-blank:Sheet1!X24",
+   "kind": "ref-to-blank",
+   "cell": "Sheet1!X24",
+   "severity": "risk",
+   "evidence": "Sheet1!X24 (=X27-X26-X25) uses Sheet1!X25, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
+   "verdict": "check",
+   "title": "Empty input row feeds a 20-year projection",
+   "why": "X24 subtracts empty cell X25 and shows 0, matching its neighbours' pattern, so it is unclear whether a value was meant to be entered there.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  },
+  {
+   "id": "ref-to-blank:Sheet1!Y24",
+   "kind": "ref-to-blank",
+   "cell": "Sheet1!Y24",
+   "severity": "risk",
+   "evidence": "Sheet1!Y24 (=Y27-Y26-Y25) uses Sheet1!Y25, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
+   "verdict": "check",
+   "title": "Empty input row feeds a 20-year projection",
+   "why": "Y24 subtracts empty cell Y25 and shows 0, matching its neighbours' pattern, so a missing entry could silently change the result.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  },
+  {
+   "id": "ref-to-blank:Sheet1!Z24",
+   "kind": "ref-to-blank",
+   "cell": "Sheet1!Z24",
+   "severity": "risk",
+   "evidence": "Sheet1!Z24 (=Z27-Z26-Z25) uses Sheet1!Z25, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
+   "verdict": "check",
+   "title": "Empty input row feeds a 20-year projection",
+   "why": "Z24 subtracts empty cell Z25 and shows 0, matching its neighbours' pattern, so it is unclear whether a value belongs there.",
+   "triaged": true,
+   "triageModel": "claude-haiku-5-5"
+  }
+ ],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 11558,
+   "usd": 0.054146,
+   "inputTokens": 17828,
+   "outputTokens": 1832,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 25293,
+   "usd": 0.069398,
+   "inputTokens": 11939,
+   "outputTokens": 4534,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-haiku-5-5",
+   "ms": 6545,
+   "usd": 0.000514,
+   "inputTokens": 1796,
+   "outputTokens": 652,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:22:54.735Z"
+}

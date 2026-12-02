@@ -45,6 +45,9 @@ async function one(file) {
       rounds: run.rounds?.length ?? 0,
       inputs: run.spec?.inputs?.length ?? 0, outputs: run.spec?.outputs?.length ?? 0,
       issues: run.issues?.length ?? 0,
+      errorsFound: (run.issues || []).filter((i) => i.verdict === 'error').length,
+      toCheck: (run.issues || []).filter((i) => i.verdict === 'check').length,
+      intentional: run.intentional?.length ?? 0,
       moneyIssues: (run.issues || []).filter((i) => i.severity === 'money').length,
       usd: run.cost?.usd ?? 0, ms: Date.now() - started,
     };
@@ -62,7 +65,7 @@ async function main() {
       const file = files[next++];
       const r = await one(file);
       results.push(r);
-      console.log(`${r.status.padEnd(8)} ${file}  ${r.matched ?? ''}/${r.total ?? ''}  first ${r.firstDraftMatched ?? '-'}  issues ${r.issues ?? '-'}  $${(r.usd || 0).toFixed(3)}  ${(r.ms / 1000).toFixed(0)}s  ${r.status === 'error' ? r.statusLine : ''}`);
+      console.log(`${r.status.padEnd(8)} ${file}  ${r.matched ?? ''}/${r.total ?? ''}  first ${r.firstDraftMatched ?? '-'}  errors ${r.errorsFound ?? '-'} check ${r.toCheck ?? '-'} intentional ${r.intentional ?? '-'}  $${(r.usd || 0).toFixed(3)}  ${(r.ms / 1000).toFixed(0)}s  ${r.status === 'error' ? r.statusLine : ''}`);
     }
   }
   await Promise.all(Array.from({ length: Math.min(concurrency, files.length) }, worker));
@@ -82,6 +85,9 @@ async function main() {
     casesChecked: ok.reduce((s, r) => s + (r.total || 0), 0),
     issuesFound: ok.reduce((s, r) => s + (r.issues || 0), 0),
     moneyIssues: ok.reduce((s, r) => s + (r.moneyIssues || 0), 0),
+    errorsFound: ok.reduce((s, r) => s + (r.errorsFound || 0), 0),
+    toCheck: ok.reduce((s, r) => s + (r.toCheck || 0), 0),
+    intentional: ok.reduce((s, r) => s + (r.intentional || 0), 0),
     usd: +results.reduce((s, r) => s + (r.usd || 0), 0).toFixed(3),
     medianSeconds: median(ok.map((r) => r.ms / 1000)),
   };

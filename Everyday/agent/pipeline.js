@@ -4,7 +4,7 @@ import { createLedger, ClaudeError, MODELS, claudeMode } from './claude.js';
 import { understand } from './understand.js';
 import { translate } from './translate.js';
 import { repair, MAX_REPAIR_ROUNDS } from './repair.js';
-import { triageIssues, splitByVerdict } from './explain.js';
+import { triageIssues, splitByVerdict, TRIAGE_MODEL } from './explain.js';
 
 export const PIPELINE_TIMEOUT_MS = 4 * 60 * 1000;
 export const CASES = 10000;
@@ -263,7 +263,7 @@ export async function runPipeline(opts, onProgress = () => {}, deps = {}) {
     let intentional = [];
     let triageNote = null;
     if (issues.length) {
-      const ex = await timed('explain', () => triageIssues({ issues, workbook, spec, ledger, signal: ac.signal }));
+      const ex = await timed('explain', () => triageIssues({ issues, workbook, graph, spec, ledger, signal: ac.signal }));
       ({ issues, intentional } = splitByVerdict(ex.issues));
       if (ex.error) triageNote = `Issues were not reviewed by Claude (${ex.error}); showing what the checks found.`;
     }
@@ -274,7 +274,7 @@ export async function runPipeline(opts, onProgress = () => {}, deps = {}) {
       createdAt: new Date().toISOString(),
       source: 'live',
       claudeMode: claudeMode(),
-      models: { understand: MODELS.understand, translate: MODELS.translate, repair: MODELS.repair, explain: MODELS.explain },
+      models: { understand: MODELS.understand, translate: MODELS.translate, repair: MODELS.repair, triage: TRIAGE_MODEL },
       cost: null,
       timing: null,
       workbookMeta: workbookMeta(workbook, graph),

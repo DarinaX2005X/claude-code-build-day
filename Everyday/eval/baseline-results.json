@@ -1,0 +1,104 @@
+{
+ "summary": {
+  "ranAt": "2026-12-02T10:28:23.307Z",
+  "model": "claude-sonnet-5-5",
+  "workbooks": 10,
+  "baselineFullyMatched": 9,
+  "baselineDoesNotRun": 0,
+  "baselineMeanMatchShare": 0.9967,
+  "tieoutFullyMatched": 10,
+  "usd": 0.404
+ },
+ "rows": [
+  {
+   "slug": "benjamin-rogers-1129-r2bs",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0107
+  },
+  {
+   "slug": "benjamin-rogers-1032-coal-presentation-backup",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9999,
+   "tieoutFinal": 10000,
+   "usd": 0.0478
+  },
+  {
+   "slug": "chris-germany-2107-vng-nov-trpt2",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0234
+  },
+  {
+   "slug": "benjamin-rogers-1057-fp-l-operating-margin-comparison",
+   "baselineMatched": 9667,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0682
+  },
+  {
+   "slug": "chris-germany-2916-1999-2000-winter-oil-orders",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0325
+  },
+  {
+   "slug": "chris-stokley-3842-slc-march-2001-from-max-sale-only",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0386
+  },
+  {
+   "slug": "dan-hyvl-4866-hl-pswap00-01",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0555
+  },
+  {
+   "slug": "daren-farmer-6521-3rdrev",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0394
+  },
+  {
+   "slug": "gerald-nemec-11391-costestimatecarbonblack",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0537
+  },
+  {
+   "slug": "holden-salisbury-12296-calculator",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9995,
+   "tieoutFinal": 10000,
+   "usd": 0.0343
+  }
+ ]
+}

@@ -346,6 +346,8 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
     if (!file.startsWith(WEB)) return sendJson(res, 403, { error: 'Forbidden' });
     try { if (fs.statSync(file).isDirectory()) file = path.join(file, 'index.html'); } catch { /* handled below */ }
     if (!fs.existsSync(file) && appRoute) file = path.join(WEB, 'dev.html');
+    // Unknown page paths (no file extension) get the app, which shows its own not-found screen.
+    if (!fs.existsSync(file) && !path.extname(rel)) file = path.join(WEB, 'index.html');
     if (!fs.existsSync(file)) {
       res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8', ...SECURITY });
       return res.end('Not found');

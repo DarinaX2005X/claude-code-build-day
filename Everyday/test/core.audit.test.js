@@ -25,7 +25,7 @@ test('finds the planted mistakes with addresses, evidence and fixes', () => {
   assert.deepEqual(sum.fix, { cell: 'Sales!D9', formula: 'SUM(D2:D8)' });
   assert.match(sum.evidence, /D8/);
 
-  assert.ok(issues['ref-to-blank:Sales!E2']);
+  assert.ok(issues['ref-to-blank:Sales!E5'], 'gap in the fee-rate column');
   assert.ok(issues['error-value:Sales!H2']);
   assert.ok(issues['external-link:Sales!H3']);
   assert.ok(issues['circular:Loop!A1']);

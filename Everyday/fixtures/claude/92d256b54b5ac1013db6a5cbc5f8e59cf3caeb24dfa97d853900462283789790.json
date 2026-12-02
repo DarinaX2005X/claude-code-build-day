@@ -1,0 +1,22 @@
+{
+ "stage": "explain",
+ "model": "claude-sonnet-5-5",
+ "data": {
+  "issues": [
+   {
+    "id": "hardcoded-in-formula-run:Estimate!D4",
+    "verdict": "error",
+    "title": "Paint cost typed in instead of calculated",
+    "why": "Estimate!D4 is a typed 310 while neighbouring rows multiply quantity by price, so changing the gallons in B4 or price in C4 will not change the subtotal in D6 or the quote total."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 635,
+  "output_tokens": 132,
+  "cache_read_input_tokens": 883,
+  "cache_creation_input_tokens": 0
+ },
+ "ms": 2484,
+ "recordedAt": "2026-12-02T10:25:37.433Z"
+}
