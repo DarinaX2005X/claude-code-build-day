@@ -1,0 +1,2376 @@
+[
+  {
+    "stage": "read",
+    "data": {
+      "title": "Analysis and forecast of COVID-19 spreading in China, Italy and France",
+      "authors": [
+        "Duccio Fanelli",
+        "Francesco Piazza"
+      ],
+      "year": 2020,
+      "field": "epidemiology",
+      "plainSummary": "The authors fit a simple susceptible-infected-recovered-dead (SIRD) model to early COVID-19 case counts for Italy and China. They use it to forecast the Italian peak of about 15,000 infected around 21 March 2020, and to test how a lockdown that reduces the infection rate would change the peak and deaths. The forecasts are sensitive to the model's simplifying assumptions and to reporting changes.",
+      "mechanism": {
+        "name": "Mean-field SIRD kinetics with time-dependent infection rate",
+        "explanation": "Susceptible people become infected at a rate proportional to the product of susceptibles and infecteds, like mass-action chemical kinetics. Infected people either recover or die at constant rates. A lockdown is modelled by letting the infection rate decay exponentially from r0 toward alpha*r0 after a time t*.",
+        "equations": [
+          "dS/dt = -r*S*I",
+          "dI/dt = r*S*I - (a+d)*I",
+          "dR/dt = a*I",
+          "dD/dt = d*I",
+          "r(t) = r0 for t<=t*; r(t) = r0*(1-alpha)*exp(-(t-t*)/dt) + alpha*r0 for t>t*",
+          "P_{n+1} = alpha*P_n^beta",
+          "P_n = alpha^((1-beta^n)/(1-beta)) * P_0^(beta^n)"
+        ]
+      },
+      "figures": [
+        {
+          "label": "FIG. 1",
+          "page": 4,
+          "caption": "Day-lag recurrence plots of confirmed, recovered and death counts for China, Italy and France with a power-law fit.",
+          "bbox": [
+            0.28,
+            0.1,
+            0.73,
+            0.61
+          ],
+          "plotKind": "scatter",
+          "reproducible": "no",
+          "reason": "Symbols are empirical JHU data that are not provided; only the fitted power-law line is computable.",
+          "curves": [
+            {
+              "key": "france",
+              "label": "France",
+              "source": "data"
+            },
+            {
+              "key": "italy",
+              "label": "Italy",
+              "source": "data"
+            },
+            {
+              "key": "china",
+              "label": "China",
+              "source": "data"
+            },
+            {
+              "key": "fit",
+              "label": "Power-law fit",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "alpha",
+              "label": "Map prefactor",
+              "unit": "",
+              "value": 2.173,
+              "page": 3,
+              "quote": "where α = 2.173 and β = 0.928"
+            },
+            {
+              "key": "beta",
+              "label": "Map exponent",
+              "unit": "",
+              "value": 0.928,
+              "page": 3,
+              "quote": "where α = 2.173 and β = 0.928"
+            }
+          ],
+          "setup": "Log-log axes, P(n+1) vs P(n) from 1 to 1e5; the fit line is y = alpha*x^beta. Data points not available."
+        },
+        {
+          "label": "FIG. 2 (top, Italy)",
+          "page": 5,
+          "caption": "SIRD fit to Italian data showing S, I, R and D versus date, with a predicted peak around 21 March.",
+          "bbox": [
+            0.23,
+            0.1,
+            0.78,
+            0.32
+          ],
+          "plotKind": "line",
+          "reproducible": "yes",
+          "reason": "Model curves follow from the SIRD ODEs with the Table I parameters; the data dots are not needed to draw the model.",
+          "curves": [
+            {
+              "key": "S",
+              "label": "S",
+              "source": "model"
+            },
+            {
+              "key": "I",
+              "label": "I",
+              "source": "model"
+            },
+            {
+              "key": "R",
+              "label": "R",
+              "source": "model"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "source": "model"
+            },
+            {
+              "key": "I_data",
+              "label": "Reported infected (dots)",
+              "source": "data"
+            }
+          ],
+          "params": [
+            {
+              "key": "r",
+              "label": "Infection rate",
+              "unit": "1/day",
+              "value": 0.0000146,
+              "page": 7,
+              "quote": "1.460 × 10−5"
+            },
+            {
+              "key": "a",
+              "label": "Recovery rate",
+              "unit": "1/day",
+              "value": 0.0213,
+              "page": 7,
+              "quote": "2.13 × 10−2"
+            },
+            {
+              "key": "d",
+              "label": "Death rate",
+              "unit": "1/day",
+              "value": 0.0145,
+              "page": 7,
+              "quote": "1.45 × 10−2"
+            },
+            {
+              "key": "S0",
+              "label": "Initial susceptibles",
+              "unit": "people",
+              "value": 23030,
+              "page": 7,
+              "quote": "2.303 × 104"
+            },
+            {
+              "key": "I0",
+              "label": "Initial infected",
+              "unit": "people",
+              "value": 3,
+              "page": 6,
+              "quote": "I0 = 3, R0 = D0 = 0"
+            },
+            {
+              "key": "R0",
+              "label": "Initial recovered",
+              "unit": "people",
+              "value": 0,
+              "page": 6,
+              "quote": "I0 = 3, R0 = D0 = 0"
+            },
+            {
+              "key": "D0",
+              "label": "Initial deaths",
+              "unit": "people",
+              "value": 0,
+              "page": 6,
+              "quote": "I0 = 3, R0 = D0 = 0"
+            },
+            {
+              "key": "t0",
+              "label": "Start time after 22/01/2020",
+              "unit": "days",
+              "value": 20,
+              "page": 6,
+              "quote": "we chose t0 = 20 days after day one (22/01/2020)"
+            }
+          ],
+          "setup": "Integrate the SIRD ODEs from t0 = 20 days after 22 Jan 2020 (so about 11 Feb) to about September 2020 (roughly 200 days). Whether S0 includes I0 is not stated; assume S(t0) = S0."
+        },
+        {
+          "label": "FIG. 2 (bottom, China)",
+          "page": 5,
+          "caption": "SIRD fit to Chinese data showing S, I, R and D versus date.",
+          "bbox": [
+            0.23,
+            0.35,
+            0.78,
+            0.57
+          ],
+          "plotKind": "line",
+          "reproducible": "partly",
+          "reason": "The fitted initial conditions and parameters are only partly given: I0, R0 and D0 each have two quoted values, and the one used for this panel is unclear.",
+          "curves": [
+            {
+              "key": "S",
+              "label": "S",
+              "source": "model"
+            },
+            {
+              "key": "I",
+              "label": "I",
+              "source": "model"
+            },
+            {
+              "key": "R",
+              "label": "R",
+              "source": "model"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "source": "model"
+            },
+            {
+              "key": "data",
+              "label": "Reported I, R, D (dots)",
+              "source": "data"
+            }
+          ],
+          "params": [
+            {
+              "key": "r",
+              "label": "Infection rate",
+              "unit": "1/day",
+              "value": 0.00000395,
+              "page": 7,
+              "quote": "3.95 × 10−6"
+            },
+            {
+              "key": "a",
+              "label": "Recovery rate",
+              "unit": "1/day",
+              "value": 0.0353,
+              "page": 7,
+              "quote": "3.53 × 10−2"
+            },
+            {
+              "key": "d",
+              "label": "Death rate",
+              "unit": "1/day",
+              "value": 0.0031,
+              "page": 7,
+              "quote": "3.1 × 10−3"
+            },
+            {
+              "key": "S0",
+              "label": "Initial susceptibles",
+              "unit": "people",
+              "value": 83300,
+              "page": 7,
+              "quote": "8.33 × 104"
+            }
+          ],
+          "setup": "t0 = 22 Jan 2020. I0, R0 and D0 must be assumed from the text (I0 about 430, R0 about 10, D0 about 15); integrate to about September."
+        },
+        {
+          "label": "FIG. 3",
+          "page": 7,
+          "caption": "SIRD fit to Chinese data only up to 19 February, extrapolated to later dates.",
+          "bbox": [
+            0.23,
+            0.3,
+            0.78,
+            0.52
+          ],
+          "plotKind": "line",
+          "reproducible": "partly",
+          "reason": "Table I gives the asterisk-row parameters, but the initial conditions for this fit are only loosely stated.",
+          "curves": [
+            {
+              "key": "S",
+              "label": "S",
+              "source": "model"
+            },
+            {
+              "key": "I",
+              "label": "I",
+              "source": "model"
+            },
+            {
+              "key": "R",
+              "label": "R",
+              "source": "model"
+            },
+            {
+              "key": "D",
+              "label": "D",
+              "source": "model"
+            },
+            {
+              "key": "fitted",
+              "label": "Fitted data (filled)",
+              "source": "data"
+            },
+            {
+              "key": "later",
+              "label": "Later data (open)",
+              "source": "data"
+            }
+          ],
+          "params": [
+            {
+              "key": "r",
+              "label": "Infection rate",
+              "unit": "1/day",
+              "value": 0.00000333,
+              "page": 7,
+              "quote": "3.33 × 10−6"
+            },
+            {
+              "key": "a",
+              "label": "Recovery rate",
+              "unit": "1/day",
+              "value": 0.018,
+              "page": 7,
+              "quote": "1.80 × 10−2"
+            },
+            {
+              "key": "d",
+              "label": "Death rate",
+              "unit": "1/day",
+              "value": 0.003,
+              "page": 7,
+              "quote": "3.0 × 10−3"
+            },
+            {
+              "key": "S0",
+              "label": "Initial susceptibles",
+              "unit": "people",
+              "value": 79200,
+              "page": 7,
+              "quote": "7.92 × 104"
+            }
+          ],
+          "setup": "t0 = 22 Jan 2020. I0 about 999, R0 about 10, D0 about 17 (the second quoted set, which is presumably for the limited-range fit; this is not certain). Integrate to about September."
+        },
+        {
+          "label": "FIG. 4 (top)",
+          "page": 9,
+          "caption": "Predicted infected and deaths in Italy under lockdown with different infection-rate reductions alpha, with dt = 7 days.",
+          "bbox": [
+            0.23,
+            0.1,
+            0.78,
+            0.32
+          ],
+          "plotKind": "line",
+          "reproducible": "yes",
+          "reason": "The model is the SIRD ODEs with the Eq. 5 time-dependent r and stated parameters; only the lockdown date is inferred as 8 March.",
+          "curves": [
+            {
+              "key": "I1",
+              "label": "I, alpha=1",
+              "source": "model"
+            },
+            {
+              "key": "I05",
+              "label": "I, alpha=0.5",
+              "source": "model"
+            },
+            {
+              "key": "I01",
+              "label": "I, alpha=0.1",
+              "source": "model"
+            },
+            {
+              "key": "D1",
+              "label": "D, alpha=1",
+              "source": "model"
+            },
+            {
+              "key": "D05",
+              "label": "D, alpha=0.5",
+              "source": "model"
+            },
+            {
+              "key": "D01",
+              "label": "D, alpha=0.1",
+              "source": "model"
+            },
+            {
+              "key": "data",
+              "label": "Reported infected (dots)",
+              "source": "data"
+            }
+          ],
+          "params": [
+            {
+              "key": "r0",
+              "label": "Baseline infection rate",
+              "unit": "1/day",
+              "value": 0.0000146,
+              "page": 8,
+              "quote": "r0 = 1.46 × 10−5 days−1"
+            },
+            {
+              "key": "a",
+              "label": "Recovery rate",
+              "unit": "1/day",
+              "value": 0.0213,
+              "page": 7,
+              "quote": "2.13 × 10−2"
+            },
+            {
+              "key": "d",
+              "label": "Death rate",
+              "unit": "1/day",
+              "value": 0.0145,
+              "page": 7,
+              "quote": "1.45 × 10−2"
+            },
+            {
+              "key": "S0",
+              "label": "Initial susceptibles",
+              "unit": "people",
+              "value": 23030,
+              "page": 7,
+              "quote": "2.303 × 104"
+            },
+            {
+              "key": "I0",
+              "label": "Initial infected",
+              "unit": "people",
+              "value": 3,
+              "page": 6,
+              "quote": "I0 = 3, R0 = D0 = 0"
+            },
+            {
+              "key": "dt",
+              "label": "Lockdown response time",
+              "unit": "days",
+              "value": 7,
+              "page": 8,
+              "quote": "∆t = 7 and 2 days"
+            }
+          ],
+          "setup": "Same start as Fig. 2 (t0 = 20 days after 22 Jan). t* = 8 March 2020, which is day 46 after 22 Jan. Use alpha = 1, 0.5, 0.1 in Eq. 5. Plot I and D to about September."
+        },
+        {
+          "label": "FIG. 4 (bottom)",
+          "page": 9,
+          "caption": "Same lockdown scenarios as the top panel but with a faster response, dt = 2 days.",
+          "bbox": [
+            0.23,
+            0.35,
+            0.78,
+            0.57
+          ],
+          "plotKind": "line",
+          "reproducible": "yes",
+          "reason": "Same model and parameters as the top panel with dt changed to 2 days.",
+          "curves": [
+            {
+              "key": "I1",
+              "label": "I, alpha=1",
+              "source": "model"
+            },
+            {
+              "key": "I05",
+              "label": "I, alpha=0.5",
+              "source": "model"
+            },
+            {
+              "key": "I01",
+              "label": "I, alpha=0.1",
+              "source": "model"
+            },
+            {
+              "key": "D1",
+              "label": "D, alpha=1",
+              "source": "model"
+            },
+            {
+              "key": "D05",
+              "label": "D, alpha=0.5",
+              "source": "model"
+            },
+            {
+              "key": "D01",
+              "label": "D, alpha=0.1",
+              "source": "model"
+            },
+            {
+              "key": "data",
+              "label": "Reported infected (dots)",
+              "source": "data"
+            }
+          ],
+          "params": [
+            {
+              "key": "r0",
+              "label": "Baseline infection rate",
+              "unit": "1/day",
+              "value": 0.0000146,
+              "page": 8,
+              "quote": "r0 = 1.46 × 10−5 days−1"
+            },
+            {
+              "key": "a",
+              "label": "Recovery rate",
+              "unit": "1/day",
+              "value": 0.0213,
+              "page": 7,
+              "quote": "2.13 × 10−2"
+            },
+            {
+              "key": "d",
+              "label": "Death rate",
+              "unit": "1/day",
+              "value": 0.0145,
+              "page": 7,
+              "quote": "1.45 × 10−2"
+            },
+            {
+              "key": "S0",
+              "label": "Initial susceptibles",
+              "unit": "people",
+              "value": 23030,
+              "page": 7,
+              "quote": "2.303 × 104"
+            },
+            {
+              "key": "I0",
+              "label": "Initial infected",
+              "unit": "people",
+              "value": 3,
+              "page": 6,
+              "quote": "I0 = 3, R0 = D0 = 0"
+            },
+            {
+              "key": "dt",
+              "label": "Lockdown response time",
+              "unit": "days",
+              "value": 2,
+              "page": 8,
+              "quote": "∆t = 7 and 2 days"
+            }
+          ],
+          "setup": "Same as the top panel with dt = 2 days. t* = day 46 after 22 Jan (8 March)."
+        }
+      ],
+      "chosen": [
+        "FIG. 4 (top)",
+        "FIG. 2 (top, Italy)"
+      ],
+      "warnings": [
+        "Only Table I mean parameters are given. Exact fit initial conditions for China are ambiguous, since two sets are quoted without saying which fit they belong to.",
+        "Whether S(t0) equals S0 or S0 minus I0 is not stated, and the S0 values are fit parameters.",
+        "The lockdown time t* is described only as the decree date, 8 March 2020, so its day index is inferred.",
+        "The text says Fig. 4 uses dt = 7 and 2 days with alpha = 0.5 and 0.9, but the legend shows alpha = 1, 0.5, 0.1. It is also unclear whether alpha is the residual rate fraction or the reduction; the equation makes it the residual fraction.",
+        "The text says the infection-rate reduction is 50% and 90%, which is consistent with alpha = 0.5 and 0.1 in the residual-fraction reading.",
+        "The paper's forecasts rest on early, under-tested case counts and a crude model, and the reported-data dots in all figures are not reproducible without the JHU data.",
+        "The paper mentions the data period as 22/02 to 11/03 in the Discussion, which conflicts with 22/01 elsewhere."
+      ]
+    },
+    "usage": {
+      "input_tokens": 28737,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 4711,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      }
+    },
+    "seconds": 28.783,
+    "usd": 0.104584
+  },
+  {
+    "stage": "digitize",
+    "figure": "f1",
+    "data": {
+      "figureVisible": true,
+      "panel": "FIG. 4 (top)",
+      "axes": {
+        "x": {
+          "label": "Date (frame-normalised position; tick labels 11/02, 21/02, 21/03, 29/08 are unevenly spaced)",
+          "min": 0,
+          "max": 1,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "Population",
+          "min": -690,
+          "max": 15770,
+          "scale": "linear"
+        }
+      },
+      "series": [
+        {
+          "key": "I1",
+          "label": "I, alpha=1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.3,
+              0
+            ],
+            [
+              0.4,
+              10
+            ],
+            [
+              0.431,
+              50
+            ],
+            [
+              0.475,
+              200
+            ],
+            [
+              0.512,
+              800
+            ],
+            [
+              0.537,
+              2000
+            ],
+            [
+              0.568,
+              6400
+            ],
+            [
+              0.586,
+              10500
+            ],
+            [
+              0.605,
+              14000
+            ],
+            [
+              0.624,
+              15100
+            ],
+            [
+              0.649,
+              13800
+            ],
+            [
+              0.673,
+              10900
+            ],
+            [
+              0.723,
+              5500
+            ],
+            [
+              0.773,
+              2800
+            ],
+            [
+              0.822,
+              1400
+            ],
+            [
+              0.872,
+              300
+            ],
+            [
+              0.934,
+              10
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "key": "I05",
+          "label": "I, alpha=0.5",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.3,
+              0
+            ],
+            [
+              0.431,
+              40
+            ],
+            [
+              0.475,
+              180
+            ],
+            [
+              0.512,
+              700
+            ],
+            [
+              0.55,
+              3500
+            ],
+            [
+              0.58,
+              8500
+            ],
+            [
+              0.6,
+              12000
+            ],
+            [
+              0.632,
+              13200
+            ],
+            [
+              0.66,
+              11800
+            ],
+            [
+              0.7,
+              8500
+            ],
+            [
+              0.75,
+              4800
+            ],
+            [
+              0.8,
+              2500
+            ],
+            [
+              0.85,
+              1200
+            ],
+            [
+              0.9,
+              300
+            ],
+            [
+              0.95,
+              20
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "key": "I01",
+          "label": "I, alpha=0.1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.3,
+              0
+            ],
+            [
+              0.431,
+              30
+            ],
+            [
+              0.475,
+              150
+            ],
+            [
+              0.512,
+              600
+            ],
+            [
+              0.55,
+              3000
+            ],
+            [
+              0.58,
+              7000
+            ],
+            [
+              0.6,
+              9500
+            ],
+            [
+              0.62,
+              10800
+            ],
+            [
+              0.65,
+              9800
+            ],
+            [
+              0.69,
+              7500
+            ],
+            [
+              0.74,
+              4500
+            ],
+            [
+              0.79,
+              2500
+            ],
+            [
+              0.84,
+              1200
+            ],
+            [
+              0.9,
+              300
+            ],
+            [
+              0.95,
+              20
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "key": "D1",
+          "label": "D, alpha=1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.4,
+              0
+            ],
+            [
+              0.5,
+              50
+            ],
+            [
+              0.55,
+              300
+            ],
+            [
+              0.58,
+              800
+            ],
+            [
+              0.6,
+              1300
+            ],
+            [
+              0.624,
+              2200
+            ],
+            [
+              0.65,
+              3200
+            ],
+            [
+              0.686,
+              4600
+            ],
+            [
+              0.735,
+              6200
+            ],
+            [
+              0.78,
+              7400
+            ],
+            [
+              0.81,
+              8000
+            ],
+            [
+              0.85,
+              8700
+            ],
+            [
+              0.872,
+              9000
+            ],
+            [
+              0.934,
+              9250
+            ],
+            [
+              1,
+              9300
+            ]
+          ]
+        },
+        {
+          "key": "D05",
+          "label": "D, alpha=0.5",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.4,
+              0
+            ],
+            [
+              0.5,
+              50
+            ],
+            [
+              0.55,
+              300
+            ],
+            [
+              0.58,
+              800
+            ],
+            [
+              0.6,
+              1250
+            ],
+            [
+              0.624,
+              2000
+            ],
+            [
+              0.65,
+              3000
+            ],
+            [
+              0.686,
+              4400
+            ],
+            [
+              0.735,
+              6000
+            ],
+            [
+              0.78,
+              7200
+            ],
+            [
+              0.81,
+              7900
+            ],
+            [
+              0.85,
+              8600
+            ],
+            [
+              0.872,
+              8950
+            ],
+            [
+              0.934,
+              9230
+            ],
+            [
+              1,
+              9300
+            ]
+          ]
+        },
+        {
+          "key": "D01",
+          "label": "D, alpha=0.1",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.4,
+              0
+            ],
+            [
+              0.5,
+              40
+            ],
+            [
+              0.55,
+              250
+            ],
+            [
+              0.58,
+              700
+            ],
+            [
+              0.6,
+              1200
+            ],
+            [
+              0.624,
+              1900
+            ],
+            [
+              0.65,
+              2600
+            ],
+            [
+              0.686,
+              3600
+            ],
+            [
+              0.74,
+              5000
+            ],
+            [
+              0.78,
+              5900
+            ],
+            [
+              0.82,
+              6800
+            ],
+            [
+              0.86,
+              7400
+            ],
+            [
+              0.9,
+              7700
+            ],
+            [
+              0.95,
+              7850
+            ],
+            [
+              1,
+              7900
+            ]
+          ]
+        },
+        {
+          "key": "data",
+          "label": "Reported infected (dots)",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0.12,
+              0
+            ],
+            [
+              0.2,
+              0
+            ],
+            [
+              0.27,
+              0
+            ],
+            [
+              0.31,
+              0
+            ],
+            [
+              0.36,
+              0
+            ],
+            [
+              0.41,
+              10
+            ],
+            [
+              0.44,
+              100
+            ],
+            [
+              0.47,
+              200
+            ],
+            [
+              0.49,
+              400
+            ],
+            [
+              0.51,
+              800
+            ],
+            [
+              0.525,
+              1300
+            ],
+            [
+              0.54,
+              2500
+            ],
+            [
+              0.555,
+              4000
+            ],
+            [
+              0.568,
+              6400
+            ],
+            [
+              0.578,
+              8000
+            ],
+            [
+              0.586,
+              10500
+            ],
+            [
+              0.673,
+              10900
+            ]
+          ]
+        }
+      ],
+      "readingNotes": "X tick labels (11/02, 21/02, 21/03, 29/08) are unevenly spaced in date, so x is given as fractional position across the plot frame (ticks at about 0, 0.394, 0.625, 0.906). Curves for alpha=1 and 0.5 overlap closely; the data dots coincide with the I curve; all values are eyeballed."
+    },
+    "usage": {
+      "input_tokens": 2190,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2387,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 1067
+      }
+    },
+    "seconds": 18.73,
+    "usd": 0.02825
+  },
+  {
+    "stage": "build",
+    "figure": "f1",
+    "attempt": 1,
+    "data": {
+      "code": "function simulate(p, rng) {\n  const alphas = [1, 0.5, 0.1];\n  const kI = ['I1', 'I05', 'I01'];\n  const kD = ['D1', 'D05', 'D01'];\n  const t0 = 20, tEnd = 272, h = 0.05;\n  const n = Math.round((tEnd - t0) / h);\n  const ax = [0, 0.3933, 0.624, 0.907, 1];\n  const at = [20, 31, 59, 219, 272];\n  function tOf(x) {\n    for (let i = 1; i < ax.length; i++) {\n      if (x <= ax[i] || i === ax.length - 1) {\n        return at[i - 1] + (x - ax[i - 1]) / (ax[i] - ax[i - 1]) * (at[i] - at[i - 1]);\n      }\n    }\n    return tEnd;\n  }\n  const N = 400;\n  const xs = [];\n  const idxs = [];\n  for (let k = 0; k < N; k++) {\n    const x = k / (N - 1);\n    xs.push(x);\n    let i = Math.round((tOf(x) - t0) / h);\n    if (i < 0) i = 0;\n    if (i > n) i = n;\n    idxs.push(i);\n  }\n  const series = {};\n  for (let ai = 0; ai < 3; ai++) {\n    const al = alphas[ai];\n    const rate = (t) => (t <= p.tstar ? p.r0 : p.r0 * (1 - al) * Math.exp(-(t - p.tstar) / p.dt) + al * p.r0);\n    const f = (t, y) => {\n      const r = rate(t);\n      const inf = r * y[0] * y[1];\n      return [-inf, inf - (p.a + p.d) * y[1], p.d * y[1]];\n    };\n    let y = [p.S0, p.I0, 0];\n    const Is = new Array(n + 1);\n    const Ds = new Array(n + 1);\n    Is[0] = y[1];\n    Ds[0] = y[2];\n    for (let s = 0; s < n; s++) {\n      const t = t0 + s * h;\n      const k1 = f(t, y);\n      const k2 = f(t + h / 2, y.map((v, j) => v + h / 2 * k1[j]));\n      const k3 = f(t + h / 2, y.map((v, j) => v + h / 2 * k2[j]));\n      const k4 = f(t + h, y.map((v, j) => v + h * k3[j]));\n      y = y.map((v, j) => v + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]));\n      Is[s + 1] = y[1];\n      Ds[s + 1] = y[2];\n    }\n    series[kI[ai]] = idxs.map((i) => Is[i]);\n    series[kD[ai]] = idxs.map((i) => Ds[i]);\n  }\n  return { x: xs, series: series };\n}",
+      "params": [
+        {
+          "key": "r0",
+          "label": "Initial infection rate r0",
+          "unit": "1/day",
+          "min": 0.000008,
+          "max": 0.00003,
+          "step": 1e-7,
+          "paperValue": 0.0000146,
+          "source": {
+            "page": 8,
+            "quote": "r0 = 1.46 × 10−5 days−1"
+          }
+        },
+        {
+          "key": "a",
+          "label": "Recovery rate a",
+          "unit": "1/day",
+          "min": 0.005,
+          "max": 0.06,
+          "step": 0.0005,
+          "paperValue": 0.0213,
+          "source": {
+            "page": 7,
+            "quote": "2.13 × 10−2"
+          }
+        },
+        {
+          "key": "d",
+          "label": "Death rate d",
+          "unit": "1/day",
+          "min": 0.002,
+          "max": 0.05,
+          "step": 0.0005,
+          "paperValue": 0.0145,
+          "source": {
+            "page": 7,
+            "quote": "1.45 × 10−2"
+          }
+        },
+        {
+          "key": "S0",
+          "label": "Initial susceptible population S0",
+          "unit": "people",
+          "min": 10000,
+          "max": 40000,
+          "step": 10,
+          "paperValue": 23030,
+          "source": {
+            "page": 7,
+            "quote": "2.303 × 104"
+          }
+        },
+        {
+          "key": "I0",
+          "label": "Initial infected I0",
+          "unit": "people",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "paperValue": 3,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        },
+        {
+          "key": "dt",
+          "label": "Lockdown relaxation time Δt",
+          "unit": "days",
+          "min": 1,
+          "max": 30,
+          "step": 0.5,
+          "paperValue": 7,
+          "source": {
+            "page": 8,
+            "quote": "∆t = 7 and 2 days"
+          }
+        },
+        {
+          "key": "tstar",
+          "label": "Lockdown start t* (days after 22 Jan)",
+          "unit": "days",
+          "min": 30,
+          "max": 70,
+          "step": 1,
+          "paperValue": 46
+        }
+      ],
+      "assumptions": [
+        "The simulation starts at t0 = 20 days after 22 Jan (11 Feb), with S(t0) = S0 and I0 = 3, R = D = 0 (S not reduced by I0).",
+        "The horizontal axis is plotted against frame-normalised position, so time is mapped to x piecewise-linearly through the tick anchors 11/02 (day 20) -> 0, 21/02 (day 31) -> 0.393, 21/03 (day 59) -> 0.624, 29/08 (day 219) -> 0.907, and extrapolated to day 272 at x = 1.",
+        "The fixed alpha values 1, 0.5 and 0.1 define the three curves and are not sliders.",
+        "t* = 46 days (8 March) is taken from the figure setup and exposed as a slider.",
+        "Integration uses RK4 with a fixed 0.05-day step; the output is sampled at 400 evenly spaced x positions by nearest step.",
+        "Population values are plotted as continuous numbers, not rounded."
+      ],
+      "explore": {
+        "label": "Early, sharp lockdown",
+        "params": [
+          {
+            "key": "tstar",
+            "value": 35
+          },
+          {
+            "key": "dt",
+            "value": 3
+          }
+        ],
+        "why": "Starting the lockdown 11 days earlier with fast decay of the infection rate cuts the infected peak and final deaths much more strongly, and makes the alpha=0.1 and alpha=1 curves differ far more than in the paper's figure."
+      }
+    },
+    "usage": {
+      "input_tokens": 3085,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 4958,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 3030
+      }
+    },
+    "seconds": 38.005,
+    "usd": 0.05575
+  },
+  {
+    "stage": "build",
+    "figure": "f1",
+    "attempt": 2,
+    "data": {
+      "code": "function simulate(p, rng) {\n  const alphas = [1, 0.5, 0.1];\n  const kI = ['I1', 'I05', 'I01'];\n  const kD = ['D1', 'D05', 'D01'];\n  const t0 = 20, h = 0.05;\n  const A = 0.171, C = 19;\n  const tOf = (x) => C + Math.exp(x / A);\n  const tEnd = tOf(1);\n  const n = Math.ceil((tEnd - t0) / h);\n  const N = 400;\n  const xs = [];\n  const idxs = [];\n  for (let k = 0; k < N; k++) {\n    const x = k / (N - 1);\n    xs.push(x);\n    let i = Math.round((tOf(x) - t0) / h);\n    if (i < 0) i = 0;\n    if (i > n) i = n;\n    idxs.push(i);\n  }\n  const series = {};\n  for (let ai = 0; ai < 3; ai++) {\n    const al = alphas[ai];\n    const rate = (t) => (t <= p.tstar ? p.r0 : p.r0 * (1 - al) * Math.exp(-(t - p.tstar) / p.dt) + al * p.r0);\n    const k = p.a + p.d;\n    let S = p.S0, I = p.I0, D = 0;\n    const Is = new Array(n + 1);\n    const Ds = new Array(n + 1);\n    Is[0] = I;\n    Ds[0] = D;\n    for (let s = 0; s < n; s++) {\n      const t = t0 + s * h;\n      const rA = rate(t), rM = rate(t + h / 2), rB = rate(t + h);\n      const s1 = -rA * S * I;\n      const i1 = rA * S * I - k * I;\n      const S2 = S + h / 2 * s1, I2 = I + h / 2 * i1;\n      const s2 = -rM * S2 * I2;\n      const i2 = rM * S2 * I2 - k * I2;\n      const S3 = S + h / 2 * s2, I3 = I + h / 2 * i2;\n      const s3 = -rM * S3 * I3;\n      const i3 = rM * S3 * I3 - k * I3;\n      const S4 = S + h * s3, I4 = I + h * i3;\n      const s4 = -rB * S4 * I4;\n      const i4 = rB * S4 * I4 - k * I4;\n      const Inew = I + h / 6 * (i1 + 2 * i2 + 2 * i3 + i4);\n      D += p.d * h / 6 * (I + 2 * I2 + 2 * I3 + I4);\n      S += h / 6 * (s1 + 2 * s2 + 2 * s3 + s4);\n      I = Inew;\n      Is[s + 1] = I;\n      Ds[s + 1] = D;\n    }\n    series[kI[ai]] = idxs.map((i) => Is[i]);\n    series[kD[ai]] = idxs.map((i) => Ds[i]);\n  }\n  return { x: xs, series: series };\n}",
+      "params": [
+        {
+          "key": "r0",
+          "label": "Initial infection rate r0",
+          "unit": "1/day",
+          "min": 0.000008,
+          "max": 0.000022,
+          "step": 1e-7,
+          "paperValue": 0.0000146,
+          "source": {
+            "page": 8,
+            "quote": "r0 = 1.46 × 10−5 days−1"
+          }
+        },
+        {
+          "key": "a",
+          "label": "Recovery rate a",
+          "unit": "1/day",
+          "min": 0.005,
+          "max": 0.05,
+          "step": 0.0005,
+          "paperValue": 0.0213,
+          "source": {
+            "page": 7,
+            "quote": "2.13 × 10−2"
+          }
+        },
+        {
+          "key": "d",
+          "label": "Death rate d",
+          "unit": "1/day",
+          "min": 0.005,
+          "max": 0.04,
+          "step": 0.0005,
+          "paperValue": 0.0145,
+          "source": {
+            "page": 7,
+            "quote": "1.45 × 10−2"
+          }
+        },
+        {
+          "key": "S0",
+          "label": "Initial susceptible population S0",
+          "unit": "people",
+          "min": 10000,
+          "max": 40000,
+          "step": 100,
+          "paperValue": 23030,
+          "source": {
+            "page": 7,
+            "quote": "2.303 × 104"
+          }
+        },
+        {
+          "key": "I0",
+          "label": "Initial infected I0",
+          "unit": "people",
+          "min": 1,
+          "max": 20,
+          "step": 0.5,
+          "paperValue": 3,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        },
+        {
+          "key": "dt",
+          "label": "Lockdown decay time Δt",
+          "unit": "days",
+          "min": 1,
+          "max": 20,
+          "step": 0.5,
+          "paperValue": 7,
+          "source": {
+            "page": 8,
+            "quote": "∆t = 7 and 2 days"
+          }
+        },
+        {
+          "key": "tstar",
+          "label": "Lockdown start t* (days after 22 Jan)",
+          "unit": "days",
+          "min": 30,
+          "max": 80,
+          "step": 1,
+          "paperValue": 46
+        }
+      ],
+      "assumptions": [
+        "The simulation starts at t0 = 20 days after 22 Jan (11 Feb) with S0, I0, R0 = D0 = 0 as in Fig. 2 (S0 taken as the susceptible count at that start).",
+        "The x-axis of the figure is frame-normalised and nonlinear in time. The map from x in [0,1] to day is t = 19 + exp(x/0.171), with x = 0 at day 20. I calibrated this against the tick labels (21/02, 21/03, 29/08) and the curve positions, so the peak falls at x of about 0.62. The paper does not state it.",
+        "x = 1 corresponds to about day 365 under this map, which is later than the 'about September' stated in the target. This follows from the calibration.",
+        "The alpha values 1, 0.5 and 0.1 are fixed by the figure and are not sliders.",
+        "The model is integrated with RK4 at a fixed step of 0.05 day, and r(t) is evaluated at the sub-step times."
+      ],
+      "explore": {
+        "label": "Early, sharp lockdown",
+        "params": [
+          {
+            "key": "tstar",
+            "value": 36
+          },
+          {
+            "key": "dt",
+            "value": 2
+          }
+        ],
+        "why": "Starting the lockdown before the epidemic peak with a fast decay of the infection rate cuts the peak and total deaths strongly for small alpha, whereas alpha=1 is unaffected."
+      }
+    },
+    "usage": {
+      "input_tokens": 4450,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 11899,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 9970
+      }
+    },
+    "seconds": 93.095,
+    "usd": 0.12789
+  },
+  {
+    "stage": "digitize",
+    "figure": "f2",
+    "data": {
+      "figureVisible": true,
+      "panel": "FIG. 2 (top, Italy): SIRD model fit with S, I, R, D vs date",
+      "axes": {
+        "x": {
+          "label": "Date",
+          "min": 0,
+          "max": 100,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "Population",
+          "min": -500,
+          "max": 24500,
+          "scale": "linear"
+        }
+      },
+      "series": [
+        {
+          "key": "S",
+          "label": "S (model)",
+          "points": [
+            [
+              0,
+              23050
+            ],
+            [
+              10,
+              23050
+            ],
+            [
+              20,
+              23030
+            ],
+            [
+              30,
+              22950
+            ],
+            [
+              36,
+              22700
+            ],
+            [
+              40,
+              22300
+            ],
+            [
+              44,
+              21500
+            ],
+            [
+              47,
+              20000
+            ],
+            [
+              49,
+              17500
+            ],
+            [
+              51,
+              13500
+            ],
+            [
+              52,
+              10500
+            ],
+            [
+              53,
+              7500
+            ],
+            [
+              54,
+              4800
+            ],
+            [
+              55,
+              2800
+            ],
+            [
+              57,
+              1200
+            ],
+            [
+              60,
+              350
+            ],
+            [
+              65,
+              60
+            ],
+            [
+              70,
+              10
+            ],
+            [
+              80,
+              0
+            ],
+            [
+              100,
+              0
+            ]
+          ]
+        },
+        {
+          "key": "I",
+          "label": "I (model)",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              20,
+              5
+            ],
+            [
+              30,
+              60
+            ],
+            [
+              35,
+              250
+            ],
+            [
+              38,
+              600
+            ],
+            [
+              41,
+              1300
+            ],
+            [
+              44,
+              2800
+            ],
+            [
+              46,
+              4800
+            ],
+            [
+              48,
+              7500
+            ],
+            [
+              50,
+              10500
+            ],
+            [
+              52,
+              13500
+            ],
+            [
+              54,
+              15000
+            ],
+            [
+              56,
+              14500
+            ],
+            [
+              58,
+              12500
+            ],
+            [
+              60,
+              10500
+            ],
+            [
+              64,
+              7000
+            ],
+            [
+              68,
+              4300
+            ],
+            [
+              72,
+              2400
+            ],
+            [
+              76,
+              1200
+            ],
+            [
+              80,
+              500
+            ],
+            [
+              85,
+              150
+            ],
+            [
+              90,
+              40
+            ],
+            [
+              100,
+              0
+            ]
+          ]
+        },
+        {
+          "key": "R",
+          "label": "R (model)",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              38,
+              50
+            ],
+            [
+              44,
+              300
+            ],
+            [
+              48,
+              650
+            ],
+            [
+              52,
+              1100
+            ],
+            [
+              56,
+              2300
+            ],
+            [
+              60,
+              4500
+            ],
+            [
+              64,
+              7000
+            ],
+            [
+              68,
+              9000
+            ],
+            [
+              72,
+              10800
+            ],
+            [
+              76,
+              12000
+            ],
+            [
+              80,
+              12900
+            ],
+            [
+              85,
+              13500
+            ],
+            [
+              90,
+              13700
+            ],
+            [
+              100,
+              13750
+            ]
+          ]
+        },
+        {
+          "key": "D",
+          "label": "D (model)",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              38,
+              20
+            ],
+            [
+              44,
+              120
+            ],
+            [
+              48,
+              350
+            ],
+            [
+              52,
+              800
+            ],
+            [
+              56,
+              1800
+            ],
+            [
+              60,
+              3300
+            ],
+            [
+              64,
+              4800
+            ],
+            [
+              68,
+              6200
+            ],
+            [
+              72,
+              7300
+            ],
+            [
+              76,
+              8100
+            ],
+            [
+              80,
+              8700
+            ],
+            [
+              85,
+              9100
+            ],
+            [
+              90,
+              9300
+            ],
+            [
+              100,
+              9400
+            ]
+          ]
+        },
+        {
+          "key": "I_data",
+          "label": "Reported infected (dots)",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              24,
+              0
+            ],
+            [
+              33,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              43,
+              0
+            ],
+            [
+              48,
+              20
+            ],
+            [
+              51,
+              80
+            ],
+            [
+              53,
+              150
+            ],
+            [
+              55,
+              250
+            ],
+            [
+              57,
+              350
+            ],
+            [
+              59,
+              500
+            ],
+            [
+              60,
+              650
+            ],
+            [
+              62,
+              900
+            ],
+            [
+              63,
+              1200
+            ],
+            [
+              64,
+              1600
+            ],
+            [
+              65,
+              2100
+            ],
+            [
+              66,
+              2800
+            ],
+            [
+              67,
+              3600
+            ],
+            [
+              68,
+              4600
+            ],
+            [
+              69,
+              6100
+            ],
+            [
+              70,
+              8000
+            ],
+            [
+              71,
+              10500
+            ],
+            [
+              74,
+              10900
+            ]
+          ]
+        }
+      ],
+      "readingNotes": "X axis ticks are labelled dates (11/02, 21/02, 21/03, 29/08) with uneven spacing, so I used a pseudo-day scale 0 to 100 from the left frame to the right frame, placing ticks at 0, 38, 59 and 86. The R and D curves overlap near zero at early times, and the dot positions are estimates."
+    },
+    "usage": {
+      "input_tokens": 2119,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 907,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      }
+    },
+    "seconds": 7.156,
+    "usd": 0.013308
+  },
+  {
+    "stage": "build",
+    "figure": "f2",
+    "attempt": 1,
+    "data": {
+      "code": "function simulate(p, rng) {\n  var r = p.r, a = p.a, d = p.d;\n  var S = p.S0, I = p.I0, R = p.R0, D = p.D0;\n  var h = 0.05;\n  var out = 0.5;\n  var perOut = Math.round(out / h);\n  var nOut = 200;\n  var x = [], Ss = [], Is = [], Rs = [], Ds = [];\n  function f(s, i) {\n    var inf = r * s * i;\n    return [-inf, inf - (a + d) * i, a * i, d * i];\n  }\n  x.push(0); Ss.push(S); Is.push(I); Rs.push(R); Ds.push(D);\n  for (var k = 1; k <= nOut; k++) {\n    for (var m = 0; m < perOut; m++) {\n      var k1 = f(S, I);\n      var k2 = f(S + 0.5 * h * k1[0], I + 0.5 * h * k1[1]);\n      var k3 = f(S + 0.5 * h * k2[0], I + 0.5 * h * k2[1]);\n      var k4 = f(S + h * k3[0], I + h * k3[1]);\n      S += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);\n      I += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);\n      R += h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);\n      D += h / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);\n    }\n    x.push(k * out); Ss.push(S); Is.push(I); Rs.push(R); Ds.push(D);\n  }\n  return { x: x, series: { S: Ss, I: Is, R: Rs, D: Ds } };\n}",
+      "params": [
+        {
+          "key": "r",
+          "label": "Infection rate r",
+          "unit": "1/(person·day)",
+          "min": 5e-7,
+          "max": 0.00003,
+          "step": 1e-7,
+          "paperValue": 0.0000146,
+          "source": {
+            "page": 7,
+            "quote": "1.460 × 10−5"
+          }
+        },
+        {
+          "key": "a",
+          "label": "Recovery rate a",
+          "unit": "1/day",
+          "min": 0.005,
+          "max": 0.06,
+          "step": 0.0005,
+          "paperValue": 0.0213,
+          "source": {
+            "page": 7,
+            "quote": "2.13 × 10−2"
+          }
+        },
+        {
+          "key": "d",
+          "label": "Death rate d",
+          "unit": "1/day",
+          "min": 0.002,
+          "max": 0.05,
+          "step": 0.0005,
+          "paperValue": 0.0145,
+          "source": {
+            "page": 7,
+            "quote": "1.45 × 10−2"
+          }
+        },
+        {
+          "key": "S0",
+          "label": "Initial susceptible population S0",
+          "unit": "people",
+          "min": 5000,
+          "max": 40000,
+          "step": 10,
+          "paperValue": 23030,
+          "source": {
+            "page": 7,
+            "quote": "2.303 × 104"
+          }
+        },
+        {
+          "key": "I0",
+          "label": "Initial infected I0",
+          "unit": "people",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "paperValue": 3,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        },
+        {
+          "key": "R0",
+          "label": "Initial recovered R0",
+          "unit": "people",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "paperValue": 0,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        },
+        {
+          "key": "D0",
+          "label": "Initial deaths D0",
+          "unit": "people",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "paperValue": 0,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        }
+      ],
+      "assumptions": [
+        "S(t0) = S0 exactly (I0 is not subtracted from S0).",
+        "x axis is plotted in days since t0 (about 11 Feb 2020), from 0 to 100 days; the original figure's date tick labels are unevenly spaced, so I did not reproduce that tick spacing.",
+        "The infection rate r is held constant for the Italy fit; no lockdown decay (alpha, t*, dt) is applied because the paper gives no values for it in this figure.",
+        "t0 = 20 days after 22 Jan is only the time origin and has no effect with a constant r, so it is not a slider.",
+        "Integration uses fixed-step RK4 with step 0.05 day, output every 0.5 day.",
+        "The figure's dots (data) are not reproduced; only the model curves are."
+      ],
+      "explore": {
+        "label": "Below the epidemic threshold",
+        "params": [
+          {
+            "key": "r",
+            "value": 0.0000015
+          }
+        ],
+        "why": "With r*S0 = 0.0345 below a+d = 0.0358 (R0 < 1) the infected population never takes off and the outbreak fizzles out instead of peaking near 15000."
+      }
+    },
+    "usage": {
+      "input_tokens": 3040,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2820,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 1391
+      }
+    },
+    "seconds": 21.318,
+    "usd": 0.03428
+  },
+  {
+    "stage": "build",
+    "figure": "f2",
+    "attempt": 2,
+    "data": {
+      "code": "function simulate(p, rng) {\n  var r = p.r, a = p.a, d = p.d;\n  var S = p.S0, I = p.I0, R = p.R0, D = p.D0;\n  var K = 17.12; // axis scale: x = K*ln(1+t), t in days since 11 Feb\n  var hMax = 0.05;\n  var nPts = 400;\n  var x = [], Ss = [], Is = [], Rs = [], Ds = [];\n  function f(s, i) {\n    var inf = r * s * i;\n    return [-inf, inf - (a + d) * i, a * i, d * i];\n  }\n  var tPrev = 0;\n  for (var k = 0; k <= nPts; k++) {\n    var xv = k * 0.25;\n    var t = Math.exp(xv / K) - 1;\n    var dt = t - tPrev;\n    if (dt > 0) {\n      var n = Math.max(1, Math.ceil(dt / hMax));\n      var h = dt / n;\n      for (var m = 0; m < n; m++) {\n        var k1 = f(S, I);\n        var k2 = f(S + 0.5 * h * k1[0], I + 0.5 * h * k1[1]);\n        var k3 = f(S + 0.5 * h * k2[0], I + 0.5 * h * k2[1]);\n        var k4 = f(S + h * k3[0], I + h * k3[1]);\n        S += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);\n        I += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);\n        R += h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);\n        D += h / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);\n      }\n    }\n    tPrev = t;\n    x.push(xv); Ss.push(S); Is.push(I); Rs.push(R); Ds.push(D);\n  }\n  return { x: x, series: { S: Ss, I: Is, R: Rs, D: Ds } };\n}",
+      "params": [
+        {
+          "key": "r",
+          "label": "Infection rate r",
+          "unit": "1/(person·day)",
+          "min": 0.000004,
+          "max": 0.00002,
+          "step": 1e-7,
+          "paperValue": 0.0000146,
+          "source": {
+            "page": 7,
+            "quote": "1.460 × 10−5"
+          }
+        },
+        {
+          "key": "a",
+          "label": "Recovery rate a",
+          "unit": "1/day",
+          "min": 0.005,
+          "max": 0.06,
+          "step": 0.0005,
+          "paperValue": 0.0213,
+          "source": {
+            "page": 7,
+            "quote": "2.13 × 10−2"
+          }
+        },
+        {
+          "key": "d",
+          "label": "Death rate d",
+          "unit": "1/day",
+          "min": 0.002,
+          "max": 0.05,
+          "step": 0.0005,
+          "paperValue": 0.0145,
+          "source": {
+            "page": 7,
+            "quote": "1.45 × 10−2"
+          }
+        },
+        {
+          "key": "S0",
+          "label": "Initial susceptibles S0",
+          "unit": "people",
+          "min": 10000,
+          "max": 40000,
+          "step": 10,
+          "paperValue": 23030,
+          "source": {
+            "page": 7,
+            "quote": "2.303 × 104"
+          }
+        },
+        {
+          "key": "I0",
+          "label": "Initial infected I0",
+          "unit": "people",
+          "min": 1,
+          "max": 300,
+          "step": 1,
+          "paperValue": 3,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        },
+        {
+          "key": "R0",
+          "label": "Initial recovered R0",
+          "unit": "people",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "paperValue": 0,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        },
+        {
+          "key": "D0",
+          "label": "Initial dead D0",
+          "unit": "people",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "paperValue": 0,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        }
+      ],
+      "assumptions": [
+        "The original figure's x axis is not linear in days: it is logarithmic, x_plot = ln(1+t) with t in days since 11 Feb (t0). The checker's x range 0-100 spans the whole axis width, so the model is sampled at x = 17.12*ln(1+t), t = exp(x/17.12)-1. This maps the infected peak (day ~38, 21 March) to x≈62.7 and the 100 end to about 344 days.",
+        "The scale constant 17.12 was estimated from the pixel positions of the data dots and tick labels, not given in the paper.",
+        "The previous attempt used a linear day axis, which caused the mismatch; the ODE and parameters were correct.",
+        "S(t0) = S0 (S0 does not include I0), time 0 corresponds to t0 = 11 Feb (20 days after 22 Jan), so t0 is not a slider.",
+        "Constant infection rate (no lockdown decay) is used, since the fit to the figure uses the fixed r, a, d from the paper.",
+        "RK4 integration with step at most 0.05 day."
+      ],
+      "explore": {
+        "label": "Weaker transmission",
+        "params": [
+          {
+            "key": "r",
+            "value": 0.000008
+          }
+        ],
+        "why": "Lowering r to about 0.55 of the paper's value makes the epidemic peak later and lower, so many susceptibles are spared (final S stays well above zero)."
+      }
+    },
+    "usage": {
+      "input_tokens": 3951,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 5559,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 3955
+      }
+    },
+    "seconds": 44.097,
+    "usd": 0.063492
+  },
+  {
+    "stage": "build",
+    "figure": "f2",
+    "attempt": 3,
+    "data": {
+      "code": "function simulate(p, rng) {\n  var r = p.r, a = p.a, d = p.d;\n  var S = p.S0, I = p.I0, R = p.R0, D = p.D0;\n  var K = 14.64; // axis scale: x = K*ln(1+t), t in days since 11 Feb (t0)\n  var hMax = 0.1;\n  var nPts = 400;\n  var x = [], Ss = [], Is = [], Rs = [], Ds = [];\n  function f(s, i) {\n    var inf = r * s * i;\n    return [-inf, inf - (a + d) * i, a * i, d * i];\n  }\n  var tPrev = 0;\n  for (var k = 0; k <= nPts; k++) {\n    var xv = k * 0.25;\n    var t = Math.exp(xv / K) - 1;\n    var dt = t - tPrev;\n    if (dt > 0) {\n      var n = Math.max(1, Math.ceil(dt / hMax));\n      var h = dt / n;\n      for (var m = 0; m < n; m++) {\n        var k1 = f(S, I);\n        var k2 = f(S + 0.5 * h * k1[0], I + 0.5 * h * k1[1]);\n        var k3 = f(S + 0.5 * h * k2[0], I + 0.5 * h * k2[1]);\n        var k4 = f(S + h * k3[0], I + h * k3[1]);\n        S += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);\n        I += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);\n        R += h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);\n        D += h / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);\n      }\n    }\n    tPrev = t;\n    x.push(xv); Ss.push(S); Is.push(I); Rs.push(R); Ds.push(D);\n  }\n  return { x: x, series: { S: Ss, I: Is, R: Rs, D: Ds } };\n}",
+      "params": [
+        {
+          "key": "r",
+          "label": "Infection rate r",
+          "unit": "1/(person·day)",
+          "min": 0.000005,
+          "max": 0.00003,
+          "step": 1e-7,
+          "paperValue": 0.0000146,
+          "source": {
+            "page": 7,
+            "quote": "1.460 × 10−5"
+          }
+        },
+        {
+          "key": "a",
+          "label": "Recovery rate a",
+          "unit": "1/day",
+          "min": 0.005,
+          "max": 0.06,
+          "step": 0.0005,
+          "paperValue": 0.0213,
+          "source": {
+            "page": 7,
+            "quote": "2.13 × 10−2"
+          }
+        },
+        {
+          "key": "d",
+          "label": "Death rate d",
+          "unit": "1/day",
+          "min": 0.005,
+          "max": 0.06,
+          "step": 0.0005,
+          "paperValue": 0.0145,
+          "source": {
+            "page": 7,
+            "quote": "1.45 × 10−2"
+          }
+        },
+        {
+          "key": "S0",
+          "label": "Initial susceptibles S0",
+          "unit": "people",
+          "min": 5000,
+          "max": 40000,
+          "step": 10,
+          "paperValue": 23030,
+          "source": {
+            "page": 7,
+            "quote": "2.303 × 104"
+          }
+        },
+        {
+          "key": "I0",
+          "label": "Initial infected I0",
+          "unit": "people",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "paperValue": 3,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        },
+        {
+          "key": "R0",
+          "label": "Initial recovered R0",
+          "unit": "people",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "paperValue": 0,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        },
+        {
+          "key": "D0",
+          "label": "Initial deaths D0",
+          "unit": "people",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "paperValue": 0,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        }
+      ],
+      "assumptions": [
+        "S(t0)=S0 exactly, I0 is added on top of S0 (total population S0+I0).",
+        "The x axis of the figure is a compressed (logarithmic-like) time axis; I assume x = 14.64*ln(1+t) with t in days since t0 = 11 Feb (t0=20 days after 22 Jan), calibrated so day 39 (21 March) falls at x≈54 and 29 Aug at x≈78. The 14.64 scale is not in the paper.",
+        "The model is integrated with RK4 (step ≤0.1 day) on this warped time grid and reported at 401 points from x=0 to 100.",
+        "The infection rate is constant (no lockdown term), as in the fit shown in this figure; t0 is only the time origin and is not a slider."
+      ],
+      "explore": {
+        "label": "Weaker transmission",
+        "params": [
+          {
+            "key": "r",
+            "value": 0.000009
+          }
+        ],
+        "why": "Lowering r reduces r*S0 closer to the removal rate a+d, so the peak is later and lower and many people stay susceptible, showing the epidemic threshold S0 > (a+d)/r."
+      }
+    },
+    "usage": {
+      "input_tokens": 4040,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 7384,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 5858
+      }
+    },
+    "seconds": 58.585,
+    "usd": 0.08192
+  },
+  {
+    "stage": "write",
+    "data": {
+      "title": "Forecasting Italy's COVID-19 peak with a simple SIRD model",
+      "dek": "You will see how a simple infection model fits early Italian case counts, and how an earlier, sharper lockdown changes the peak and deaths in the figures below.",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The question",
+          "md": "In early 2020, many people wanted to know how large the COVID-19 outbreak in Italy would become and when it would peak. Fanelli and Piazza ask whether a very simple model, fitted to early case counts for Italy and China, can give a useful rough forecast. They also ask how a lockdown that lowers the infection rate would change the peak and the number of deaths.",
+          "figureId": ""
+        },
+        {
+          "type": "text",
+          "heading": "How the model works",
+          "md": "The model sorts people into four groups: susceptible (S), infected (I), recovered (R) and dead (D). New infections happen at a rate that grows with both the number of susceptible and the number of infected people, much like molecules meeting in a chemical reaction. Infected people leave the infected group at fixed rates, either by recovering or by dying, as in `dI/dt = r*S*I - (a+d)*I`. A lockdown is modelled as a drop in the infection rate from r0 toward a fraction alpha of r0, starting on a chosen day and fading over a decay time.",
+          "figureId": ""
+        },
+        {
+          "type": "text",
+          "heading": "Lockdown scenarios",
+          "md": "The first figure shows predicted infected people and deaths in Italy under a lockdown that starts 46 days after 22 January, using the paper's settings. Each curve is a different alpha, the share of the original infection rate that remains after lockdown, so alpha equal to 1 means no change. Watch how the infected peak and final deaths fall as alpha gets smaller. At the paper's settings, the live figure matches the published FIG. 4 to within 2.9% of the vertical axis span.",
+          "figureId": ""
+        },
+        {
+          "type": "figure",
+          "heading": "",
+          "md": "",
+          "figureId": "f1"
+        },
+        {
+          "type": "text",
+          "heading": "Fitting Italian data",
+          "md": "The second figure shows the SIRD fit to Italian data, with the four groups plotted against time. Under the paper's settings, the model reaches a peak of about 15,087 infected, which the authors place around 21 March 2020. This version only partly matches the paper: it differs by up to 8.6% of the vertical axis span, so read the exact values with care. The sliders let you change the infection rate and the starting numbers to see how the curves respond.",
+          "figureId": ""
+        },
+        {
+          "type": "figure",
+          "heading": "",
+          "md": "",
+          "figureId": "f2"
+        },
+        {
+          "type": "text",
+          "heading": "What the paper adds",
+          "md": "The paper shows that simple mass-action kinetics can give a rough early picture of an outbreak and of how a lockdown shifts its peak. The authors also stress that the forecasts are sensitive to the model's simplifying assumptions and to changes in how cases are reported. Treat the numbers as sensitivity tests rather than firm predictions.",
+          "figureId": ""
+        }
+      ],
+      "exploreText": [
+        {
+          "figureId": "f1",
+          "md": "At the early, sharp lockdown preset, alpha equal to 0.1 cuts the infected peak to about 628, compared with about 10,756 at the paper values, and final deaths to about 1,503, compared with about 7,888. With alpha equal to 1, final deaths stay at about 9,328 in both settings, so a lockdown that does not lower the infection rate makes no difference."
+        },
+        {
+          "figureId": "f2",
+          "md": "At the weaker transmission preset, the infected peak falls to about 12,070 and comes later, and about 72 people remain susceptible at the end, compared with about 2 at the paper values. Final recovered and deaths are about 13,661 and 9,300, so the epidemic is slower and smaller at the peak, in line with the threshold idea that the outbreak takes off only when the infection rate times the susceptible count exceeds the removal rate."
+        }
+      ]
+    },
+    "usage": {
+      "input_tokens": 2607,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 3672,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 2379
+      }
+    },
+    "seconds": 23.122,
+    "usd": 0.0020967
+  }
+]

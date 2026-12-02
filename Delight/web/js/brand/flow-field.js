@@ -5,7 +5,7 @@
 // its content. Listens on host (the canvas has pointer-events:none).
 import { makeLoop, watchEnv, readColors, sizeCanvas, prefersReduced, coarse } from "./life.js";
 
-const TRAIL = 30;          // points per streamline
+const TRAIL = 48;          // points per streamline
 const DAMP = 0.2;          // pendulum friction: lines spiral into the rest points
 const THAW_R = 150;        // px
 
@@ -44,19 +44,19 @@ export function initFlowField(host, { density = 1 } = {}) {
     ctx = sizeCanvas(canvas, W, H);
     const n = Math.round(Math.min(260, Math.max(60, (W * H) / 7000)) * density * (touch ? 0.7 : 1));
     parts = Array.from({ length: n }, () => { const p = {}; spawn(p, true); return p; });
-    if (reduced) { for (let i = 0; i < 70; i++) advance(0.05); }
+    if (reduced) { for (let i = 0; i < 160; i++) advance(0.05); }
     paint();
   }
 
   function advance(dt) {
-    const h = dt * 1.6;
+    const h = dt * 0.9;
     for (const p of parts) {
       const wa = p.w;
       p.a += wa * h;
       p.w += (-Math.sin(p.a) - DAMP * wa) * h;
       p.age++;
-      // shift trail
-      p.xs.copyWithin(1, 0); p.ys.copyWithin(1, 0);
+      // the head moves every frame; the trail takes a new sample every third one
+      if (p.age % 3 === 0) { p.xs.copyWithin(1, 0); p.ys.copyWithin(1, 0); }
       const [x, y] = toPx(p.a, p.w);
       p.xs[0] = x; p.ys[0] = y;
       const speed = Math.abs(wa) + Math.abs(Math.sin(p.a));
@@ -69,7 +69,7 @@ export function initFlowField(host, { density = 1 } = {}) {
     ctx.clearRect(0, 0, W, H);
     ctx.lineCap = "round"; ctx.lineJoin = "round";
     // cold ink in three chunks of rising alpha (tail faint, head clearer)
-    const cuts = [[TRAIL - 1, 20, 0.07], [20, 10, 0.13], [10, 0, 0.22]];
+    const cuts = [[TRAIL - 1, 36, 0.06], [36, 24, 0.11], [24, 12, 0.18], [12, 0, 0.28]];
     ctx.strokeStyle = colors["paper-ink"] || "#222";
     ctx.lineWidth = 1.1;
     for (const [from, to, alpha] of cuts) {

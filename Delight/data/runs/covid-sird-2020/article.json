@@ -1,0 +1,1902 @@
+{
+  "slug": "covid-sird-2020",
+  "saved": false,
+  "createdAt": "2026-12-02T10:16:29.723Z",
+  "source": {
+    "arxivId": "2003.06031",
+    "title": "Analysis and forecast of COVID-19 spreading in China, Italy and France",
+    "authors": [
+      "Duccio Fanelli",
+      "Francesco Piazza"
+    ],
+    "year": 2020,
+    "field": "epidemiology",
+    "absUrl": "https://arxiv.org/abs/2003.06031",
+    "pdfUrl": "https://arxiv.org/pdf/2003.06031",
+    "license": "arXiv non-exclusive distribution license 1.0 - NOT CC; fetch PDF from arXiv at runtime",
+    "fileName": null,
+    "pages": 12
+  },
+  "summary": "The authors fit a simple susceptible-infected-recovered-dead (SIRD) model to early COVID-19 case counts for Italy and China. They use it to forecast the Italian peak of about 15,000 infected around 21 March 2020, and to test how a lockdown that reduces the infection rate would change the peak and deaths. The forecasts are sensitive to the model's simplifying assumptions and to reporting changes.",
+  "mechanism": {
+    "name": "Mean-field SIRD kinetics with time-dependent infection rate",
+    "explanation": "Susceptible people become infected at a rate proportional to the product of susceptibles and infecteds, like mass-action chemical kinetics. Infected people either recover or die at constant rates. A lockdown is modelled by letting the infection rate decay exponentially from r0 toward alpha*r0 after a time t*.",
+    "equations": [
+      "dS/dt = -r*S*I",
+      "dI/dt = r*S*I - (a+d)*I",
+      "dR/dt = a*I",
+      "dD/dt = d*I",
+      "r(t) = r0 for t<=t*; r(t) = r0*(1-alpha)*exp(-(t-t*)/dt) + alpha*r0 for t>t*",
+      "P_{n+1} = alpha*P_n^beta",
+      "P_n = alpha^((1-beta^n)/(1-beta)) * P_0^(beta^n)"
+    ]
+  },
+  "warnings": [
+    "Only Table I mean parameters are given. Exact fit initial conditions for China are ambiguous, since two sets are quoted without saying which fit they belong to.",
+    "Whether S(t0) equals S0 or S0 minus I0 is not stated, and the S0 values are fit parameters.",
+    "The lockdown time t* is described only as the decree date, 8 March 2020, so its day index is inferred.",
+    "The text says Fig. 4 uses dt = 7 and 2 days with alpha = 0.5 and 0.9, but the legend shows alpha = 1, 0.5, 0.1. It is also unclear whether alpha is the residual rate fraction or the reduction; the equation makes it the residual fraction.",
+    "The text says the infection-rate reduction is 50% and 90%, which is consistent with alpha = 0.5 and 0.1 in the residual-fraction reading.",
+    "The paper's forecasts rest on early, under-tested case counts and a crude model, and the reported-data dots in all figures are not reproducible without the JHU data.",
+    "The paper mentions the data period as 22/02 to 11/03 in the Discussion, which conflicts with 22/01 elsewhere."
+  ],
+  "otherFigures": [
+    {
+      "label": "FIG. 1",
+      "page": 4,
+      "reproducible": "no",
+      "reason": "Symbols are empirical JHU data that are not provided; only the fitted power-law line is computable."
+    },
+    {
+      "label": "FIG. 2 (bottom, China)",
+      "page": 5,
+      "reproducible": "partly",
+      "reason": "The fitted initial conditions and parameters are only partly given: I0, R0 and D0 each have two quoted values, and the one used for this panel is unclear."
+    },
+    {
+      "label": "FIG. 3",
+      "page": 7,
+      "reproducible": "partly",
+      "reason": "Table I gives the asterisk-row parameters, but the initial conditions for this fit are only loosely stated."
+    },
+    {
+      "label": "FIG. 4 (bottom)",
+      "page": 9,
+      "reproducible": "yes",
+      "reason": "Same model and parameters as the top panel with dt changed to 2 days."
+    }
+  ],
+  "article": {
+    "title": "Forecasting Italy's COVID-19 peak with a simple SIRD model",
+    "dek": "You will see how a simple infection model fits early Italian case counts, and how an earlier, sharper lockdown changes the peak and deaths in the figures below.",
+    "blocks": [
+      {
+        "type": "text",
+        "heading": "The question",
+        "md": "In early 2020, many people wanted to know how large the COVID-19 outbreak in Italy would become and when it would peak. Fanelli and Piazza ask whether a very simple model, fitted to early case counts for Italy and China, can give a useful rough forecast. They also ask how a lockdown that lowers the infection rate would change the peak and the number of deaths."
+      },
+      {
+        "type": "text",
+        "heading": "How the model works",
+        "md": "The model sorts people into four groups: susceptible (S), infected (I), recovered (R) and dead (D). New infections happen at a rate that grows with both the number of susceptible and the number of infected people, much like molecules meeting in a chemical reaction. Infected people leave the infected group at fixed rates, either by recovering or by dying, as in `dI/dt = r*S*I - (a+d)*I`. A lockdown is modelled as a drop in the infection rate from r0 toward a fraction alpha of r0, starting on a chosen day and fading over a decay time."
+      },
+      {
+        "type": "text",
+        "heading": "Lockdown scenarios",
+        "md": "The first figure shows predicted infected people and deaths in Italy under a lockdown that starts 46 days after 22 January, using the paper's settings. Each curve is a different alpha, the share of the original infection rate that remains after lockdown, so alpha equal to 1 means no change. Watch how the infected peak and final deaths fall as alpha gets smaller. At the paper's settings, the live figure matches the published FIG. 4 to within 2.9% of the vertical axis span."
+      },
+      {
+        "type": "figure",
+        "figureId": "f1"
+      },
+      {
+        "type": "text",
+        "heading": "Fitting Italian data",
+        "md": "The second figure shows the SIRD fit to Italian data, with the four groups plotted against time. Under the paper's settings, the model reaches a peak of about 15,087 infected, which the authors place around 21 March 2020. This version only partly matches the paper: it differs by up to 8.6% of the vertical axis span, so read the exact values with care. The sliders let you change the infection rate and the starting numbers to see how the curves respond."
+      },
+      {
+        "type": "figure",
+        "figureId": "f2"
+      },
+      {
+        "type": "text",
+        "heading": "What the paper adds",
+        "md": "The paper shows that simple mass-action kinetics can give a rough early picture of an outbreak and of how a lockdown shifts its peak. The authors also stress that the forecasts are sensitive to the model's simplifying assumptions and to changes in how cases are reported. Treat the numbers as sensitivity tests rather than firm predictions."
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "f1",
+      "paperLabel": "FIG. 4 (top)",
+      "page": 9,
+      "caption": "Predicted infected and deaths in Italy under lockdown with different infection-rate reductions alpha, with dt = 7 days.",
+      "image": "f1.png",
+      "crop": {
+        "bbox": [
+          0.23,
+          0.1,
+          0.78,
+          0.32
+        ],
+        "pad": 0.02,
+        "scale": 3
+      },
+      "axes": {
+        "x": {
+          "label": "Date (frame-normalised position; tick labels 11/02, 21/02, 21/03, 29/08 are unevenly spaced)",
+          "min": 0,
+          "max": 1,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "Population",
+          "min": -690,
+          "max": 15770,
+          "scale": "linear"
+        }
+      },
+      "params": [
+        {
+          "key": "r0",
+          "label": "Initial infection rate r0",
+          "unit": "1/day",
+          "min": 0.000008,
+          "max": 0.000022,
+          "step": 1e-7,
+          "paperValue": 0.0000146,
+          "source": {
+            "page": 8,
+            "quote": "r0 = 1.46 × 10−5 days−1"
+          }
+        },
+        {
+          "key": "a",
+          "label": "Recovery rate a",
+          "unit": "1/day",
+          "min": 0.005,
+          "max": 0.05,
+          "step": 0.0005,
+          "paperValue": 0.0213,
+          "source": {
+            "page": 7,
+            "quote": "2.13 × 10−2"
+          }
+        },
+        {
+          "key": "d",
+          "label": "Death rate d",
+          "unit": "1/day",
+          "min": 0.005,
+          "max": 0.04,
+          "step": 0.0005,
+          "paperValue": 0.0145,
+          "source": {
+            "page": 7,
+            "quote": "1.45 × 10−2"
+          }
+        },
+        {
+          "key": "S0",
+          "label": "Initial susceptible population S0",
+          "unit": "people",
+          "min": 10000,
+          "max": 40000,
+          "step": 100,
+          "paperValue": 23030,
+          "source": {
+            "page": 7,
+            "quote": "2.303 × 104"
+          }
+        },
+        {
+          "key": "I0",
+          "label": "Initial infected I0",
+          "unit": "people",
+          "min": 1,
+          "max": 20,
+          "step": 0.5,
+          "paperValue": 3,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        },
+        {
+          "key": "dt",
+          "label": "Lockdown decay time Δt",
+          "unit": "days",
+          "min": 1,
+          "max": 20,
+          "step": 0.5,
+          "paperValue": 7,
+          "source": {
+            "page": 8,
+            "quote": "∆t = 7 and 2 days"
+          }
+        },
+        {
+          "key": "tstar",
+          "label": "Lockdown start t* (days after 22 Jan)",
+          "unit": "days",
+          "min": 30,
+          "max": 80,
+          "step": 1,
+          "paperValue": 46,
+          "source": null
+        }
+      ],
+      "series": [
+        {
+          "key": "I1",
+          "label": "I, alpha=1",
+          "source": "model"
+        },
+        {
+          "key": "I05",
+          "label": "I, alpha=0.5",
+          "source": "model"
+        },
+        {
+          "key": "I01",
+          "label": "I, alpha=0.1",
+          "source": "model"
+        },
+        {
+          "key": "D1",
+          "label": "D, alpha=1",
+          "source": "model"
+        },
+        {
+          "key": "D05",
+          "label": "D, alpha=0.5",
+          "source": "model"
+        },
+        {
+          "key": "D01",
+          "label": "D, alpha=0.1",
+          "source": "model"
+        },
+        {
+          "key": "data",
+          "label": "Reported infected (dots)",
+          "source": "data"
+        }
+      ],
+      "code": "function simulate(p, rng) {\n  const alphas = [1, 0.5, 0.1];\n  const kI = ['I1', 'I05', 'I01'];\n  const kD = ['D1', 'D05', 'D01'];\n  const t0 = 20, h = 0.05;\n  const A = 0.171, C = 19;\n  const tOf = (x) => C + Math.exp(x / A);\n  const tEnd = tOf(1);\n  const n = Math.ceil((tEnd - t0) / h);\n  const N = 400;\n  const xs = [];\n  const idxs = [];\n  for (let k = 0; k < N; k++) {\n    const x = k / (N - 1);\n    xs.push(x);\n    let i = Math.round((tOf(x) - t0) / h);\n    if (i < 0) i = 0;\n    if (i > n) i = n;\n    idxs.push(i);\n  }\n  const series = {};\n  for (let ai = 0; ai < 3; ai++) {\n    const al = alphas[ai];\n    const rate = (t) => (t <= p.tstar ? p.r0 : p.r0 * (1 - al) * Math.exp(-(t - p.tstar) / p.dt) + al * p.r0);\n    const k = p.a + p.d;\n    let S = p.S0, I = p.I0, D = 0;\n    const Is = new Array(n + 1);\n    const Ds = new Array(n + 1);\n    Is[0] = I;\n    Ds[0] = D;\n    for (let s = 0; s < n; s++) {\n      const t = t0 + s * h;\n      const rA = rate(t), rM = rate(t + h / 2), rB = rate(t + h);\n      const s1 = -rA * S * I;\n      const i1 = rA * S * I - k * I;\n      const S2 = S + h / 2 * s1, I2 = I + h / 2 * i1;\n      const s2 = -rM * S2 * I2;\n      const i2 = rM * S2 * I2 - k * I2;\n      const S3 = S + h / 2 * s2, I3 = I + h / 2 * i2;\n      const s3 = -rM * S3 * I3;\n      const i3 = rM * S3 * I3 - k * I3;\n      const S4 = S + h * s3, I4 = I + h * i3;\n      const s4 = -rB * S4 * I4;\n      const i4 = rB * S4 * I4 - k * I4;\n      const Inew = I + h / 6 * (i1 + 2 * i2 + 2 * i3 + i4);\n      D += p.d * h / 6 * (I + 2 * I2 + 2 * I3 + I4);\n      S += h / 6 * (s1 + 2 * s2 + 2 * s3 + s4);\n      I = Inew;\n      Is[s + 1] = I;\n      Ds[s + 1] = D;\n    }\n    series[kI[ai]] = idxs.map((i) => Is[i]);\n    series[kD[ai]] = idxs.map((i) => Ds[i]);\n  }\n  return { x: xs, series: series };\n}",
+      "digitized": {
+        "I1": [
+          [
+            0,
+            0
+          ],
+          [
+            0.3,
+            0
+          ],
+          [
+            0.4,
+            10
+          ],
+          [
+            0.431,
+            50
+          ],
+          [
+            0.475,
+            200
+          ],
+          [
+            0.512,
+            800
+          ],
+          [
+            0.537,
+            2000
+          ],
+          [
+            0.568,
+            6400
+          ],
+          [
+            0.586,
+            10500
+          ],
+          [
+            0.605,
+            14000
+          ],
+          [
+            0.624,
+            15100
+          ],
+          [
+            0.649,
+            13800
+          ],
+          [
+            0.673,
+            10900
+          ],
+          [
+            0.723,
+            5500
+          ],
+          [
+            0.773,
+            2800
+          ],
+          [
+            0.822,
+            1400
+          ],
+          [
+            0.872,
+            300
+          ],
+          [
+            0.934,
+            10
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "I05": [
+          [
+            0,
+            0
+          ],
+          [
+            0.3,
+            0
+          ],
+          [
+            0.431,
+            40
+          ],
+          [
+            0.475,
+            180
+          ],
+          [
+            0.512,
+            700
+          ],
+          [
+            0.55,
+            3500
+          ],
+          [
+            0.58,
+            8500
+          ],
+          [
+            0.6,
+            12000
+          ],
+          [
+            0.632,
+            13200
+          ],
+          [
+            0.66,
+            11800
+          ],
+          [
+            0.7,
+            8500
+          ],
+          [
+            0.75,
+            4800
+          ],
+          [
+            0.8,
+            2500
+          ],
+          [
+            0.85,
+            1200
+          ],
+          [
+            0.9,
+            300
+          ],
+          [
+            0.95,
+            20
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "I01": [
+          [
+            0,
+            0
+          ],
+          [
+            0.3,
+            0
+          ],
+          [
+            0.431,
+            30
+          ],
+          [
+            0.475,
+            150
+          ],
+          [
+            0.512,
+            600
+          ],
+          [
+            0.55,
+            3000
+          ],
+          [
+            0.58,
+            7000
+          ],
+          [
+            0.6,
+            9500
+          ],
+          [
+            0.62,
+            10800
+          ],
+          [
+            0.65,
+            9800
+          ],
+          [
+            0.69,
+            7500
+          ],
+          [
+            0.74,
+            4500
+          ],
+          [
+            0.79,
+            2500
+          ],
+          [
+            0.84,
+            1200
+          ],
+          [
+            0.9,
+            300
+          ],
+          [
+            0.95,
+            20
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "D1": [
+          [
+            0,
+            0
+          ],
+          [
+            0.4,
+            0
+          ],
+          [
+            0.5,
+            50
+          ],
+          [
+            0.55,
+            300
+          ],
+          [
+            0.58,
+            800
+          ],
+          [
+            0.6,
+            1300
+          ],
+          [
+            0.624,
+            2200
+          ],
+          [
+            0.65,
+            3200
+          ],
+          [
+            0.686,
+            4600
+          ],
+          [
+            0.735,
+            6200
+          ],
+          [
+            0.78,
+            7400
+          ],
+          [
+            0.81,
+            8000
+          ],
+          [
+            0.85,
+            8700
+          ],
+          [
+            0.872,
+            9000
+          ],
+          [
+            0.934,
+            9250
+          ],
+          [
+            1,
+            9300
+          ]
+        ],
+        "D05": [
+          [
+            0,
+            0
+          ],
+          [
+            0.4,
+            0
+          ],
+          [
+            0.5,
+            50
+          ],
+          [
+            0.55,
+            300
+          ],
+          [
+            0.58,
+            800
+          ],
+          [
+            0.6,
+            1250
+          ],
+          [
+            0.624,
+            2000
+          ],
+          [
+            0.65,
+            3000
+          ],
+          [
+            0.686,
+            4400
+          ],
+          [
+            0.735,
+            6000
+          ],
+          [
+            0.78,
+            7200
+          ],
+          [
+            0.81,
+            7900
+          ],
+          [
+            0.85,
+            8600
+          ],
+          [
+            0.872,
+            8950
+          ],
+          [
+            0.934,
+            9230
+          ],
+          [
+            1,
+            9300
+          ]
+        ],
+        "D01": [
+          [
+            0,
+            0
+          ],
+          [
+            0.4,
+            0
+          ],
+          [
+            0.5,
+            40
+          ],
+          [
+            0.55,
+            250
+          ],
+          [
+            0.58,
+            700
+          ],
+          [
+            0.6,
+            1200
+          ],
+          [
+            0.624,
+            1900
+          ],
+          [
+            0.65,
+            2600
+          ],
+          [
+            0.686,
+            3600
+          ],
+          [
+            0.74,
+            5000
+          ],
+          [
+            0.78,
+            5900
+          ],
+          [
+            0.82,
+            6800
+          ],
+          [
+            0.86,
+            7400
+          ],
+          [
+            0.9,
+            7700
+          ],
+          [
+            0.95,
+            7850
+          ],
+          [
+            1,
+            7900
+          ]
+        ],
+        "data": [
+          [
+            0,
+            0
+          ],
+          [
+            0.12,
+            0
+          ],
+          [
+            0.2,
+            0
+          ],
+          [
+            0.27,
+            0
+          ],
+          [
+            0.31,
+            0
+          ],
+          [
+            0.36,
+            0
+          ],
+          [
+            0.41,
+            10
+          ],
+          [
+            0.44,
+            100
+          ],
+          [
+            0.47,
+            200
+          ],
+          [
+            0.49,
+            400
+          ],
+          [
+            0.51,
+            800
+          ],
+          [
+            0.525,
+            1300
+          ],
+          [
+            0.54,
+            2500
+          ],
+          [
+            0.555,
+            4000
+          ],
+          [
+            0.568,
+            6400
+          ],
+          [
+            0.578,
+            8000
+          ],
+          [
+            0.586,
+            10500
+          ],
+          [
+            0.673,
+            10900
+          ]
+        ]
+      },
+      "dataSeries": [
+        "data"
+      ],
+      "assumptions": [
+        "The simulation starts at t0 = 20 days after 22 Jan (11 Feb) with S0, I0, R0 = D0 = 0 as in Fig. 2 (S0 taken as the susceptible count at that start).",
+        "The x-axis of the figure is frame-normalised and nonlinear in time. The map from x in [0,1] to day is t = 19 + exp(x/0.171), with x = 0 at day 20. I calibrated this against the tick labels (21/02, 21/03, 29/08) and the curve positions, so the peak falls at x of about 0.62. The paper does not state it.",
+        "x = 1 corresponds to about day 365 under this map, which is later than the 'about September' stated in the target. This follows from the calibration.",
+        "The alpha values 1, 0.5 and 0.1 are fixed by the figure and are not sliders.",
+        "The model is integrated with RK4 at a fixed step of 0.05 day, and r(t) is evaluated at the sub-step times."
+      ],
+      "verification": {
+        "status": "reproduced",
+        "worstNrmse": 0.029425357710281125,
+        "nrmse": {
+          "I1": 0.014767705709798417,
+          "I05": 0.019412335787307864,
+          "I01": 0.0220861256879552,
+          "D1": 0.029425357710281125,
+          "D05": 0.027210283428471153,
+          "D01": 0.022558751177104073
+        },
+        "thresholds": {
+          "reproduced": 0.06,
+          "partial": 0.15
+        },
+        "attempts": [
+          {
+            "n": 1,
+            "status": "failed",
+            "worstNrmse": 0.17774370133088604,
+            "coverage": 1,
+            "ms": 56,
+            "nrmse": {
+              "I1": 0.17774370133088604,
+              "I05": 0.15831034885511125,
+              "I01": 0.14381739290506482,
+              "D1": 0.0728085371574733,
+              "D05": 0.07130351676404766,
+              "D01": 0.05937186495304738
+            },
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nI1: error 17.8% of the y-axis span. Largest gap at x=0.568: paper 6400, yours 12811.613.\nI05: error 15.8% of the y-axis span. Largest gap at x=0.55: paper 3500, yours 9621.056.\nI01: error 14.4% of the y-axis span. Largest gap at x=0.55: paper 3000, yours 8996.761.\nD1: error 7.3% of the y-axis span. Largest gap at x=0.686: paper 4600, yours 7348.967.\nD05: error 7.1% of the y-axis span. Largest gap at x=0.686: paper 4400, yours 7051.35.\nD01: error 5.9% of the y-axis span. Largest gap at x=0.686: paper 3600, yours 5790.951."
+          },
+          {
+            "n": 2,
+            "status": "reproduced",
+            "worstNrmse": 0.029425357710281125,
+            "coverage": 1,
+            "ms": 58,
+            "nrmse": {
+              "I1": 0.014767705709798417,
+              "I05": 0.019412335787307864,
+              "I01": 0.0220861256879552,
+              "D1": 0.029425357710281125,
+              "D05": 0.027210283428471153,
+              "D01": 0.022558751177104073
+            },
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nI1: error 1.5% of the y-axis span. Largest gap at x=0.723: paper 5500, yours 6134.471.\nI05: error 1.9% of the y-axis span. Largest gap at x=0.8: paper 2500, yours 1736.066.\nI01: error 2.2% of the y-axis span. Largest gap at x=0.58: paper 7000, yours 8009.228.\nD1: error 2.9% of the y-axis span. Largest gap at x=0.735: paper 6200, yours 7242.45.\nD05: error 2.7% of the y-axis span. Largest gap at x=0.78: paper 7200, yours 8190.085.\nD01: error 2.3% of the y-axis span. Largest gap at x=0.78: paper 5900, yours 6763.989."
+          }
+        ],
+        "firstAttemptStatus": "failed",
+        "note": "At the paper's parameters the live figure matches FIG. 4 (top) within 2.9% of the y-axis span.",
+        "readingNotes": "X tick labels (11/02, 21/02, 21/03, 29/08) are unevenly spaced in date, so x is given as fractional position across the plot frame (ticks at about 0, 0.394, 0.625, 0.906). Curves for alpha=1 and 0.5 overlap closely; the data dots coincide with the I curve; all values are eyeballed."
+      },
+      "explore": {
+        "label": "Early, sharp lockdown",
+        "params": {
+          "tstar": 36,
+          "dt": 2
+        },
+        "why": "Starting the lockdown before the epidemic peak with a fast decay of the infection rate cuts the peak and total deaths strongly for small alpha, whereas alpha=1 is unaffected.",
+        "measured": "I1: max 15088.576 at x=0.624, final 0.296; I05: max 10626.618 at x=0.689, final 0.849; I01: max 627.689 at x=0.556, final 84.558; D1: max 9328.111 at x=1, final 9328.111; D05: max 9241.223 at x=1, final 9241.223; D01: max 1503.331 at x=1, final 1503.331",
+        "md": "At the early, sharp lockdown preset, alpha equal to 0.1 cuts the infected peak to about 628, compared with about 10,756 at the paper values, and final deaths to about 1,503, compared with about 7,888. With alpha equal to 1, final deaths stay at about 9,328 in both settings, so a lockdown that does not lower the infection rate makes no difference."
+      },
+      "measured": "I1: max 15088.576 at x=0.624, final 0.296; I05: max 13210.083 at x=0.629, final 0.411; I01: max 10756.441 at x=0.619, final 1.112; D1: max 9328.111 at x=1, final 9328.111; D05: max 9283.539 at x=1, final 9283.539; D01: max 7888.12 at x=1, final 7888.12"
+    },
+    {
+      "id": "f2",
+      "paperLabel": "FIG. 2 (top, Italy)",
+      "page": 5,
+      "caption": "SIRD fit to Italian data showing S, I, R and D versus date, with a predicted peak around 21 March.",
+      "image": "f2.png",
+      "crop": {
+        "bbox": [
+          0.23,
+          0.1,
+          0.78,
+          0.32
+        ],
+        "pad": 0.02,
+        "scale": 3
+      },
+      "axes": {
+        "x": {
+          "label": "Date",
+          "min": 0,
+          "max": 100,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "Population",
+          "min": -500,
+          "max": 24500,
+          "scale": "linear"
+        }
+      },
+      "params": [
+        {
+          "key": "r",
+          "label": "Infection rate r",
+          "unit": "1/(person·day)",
+          "min": 0.000005,
+          "max": 0.00003,
+          "step": 1e-7,
+          "paperValue": 0.0000146,
+          "source": {
+            "page": 7,
+            "quote": "1.460 × 10−5"
+          }
+        },
+        {
+          "key": "a",
+          "label": "Recovery rate a",
+          "unit": "1/day",
+          "min": 0.005,
+          "max": 0.06,
+          "step": 0.0005,
+          "paperValue": 0.0213,
+          "source": {
+            "page": 7,
+            "quote": "2.13 × 10−2"
+          }
+        },
+        {
+          "key": "d",
+          "label": "Death rate d",
+          "unit": "1/day",
+          "min": 0.005,
+          "max": 0.06,
+          "step": 0.0005,
+          "paperValue": 0.0145,
+          "source": {
+            "page": 7,
+            "quote": "1.45 × 10−2"
+          }
+        },
+        {
+          "key": "S0",
+          "label": "Initial susceptibles S0",
+          "unit": "people",
+          "min": 5000,
+          "max": 40000,
+          "step": 10,
+          "paperValue": 23030,
+          "source": {
+            "page": 7,
+            "quote": "2.303 × 104"
+          }
+        },
+        {
+          "key": "I0",
+          "label": "Initial infected I0",
+          "unit": "people",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "paperValue": 3,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        },
+        {
+          "key": "R0",
+          "label": "Initial recovered R0",
+          "unit": "people",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "paperValue": 0,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        },
+        {
+          "key": "D0",
+          "label": "Initial deaths D0",
+          "unit": "people",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "paperValue": 0,
+          "source": {
+            "page": 6,
+            "quote": "I0 = 3, R0 = D0 = 0"
+          }
+        }
+      ],
+      "series": [
+        {
+          "key": "S",
+          "label": "S",
+          "source": "model"
+        },
+        {
+          "key": "I",
+          "label": "I",
+          "source": "model"
+        },
+        {
+          "key": "R",
+          "label": "R",
+          "source": "model"
+        },
+        {
+          "key": "D",
+          "label": "D",
+          "source": "model"
+        },
+        {
+          "key": "I_data",
+          "label": "Reported infected (dots)",
+          "source": "data"
+        }
+      ],
+      "code": "function simulate(p, rng) {\n  var r = p.r, a = p.a, d = p.d;\n  var S = p.S0, I = p.I0, R = p.R0, D = p.D0;\n  var K = 14.64; // axis scale: x = K*ln(1+t), t in days since 11 Feb (t0)\n  var hMax = 0.1;\n  var nPts = 400;\n  var x = [], Ss = [], Is = [], Rs = [], Ds = [];\n  function f(s, i) {\n    var inf = r * s * i;\n    return [-inf, inf - (a + d) * i, a * i, d * i];\n  }\n  var tPrev = 0;\n  for (var k = 0; k <= nPts; k++) {\n    var xv = k * 0.25;\n    var t = Math.exp(xv / K) - 1;\n    var dt = t - tPrev;\n    if (dt > 0) {\n      var n = Math.max(1, Math.ceil(dt / hMax));\n      var h = dt / n;\n      for (var m = 0; m < n; m++) {\n        var k1 = f(S, I);\n        var k2 = f(S + 0.5 * h * k1[0], I + 0.5 * h * k1[1]);\n        var k3 = f(S + 0.5 * h * k2[0], I + 0.5 * h * k2[1]);\n        var k4 = f(S + h * k3[0], I + h * k3[1]);\n        S += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);\n        I += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);\n        R += h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);\n        D += h / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);\n      }\n    }\n    tPrev = t;\n    x.push(xv); Ss.push(S); Is.push(I); Rs.push(R); Ds.push(D);\n  }\n  return { x: x, series: { S: Ss, I: Is, R: Rs, D: Ds } };\n}",
+      "digitized": {
+        "S": [
+          [
+            0,
+            23050
+          ],
+          [
+            10,
+            23050
+          ],
+          [
+            20,
+            23030
+          ],
+          [
+            30,
+            22950
+          ],
+          [
+            36,
+            22700
+          ],
+          [
+            40,
+            22300
+          ],
+          [
+            44,
+            21500
+          ],
+          [
+            47,
+            20000
+          ],
+          [
+            49,
+            17500
+          ],
+          [
+            51,
+            13500
+          ],
+          [
+            52,
+            10500
+          ],
+          [
+            53,
+            7500
+          ],
+          [
+            54,
+            4800
+          ],
+          [
+            55,
+            2800
+          ],
+          [
+            57,
+            1200
+          ],
+          [
+            60,
+            350
+          ],
+          [
+            65,
+            60
+          ],
+          [
+            70,
+            10
+          ],
+          [
+            80,
+            0
+          ],
+          [
+            100,
+            0
+          ]
+        ],
+        "I": [
+          [
+            0,
+            0
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            30,
+            60
+          ],
+          [
+            35,
+            250
+          ],
+          [
+            38,
+            600
+          ],
+          [
+            41,
+            1300
+          ],
+          [
+            44,
+            2800
+          ],
+          [
+            46,
+            4800
+          ],
+          [
+            48,
+            7500
+          ],
+          [
+            50,
+            10500
+          ],
+          [
+            52,
+            13500
+          ],
+          [
+            54,
+            15000
+          ],
+          [
+            56,
+            14500
+          ],
+          [
+            58,
+            12500
+          ],
+          [
+            60,
+            10500
+          ],
+          [
+            64,
+            7000
+          ],
+          [
+            68,
+            4300
+          ],
+          [
+            72,
+            2400
+          ],
+          [
+            76,
+            1200
+          ],
+          [
+            80,
+            500
+          ],
+          [
+            85,
+            150
+          ],
+          [
+            90,
+            40
+          ],
+          [
+            100,
+            0
+          ]
+        ],
+        "R": [
+          [
+            0,
+            0
+          ],
+          [
+            30,
+            0
+          ],
+          [
+            38,
+            50
+          ],
+          [
+            44,
+            300
+          ],
+          [
+            48,
+            650
+          ],
+          [
+            52,
+            1100
+          ],
+          [
+            56,
+            2300
+          ],
+          [
+            60,
+            4500
+          ],
+          [
+            64,
+            7000
+          ],
+          [
+            68,
+            9000
+          ],
+          [
+            72,
+            10800
+          ],
+          [
+            76,
+            12000
+          ],
+          [
+            80,
+            12900
+          ],
+          [
+            85,
+            13500
+          ],
+          [
+            90,
+            13700
+          ],
+          [
+            100,
+            13750
+          ]
+        ],
+        "D": [
+          [
+            0,
+            0
+          ],
+          [
+            30,
+            0
+          ],
+          [
+            38,
+            20
+          ],
+          [
+            44,
+            120
+          ],
+          [
+            48,
+            350
+          ],
+          [
+            52,
+            800
+          ],
+          [
+            56,
+            1800
+          ],
+          [
+            60,
+            3300
+          ],
+          [
+            64,
+            4800
+          ],
+          [
+            68,
+            6200
+          ],
+          [
+            72,
+            7300
+          ],
+          [
+            76,
+            8100
+          ],
+          [
+            80,
+            8700
+          ],
+          [
+            85,
+            9100
+          ],
+          [
+            90,
+            9300
+          ],
+          [
+            100,
+            9400
+          ]
+        ],
+        "I_data": [
+          [
+            0,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            24,
+            0
+          ],
+          [
+            33,
+            0
+          ],
+          [
+            40,
+            0
+          ],
+          [
+            43,
+            0
+          ],
+          [
+            48,
+            20
+          ],
+          [
+            51,
+            80
+          ],
+          [
+            53,
+            150
+          ],
+          [
+            55,
+            250
+          ],
+          [
+            57,
+            350
+          ],
+          [
+            59,
+            500
+          ],
+          [
+            60,
+            650
+          ],
+          [
+            62,
+            900
+          ],
+          [
+            63,
+            1200
+          ],
+          [
+            64,
+            1600
+          ],
+          [
+            65,
+            2100
+          ],
+          [
+            66,
+            2800
+          ],
+          [
+            67,
+            3600
+          ],
+          [
+            68,
+            4600
+          ],
+          [
+            69,
+            6100
+          ],
+          [
+            70,
+            8000
+          ],
+          [
+            71,
+            10500
+          ],
+          [
+            74,
+            10900
+          ]
+        ]
+      },
+      "dataSeries": [
+        "I_data"
+      ],
+      "assumptions": [
+        "S(t0)=S0 exactly, I0 is added on top of S0 (total population S0+I0).",
+        "The x axis of the figure is a compressed (logarithmic-like) time axis; I assume x = 14.64*ln(1+t) with t in days since t0 = 11 Feb (t0=20 days after 22 Jan), calibrated so day 39 (21 March) falls at x≈54 and 29 Aug at x≈78. The 14.64 scale is not in the paper.",
+        "The model is integrated with RK4 (step ≤0.1 day) on this warped time grid and reported at 401 points from x=0 to 100.",
+        "The infection rate is constant (no lockdown term), as in the fit shown in this figure; t0 is only the time origin and is not a slider."
+      ],
+      "verification": {
+        "status": "partial",
+        "worstNrmse": 0.08616635814995655,
+        "nrmse": {
+          "S": 0.08616635814995655,
+          "I": 0.05902666871589831,
+          "R": 0.08420393698651671,
+          "D": 0.05510964573055241
+        },
+        "thresholds": {
+          "reproduced": 0.06,
+          "partial": 0.15
+        },
+        "attempts": [
+          {
+            "n": 1,
+            "status": "failed",
+            "worstNrmse": 0.44245329528336164,
+            "coverage": 1,
+            "ms": 5,
+            "nrmse": {
+              "S": 0.44245329528336164,
+              "I": 0.26889449279663763,
+              "R": 0.1346336124706564,
+              "D": 0.09003773516390676
+            },
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nS: error 44.2% of the y-axis span. Largest gap at x=40: paper 22300, yours 1415.264.\nI: error 26.9% of the y-axis span. Largest gap at x=38: paper 600, yours 15073.583.\nR: error 13.5% of the y-axis span. Largest gap at x=52: paper 1100, yours 7331.596.\nD: error 9.0% of the y-axis span. Largest gap at x=52: paper 800, yours 4990.992."
+          },
+          {
+            "n": 2,
+            "status": "failed",
+            "worstNrmse": 0.3113992313419094,
+            "coverage": 1,
+            "ms": 16,
+            "nrmse": {
+              "S": 0.3113992313419094,
+              "I": 0.22627976416995635,
+              "R": 0.04885058563082606,
+              "D": 0.035876887111306946
+            },
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nS: error 31.1% of the y-axis span. Largest gap at x=55: paper 2800, yours 19413.052.\nI: error 22.6% of the y-axis span. Largest gap at x=54: paper 15000, yours 2230.996.\nR: error 4.9% of the y-axis span. Largest gap at x=60: paper 4500, yours 1668.064.\nD: error 3.6% of the y-axis span. Largest gap at x=60: paper 3300, yours 1135.537."
+          },
+          {
+            "n": 3,
+            "status": "partial",
+            "worstNrmse": 0.08616635814995655,
+            "coverage": 1,
+            "ms": 11,
+            "nrmse": {
+              "S": 0.08616635814995655,
+              "I": 0.05902666871589831,
+              "R": 0.08420393698651671,
+              "D": 0.05510964573055241
+            },
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nS: error 8.6% of the y-axis span. Largest gap at x=51: paper 13500, yours 8335.768.\nI: error 5.9% of the y-axis span. Largest gap at x=64: paper 7000, yours 4208.227.\nR: error 8.4% of the y-axis span. Largest gap at x=60: paper 4500, yours 8774.306.\nD: error 5.5% of the y-axis span. Largest gap at x=64: paper 4800, yours 7620.218."
+          }
+        ],
+        "firstAttemptStatus": "failed",
+        "note": "The live figure follows FIG. 2 (top, Italy) but differs by up to 8.6% of the y-axis span; treat exact values with care.",
+        "readingNotes": "X axis ticks are labelled dates (11/02, 21/02, 21/03, 29/08) with uneven spacing, so I used a pseudo-day scale 0 to 100 from the left frame to the right frame, placing ticks at 0, 38, 59 and 86. The R and D curves overlap near zero at early times, and the dot positions are estimates."
+      },
+      "explore": {
+        "label": "Weaker transmission",
+        "params": {
+          "r": 0.000009
+        },
+        "why": "Lowering r reduces r*S0 closer to the removal rate a+d, so the peak is later and lower and many people stay susceptible, showing the epidemic threshold S0 > (a+d)/r.",
+        "measured": "S: max 23030 at x=0, final 71.676; I: max 12069.912 at x=60.75, final 1.19e-9; R: max 13661.347 at x=100, final 13661.347; D: max 9299.978 at x=100, final 9299.978",
+        "md": "At the weaker transmission preset, the infected peak falls to about 12,070 and comes later, and about 72 people remain susceptible at the end, compared with about 2 at the paper values. Final recovered and deaths are about 13,661 and 9,300, so the epidemic is slower and smaller at the peak, in line with the threshold idea that the outbreak takes off only when the infection rate times the susceptible count exceeds the removal rate."
+      },
+      "measured": "S: max 23030 at x=0, final 1.919; I: max 15087.222 at x=53.5, final 2.97e-10; R: max 13702.85 at x=100, final 13702.85; D: max 9328.231 at x=99.75, final 9328.231"
+    }
+  ],
+  "run": {
+    "models": {
+      "read": "claude-sonnet-5-5",
+      "digitize": "claude-sonnet-5-5",
+      "build": "claude-sonnet-5-5",
+      "write": "claude-haiku-5-5"
+    },
+    "stages": [
+      {
+        "stage": "read",
+        "model": "claude-sonnet-5-5",
+        "seconds": "28.783",
+        "inputTokens": 28737,
+        "outputTokens": 4711,
+        "usd": 0.10458
+      },
+      {
+        "stage": "digitize",
+        "model": "claude-sonnet-5-5",
+        "seconds": "18.73",
+        "inputTokens": 2190,
+        "outputTokens": 2387,
+        "usd": 0.02825
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "38.005",
+        "inputTokens": 3085,
+        "outputTokens": 4958,
+        "usd": 0.05575
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "93.095",
+        "inputTokens": 4450,
+        "outputTokens": 11899,
+        "usd": 0.12789
+      },
+      {
+        "stage": "digitize",
+        "model": "claude-sonnet-5-5",
+        "seconds": "7.156",
+        "inputTokens": 2119,
+        "outputTokens": 907,
+        "usd": 0.01331
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "21.318",
+        "inputTokens": 3040,
+        "outputTokens": 2820,
+        "usd": 0.03428
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "44.097",
+        "inputTokens": 3951,
+        "outputTokens": 5559,
+        "usd": 0.06349
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "58.585",
+        "inputTokens": 4040,
+        "outputTokens": 7384,
+        "usd": 0.08192
+      },
+      {
+        "stage": "write",
+        "model": "claude-haiku-5-5",
+        "seconds": "23.122",
+        "inputTokens": 2607,
+        "outputTokens": 3672,
+        "usd": 0.0021
+      }
+    ],
+    "totalUsd": 0.5116,
+    "totalSeconds": "334.888"
+  },
+  "log": [
+    {
+      "t": 0.103,
+      "stage": "open",
+      "kind": "found",
+      "text": "12 pages, 1.1 MB"
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "found",
+      "text": "“Analysis and forecast of COVID-19 spreading in China, Italy and France” — Duccio Fanelli, Francesco Piazza, 2020"
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "found",
+      "text": "Mechanism: Mean-field SIRD kinetics with time-dependent infection rate"
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "equation",
+      "text": "dS/dt = -r*S*I"
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "equation",
+      "text": "dI/dt = r*S*I - (a+d)*I"
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "equation",
+      "text": "dR/dt = a*I"
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "equation",
+      "text": "dD/dt = d*I"
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "skip",
+      "text": "FIG. 1 [p. 4]: not rebuildable — Symbols are empirical JHU data that are not provided; only the fitted power-law line is computable."
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "found",
+      "text": "FIG. 2 (top, Italy) [p. 5]: Model curves follow from the SIRD ODEs with the Table I parameters; the data dots are not needed to draw the model."
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "found",
+      "text": "FIG. 2 (bottom, China) [p. 5]: The fitted initial conditions and parameters are only partly given: I0, R0 and D0 each have two quoted values, and the one used for this panel is unclear."
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "found",
+      "text": "FIG. 3 [p. 7]: Table I gives the asterisk-row parameters, but the initial conditions for this fit are only loosely stated."
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "found",
+      "text": "FIG. 4 (top) [p. 9]: The model is the SIRD ODEs with the Eq. 5 time-dependent r and stated parameters; only the lockdown date is inferred as 8 March."
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "found",
+      "text": "FIG. 4 (bottom) [p. 9]: Same model and parameters as the top panel with dt changed to 2 days."
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "warn",
+      "text": "Only Table I mean parameters are given. Exact fit initial conditions for China are ambiguous, since two sets are quoted without saying which fit they belong to."
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "warn",
+      "text": "Whether S(t0) equals S0 or S0 minus I0 is not stated, and the S0 values are fit parameters."
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "warn",
+      "text": "The lockdown time t* is described only as the decree date, 8 March 2020, so its day index is inferred."
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "warn",
+      "text": "The text says Fig. 4 uses dt = 7 and 2 days with alpha = 0.5 and 0.9, but the legend shows alpha = 1, 0.5, 0.1. It is also unclear whether alpha is the residual rate fraction or the reduction; the equation makes it the residual fraction."
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "warn",
+      "text": "The text says the infection-rate reduction is 50% and 90%, which is consistent with alpha = 0.5 and 0.1 in the residual-fraction reading."
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "warn",
+      "text": "The paper's forecasts rest on early, under-tested case counts and a crude model, and the reported-data dots in all figures are not reproducible without the JHU data."
+    },
+    {
+      "t": 28.887,
+      "stage": "read",
+      "kind": "warn",
+      "text": "The paper mentions the data period as 22/02 to 11/03 in the Discussion, which conflicts with 22/01 elsewhere."
+    },
+    {
+      "t": 47.996,
+      "stage": "digitize",
+      "kind": "found",
+      "text": "FIG. 4 (top): 7 curves, 119 points; x 0–1, y -690–15770",
+      "figure": "f1",
+      "image": "f1.png"
+    },
+    {
+      "t": 47.996,
+      "stage": "digitize",
+      "kind": "note",
+      "text": "X tick labels (11/02, 21/02, 21/03, 29/08) are unevenly spaced in date, so x is given as fractional position across the plot frame (ticks at about 0, 0.394, 0.625, 0.906). Curves for alpha=1 and 0.5 overlap closely; the data dots coincide with the I curve; all values are eyeballed.",
+      "figure": "f1"
+    },
+    {
+      "t": 86.001,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 56 lines, 7 sliders",
+      "figure": "f1",
+      "attempt": 1
+    },
+    {
+      "t": 86.001,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The simulation starts at t0 = 20 days after 22 Jan (11 Feb), with S(t0) = S0 and I0 = 3, R = D = 0 (S not reduced by I0).",
+      "figure": "f1"
+    },
+    {
+      "t": 86.001,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The horizontal axis is plotted against frame-normalised position, so time is mapped to x piecewise-linearly through the tick anchors 11/02 (day 20) -> 0, 21/02 (day 31) -> 0.393, 21/03 (day 59) -> 0.624, 29/08 (day 219) -> 0.907, and extrapolated to day 272 at x = 1.",
+      "figure": "f1"
+    },
+    {
+      "t": 86.001,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The fixed alpha values 1, 0.5 and 0.1 define the three curves and are not sliders.",
+      "figure": "f1"
+    },
+    {
+      "t": 86.251,
+      "stage": "verify",
+      "kind": "fail",
+      "text": "Attempt 1: failed — 17.8% off",
+      "figure": "f1",
+      "attempt": 1
+    },
+    {
+      "t": 179.347,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 56 lines, 7 sliders",
+      "figure": "f1",
+      "attempt": 2
+    },
+    {
+      "t": 179.347,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The simulation starts at t0 = 20 days after 22 Jan (11 Feb) with S0, I0, R0 = D0 = 0 as in Fig. 2 (S0 taken as the susceptible count at that start).",
+      "figure": "f1"
+    },
+    {
+      "t": 179.347,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The x-axis of the figure is frame-normalised and nonlinear in time. The map from x in [0,1] to day is t = 19 + exp(x/0.171), with x = 0 at day 20. I calibrated this against the tick labels (21/02, 21/03, 29/08) and the curve positions, so the peak falls at x of about 0.62. The paper does not state it.",
+      "figure": "f1"
+    },
+    {
+      "t": 179.347,
+      "stage": "build",
+      "kind": "assume",
+      "text": "x = 1 corresponds to about day 365 under this map, which is later than the 'about September' stated in the target. This follows from the calibration.",
+      "figure": "f1"
+    },
+    {
+      "t": 179.629,
+      "stage": "verify",
+      "kind": "check",
+      "text": "Attempt 2: reproduced — 2.9% off",
+      "figure": "f1",
+      "attempt": 2
+    },
+    {
+      "t": 187.224,
+      "stage": "digitize",
+      "kind": "found",
+      "text": "FIG. 2 (top, Italy): 5 curves, 99 points; x 0–100, y -500–24500",
+      "figure": "f2",
+      "image": "f2.png"
+    },
+    {
+      "t": 187.224,
+      "stage": "digitize",
+      "kind": "note",
+      "text": "X axis ticks are labelled dates (11/02, 21/02, 21/03, 29/08) with uneven spacing, so I used a pseudo-day scale 0 to 100 from the left frame to the right frame, placing ticks at 0, 38, 59 and 86. The R and D curves overlap near zero at early times, and the dot positions are estimates.",
+      "figure": "f2"
+    },
+    {
+      "t": 208.543,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 28 lines, 7 sliders",
+      "figure": "f2",
+      "attempt": 1
+    },
+    {
+      "t": 208.543,
+      "stage": "build",
+      "kind": "assume",
+      "text": "S(t0) = S0 exactly (I0 is not subtracted from S0).",
+      "figure": "f2"
+    },
+    {
+      "t": 208.543,
+      "stage": "build",
+      "kind": "assume",
+      "text": "x axis is plotted in days since t0 (about 11 Feb 2020), from 0 to 100 days; the original figure's date tick labels are unevenly spaced, so I did not reproduce that tick spacing.",
+      "figure": "f2"
+    },
+    {
+      "t": 208.543,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The infection rate r is held constant for the Italy fit; no lockdown decay (alpha, t*, dt) is applied because the paper gives no values for it in this figure.",
+      "figure": "f2"
+    },
+    {
+      "t": 208.716,
+      "stage": "verify",
+      "kind": "fail",
+      "text": "Attempt 1: failed — 44.2% off",
+      "figure": "f2",
+      "attempt": 1
+    },
+    {
+      "t": 252.813,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 35 lines, 7 sliders",
+      "figure": "f2",
+      "attempt": 2
+    },
+    {
+      "t": 252.813,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The original figure's x axis is not linear in days: it is logarithmic, x_plot = ln(1+t) with t in days since 11 Feb (t0). The checker's x range 0-100 spans the whole axis width, so the model is sampled at x = 17.12*ln(1+t), t = exp(x/17.12)-1. This maps the infected peak (day ~38, 21 March) to x≈62.7 and the 100 end to about 344 days.",
+      "figure": "f2"
+    },
+    {
+      "t": 252.813,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The scale constant 17.12 was estimated from the pixel positions of the data dots and tick labels, not given in the paper.",
+      "figure": "f2"
+    },
+    {
+      "t": 252.813,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The previous attempt used a linear day axis, which caused the mismatch; the ODE and parameters were correct.",
+      "figure": "f2"
+    },
+    {
+      "t": 253.03,
+      "stage": "verify",
+      "kind": "fail",
+      "text": "Attempt 2: failed — 31.1% off",
+      "figure": "f2",
+      "attempt": 2
+    },
+    {
+      "t": 311.616,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 35 lines, 7 sliders",
+      "figure": "f2",
+      "attempt": 3
+    },
+    {
+      "t": 311.616,
+      "stage": "build",
+      "kind": "assume",
+      "text": "S(t0)=S0 exactly, I0 is added on top of S0 (total population S0+I0).",
+      "figure": "f2"
+    },
+    {
+      "t": 311.616,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The x axis of the figure is a compressed (logarithmic-like) time axis; I assume x = 14.64*ln(1+t) with t in days since t0 = 11 Feb (t0=20 days after 22 Jan), calibrated so day 39 (21 March) falls at x≈54 and 29 Aug at x≈78. The 14.64 scale is not in the paper.",
+      "figure": "f2"
+    },
+    {
+      "t": 311.616,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The model is integrated with RK4 (step ≤0.1 day) on this warped time grid and reported at 401 points from x=0 to 100.",
+      "figure": "f2"
+    },
+    {
+      "t": 311.766,
+      "stage": "verify",
+      "kind": "warn",
+      "text": "Attempt 3: partial — 8.6% off",
+      "figure": "f2",
+      "attempt": 3
+    },
+    {
+      "t": 334.888,
+      "stage": "write",
+      "kind": "done",
+      "text": "5 text blocks, 2 live figures"
+    }
+  ]
+}

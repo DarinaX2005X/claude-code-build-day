@@ -273,6 +273,15 @@ const server = http.createServer(async (req, res) => {
       return notFoundPage(res);
     }
     if (p.startsWith('/api/')) return fail(res, 404, 'not_found', 'Unknown API route.');
+    // The page that runs model-written simulation code in the browser. It is loaded only in an
+    // <iframe sandbox="allow-scripts"> (opaque origin, no cookies, no storage) and may not open
+    // any connection, so code from a paper cannot call this API or anything else.
+    if (p === '/sandbox.html') {
+      const html = await fs.readFile(path.join(WEB, 'sandbox.html')).catch(() => null);
+      if (!html) return notFoundPage(res);
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; img-src 'none'; style-src 'none'; form-action 'none'; base-uri 'none'" });
+      return res.end(html);
+    }
     if (p === '/' || p === '/index.html') return (await serveFile(res, path.join(WEB, 'index.html'))) || notFoundPage(res);
     if (/^\/a\/[^/]+\/?$/.test(p)) return (await serveFile(res, path.join(WEB, 'a.html'))) || notFoundPage(res);
     if (/^\/build\/[^/]+\/?$/.test(p)) return (await serveFile(res, path.join(WEB, 'build.html'))) || notFoundPage(res);

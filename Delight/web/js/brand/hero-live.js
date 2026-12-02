@@ -41,12 +41,12 @@ export function initHeroLive(host, { slug = "sir-epidemic-2026" } = {}) {
     </div>
     <div class="pair__panes">
       <figure class="pane">
-        <div class="pane__frame pane__frame--print"><img src="/files/${encodeURIComponent(slug)}/${esc(fig.image)}" alt="${esc(label)} as printed in the paper: ${esc(fig.caption || "")}" width="1212" height="737" decoding="async"></div>
+        <div class="pane__frame pane__frame--print"><img src="/files/${encodeURIComponent(slug)}/${esc(fig.image)}" alt="${esc(label)} as printed in the paper: ${esc(fig.caption || "")}" width="1212" height="737"></div>
         <figcaption><b>Printed</b> ${esc(label)}, page ${esc(fig.page)}${src.arxivId ? `, arXiv:${esc(src.arxivId)}` : ""}</figcaption>
       </figure>
       <figure class="pane">
         <div class="pane__frame pane__frame--live" data-plot></div>
-        <figcaption><b>Rebuilt as code</b> and running in your browser</figcaption>
+        <figcaption><b>Rebuilt as code</b>, live in your browser. Open circles are the printed points.</figcaption>
       </figure>
     </div>
     <div class="pair__ctrl">${sliderHTML({ id: "hero-param", label: esc(prm.label) + (prm.unit ? ` <span class="pair__unit">${esc(prm.unit)}</span>` : ""), min: prm.min, max: prm.max, step: prm.step, value: prm.paperValue, paperValue: prm.paperValue, format: fmt })}</div>`;

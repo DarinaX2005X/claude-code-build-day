@@ -104,7 +104,6 @@ function createFigure(evt, { getSlug, pageRef, animate }) {
         <div class="figpane__frame fig__plot" data-plot></div>
       </figure>
     </div>
-    <ul class="fig__legend" role="list" data-legend></ul>
     <div class="fig__check" data-check hidden>
       <div class="ruler" data-ruler role="img" aria-label="Error of each attempt">
         <div class="ruler__track">
@@ -125,7 +124,6 @@ function createFigure(evt, { getSlug, pageRef, animate }) {
   const $ = (s) => el.querySelector(s);
   const scan = $('[data-scan]');
   const plotHost = $('[data-plot]');
-  const legend = $('[data-legend]');
   const attemptsEl = $('[data-attempts]');
   const marks = $('[data-marks]');
   const errs = $('[data-errs]');
@@ -138,25 +136,39 @@ function createFigure(evt, { getSlug, pageRef, animate }) {
   const queue = [];
   const withPlot = (fn) => (plot ? fn(plot) : queue.push(fn));
 
+  let plotMod = null;
+  let sources = null; // which series are model curves, known from the first live result
+  function makePlot() {
+    plot?.destroy?.();
+    const spec = evt.series.map((s) => ({ key: s.key, label: s.label || s.key, source: sources && !sources.has(s.key) ? 'data' : 'model' }));
+    plot = plotMod.createPlot(plotHost, { axes: evt.axes, series: spec, compact: false });
+    plot.setDigitized(Object.fromEntries(evt.series.map((s) => [s.key, s.points])));
+    const ghostLabel = plotHost.querySelector('[data-role="ghost"]');
+    if (ghostLabel?.lastChild?.nodeType === 3) ghostLabel.lastChild.textContent = 'Previous attempt';
+  }
   plotModule.then((mod) => {
     if (dead) return;
-    plot = mod.createPlot(plotHost, { axes: evt.axes, series: evt.series.map((s) => ({ key: s.key, label: s.label })), compact: false });
-    if (!animate) plotHost.classList.add('no-land');
-    plot.setDigitized(Object.fromEntries(evt.series.map((s) => [s.key, s.points])));
+    plotMod = mod;
+    makePlot();
+    if (animate) pulse('is-landing', 900);
     for (const fn of queue.splice(0)) fn(plot);
   }).catch(() => { liveCap.textContent = 'The plot could not be drawn'; });
 
-  // legend: one entry per series; points first, a live stroke once a curve exists
-  for (const s of evt.series) {
-    const li = document.createElement('li');
-    li.innerHTML = `<button type="button" class="legend-item" data-key="${esc(s.key)}"><svg viewBox="0 0 26 12" width="26" height="12" aria-hidden="true"><circle cx="5" cy="6" r="3.2"/><path d="M12 6h13" data-swatch/></svg><span>${esc(s.label || s.key)}</span></button>`;
-    legend.append(li);
+  let pulseTimer = 0;
+  function pulse(cls, ms) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    plotHost.classList.remove(cls);
+    void plotHost.offsetWidth;
+    plotHost.classList.add(cls);
+    clearTimeout(pulseTimer);
+    pulseTimer = setTimeout(() => plotHost.classList.remove(cls), ms);
   }
+
+  // series focus from the plot's legend and the error table
   const hl = (key) => withPlot((p) => p.highlight?.(key));
-  legend.addEventListener('pointerover', (e) => { const b = e.target.closest('[data-key]'); if (b) hl(b.dataset.key); });
-  legend.addEventListener('pointerleave', () => hl(null));
-  legend.addEventListener('focusin', (e) => { const b = e.target.closest('[data-key]'); if (b) hl(b.dataset.key); });
-  legend.addEventListener('focusout', () => hl(null));
+  const onOver = (e) => { const b = e.target.closest?.('[data-key]'); hl(b ? b.dataset.key : null); };
+  el.addEventListener('pointerover', onOver);
+  el.addEventListener('pointerleave', () => hl(null));
 
   // the crop: served once the files exist; a running build may only have it at the end
   let img = null;
@@ -180,17 +192,6 @@ function createFigure(evt, { getSlug, pageRef, animate }) {
     next.src = `/files/${encodeURIComponent(slug)}/${encodeURIComponent(evt.image)}`;
   }
   loadImage();
-
-  function colorLegend(live) {
-    const keys = live?.series ? Object.keys(live.series) : [];
-    const order = evt.series.map((s) => s.key);
-    for (const b of legend.querySelectorAll('[data-key]')) {
-      const on = keys.includes(b.dataset.key);
-      b.dataset.live = String(on);
-      const i = order.indexOf(b.dataset.key);
-      b.style.setProperty('--sw', `var(--s${(Math.max(0, i) % 5) + 1})`);
-    }
-  }
 
   function placeMark(a, prevX) {
     const v = a.worstNrmse;
@@ -229,11 +230,15 @@ function createFigure(evt, { getSlug, pageRef, animate }) {
     renderErrs(a);
     if (!draw) return;
     const prev = [...attempts].reverse().find((x) => x.n < n && x.live);
-    withPlot((p) => {
-      p.setGhost?.(prev?.live ?? null);
-      p.setLive?.(a.live ?? null, { asPaper: true, animate: byPerson || animate });
+    withPlot(() => {
+      if (a.live?.series && !sources) {
+        sources = new Set(Object.keys(a.live.series));
+        if (evt.series.some((s) => !sources.has(s.key))) makePlot();
+      }
+      plot.setGhost?.(prev?.live ?? null);
+      plot.setLive?.(a.live ?? null, { asPaper: true });
+      if (a.live && (byPerson || animate)) pulse('is-drawing', 1000);
     });
-    colorLegend(a.live);
     liveCap.textContent = a.live ? `Attempt ${a.n}${prev ? `, attempt ${prev.n} in grey` : ''}` : `Attempt ${a.n} drew no curve`;
   }
 
@@ -273,7 +278,7 @@ function createFigure(evt, { getSlug, pageRef, animate }) {
     summary() {
       return { label: evt.label, status: verdict?.status ?? null, worst: attempts.filter((a) => a.worstNrmse != null).map((a) => a.worstNrmse).sort((p, q) => p - q)[0] ?? null, attempts: attempts.length };
     },
-    destroy() { dead = true; plot?.destroy?.(); },
+    destroy() { dead = true; clearTimeout(pulseTimer); plot?.destroy?.(); },
   };
 }
 

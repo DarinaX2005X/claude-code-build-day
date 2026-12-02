@@ -1,0 +1,218 @@
+{
+  "summary": {
+    "runAt": "2026-12-02T10:16:29.728Z",
+    "models": {
+      "read": "claude-sonnet-5-5",
+      "digitize": "claude-sonnet-5-5",
+      "build": "claude-sonnet-5-5",
+      "write": "claude-haiku-5-5"
+    },
+    "papers": 8,
+    "figures": 14,
+    "reproduced": 8,
+    "partial": 2,
+    "failed": 4,
+    "firstAttempt": {
+      "reproduced": 3,
+      "partial": 1,
+      "failed": 10
+    },
+    "totalUsd": 2.463,
+    "medianSeconds": "189.286"
+  },
+  "papers": [
+    {
+      "id": "2609.21904",
+      "slug": "sir-epidemic-2026",
+      "title": "Compartmental Epidemiological Models: Discussing Fundamental Elements via the SIR Model",
+      "field": "epidemiology",
+      "license": "CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "scoutFigure": "Figure 3",
+      "figures": [
+        {
+          "label": "Figure 4",
+          "status": "reproduced",
+          "worstNrmse": 0.03164446792967163,
+          "firstAttempt": "reproduced",
+          "attempts": 1
+        },
+        {
+          "label": "Figure 2",
+          "status": "reproduced",
+          "worstNrmse": 0.0016451312339584871,
+          "firstAttempt": "reproduced",
+          "attempts": 1
+        }
+      ],
+      "usd": 0.2399,
+      "seconds": "68.832"
+    },
+    {
+      "id": "2102.02916",
+      "slug": "kuramoto-3d-2021",
+      "title": "Complexity reduction in the 3D Kuramoto model",
+      "field": "nonlinear dynamics",
+      "license": "CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "scoutFigure": "Figure 2",
+      "figures": [
+        {
+          "label": "Figure 4(a)",
+          "status": "reproduced",
+          "worstNrmse": 0.010196198199360603,
+          "firstAttempt": "failed",
+          "attempts": 2
+        },
+        {
+          "label": "Figure 2(b)",
+          "status": "reproduced",
+          "worstNrmse": 0.049345294880389315,
+          "firstAttempt": "reproduced",
+          "attempts": 1
+        }
+      ],
+      "usd": 0.2858,
+      "seconds": "130.093"
+    },
+    {
+      "id": "2511.08202",
+      "slug": "wealth-model-2025",
+      "title": "Mean-Field Analytical Solution of the Mesa Boltzmann Wealth Model",
+      "field": "econophysics",
+      "license": "CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "scoutFigure": "Table 2 (NO FIGURE in paper)",
+      "figures": [],
+      "usd": 0.0595,
+      "seconds": "8.627"
+    },
+    {
+      "id": "cond-mat/0001432",
+      "slug": "money-exchange-2000",
+      "title": "Statistical mechanics of money",
+      "field": "econophysics",
+      "license": "arXiv assumed-1991-2003 (http://arxiv.org/licenses/assumed-1991-2003/) - NOT CC; fetch PDF from arXiv at runtime",
+      "scoutFigure": "Fig. 1",
+      "figures": [
+        {
+          "label": "FIG. 3",
+          "status": "reproduced",
+          "worstNrmse": 0.025364067301977752,
+          "firstAttempt": "failed",
+          "attempts": 3
+        },
+        {
+          "label": "FIG. 1",
+          "status": "reproduced",
+          "worstNrmse": 0.05768505806678649,
+          "firstAttempt": "partial",
+          "attempts": 2
+        }
+      ],
+      "usd": 0.2979,
+      "seconds": "189.559"
+    },
+    {
+      "id": "cond-mat/0111494",
+      "slug": "opinion-clusters-2001",
+      "title": "Interacting Agents and Continuous Opinions Dynamics",
+      "field": "opinion dynamics",
+      "license": "arXiv assumed-1991-2003 (http://arxiv.org/licenses/assumed-1991-2003/) - NOT CC; fetch PDF from arXiv at runtime",
+      "scoutFigure": "Figure 2",
+      "figures": [
+        {
+          "label": "Figure 2",
+          "status": "failed",
+          "worstNrmse": 0.34497247211547905,
+          "firstAttempt": "failed",
+          "attempts": 3
+        },
+        {
+          "label": "Figure 1",
+          "status": "failed",
+          "worstNrmse": 0.25388639138176655,
+          "firstAttempt": "failed",
+          "attempts": 3
+        }
+      ],
+      "usd": 0.3595,
+      "seconds": "189.286"
+    },
+    {
+      "id": "2407.07919",
+      "slug": "logistic-chaos-2024",
+      "title": "Describing Chaotic Systems",
+      "field": "dynamical systems",
+      "license": "CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "scoutFigure": "Figure 5",
+      "figures": [
+        {
+          "label": "Figure 5",
+          "status": "reproduced",
+          "worstNrmse": 0.04003878488339428,
+          "firstAttempt": "failed",
+          "attempts": 2
+        },
+        {
+          "label": "Figure 6",
+          "status": "failed",
+          "worstNrmse": 0.27402475107601265,
+          "firstAttempt": "failed",
+          "attempts": 3
+        }
+      ],
+      "usd": 0.2876,
+      "seconds": "146.528"
+    },
+    {
+      "id": "2411.17925",
+      "slug": "kuramoto-stability-2024",
+      "title": "Stability and Synchronization of Kuramoto Oscillators",
+      "field": "nonlinear dynamics",
+      "license": "CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "scoutFigure": "Figure 4",
+      "figures": [
+        {
+          "label": "Figure 4",
+          "status": "failed",
+          "worstNrmse": 0.15799879859713517,
+          "firstAttempt": "failed",
+          "attempts": 3
+        },
+        {
+          "label": "Figure 5",
+          "status": "partial",
+          "worstNrmse": 0.10857304060611292,
+          "firstAttempt": "failed",
+          "attempts": 3
+        }
+      ],
+      "usd": 0.421,
+      "seconds": "217.316"
+    },
+    {
+      "id": "2003.06031",
+      "slug": "covid-sird-2020",
+      "title": "Analysis and forecast of COVID-19 spreading in China, Italy and France",
+      "field": "epidemiology",
+      "license": "arXiv non-exclusive distribution license 1.0 - NOT CC; fetch PDF from arXiv at runtime",
+      "scoutFigure": "(chosen by the pipeline)",
+      "figures": [
+        {
+          "label": "FIG. 4 (top)",
+          "status": "reproduced",
+          "worstNrmse": 0.029425357710281125,
+          "firstAttempt": "failed",
+          "attempts": 2
+        },
+        {
+          "label": "FIG. 2 (top, Italy)",
+          "status": "partial",
+          "worstNrmse": 0.08616635814995655,
+          "firstAttempt": "failed",
+          "attempts": 3
+        }
+      ],
+      "usd": 0.5116,
+      "seconds": "334.888"
+    }
+  ]
+}

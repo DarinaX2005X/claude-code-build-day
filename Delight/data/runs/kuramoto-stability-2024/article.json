@@ -1,0 +1,1740 @@
+{
+  "slug": "kuramoto-stability-2024",
+  "saved": false,
+  "createdAt": "2026-12-02T10:13:39.973Z",
+  "source": {
+    "arxivId": "2411.17925",
+    "title": "Stability and Synchronization of Kuramoto Oscillators",
+    "authors": [
+      "Abhiram Gorle"
+    ],
+    "year": 2025,
+    "field": "nonlinear dynamics",
+    "absUrl": "https://arxiv.org/abs/2411.17925",
+    "pdfUrl": "https://arxiv.org/pdf/2411.17925",
+    "license": "CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "fileName": null,
+    "pages": 21
+  },
+  "summary": "The paper reviews the Kuramoto model, in which many oscillators with different natural frequencies are coupled through sine interactions and can lock together if coupling is strong enough. It gives graph-based stability and synchronization conditions and shows simulations of order parameter growth, power networks, and small 5-oscillator networks.",
+  "mechanism": {
+    "name": "Kuramoto model of coupled phase oscillators",
+    "explanation": "Each oscillator has a phase that advances at its own natural frequency and is pulled toward the phases of the others by a sine coupling. The order parameter r, the length of the mean of the unit vectors e^(i*theta), measures synchrony: near 0 when phases are spread out, near 1 when locked. Above a critical coupling K_c the population gains coherence; below it r stays small.",
+    "equations": [
+      "dtheta_i/dt = omega_i + (K/n) * sum_j sin(theta_j - theta_i)",
+      "r*exp(i*psi) = (1/n) * sum_j exp(i*theta_j)",
+      "dtheta_i/dt = omega_i + K*r*sin(psi - theta_i)",
+      "dtheta_i/dt = P_i - sum_j a_ij*sin(theta_i - theta_j)",
+      "dtheta/dt = omega - (K/N)*B*sin(B^T*theta)"
+    ]
+  },
+  "warnings": [
+    "The 100-oscillator simulations do not state the natural frequency distribution, initial phases, time step, or the unit of time.",
+    "The Figure 4 and Figure 6 time axes (to 1000) differ from the Figure 5 axis (to 100), so the time scales are inconsistent.",
+    "Figure 9 and Figure 10 plots do not obviously match the stated initial phases, and the sign of the coupling is inconsistent (text uses -sin(theta_i - theta_j) for a_ij, so attractive).",
+    "The adjacency matrix in Case C is not symmetric as printed.",
+    "Some derivations are loose (K_L uses 'w' and ||w||, the Lyapunov sections refer to equation (3) while meaning (5), and the exponential-rate claim uses a sqrt that does not follow from the derivation shown).",
+    "The Figure 1 sketch is only qualitative.",
+    "Parameters for the power network example (Figure 2) are in an external link, not the PDF.",
+    "Document contains no instructions directed at an AI."
+  ],
+  "otherFigures": [
+    {
+      "label": "Figure 2",
+      "page": 13,
+      "reproducible": "no",
+      "reason": "The parameters (P_i, a_ij) are only linked externally ('here') and not stated in the text."
+    },
+    {
+      "label": "Figure 9",
+      "page": 19,
+      "reproducible": "yes",
+      "reason": "The initial phases, frequencies and zero coupling are all stated, so the model is trivially recomputed."
+    },
+    {
+      "label": "Figure 10",
+      "page": 20,
+      "reproducible": "partly",
+      "reason": "A, w and x0 are given, but the sign and scaling convention of the coupling term is ambiguous."
+    },
+    {
+      "label": "Figure 11",
+      "page": 20,
+      "reproducible": "partly",
+      "reason": "A, w and x0 are given, but the coupling sign convention is ambiguous."
+    },
+    {
+      "label": "Figure 1",
+      "page": 3,
+      "reproducible": "no",
+      "reason": "It is a qualitative sketch with no numeric values."
+    },
+    {
+      "label": "Figure 6",
+      "page": 17,
+      "reproducible": "partly",
+      "reason": "Uses the same unspecified 100-oscillator setup as Figure 4."
+    },
+    {
+      "label": "Figure 7",
+      "page": 17,
+      "reproducible": "partly",
+      "reason": "Same unspecified 100-oscillator setup."
+    }
+  ],
+  "article": {
+    "title": "Do coupled oscillators lock together? A live look at the Kuramoto model",
+    "dek": "You will see how a group of oscillators gains synchrony as coupling grows, and you can try the coupling sliders yourself, though one figure does not match the paper.",
+    "blocks": [
+      {
+        "type": "text",
+        "heading": "The question",
+        "md": "Many clocks with slightly different speeds can end up ticking together. The Kuramoto model is a simple standard picture of this effect, and this paper reviews it and asks when coupled oscillators lock together [Fig. 4]."
+      },
+      {
+        "type": "text",
+        "heading": "How the mechanism works",
+        "md": "Each oscillator advances at its own natural frequency and is pulled toward the others by a sine coupling, written as `dtheta_i/dt = omega_i + (K/n) * sum_j sin(theta_j - theta_i)`. The order parameter r is the length of the average of the unit vectors e^(i*theta), so it is near 0 when phases are spread out and near 1 when they lock. Above a critical coupling K_c the population becomes coherent, and below it r stays small."
+      },
+      {
+        "type": "text",
+        "heading": "Figure 4: order parameter for 100 oscillators",
+        "md": "This figure plots r(t) for 100 all-to-all oscillators at K = 0.5, 1, 2 and 3 [Fig. 4]. Look for the rise from small to large r as K increases. **This figure failed its check:** Thaw could not reproduce it, and the closest attempt is 16% off, so the curves do not match the paper even though the sliders run the model as written. At the paper settings the live run peaks at 0.235 for K = 0.5 and at 0.95 for K = 3."
+      },
+      {
+        "type": "figure",
+        "figureId": "f1"
+      },
+      {
+        "type": "text",
+        "heading": "Figure 5: weak and strong coupling",
+        "md": "This figure compares r(t) for K = 1 and K = 2 over t = 0 to 100 [Fig. 5]. The check was **partial**: the live figure differs from the paper by up to 10.9% of the y-axis span, so read exact heights with care. At the paper settings the live run peaks at 0.304 for K = 1 and at 0.802 for K = 2."
+      },
+      {
+        "type": "figure",
+        "figureId": "f2"
+      },
+      {
+        "type": "text",
+        "heading": "What the paper adds",
+        "md": "Beyond the basic model, the paper gives graph-based conditions for stability and synchronization. It also shows simulations of power networks and small five-oscillator networks [Fig. 4]. The live figures cover only the all-to-all order parameter curves, so the graph results are not tested here."
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "f1",
+      "paperLabel": "Figure 4",
+      "page": 16,
+      "caption": "Order parameter r(t) over time for 100 all-to-all oscillators at K = 0.5, 1, 2 and 3.",
+      "image": "f1.png",
+      "crop": {
+        "bbox": [
+          0.09,
+          0.07,
+          0.97,
+          0.4
+        ],
+        "pad": 0.02,
+        "scale": 3
+      },
+      "axes": {
+        "x": {
+          "label": "Time",
+          "min": -50,
+          "max": 1050,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "Order parameter",
+          "min": 0,
+          "max": 1,
+          "scale": "linear"
+        }
+      },
+      "params": [
+        {
+          "key": "N",
+          "label": "Number of oscillators N",
+          "unit": "",
+          "min": 10,
+          "max": 300,
+          "step": 1,
+          "paperValue": 100,
+          "source": {
+            "page": 15,
+            "quote": "a network of 100 oscillators with all-to-all connectivity"
+          }
+        },
+        {
+          "key": "K_a",
+          "label": "Coupling strength K (panel a)",
+          "unit": "",
+          "min": 0,
+          "max": 6,
+          "step": 0.1,
+          "paperValue": 0.5,
+          "source": {
+            "page": 15,
+            "quote": "coupling constants of 0.5, 1, 2 and 3"
+          }
+        },
+        {
+          "key": "K_b",
+          "label": "Coupling strength K (panel b)",
+          "unit": "",
+          "min": 0,
+          "max": 6,
+          "step": 0.1,
+          "paperValue": 1,
+          "source": {
+            "page": 15,
+            "quote": "coupling constants of 0.5, 1, 2 and 3"
+          }
+        },
+        {
+          "key": "K_c",
+          "label": "Coupling strength K (panel c)",
+          "unit": "",
+          "min": 0,
+          "max": 6,
+          "step": 0.1,
+          "paperValue": 2,
+          "source": {
+            "page": 15,
+            "quote": "coupling constants of 0.5, 1, 2 and 3"
+          }
+        },
+        {
+          "key": "K_d",
+          "label": "Coupling strength K (panel d)",
+          "unit": "",
+          "min": 0,
+          "max": 6,
+          "step": 0.1,
+          "paperValue": 3,
+          "source": {
+            "page": 15,
+            "quote": "coupling constants of 0.5, 1, 2 and 3"
+          }
+        }
+      ],
+      "series": [
+        {
+          "key": "r_K05",
+          "label": "K = 0.5",
+          "source": "model"
+        },
+        {
+          "key": "r_K1",
+          "label": "K = 1",
+          "source": "model"
+        },
+        {
+          "key": "r_K2",
+          "label": "K = 2",
+          "source": "model"
+        },
+        {
+          "key": "r_K3",
+          "label": "K = 3",
+          "source": "model"
+        }
+      ],
+      "code": "function simulate(p,rng){var N=Math.min(400,Math.max(2,Math.round(p.N))),g=rng(12345),om=new Float64Array(N),th0=new Float64Array(N),i,sigma=1,dt=0.01;for(i=0;i<N;i++){var u1=g()+1e-12,u2=g();om[i]=sigma*Math.sqrt(-2*Math.log(u1))*Math.cos(2*Math.PI*u2);}for(i=0;i<N;i++)th0[i]=2*Math.PI*g();var m=0;for(i=0;i<N;i++)m+=om[i];m/=N;for(i=0;i<N;i++)om[i]-=m;function run(K){var th=Float64Array.from(th0),res=[],n,j,cs=new Float64Array(N),sn=new Float64Array(N);for(n=0;n<=1000;n++){var c=0,s=0;for(j=0;j<N;j++){cs[j]=Math.cos(th[j]);sn[j]=Math.sin(th[j]);c+=cs[j];s+=sn[j];}c/=N;s/=N;res.push(Math.sqrt(c*c+s*s));if(n===1000)break;for(j=0;j<N;j++)th[j]+=dt*(om[j]+K*(s*cs[j]-c*sn[j]));}return res;}var x=[];for(i=0;i<=1000;i++)x.push(i);return{x:x,series:{r_K05:run(p.K_a),r_K1:run(p.K_b),r_K2:run(p.K_c),r_K3:run(p.K_d)}};}",
+      "digitized": {
+        "r_K05": [
+          [
+            0,
+            0.04
+          ],
+          [
+            50,
+            0.06
+          ],
+          [
+            100,
+            0.06
+          ],
+          [
+            130,
+            0.05
+          ],
+          [
+            170,
+            0.08
+          ],
+          [
+            220,
+            0.16
+          ],
+          [
+            265,
+            0.2
+          ],
+          [
+            300,
+            0.2
+          ],
+          [
+            340,
+            0.17
+          ],
+          [
+            380,
+            0.07
+          ],
+          [
+            400,
+            0.02
+          ],
+          [
+            430,
+            0.07
+          ],
+          [
+            470,
+            0.16
+          ],
+          [
+            520,
+            0.2
+          ],
+          [
+            550,
+            0.2
+          ],
+          [
+            600,
+            0.18
+          ],
+          [
+            650,
+            0.16
+          ],
+          [
+            700,
+            0.15
+          ],
+          [
+            750,
+            0.145
+          ],
+          [
+            800,
+            0.145
+          ],
+          [
+            850,
+            0.15
+          ],
+          [
+            900,
+            0.155
+          ],
+          [
+            950,
+            0.155
+          ],
+          [
+            1000,
+            0.15
+          ]
+        ],
+        "r_K1": [
+          [
+            0,
+            0.02
+          ],
+          [
+            50,
+            0.04
+          ],
+          [
+            100,
+            0.07
+          ],
+          [
+            150,
+            0.13
+          ],
+          [
+            180,
+            0.155
+          ],
+          [
+            220,
+            0.15
+          ],
+          [
+            270,
+            0.125
+          ],
+          [
+            310,
+            0.12
+          ],
+          [
+            360,
+            0.13
+          ],
+          [
+            400,
+            0.12
+          ],
+          [
+            440,
+            0.07
+          ],
+          [
+            470,
+            0.05
+          ],
+          [
+            510,
+            0.08
+          ],
+          [
+            550,
+            0.115
+          ],
+          [
+            600,
+            0.135
+          ],
+          [
+            650,
+            0.145
+          ],
+          [
+            700,
+            0.16
+          ],
+          [
+            750,
+            0.155
+          ],
+          [
+            800,
+            0.145
+          ],
+          [
+            850,
+            0.17
+          ],
+          [
+            900,
+            0.21
+          ],
+          [
+            950,
+            0.25
+          ],
+          [
+            1000,
+            0.285
+          ]
+        ],
+        "r_K2": [
+          [
+            0,
+            0.07
+          ],
+          [
+            50,
+            0.085
+          ],
+          [
+            100,
+            0.09
+          ],
+          [
+            130,
+            0.11
+          ],
+          [
+            170,
+            0.2
+          ],
+          [
+            220,
+            0.33
+          ],
+          [
+            270,
+            0.42
+          ],
+          [
+            300,
+            0.43
+          ],
+          [
+            340,
+            0.42
+          ],
+          [
+            400,
+            0.36
+          ],
+          [
+            440,
+            0.29
+          ],
+          [
+            480,
+            0.245
+          ],
+          [
+            520,
+            0.25
+          ],
+          [
+            560,
+            0.29
+          ],
+          [
+            600,
+            0.36
+          ],
+          [
+            650,
+            0.45
+          ],
+          [
+            700,
+            0.53
+          ],
+          [
+            750,
+            0.62
+          ],
+          [
+            800,
+            0.67
+          ],
+          [
+            850,
+            0.7
+          ],
+          [
+            900,
+            0.705
+          ],
+          [
+            950,
+            0.7
+          ],
+          [
+            1000,
+            0.68
+          ]
+        ],
+        "r_K3": [
+          [
+            0,
+            0.05
+          ],
+          [
+            50,
+            0.08
+          ],
+          [
+            100,
+            0.13
+          ],
+          [
+            150,
+            0.22
+          ],
+          [
+            200,
+            0.35
+          ],
+          [
+            225,
+            0.44
+          ],
+          [
+            250,
+            0.55
+          ],
+          [
+            300,
+            0.75
+          ],
+          [
+            330,
+            0.84
+          ],
+          [
+            360,
+            0.89
+          ],
+          [
+            400,
+            0.92
+          ],
+          [
+            450,
+            0.935
+          ],
+          [
+            500,
+            0.94
+          ],
+          [
+            600,
+            0.94
+          ],
+          [
+            700,
+            0.94
+          ],
+          [
+            800,
+            0.94
+          ],
+          [
+            900,
+            0.94
+          ],
+          [
+            1000,
+            0.94
+          ]
+        ]
+      },
+      "dataSeries": [],
+      "assumptions": [
+        "Natural frequencies are drawn from a standard Gaussian (sigma = 1) and shifted to zero mean.",
+        "Initial phases are uniform random on [0, 2π).",
+        "Each x unit is one integration step of dt = 0.01 (forward Euler), so the x axis 0 to 1000 covers model time 0 to 10.",
+        "The same frequencies and initial phases are used for all four K values; the random seed is fixed.",
+        "N is capped at 400 to keep run time short.",
+        "Curves match qualitatively, not exactly, since the paper does not give the random draw."
+      ],
+      "verification": {
+        "status": "failed",
+        "worstNrmse": 0.15799879859713517,
+        "nrmse": {
+          "r_K05": 0.08998293159686077,
+          "r_K1": 0.12523251211761077,
+          "r_K2": 0.15799879859713517,
+          "r_K3": 0.06482980257716742
+        },
+        "thresholds": {
+          "reproduced": 0.06,
+          "partial": 0.15
+        },
+        "attempts": [
+          {
+            "n": 1,
+            "status": "failed",
+            "note": "simulate() failed: Script execution timed out after 2000ms"
+          },
+          {
+            "n": 2,
+            "status": "failed",
+            "note": "simulate() failed: Script execution timed out after 2000ms"
+          },
+          {
+            "n": 3,
+            "status": "failed",
+            "worstNrmse": 0.15799879859713517,
+            "coverage": 1,
+            "ms": 217,
+            "nrmse": {
+              "r_K05": 0.08998293159686077,
+              "r_K1": 0.12523251211761077,
+              "r_K2": 0.15799879859713517,
+              "r_K3": 0.06482980257716742
+            },
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nr_K05: error 9.0% of the y-axis span. Largest gap at x=400: paper 0.02, yours 0.198.\nr_K1: error 12.5% of the y-axis span. Largest gap at x=470: paper 0.05, yours 0.322.\nr_K2: error 15.8% of the y-axis span. Largest gap at x=270: paper 0.42, yours 0.119.\nr_K3: error 6.5% of the y-axis span. Largest gap at x=100: paper 0.13, yours 0.26."
+          }
+        ],
+        "firstAttemptStatus": "failed",
+        "note": "Thaw could not reproduce Figure 4 (closest attempt is 16% off). The sliders still run the model as written, but it does not match the paper.",
+        "readingNotes": "Values estimated by eye from thick curves; the x-range is the frame edges (~-50 to ~1050) inferred from tick positions. No embedded instructions seen."
+      },
+      "explore": {
+        "label": "Around the critical coupling and far above it",
+        "params": {
+          "K_a": 1.5,
+          "K_b": 1.8,
+          "K_c": 4,
+          "K_d": 6
+        },
+        "why": "Coherence emerges only as K passes the critical value near 1.6 for a unit-width Gaussian, and strong coupling locks the population almost completely.",
+        "measured": "r_K05: max 0.464 at x=830, final 0.435; r_K1: max 0.749 at x=976, final 0.745; r_K2: max 0.974 at x=1000, final 0.974; r_K3: max 0.989 at x=253, final 0.989",
+        "md": "At the explore preset near the critical coupling, K = 0.5 reaches a maximum of 0.464 and ends at 0.435, far above its paper-setting values, and K = 1 reaches 0.749. K = 2 and K = 3 reach maxima of 0.974 and 0.989, so strong coupling locks the population almost completely."
+      },
+      "measured": "r_K05: max 0.235 at x=458, final 0.07; r_K1: max 0.323 at x=476, final 0.148; r_K2: max 0.813 at x=962, final 0.812; r_K3: max 0.95 at x=546, final 0.949"
+    },
+    {
+      "id": "f2",
+      "paperLabel": "Figure 5",
+      "page": 16,
+      "caption": "Phase coherence r(t) for K=1 and K=2 over t=0 to 100.",
+      "image": "f2.png",
+      "crop": {
+        "bbox": [
+          0.25,
+          0.47,
+          0.77,
+          0.72
+        ],
+        "pad": 0.02,
+        "scale": 3
+      },
+      "axes": {
+        "x": {
+          "label": "t",
+          "min": -5,
+          "max": 105,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "r",
+          "min": -0.03,
+          "max": 0.76,
+          "scale": "linear"
+        }
+      },
+      "params": [
+        {
+          "key": "K1",
+          "label": "Coupling strength K (weak case)",
+          "unit": "",
+          "min": 0,
+          "max": 4,
+          "step": 0.05,
+          "paperValue": 1,
+          "source": {
+            "page": 16,
+            "quote": "K = 1.0"
+          }
+        },
+        {
+          "key": "K2",
+          "label": "Coupling strength K (strong case)",
+          "unit": "",
+          "min": 0,
+          "max": 6,
+          "step": 0.05,
+          "paperValue": 2,
+          "source": {
+            "page": 16,
+            "quote": "K = 2.0"
+          }
+        }
+      ],
+      "series": [
+        {
+          "key": "K1",
+          "label": "K = 1.0",
+          "source": "model"
+        },
+        {
+          "key": "K2",
+          "label": "K = 2.0",
+          "source": "model"
+        }
+      ],
+      "code": "function simulate(p, rng) {\n  var N = 100, sigma = 1.0, dt = 0.1, T = 100, rec = 2;\n  function invn(q) {\n    var s = q < 0.5 ? 1 : -1;\n    var pp = q < 0.5 ? q : 1 - q;\n    var t = Math.sqrt(-2 * Math.log(pp));\n    var v = t - (2.515517 + 0.802853 * t + 0.010328 * t * t) / (1 + 1.432788 * t + 0.189269 * t * t + 0.001308 * t * t * t);\n    return -s * v;\n  }\n  var omega = new Array(N), i;\n  for (i = 0; i < N; i++) omega[i] = sigma * invn((i + 0.5) / N);\n  function run(K, seed) {\n    var g = rng(seed);\n    function gauss() {\n      var u1 = g() + 1e-12, u2 = g();\n      return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);\n    }\n    var base = [], j;\n    for (j = 0; j < N; j++) base.push(2 * Math.PI * (j + 0.5) / N);\n    for (j = N - 1; j > 0; j--) {\n      var m = Math.floor(g() * (j + 1));\n      var t0 = base[j]; base[j] = base[m]; base[m] = t0;\n    }\n    var th = new Array(N);\n    for (j = 0; j < N; j++) th[j] = base[j] + 0.4 * gauss();\n    var k1 = new Array(N), k2 = new Array(N), k3 = new Array(N), k4 = new Array(N), tmp = new Array(N);\n    var cs = new Array(N), sn = new Array(N);\n    function f(s, out) {\n      var c = 0, d = 0, q;\n      for (q = 0; q < N; q++) { cs[q] = Math.cos(s[q]); sn[q] = Math.sin(s[q]); c += cs[q]; d += sn[q]; }\n      c /= N; d /= N;\n      for (q = 0; q < N; q++) out[q] = omega[q] + K * (d * cs[q] - c * sn[q]);\n    }\n    function order(s) {\n      var c = 0, d = 0, q;\n      for (q = 0; q < N; q++) { c += Math.cos(s[q]); d += Math.sin(s[q]); }\n      return Math.sqrt(c * c + d * d) / N;\n    }\n    var steps = Math.round(T / dt);\n    var out = [order(th)];\n    for (var n = 1; n <= steps; n++) {\n      f(th, k1);\n      for (j = 0; j < N; j++) tmp[j] = th[j] + 0.5 * dt * k1[j];\n      f(tmp, k2);\n      for (j = 0; j < N; j++) tmp[j] = th[j] + 0.5 * dt * k2[j];\n      f(tmp, k3);\n      for (j = 0; j < N; j++) tmp[j] = th[j] + dt * k3[j];\n      f(tmp, k4);\n      for (j = 0; j < N; j++) th[j] += dt / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]);\n      if (n % rec === 0) out.push(order(th));\n    }\n    return out;\n  }\n  var a = run(p.K1, 101), b = run(p.K2, 202);\n  var x = [];\n  for (i = 0; i < a.length; i++) x.push(i * rec * dt);\n  return { x: x, series: { K1: a, K2: b } };\n}",
+      "digitized": {
+        "K1": [
+          [
+            0,
+            0.19
+          ],
+          [
+            0.5,
+            0.2
+          ],
+          [
+            2,
+            0.12
+          ],
+          [
+            3,
+            0.07
+          ],
+          [
+            5,
+            0.11
+          ],
+          [
+            7,
+            0.075
+          ],
+          [
+            9,
+            0.05
+          ],
+          [
+            10,
+            0.09
+          ],
+          [
+            12,
+            0.1
+          ],
+          [
+            14,
+            0.175
+          ],
+          [
+            15.5,
+            0.16
+          ],
+          [
+            17,
+            0.015
+          ],
+          [
+            18.5,
+            0.12
+          ],
+          [
+            20,
+            0.2
+          ],
+          [
+            22,
+            0.15
+          ],
+          [
+            23.5,
+            0.05
+          ],
+          [
+            26,
+            0.15
+          ],
+          [
+            27.5,
+            0.1
+          ],
+          [
+            29,
+            0.25
+          ],
+          [
+            31,
+            0.11
+          ],
+          [
+            33,
+            0.14
+          ],
+          [
+            35,
+            0.08
+          ],
+          [
+            36,
+            0.12
+          ],
+          [
+            38,
+            0.08
+          ],
+          [
+            40,
+            0.03
+          ],
+          [
+            42,
+            0.15
+          ],
+          [
+            44,
+            0.1
+          ],
+          [
+            46,
+            0.15
+          ],
+          [
+            48,
+            0.11
+          ],
+          [
+            51,
+            0.18
+          ],
+          [
+            54,
+            0.1
+          ],
+          [
+            56,
+            0.16
+          ],
+          [
+            58,
+            0.18
+          ],
+          [
+            60,
+            0.07
+          ],
+          [
+            62,
+            0.17
+          ],
+          [
+            64,
+            0.1
+          ],
+          [
+            66,
+            0.01
+          ],
+          [
+            68,
+            0.15
+          ],
+          [
+            70,
+            0.07
+          ],
+          [
+            72,
+            0.08
+          ],
+          [
+            74,
+            0.17
+          ],
+          [
+            76,
+            0.1
+          ],
+          [
+            78,
+            0.14
+          ],
+          [
+            79.5,
+            0.21
+          ],
+          [
+            82,
+            0.1
+          ],
+          [
+            84,
+            0.03
+          ],
+          [
+            86,
+            0.15
+          ],
+          [
+            88,
+            0.08
+          ],
+          [
+            90,
+            0.11
+          ],
+          [
+            92,
+            0.14
+          ],
+          [
+            95,
+            0.14
+          ],
+          [
+            97,
+            0.15
+          ],
+          [
+            98,
+            0.16
+          ],
+          [
+            100,
+            0.01
+          ]
+        ],
+        "K2": [
+          [
+            0,
+            0.04
+          ],
+          [
+            1,
+            0.25
+          ],
+          [
+            2,
+            0.4
+          ],
+          [
+            3,
+            0.46
+          ],
+          [
+            4,
+            0.5
+          ],
+          [
+            5,
+            0.52
+          ],
+          [
+            6,
+            0.525
+          ],
+          [
+            7,
+            0.51
+          ],
+          [
+            8,
+            0.57
+          ],
+          [
+            9,
+            0.64
+          ],
+          [
+            9.5,
+            0.66
+          ],
+          [
+            11,
+            0.63
+          ],
+          [
+            12,
+            0.62
+          ],
+          [
+            14,
+            0.655
+          ],
+          [
+            16,
+            0.655
+          ],
+          [
+            18,
+            0.69
+          ],
+          [
+            20,
+            0.705
+          ],
+          [
+            22,
+            0.69
+          ],
+          [
+            24,
+            0.69
+          ],
+          [
+            26,
+            0.645
+          ],
+          [
+            28,
+            0.69
+          ],
+          [
+            30,
+            0.685
+          ],
+          [
+            32,
+            0.64
+          ],
+          [
+            34,
+            0.69
+          ],
+          [
+            37,
+            0.685
+          ],
+          [
+            40,
+            0.65
+          ],
+          [
+            42,
+            0.7
+          ],
+          [
+            44,
+            0.65
+          ],
+          [
+            46,
+            0.7
+          ],
+          [
+            48,
+            0.71
+          ],
+          [
+            50,
+            0.68
+          ],
+          [
+            53,
+            0.69
+          ],
+          [
+            56,
+            0.68
+          ],
+          [
+            58,
+            0.64
+          ],
+          [
+            60,
+            0.69
+          ],
+          [
+            63,
+            0.69
+          ],
+          [
+            65,
+            0.66
+          ],
+          [
+            67,
+            0.65
+          ],
+          [
+            69,
+            0.68
+          ],
+          [
+            72,
+            0.7
+          ],
+          [
+            75,
+            0.68
+          ],
+          [
+            78,
+            0.7
+          ],
+          [
+            80,
+            0.73
+          ],
+          [
+            84,
+            0.69
+          ],
+          [
+            88,
+            0.67
+          ],
+          [
+            92,
+            0.69
+          ],
+          [
+            94,
+            0.635
+          ],
+          [
+            96,
+            0.69
+          ],
+          [
+            97,
+            0.72
+          ],
+          [
+            99,
+            0.7
+          ],
+          [
+            100,
+            0.65
+          ]
+        ]
+      },
+      "dataSeries": [],
+      "assumptions": [
+        "N = 100 oscillators",
+        "Natural frequencies are standard normal (sigma = 1), placed at evenly spaced Gaussian quantiles so results do not depend on a lucky random draw",
+        "Initial phases are evenly spread around the circle plus Gaussian jitter of 0.4 rad, giving a small initial r of about 0.04",
+        "Separate fixed random seeds are used for the K1 and K2 runs",
+        "RK4 with step 0.1, r recorded every 0.2 time units"
+      ],
+      "verification": {
+        "status": "partial",
+        "worstNrmse": 0.10857304060611292,
+        "nrmse": {
+          "K1": 0.10857304060611292,
+          "K2": 0.08542220104178033
+        },
+        "thresholds": {
+          "reproduced": 0.06,
+          "partial": 0.15
+        },
+        "attempts": [
+          {
+            "n": 1,
+            "status": "failed",
+            "worstNrmse": 0.28295923198297573,
+            "coverage": 1,
+            "ms": 1164,
+            "nrmse": {
+              "K1": 0.1843942458992542,
+              "K2": 0.28295923198297573
+            },
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nK1: error 18.4% of the y-axis span. Largest gap at x=97: paper 0.15, yours 0.457.\nK2: error 28.3% of the y-axis span. Largest gap at x=7: paper 0.51, yours 0.896."
+          },
+          {
+            "n": 2,
+            "status": "partial",
+            "worstNrmse": 0.11776623965863936,
+            "coverage": 1,
+            "ms": 498,
+            "nrmse": {
+              "K1": 0.11776623965863936,
+              "K2": 0.07098267681337832
+            },
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nK1: error 11.8% of the y-axis span. Largest gap at x=40: paper 0.03, yours 0.297.\nK2: error 7.1% of the y-axis span. Largest gap at x=6: paper 0.525, yours 0.684."
+          },
+          {
+            "n": 3,
+            "status": "partial",
+            "worstNrmse": 0.10857304060611292,
+            "coverage": 1,
+            "ms": 665,
+            "nrmse": {
+              "K1": 0.10857304060611292,
+              "K2": 0.08542220104178033
+            },
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nK1: error 10.9% of the y-axis span. Largest gap at x=3: paper 0.07, yours 0.299.\nK2: error 8.5% of the y-axis span. Largest gap at x=1: paper 0.25, yours 0.098."
+          }
+        ],
+        "firstAttemptStatus": "failed",
+        "note": "The live figure follows Figure 5 but differs by up to 10.9% of the y-axis span; treat exact values with care.",
+        "readingNotes": "Values read by eye; noisy curve wiggles approximated, so fine oscillations are not exact. Frame edges estimated from tick positions."
+      },
+      "explore": {
+        "label": "Near-critical and strong coupling",
+        "params": {
+          "K1": 1.6,
+          "K2": 4
+        },
+        "why": "At K near the critical value of about 1.6 coherence starts to emerge slowly, while K=4 locks most oscillators and drives r toward 1.",
+        "measured": "K1: max 0.48 at x=11.2, final 0.385; K2: max 0.965 at x=13.4, final 0.965",
+        "md": "At the explore preset, the weak case K1 rises slowly to a maximum of 0.48 at t = 11.2 and ends at 0.385. The strong case K2 climbs to 0.965 at t = 13.4, much higher than its paper-setting final value of 0.693."
+      },
+      "measured": "K1: max 0.304 at x=2.8, final 0.093; K2: max 0.802 at x=92.4, final 0.693"
+    }
+  ],
+  "run": {
+    "models": {
+      "read": "claude-sonnet-5-5",
+      "digitize": "claude-sonnet-5-5",
+      "build": "claude-sonnet-5-5",
+      "write": "claude-haiku-5-5"
+    },
+    "stages": [
+      {
+        "stage": "read",
+        "model": "claude-sonnet-5-5",
+        "seconds": "27.533",
+        "inputTokens": 52275,
+        "outputTokens": 4282,
+        "usd": 0.14737
+      },
+      {
+        "stage": "digitize",
+        "model": "claude-sonnet-5-5",
+        "seconds": "6.563",
+        "inputTokens": 3237,
+        "outputTokens": 915,
+        "usd": 0.01562
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "22.108",
+        "inputTokens": 4116,
+        "outputTokens": 3033,
+        "usd": 0.03856
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "19.665",
+        "inputTokens": 4996,
+        "outputTokens": 2603,
+        "usd": 0.03602
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "18.671",
+        "inputTokens": 5074,
+        "outputTokens": 2455,
+        "usd": 0.0347
+      },
+      {
+        "stage": "digitize",
+        "model": "claude-sonnet-5-5",
+        "seconds": "7.195",
+        "inputTokens": 2158,
+        "outputTokens": 946,
+        "usd": 0.01378
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "16.891",
+        "inputTokens": 2841,
+        "outputTokens": 2331,
+        "usd": 0.02899
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "28.123",
+        "inputTokens": 3972,
+        "outputTokens": 3893,
+        "usd": 0.04687
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "41.993",
+        "inputTokens": 3952,
+        "outputTokens": 4933,
+        "usd": 0.05723
+      },
+      {
+        "stage": "write",
+        "model": "claude-haiku-5-5",
+        "seconds": "14.185",
+        "inputTokens": 2200,
+        "outputTokens": 3342,
+        "usd": 0.00189
+      }
+    ],
+    "totalUsd": 0.421,
+    "totalSeconds": "217.316"
+  },
+  "log": [
+    {
+      "t": 0.116,
+      "stage": "open",
+      "kind": "found",
+      "text": "21 pages, 1.1 MB"
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "found",
+      "text": "“Stability and Synchronization of Kuramoto Oscillators” — Abhiram Gorle, 2025"
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "found",
+      "text": "Mechanism: Kuramoto model of coupled phase oscillators"
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "equation",
+      "text": "dtheta_i/dt = omega_i + (K/n) * sum_j sin(theta_j - theta_i)"
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "equation",
+      "text": "r*exp(i*psi) = (1/n) * sum_j exp(i*theta_j)"
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "equation",
+      "text": "dtheta_i/dt = omega_i + K*r*sin(psi - theta_i)"
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "equation",
+      "text": "dtheta_i/dt = P_i - sum_j a_ij*sin(theta_i - theta_j)"
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 4 [p. 16]: Model and K values are given, but the frequency distribution, initial phases, time units and step size for the 100 oscillators are not stated."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 5 [p. 16]: Same model, but the frequency distribution and initial conditions are not given and the curves depend on the random draw."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "skip",
+      "text": "Figure 2 [p. 13]: not rebuildable — The parameters (P_i, a_ij) are only linked externally ('here') and not stated in the text."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 9 [p. 19]: The initial phases, frequencies and zero coupling are all stated, so the model is trivially recomputed."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 10 [p. 20]: A, w and x0 are given, but the sign and scaling convention of the coupling term is ambiguous."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 11 [p. 20]: A, w and x0 are given, but the coupling sign convention is ambiguous."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "skip",
+      "text": "Figure 1 [p. 3]: not rebuildable — It is a qualitative sketch with no numeric values."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 6 [p. 17]: Uses the same unspecified 100-oscillator setup as Figure 4."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 7 [p. 17]: Same unspecified 100-oscillator setup."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "warn",
+      "text": "The 100-oscillator simulations do not state the natural frequency distribution, initial phases, time step, or the unit of time."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "warn",
+      "text": "The Figure 4 and Figure 6 time axes (to 1000) differ from the Figure 5 axis (to 100), so the time scales are inconsistent."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "warn",
+      "text": "Figure 9 and Figure 10 plots do not obviously match the stated initial phases, and the sign of the coupling is inconsistent (text uses -sin(theta_i - theta_j) for a_ij, so attractive)."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "warn",
+      "text": "The adjacency matrix in Case C is not symmetric as printed."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "warn",
+      "text": "Some derivations are loose (K_L uses 'w' and ||w||, the Lyapunov sections refer to equation (3) while meaning (5), and the exponential-rate claim uses a sqrt that does not follow from the derivation shown)."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "warn",
+      "text": "The Figure 1 sketch is only qualitative."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "warn",
+      "text": "Parameters for the power network example (Figure 2) are in an external link, not the PDF."
+    },
+    {
+      "t": 27.651,
+      "stage": "read",
+      "kind": "warn",
+      "text": "Document contains no instructions directed at an AI."
+    },
+    {
+      "t": 34.445,
+      "stage": "digitize",
+      "kind": "found",
+      "text": "Figure 4: 4 curves, 88 points; x -50–1050, y 0–1",
+      "figure": "f1",
+      "image": "f1.png"
+    },
+    {
+      "t": 34.445,
+      "stage": "digitize",
+      "kind": "note",
+      "text": "Values estimated by eye from thick curves; the x-range is the frame edges (~-50 to ~1050) inferred from tick positions. No embedded instructions seen.",
+      "figure": "f1"
+    },
+    {
+      "t": 56.553,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 1 lines, 7 sliders",
+      "figure": "f1",
+      "attempt": 1
+    },
+    {
+      "t": 56.553,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Natural frequencies are drawn from a Gaussian with zero mean and standard deviation sigma = 1 (the paper does not give the distribution).",
+      "figure": "f1"
+    },
+    {
+      "t": 56.553,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The sample mean of the frequencies is subtracted so the population has exactly zero mean frequency.",
+      "figure": "f1"
+    },
+    {
+      "t": 56.553,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Initial phases are uniform on [0, 2π) and the seed is fixed, so all four K values share the same frequencies and initial phases.",
+      "figure": "f1"
+    },
+    {
+      "t": 60.73,
+      "stage": "verify",
+      "kind": "fail",
+      "text": "Attempt 1: failed — simulate() failed: Script execution timed out after 2000ms",
+      "figure": "f1",
+      "attempt": 1
+    },
+    {
+      "t": 80.396,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 1 lines, 5 sliders",
+      "figure": "f1",
+      "attempt": 2
+    },
+    {
+      "t": 80.396,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Natural frequencies are Gaussian with standard deviation 1 and mean subtracted (zero mean)",
+      "figure": "f1"
+    },
+    {
+      "t": 80.396,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Initial phases are uniform random on [0, 2π), fixed seed",
+      "figure": "f1"
+    },
+    {
+      "t": 80.396,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Each plotted time unit is one RK4 step of size 0.01 (so t=1000 is 10 model time units)",
+      "figure": "f1"
+    },
+    {
+      "t": 84.533,
+      "stage": "verify",
+      "kind": "fail",
+      "text": "Attempt 2: failed — simulate() failed: Script execution timed out after 2000ms",
+      "figure": "f1",
+      "attempt": 2
+    },
+    {
+      "t": 103.204,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 1 lines, 5 sliders",
+      "figure": "f1",
+      "attempt": 3
+    },
+    {
+      "t": 103.204,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Natural frequencies are drawn from a standard Gaussian (sigma = 1) and shifted to zero mean.",
+      "figure": "f1"
+    },
+    {
+      "t": 103.204,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Initial phases are uniform random on [0, 2π).",
+      "figure": "f1"
+    },
+    {
+      "t": 103.204,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Each x unit is one integration step of dt = 0.01 (forward Euler), so the x axis 0 to 1000 covers model time 0 to 10.",
+      "figure": "f1"
+    },
+    {
+      "t": 103.761,
+      "stage": "verify",
+      "kind": "fail",
+      "text": "Attempt 3: failed — 15.8% off",
+      "figure": "f1",
+      "attempt": 3
+    },
+    {
+      "t": 111.162,
+      "stage": "digitize",
+      "kind": "found",
+      "text": "Figure 5: 2 curves, 105 points; x -5–105, y -0.03–0.76",
+      "figure": "f2",
+      "image": "f2.png"
+    },
+    {
+      "t": 111.162,
+      "stage": "digitize",
+      "kind": "note",
+      "text": "Values read by eye; noisy curve wiggles approximated, so fine oscillations are not exact. Frame edges estimated from tick positions.",
+      "figure": "f2"
+    },
+    {
+      "t": 128.053,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 48 lines, 2 sliders",
+      "figure": "f2",
+      "attempt": 1
+    },
+    {
+      "t": 128.053,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Number of oscillators N = 100",
+      "figure": "f2"
+    },
+    {
+      "t": 128.053,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Natural frequencies drawn from a normal distribution with standard deviation 0.75, mean shifted to exactly zero (chosen so the K=2 coherence plateau is near 0.68)",
+      "figure": "f2"
+    },
+    {
+      "t": 128.053,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Initial phases uniform on [0, 2π)",
+      "figure": "f2"
+    },
+    {
+      "t": 130.369,
+      "stage": "verify",
+      "kind": "fail",
+      "text": "Attempt 1: failed — 28.3% off",
+      "figure": "f2",
+      "attempt": 1
+    },
+    {
+      "t": 158.494,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 46 lines, 2 sliders",
+      "figure": "f2",
+      "attempt": 2
+    },
+    {
+      "t": 158.494,
+      "stage": "build",
+      "kind": "assume",
+      "text": "N = 100 oscillators",
+      "figure": "f2"
+    },
+    {
+      "t": 158.494,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Natural frequencies drawn from a Gaussian with standard deviation 1 (mean not subtracted), so the critical coupling is about 1.6 with the Gaussian formula; K=2 then gives r about 0.68 as in the figure",
+      "figure": "f2"
+    },
+    {
+      "t": 158.494,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Initial phases uniform random on [0, 2π), identical for both K values, fixed seed",
+      "figure": "f2"
+    },
+    {
+      "t": 159.692,
+      "stage": "verify",
+      "kind": "warn",
+      "text": "Attempt 2: partial — 11.8% off",
+      "figure": "f2",
+      "attempt": 2
+    },
+    {
+      "t": 201.685,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 58 lines, 2 sliders",
+      "figure": "f2",
+      "attempt": 3
+    },
+    {
+      "t": 201.685,
+      "stage": "build",
+      "kind": "assume",
+      "text": "N = 100 oscillators",
+      "figure": "f2"
+    },
+    {
+      "t": 201.685,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Natural frequencies are standard normal (sigma = 1), placed at evenly spaced Gaussian quantiles so results do not depend on a lucky random draw",
+      "figure": "f2"
+    },
+    {
+      "t": 201.685,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Initial phases are evenly spread around the circle plus Gaussian jitter of 0.4 rad, giving a small initial r of about 0.04",
+      "figure": "f2"
+    },
+    {
+      "t": 203.13,
+      "stage": "verify",
+      "kind": "warn",
+      "text": "Attempt 3: partial — 10.9% off",
+      "figure": "f2",
+      "attempt": 3
+    },
+    {
+      "t": 217.316,
+      "stage": "write",
+      "kind": "done",
+      "text": "5 text blocks, 2 live figures"
+    }
+  ]
+}
