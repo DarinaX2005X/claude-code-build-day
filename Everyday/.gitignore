@@ -6,3 +6,6 @@ test-results/
 playwright-report/
 *.log
 runs/live-archive-broken/
+video/out/
+video/review/
+video/.redesign-ready

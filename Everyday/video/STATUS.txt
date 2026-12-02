@@ -1,0 +1,16 @@
+16:44 read skill+design rules; data checked (v1: I8=3,430, I34 79,625->83,055). Next: hook passage + engine on canvas, record footage after 17:35.
+17:00 first preview rendered (30fps) with sound; auditing. Next: fixes, record final product footage after 17:35.
+17:05 footage recorded from redesigned product (17:03); full 60fps render running. Next: audio, mux, audit, FILM/README.
+17:15 first full render with sound: tieout-demo.mp4 (60fps). Next: audit and fixes, final render.
+17:16 fixes from audit/contact sheets applied (framing keeps section headings, recap larger). Final render running.
+17:25 final film done: tieout-demo.mp4. (A peer session, everyday-c6, re-rendered the 76.8-96 s tail that two concurrent renders had clobbered, from the same film.js; I checked frames from the delivered file afterwards.)
+
+REPORT
+Idea: every frame is a cell. The camera dives into column I of the real Enron Southpoint Gas Model, the selection frame finds the total that skips I8, the range becomes the Tieout mark, the mark's bar becomes the 10,000-cell proof field, the field shrinks back into cell I34 (red ink), and I34 opens into the real product. In the product shots the same selection frame points at what each caption names: amber when Claude did the step (judged the error, wrote the program), green when plain code did it (proved 10,000 inputs, flagged I34, measured 99.7%, re-proved version 2: 99.75%). It ends with the 52-workbook comparison (one chat prompt 39 of 52, Tieout 52 of 52) and the logo.
+File: video/tieout-demo.mp4, 96.0 s, 1920x1080, 60 fps (5760 frames), H.264 yuv420p + AAC 48 kHz stereo, 39.6 MB. Loudness -14.7 LUFS, true peak -4.1 dBTP.
+Verified:
+- built and ran: record.mjs (real product at 1920x1080 at 17:03, after .redesign-ready), render.mjs (Playwright -> h264_nvenc), audio.py, mux; ffprobe on the delivered file.
+- seen in frames: contact sheets of the whole film (motion_audit, 2 fps) and stills of every passage; fixed overlaps (opening words vs caption, recap spacing), clipped headings, the small I34 moment (camera now pushes in), and an unverified year in a caption.
+- motion audit: 0 crossfades, 0 one-frame flashes; 21 stills of 0.8 s or more, all reading holds in the product passage, the recap, the breadth result and the end mark, as FILM.md "Decisions" says (the user asked for readable footage and no idle drift).
+- seen in motion: not watched at playback speed; I only checked consecutive frames and contact sheets.
+- listened to: not listened to (no audio playback here). The loudness and level per window were measured, and the effects are placed from the picture's event map. Listen first to 0-13 s (word stabs, dive, riser, drop on I34) and 66-96 s (breakdown, build, logo chord).
