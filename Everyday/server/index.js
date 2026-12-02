@@ -1,0 +1,337 @@
+// HTTP server (node:http only): static web/ + JSON API (see .vibemachina/PLAN.md "API").
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { env } from '../agent/claude.js';
+import { runPipeline, loadCore } from '../agent/pipeline.js';
+import { createStore, newId } from './store.js';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(here, '..');
+const WEB = path.join(ROOT, 'web');
+export const MAX_UPLOAD = 8 * 1024 * 1024;
+const MAX_JSON = 256 * 1024;
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp',
+  '.ico': 'image/x-icon', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.otf': 'font/otf',
+  '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.map': 'application/json',
+  '.mp4': 'video/mp4', '.webm': 'video/webm', '.pdf': 'application/pdf',
+  '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', '.xls': 'application/vnd.ms-excel',
+  '.xlsm': 'application/vnd.ms-excel.sheet.macroEnabled.12', '.ods': 'application/vnd.oasis.opendocument.spreadsheet', '.csv': 'text/csv; charset=utf-8',
+};
+const SHEET_EXT = new Set(['.xlsx', '.xls', '.xlsm', '.ods', '.csv']);
+
+class HttpError extends Error {
+  constructor(status, message, extra = {}) { super(message); this.status = status; this.extra = extra; }
+}
+
+// ---------- helpers ----------
+const CORS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-methods': 'GET, POST, OPTIONS',
+  'access-control-allow-headers': 'content-type, x-file-name',
+  'access-control-max-age': '600',
+};
+function sendJson(res, status, body) {
+  if (res.headersSent) return;
+  const data = JSON.stringify(body);
+  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...CORS });
+  res.end(data);
+}
+function sendError(res, err) {
+  const status = err.status || 500;
+  if (status >= 500) console.error('[server]', err);
+  sendJson(res, status, { error: status >= 500 ? 'Something went wrong on the server.' : err.message, ...(err.extra || {}) });
+}
+
+function readBody(req, limit, tooBigMessage) {
+  return new Promise((resolve, reject) => {
+    const declared = Number(req.headers['content-length']);
+    if (Number.isFinite(declared) && declared > limit) {
+      req.resume();
+      return reject(new HttpError(413, tooBigMessage));
+    }
+    const chunks = []; let size = 0; let failed = false;
+    req.on('data', (c) => {
+      if (failed) return;
+      size += c.length;
+      if (size > limit) { failed = true; req.resume(); reject(new HttpError(413, tooBigMessage)); return; }
+      chunks.push(c);
+    });
+    req.on('end', () => { if (!failed) resolve(Buffer.concat(chunks)); });
+    req.on('error', (e) => { if (!failed) { failed = true; reject(new HttpError(400, `Upload interrupted: ${e.message}`)); } });
+  });
+}
+async function readJsonBody(req) {
+  const buf = await readBody(req, MAX_JSON, 'Request body is too large (max 256 KB).');
+  if (!buf.length) return {};
+  try {
+    const v = JSON.parse(buf.toString('utf8'));
+    if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error('not an object');
+    return v;
+  } catch { throw new HttpError(400, 'Request body must be a JSON object.'); }
+}
+
+function fileNameFrom(req) {
+  let name = req.headers['x-file-name'];
+  if (Array.isArray(name)) name = name[0];
+  if (!name) return '';
+  try { name = decodeURIComponent(name); } catch { /* keep raw */ }
+  return path.basename(String(name)).slice(0, 200);
+}
+
+/** Cheap checks before a job starts: empty, too big (done in readBody), not a spreadsheet. */
+export function checkUpload(buffer, fileName) {
+  if (!buffer || !buffer.length) throw new HttpError(400, 'The file is empty. Choose the spreadsheet file and upload again.');
+  if (!fileName) throw new HttpError(400, 'Missing file name: send it in the x-file-name header (e.g. quote.xlsx).');
+  const ext = path.extname(fileName).toLowerCase();
+  if (!SHEET_EXT.has(ext)) throw new HttpError(415, `"${fileName}" is not a spreadsheet. Upload an .xlsx, .xls, .xlsm, .ods or .csv file.`);
+  const zip = buffer[0] === 0x50 && buffer[1] === 0x4b;
+  const cfb = buffer[0] === 0xd0 && buffer[1] === 0xcf && buffer[2] === 0x11 && buffer[3] === 0xe0;
+  if (ext === '.csv') {
+    const head = buffer.subarray(0, 4096);
+    let bad = 0; for (const b of head) if (b === 0 || (b < 9)) bad++;
+    if (bad > 0 || zip || cfb) throw new HttpError(415, `"${fileName}" does not look like a CSV text file.`);
+  } else if (!zip && !cfb) {
+    // xlsx/xlsm/ods are zip; xls is CFB (some .xls are really HTML/XML: let the parser try those)
+    const head = buffer.subarray(0, 512).toString('utf8').trimStart().toLowerCase();
+    if (!(ext === '.xls' && (head.startsWith('<') || head.includes('<html') || head.includes('<?xml')))) {
+      throw new HttpError(415, `"${fileName}" is not a valid ${ext.slice(1)} file (it may be damaged or renamed). Open it in Excel, save as .xlsx and upload again.`);
+    }
+  }
+}
+
+// ---------- input validation for calculate ----------
+export function validateInputs(spec, given = {}, { allowOutOfRange = false } = {}) {
+  const errors = {}; const warnings = {}; const values = {}; const defaulted = [];
+  if (given === null || typeof given !== 'object' || Array.isArray(given)) return { errors: { inputs: 'inputs must be an object of { name: value }' }, values, warnings, defaulted };
+  const byName = new Map(spec.inputs.map((i) => [i.name, i]));
+  for (const k of Object.keys(given)) if (!byName.has(k)) errors[k] = `Unknown input "${k}". Expected one of: ${[...byName.keys()].join(', ')}.`;
+  for (const inp of spec.inputs) {
+    const label = inp.label || inp.name;
+    let v = given[inp.name];
+    if (v === undefined || v === null || v === '') { values[inp.name] = inp.value; defaulted.push(inp.name); continue; }
+    if (['number', 'integer', 'percent'].includes(inp.kind)) {
+      if (typeof v === 'string') {
+        const s = v.trim().replace(/\s/g, '').replace(/,(?=\d{3}\b)/g, '');
+        let n = Number(s.endsWith('%') ? s.slice(0, -1) : s.replace(',', '.'));
+        if (s.endsWith('%') && Number.isFinite(n)) n /= 100;
+        if (!Number.isFinite(n)) { errors[inp.name] = `${label} must be a number.`; continue; }
+        v = n;
+      }
+      if (typeof v !== 'number' || !Number.isFinite(v)) { errors[inp.name] = `${label} must be a number.`; continue; }
+      if (inp.kind === 'integer' && !Number.isInteger(v)) { errors[inp.name] = `${label} must be a whole number.`; continue; }
+      const lo = inp.min; const hi = inp.max;
+      const fmt = (x) => (inp.kind === 'percent' ? `${+(x * 100).toFixed(4)}%` : x.toLocaleString('en-US'));
+      if ((typeof lo === 'number' && v < lo) || (typeof hi === 'number' && v > hi)) {
+        const msg = `${label} must be between ${fmt(lo)} and ${fmt(hi)} (the range the program was proven on).`;
+        if (allowOutOfRange) warnings[inp.name] = msg; else { errors[inp.name] = msg; continue; }
+      }
+      values[inp.name] = v;
+    } else if (inp.kind === 'choice') {
+      const opts = (inp.options || []).map(String);
+      const s = typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : String(v);
+      if (opts.length && !opts.includes(s)) { errors[inp.name] = `${label} must be one of: ${opts.join(', ')}.`; continue; }
+      if (typeof inp.value === 'number') values[inp.name] = Number(s);
+      else if (typeof inp.value === 'boolean') values[inp.name] = s === 'TRUE';
+      else values[inp.name] = s;
+    } else {
+      if (typeof v !== 'string' && typeof v !== 'number') { errors[inp.name] = `${label} must be text.`; continue; }
+      values[inp.name] = String(v).slice(0, 1000);
+    }
+  }
+  return { errors, warnings, values, defaulted };
+}
+
+// ---------- app ----------
+export function createApp({ store = createStore(), pipeline = runPipeline, core: coreOverride } = {}) {
+  const jobs = new Map();
+  const compiled = new Map(); // `${toolId}@${version}` → calculate fn
+  const getCore = async () => coreOverride || loadCore();
+
+  function startJob({ toolId, buffer, fileName, previous }) {
+    const version = store.nextVersion(toolId);
+    store.saveSource(toolId, version, fileName, buffer);
+    const job = { id: newId('j'), status: 'running', stage: 'queued', progress: 0, message: 'Starting', toolId, version, startedAt: Date.now() };
+    jobs.set(job.id, job);
+    Promise.resolve()
+      .then(() => pipeline({ buffer, fileName, toolId, version, previous }, (p) => {
+        job.stage = p.stage; job.progress = Math.max(job.progress, Math.min(1, p.progress ?? job.progress)); job.message = p.message || job.message;
+        if (p.round !== undefined) job.round = p.round;
+      }))
+      .then((run) => {
+        run.toolId = toolId; run.version = version;
+        store.saveRun(run);
+        Object.assign(job, { status: 'done', stage: 'done', progress: 1, message: run.statusLine, runStatus: run.status, finishedAt: Date.now() });
+      })
+      .catch((err) => {
+        console.error(`[job ${job.id}] ${err.stage || ''} ${err.message}`);
+        Object.assign(job, {
+          status: 'error', finishedAt: Date.now(),
+          message: err.userMessage || 'Something went wrong.',
+          error: { userMessage: err.userMessage || 'Something went wrong while processing this sheet.', retryHint: err.retryHint || 'Try again.', stage: err.stage || job.stage, code: err.code || 'internal' },
+        });
+        const tool = store.getTool(toolId);
+        store.markFailed(toolId, job.error);
+      });
+    // forget old jobs
+    if (jobs.size > 500) { const first = jobs.keys().next().value; jobs.delete(first); }
+    return job;
+  }
+
+  async function calculateFor(toolId, body) {
+    const tool = store.getTool(toolId);
+    if (!tool) throw new HttpError(404, 'No such tool.');
+    let run;
+    if (body.version !== undefined && body.version !== null) {
+      run = store.getRun(toolId, body.version);
+      if (!run) throw new HttpError(404, `Version ${body.version} does not exist.`);
+    } else run = store.latestRun(toolId, { withProgram: true });
+    if (!run || !run.program) throw new HttpError(409, 'This tool has no working program yet.');
+    const { errors, warnings, values, defaulted } = validateInputs(run.spec, body.inputs || {}, { allowOutOfRange: !!body.allowOutOfRange });
+    if (Object.keys(errors).length) throw new HttpError(400, 'Some inputs are not valid.', { fields: errors });
+    const key = `${toolId}@${run.version}`;
+    let fn = compiled.get(key);
+    if (!fn) {
+      const core = await getCore();
+      let c;
+      try { c = await core.compileProgram(run.program); } catch (err) { throw new HttpError(409, `This version's program does not run: ${err.userMessage || err.message}`); }
+      fn = typeof c === 'function' ? c : typeof c?.run === 'function' ? (i) => c.run(i) : c?.calculate;
+      if (typeof fn !== 'function') throw new HttpError(500, 'Program could not be compiled.');
+      compiled.set(key, fn);
+    }
+    let outputs;
+    try { outputs = await fn(values); } catch (err) {
+      const what = err.isExcelError ? `the sheet gives ${err.message} for these inputs` : err.message;
+      throw new HttpError(422, `The calculation failed: ${what}.`);
+    }
+    const clean = {};
+    for (const o of run.spec.outputs) clean[o.name] = outputs?.[o.name] ?? null;
+    const calc = { id: newId('c'), at: new Date().toISOString(), version: run.version, inputs: values, outputs: clean };
+    store.logCalculation(toolId, calc);
+    const resp = { outputs: clean, version: run.version, calcId: calc.id, status: run.status, statusLine: run.statusLine };
+    if (run.status !== 'proved') resp.warning = `This version is not fully proved: ${run.statusLine}`;
+    if (Object.keys(warnings).length) resp.warnings = warnings;
+    if (defaulted.length) resp.defaulted = defaulted;
+    return resp;
+  }
+
+  async function handleApi(req, res, url) {
+    const parts = url.pathname.split('/').filter(Boolean).slice(1); // drop "api"
+    const m = req.method;
+    if (parts[0] === 'health' && m === 'GET') {
+      return sendJson(res, 200, { ok: true, mode: env('CLAUDE_MODE', 'live'), hasKey: !!env('ANTHROPIC_API_KEY', '') });
+    }
+    if (parts[0] === 'tools') {
+      if (parts.length === 1 && m === 'POST') {
+        const fileName = fileNameFrom(req);
+        const buffer = await readBody(req, MAX_UPLOAD, 'This file is larger than 8 MB. Upload the sheet without archived data or pictures.');
+        checkUpload(buffer, fileName);
+        const tool = store.createTool({ fileName });
+        const job = startJob({ toolId: tool.id, buffer, fileName });
+        return sendJson(res, 202, { toolId: tool.id, jobId: job.id, version: job.version });
+      }
+      if (parts.length === 1 && m === 'GET') return sendJson(res, 200, { tools: store.listTools().map(({ id, name, fileName, source, createdAt, updatedAt, latestVersion, latestProvedVersion, status, pending, failed }) => ({ id, name, fileName, source, createdAt, updatedAt, latestVersion, latestProvedVersion, status, pending: !!pending, failed: !!failed })) });
+      const id = parts[1];
+      const tool = store.getTool(id);
+      if (!tool) throw new HttpError(404, 'No such tool.');
+      if (parts.length === 2 && m === 'GET') {
+        const latest = store.latestRun(id);
+        return sendJson(res, 200, { ...tool, spec: latest?.spec || null });
+      }
+      if (parts[2] === 'versions' && parts.length === 3 && m === 'POST') {
+        const fileName = fileNameFrom(req);
+        const buffer = await readBody(req, MAX_UPLOAD, 'This file is larger than 8 MB. Upload the sheet without archived data or pictures.');
+        checkUpload(buffer, fileName);
+        const previous = store.latestRun(id, { withProgram: true });
+        const job = startJob({ toolId: id, buffer, fileName, previous });
+        return sendJson(res, 202, { toolId: id, jobId: job.id, version: job.version });
+      }
+      if (parts[2] === 'versions' && parts.length === 3 && m === 'GET') return sendJson(res, 200, { versions: tool.versions || [] });
+      if (parts[2] === 'versions' && parts.length === 4 && m === 'GET') {
+        const run = store.getRun(id, parts[3]);
+        if (!run) throw new HttpError(404, `Version ${parts[3]} does not exist.`);
+        return sendJson(res, 200, run);
+      }
+      if (parts[2] === 'versions' && parts[4] === 'source' && m === 'GET') {
+        const file = store.sourcePath(id, Number(parts[3]));
+        if (!file) throw new HttpError(404, 'Source file not found.');
+        res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream', 'content-disposition': `attachment; filename="${encodeURIComponent(tool.fileName || path.basename(file))}"`, ...CORS });
+        return fs.createReadStream(file).pipe(res);
+      }
+      if (parts[2] === 'calculate' && m === 'POST') {
+        const body = await readJsonBody(req);
+        return sendJson(res, 200, await calculateFor(id, body));
+      }
+      if (parts[2] === 'calculations' && m === 'GET') {
+        const limit = Math.min(1000, Math.max(1, Number(url.searchParams.get('limit')) || 200));
+        return sendJson(res, 200, { calculations: store.listCalculations(id, { limit }) });
+      }
+    }
+    if (parts[0] === 'jobs' && parts.length === 2 && m === 'GET') {
+      const job = jobs.get(parts[1]);
+      if (!job) throw new HttpError(404, 'No such job (the server may have restarted). Upload the sheet again.');
+      const { id, status, stage, progress, message, toolId, version, error, runStatus, round } = job;
+      return sendJson(res, 200, { id, status, stage, progress, message, toolId, version, error, runStatus, round, elapsedMs: (job.finishedAt || Date.now()) - job.startedAt });
+    }
+    if (parts[0] === 'examples') {
+      if (parts.length === 1 && m === 'GET') return sendJson(res, 200, { examples: store.listExamples() });
+      if (parts.length === 3 && parts[2] === 'open' && m === 'POST') {
+        const tool = store.openExample(parts[1]);
+        if (!tool) throw new HttpError(404, 'No such example.');
+        return sendJson(res, 200, { toolId: tool.id, version: tool.latestVersion, source: 'saved' });
+      }
+    }
+    throw new HttpError(404, `No API route ${m} ${url.pathname}`);
+  }
+
+  function serveStatic(req, res, url) {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, { error: 'Method not allowed' });
+    let rel;
+    try { rel = decodeURIComponent(url.pathname); } catch { return sendJson(res, 400, { error: 'Bad path' }); }
+    const appRoute = rel === '/' || /^\/(t|tool)\/[^/]+\/?$/.test(rel) || /^\/(t|tool)\/[^/]+\/.+$/.test(rel) && !path.extname(rel);
+    let file = appRoute ? path.join(WEB, 'index.html') : path.join(WEB, path.normalize(rel));
+    if (!file.startsWith(WEB)) return sendJson(res, 403, { error: 'Forbidden' });
+    try { if (fs.statSync(file).isDirectory()) file = path.join(file, 'index.html'); } catch { /* handled below */ }
+    if (!fs.existsSync(file) && appRoute) file = path.join(WEB, 'dev.html');
+    if (!fs.existsSync(file)) {
+      res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+      return res.end('Not found');
+    }
+    const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
+    res.writeHead(200, { 'content-type': type, 'cache-control': type.startsWith('text/html') ? 'no-cache' : 'public, max-age=300' });
+    if (req.method === 'HEAD') return res.end();
+    fs.createReadStream(file).on('error', () => res.end()).pipe(res);
+  }
+
+  const server = http.createServer(async (req, res) => {
+    const url = new URL(req.url, 'http://localhost');
+    try {
+      if (url.pathname.startsWith('/api/')) {
+        if (req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }
+        return await handleApi(req, res, url);
+      }
+      return serveStatic(req, res, url);
+    } catch (err) {
+      if (!(err instanceof HttpError)) console.error('[server]', err);
+      sendError(res, err instanceof HttpError ? err : Object.assign(err, { status: 500 }));
+    }
+  });
+  server.requestTimeout = 120000;
+  return { server, jobs, store };
+}
+
+export function start(port = Number(env('PORT', 5178))) {
+  const { server } = createApp();
+  server.listen(port, () => console.log(`Everyday: http://localhost:${port}  (CLAUDE_MODE=${env('CLAUDE_MODE', 'live')})`));
+  return server;
+}
+
+process.on('unhandledRejection', (e) => console.error('[unhandledRejection]', e));
+process.on('uncaughtException', (e) => console.error('[uncaughtException]', e));
+
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) start();

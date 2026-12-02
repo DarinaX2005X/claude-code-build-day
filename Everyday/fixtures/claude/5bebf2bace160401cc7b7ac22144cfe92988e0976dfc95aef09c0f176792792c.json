@@ -1,0 +1,119 @@
+{
+ "stage": "understand",
+ "model": "claude-sonnet-5-5",
+ "data": {
+  "title": "Angebot mit Mengenrabatt, Versand und Steuer",
+  "summary": "Berechnet den Gesamtpreis eines Angebots aus Menge, Stückpreis und Region, inklusive Mengenrabatt, regionalem Versand und Steuer. Gedacht für Vertriebsmitarbeiter, die schnell Kundenangebote erstellen.",
+  "inputs": [
+   {
+    "cell": "Quote!B1",
+    "name": "quantity",
+    "label": "Menge",
+    "unit": "pieces",
+    "kind": "integer",
+    "min": 1,
+    "max": 1000,
+    "options": []
+   },
+   {
+    "cell": "Quote!B2",
+    "name": "unitPrice",
+    "label": "Stückpreis",
+    "unit": "EUR",
+    "kind": "number",
+    "min": 0.5,
+    "max": 100,
+    "options": []
+   },
+   {
+    "cell": "Quote!B3",
+    "name": "region",
+    "label": "Region",
+    "unit": "",
+    "kind": "choice",
+    "min": null,
+    "max": null,
+    "options": [
+     "EU",
+     "US",
+     "UK"
+    ]
+   },
+   {
+    "cell": "Quote!B8",
+    "name": "taxRate",
+    "label": "Steuersatz",
+    "unit": "%",
+    "kind": "percent",
+    "min": 0,
+    "max": 0.3,
+    "options": []
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Quote!B10",
+    "name": "total",
+    "label": "Gesamtbetrag",
+    "unit": "EUR"
+   },
+   {
+    "cell": "Quote!B6",
+    "name": "discountedSubtotal",
+    "label": "Zwischensumme nach Rabatt",
+    "unit": "EUR"
+   },
+   {
+    "cell": "Quote!B9",
+    "name": "tax",
+    "label": "Steuer",
+    "unit": "EUR"
+   },
+   {
+    "cell": "Quote!B7",
+    "name": "shipping",
+    "label": "Versandkosten",
+    "unit": "EUR"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Zwischensumme",
+    "cells": [
+     "Quote!B4"
+    ],
+    "explanation": "Menge (B1) mal Stückpreis (B2) ergibt die Zwischensumme vor Rabatt."
+   },
+   {
+    "title": "Mengenrabatt",
+    "cells": [
+     "Quote!B5:B6"
+    ],
+    "explanation": "Ab 100 Stück gibt es 10 % Rabatt, ab 50 Stück 5 %, darunter keinen. Der Rabatt wird von der Zwischensumme abgezogen (B6)."
+   },
+   {
+    "title": "Versand",
+    "cells": [
+     "Quote!B7",
+     "Rates!A2:B4"
+    ],
+    "explanation": "Die Versandkosten werden anhand der Region (B3) in der Tabelle Rates nachgeschlagen: EU 15, US 25, UK 20."
+   },
+   {
+    "title": "Steuer und Gesamtbetrag",
+    "cells": [
+     "Quote!B9:B10"
+    ],
+    "explanation": "Die Steuer ist der Steuersatz (B8) auf den rabattierten Betrag, auf zwei Stellen gerundet. Der Gesamtbetrag ist rabattierter Betrag plus Versand plus Steuer."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 779,
+  "output_tokens": 954,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 1646
+ },
+ "ms": 8802,
+ "recordedAt": "2026-12-02T10:05:48.725Z"
+}
