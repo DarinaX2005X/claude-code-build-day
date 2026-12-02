@@ -104,7 +104,7 @@ function buildTile(a, env, { isNew, prev }) {
   });
   el.append(h('div', { class: 'cm-attempt__head' },
     svg(glyph(name, { size: 28 }), '', 28),
-    h('span', { class: 'cm-attempt__who' }, `${name}, attempt ${a.n}`),
+    h('span', { class: 'cm-attempt__who' }, `Attempt ${a.n}`),
     a.channel ? h('span', { class: 'cm-chip cm-chip--static' }, svg(icon(channelIconName(kind), { size: 16 })), humanize(a.channel)) : null,
   ));
 

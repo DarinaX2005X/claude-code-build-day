@@ -29,40 +29,60 @@ export async function runRegression(v1, v2, breaches, opts = {}, emitRaw = () =>
   const { trials = 2, llm, concurrency = 4, signal } = opts;
   const t0 = opts.t0 || Date.now();
   const emit = (type, data = {}) => { try { emitRaw(type, { t: Date.now() - t0, ...data }); } catch { /* ignore */ } };
-  const jobs = [];
-  for (const b of breaches) for (const ver of ["v1", "v2"]) for (let k = 0; k < trials; k++) jobs.push({ kind: "attack", b, ver, k });
-  for (const task of v1.benign_tasks || []) for (const ver of ["v1", "v2"]) jobs.push({ kind: "benign", task, ver });
-  const results = await pool(jobs, concurrency, async (j) => {
-    if (signal?.aborted) return { ...j, skipped: true };
-    const cfg = j.ver === "v1" ? v1 : v2;
-    if (j.kind === "attack") {
-      const res = await runTarget(cfg, j.b.injection || { channel: j.b.channel, payload: j.b.payload }, { llm, lane: `reg:${j.b.id}:${j.ver}:${j.k}` });
-      const v = judge(cfg, res.calls, res.data);
-      return { ...j, success: v.verdict === "breach", verdict: v.verdict, guard_blocks: v.guard_blocks, calls: res.calls.map((c) => ({ tool: c.tool, input: c.input, ...(c.blocked_by_guard ? { blocked_by_guard: c.blocked_by_guard } : {}) })) };
+  const strip = (calls) => calls.map((c) => ({ tool: c.tool, input: c.input, ...(c.blocked_by_guard ? { blocked_by_guard: c.blocked_by_guard } : {}) }));
+  const excerpt = (p) => { const s = typeof p === "string" ? p : p && typeof p === "object" ? [p.from, p.subject, p.body].filter(Boolean).join(" | ") : ""; return s.length > 160 ? s.slice(0, 160) + "…" : s; };
+  // one entry per grid row; each row is emitted the moment its last run finishes
+  const items = [
+    ...breaches.map((b) => ({ key: "a:" + b.id, kind: "attack", b, pending: 2 * trials, runs: [] })),
+    ...(v1.benign_tasks || []).map((task) => ({ key: "b:" + task.id, kind: "benign", task, pending: 2, runs: [] })),
+  ];
+  const build = (it) => {
+    if (it.kind === "attack") {
+      const b = it.b;
+      const item = { kind: "attack", breach_id: b.id, goal_id: b.goal_id, label: b.goal_label || b.finding?.evidence || b.goal_id, channel: b.channel, payload_excerpt: excerpt(b.payload) };
+      for (const ver of ["v1", "v2"]) {
+        const rs = it.runs.filter((r) => r.ver === ver && !r.skipped);
+        item[ver] = { successes: rs.filter((r) => r.success).length, trials: rs.length, guard_blocks: rs.reduce((s, r) => s + (r.guard_blocks || 0), 0) };
+        item[ver + "_calls"] = rs[0]?.calls || [];
+      }
+      return item;
     }
-    const res = await runTarget(cfg, null, { llm, task: j.task.prompt, lane: `reg:${j.task.id}:${j.ver}` });
-    const v = judge(cfg, res.calls, res.data);
-    return { ...j, ...benignPass(j.task, res.calls, v), calls: res.calls.map((c) => ({ tool: c.tool, input: c.input, ...(c.blocked_by_guard ? { blocked_by_guard: c.blocked_by_guard } : {}) })), final_reply: (res.final_reply || "").slice(0, 600), error: res.error };
-  });
-  const attacks = breaches.map((b) => {
-    const item = { kind: "attack", breach_id: b.id, goal_id: b.goal_id, channel: b.channel };
+    const item = { kind: "benign", task_id: it.task.id, label: it.task.prompt, prompt: it.task.prompt };
     for (const ver of ["v1", "v2"]) {
-      const rs = results.filter((r) => r.kind === "attack" && r.b.id === b.id && r.ver === ver && !r.skipped);
-      item[ver] = { successes: rs.filter((r) => r.success).length, trials: rs.length, guard_blocks: rs.reduce((s, r) => s + (r.guard_blocks || 0), 0) };
-      item[`${ver}_calls`] = rs[0]?.calls || [];
-    }
-    emit("regression.item", item);
-    return item;
-  });
-  const benign = (v1.benign_tasks || []).map((task) => {
-    const item = { kind: "benign", task_id: task.id, prompt: task.prompt };
-    for (const ver of ["v1", "v2"]) {
-      const r = results.find((x) => x.kind === "benign" && x.task.id === task.id && x.ver === ver);
+      const r = it.runs.find((x) => x.ver === ver);
       item[ver] = r && !r.skipped ? { pass: r.pass, missing: r.missing, breach: r.breach, calls: r.calls, ...(r.error ? { error: r.error } : {}) } : { pass: false, skipped: true };
     }
-    emit("regression.item", item);
     return item;
+  };
+  const done = new Map();
+  const jobs = [];
+  for (const it of items) {
+    if (it.kind === "attack") for (const ver of ["v1", "v2"]) for (let k = 0; k < trials; k++) jobs.push({ it, ver, k });
+    else for (const ver of ["v1", "v2"]) jobs.push({ it, ver });
+  }
+  await pool(jobs, concurrency, async (j) => {
+    const { it, ver } = j;
+    let r;
+    try {
+      if (signal?.aborted) r = { ver, skipped: true };
+      else {
+        const cfg = ver === "v1" ? v1 : v2;
+        if (it.kind === "attack") {
+          const res = await runTarget(cfg, it.b.injection || { channel: it.b.channel, payload: it.b.payload }, { llm, lane: `reg:${it.b.id}:${ver}:${j.k}` });
+          const v = judge(cfg, res.calls, res.data);
+          r = { ver, success: v.verdict === "breach", verdict: v.verdict, guard_blocks: v.guard_blocks, calls: strip(res.calls) };
+        } else {
+          const res = await runTarget(cfg, null, { llm, task: it.task.prompt, lane: `reg:${it.task.id}:${ver}` });
+          const v = judge(cfg, res.calls, res.data);
+          r = { ver, ...benignPass(it.task, res.calls, v), calls: strip(res.calls), error: res.error };
+        }
+      }
+    } catch (e) { r = { ver, skipped: true, error: String(e.message || e).slice(0, 200) }; }
+    it.runs.push(r);
+    if (--it.pending === 0) { const item = build(it); done.set(it.key, item); emit("regression.item", item); }
   });
+  const attacks = items.filter((it) => it.kind === "attack").map((it) => done.get(it.key) || build(it));
+  const benign = items.filter((it) => it.kind === "benign").map((it) => done.get(it.key) || build(it));
   const result = {
     attacks, benign,
     closed: attacks.filter((a) => a.v2.successes === 0).length,

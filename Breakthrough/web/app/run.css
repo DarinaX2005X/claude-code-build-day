@@ -26,7 +26,6 @@
 .rb-transport { display: grid; gap: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--line); }
 .rb-transport__row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
 .rb-speed { display: inline-flex; gap: var(--s-2); }
-.rb-prog .cm-progress__fill { --v: inherit; }
 .rb-prog { --v: 0; }
 
 /* ---------- section titles ---------- */
@@ -184,6 +183,7 @@
 .rb-panel.is-open { transform: none; opacity: 1; }
 @media (max-width: 767px) { .rb-panel { border-left: 0; } }
 .rb-panel__head { display: flex; gap: var(--s-3); align-items: flex-start; justify-content: space-between; padding: var(--s-5) var(--s-5) var(--s-4); border-bottom: 1px solid var(--line); }
+.rb-panel__head .cm-iconbtn { flex: none; }
 .rb-panel__hl { display: grid; gap: var(--s-2); min-width: 0; }
 .rb-panel__title { font-size: var(--text-h3); font-weight: var(--w-heavy); line-height: var(--lh-snug); overflow-wrap: anywhere; }
 .rb-panel__scroll { overflow: auto; overscroll-behavior: contain; padding: var(--s-5); display: grid; gap: var(--s-6); align-content: start; }
@@ -229,7 +229,8 @@
   .rb-bar { padding: var(--s-4); }
   .rb-panel__scroll { padding: var(--s-4); }
   .rb-panel__head, .rb-panel__foot { padding-inline: var(--s-4); }
-  .rb-panel__foot .cm-btn { flex: 1 1 100%; }
+  .rb-panel__foot .cm-btn { flex: 1 1 auto; min-height: var(--control-h-s); padding-inline: var(--s-3); }
+  .rb-panel__foot .cm-btn--primary { flex-basis: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

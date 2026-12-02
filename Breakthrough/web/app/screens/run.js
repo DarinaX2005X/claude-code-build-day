@@ -118,7 +118,7 @@ export function mount(root, params, ctx) {
     el.btnPause = h('button', { type: 'button', class: 'cm-btn cm-btn--secondary cm-btn--s', on: { click: () => togglePause() } }, 'Pause');
     el.speedRow = h('div', { class: 'rb-speed', role: 'group', 'aria-label': 'Replay speed' },
       SPEEDS.map((n) => h('button', { type: 'button', class: 'cm-chip', 'data-speed': n, 'aria-pressed': String(n === speed), on: { click: () => setSpeed(n) } }, `×${n}`)));
-    el.btnSkip = h('button', { type: 'button', class: 'cm-btn cm-btn--ghost cm-btn--s', on: { click: () => player?.skip() } }, 'Skip to end');
+    el.btnSkip = h('button', { type: 'button', class: 'cm-btn cm-btn--ghost cm-btn--s', on: { click: () => { bulk = true; player?.skip(); } } }, 'Skip to end');
     el.btnReplay = h('button', { type: 'button', class: 'cm-btn cm-btn--secondary cm-btn--s', hidden: true, on: { click: () => replay() } }, svg(icon('replay', { size: 18 })), 'Replay');
     el.prog = h('div', { class: 'cm-progress rb-prog', role: 'progressbar', 'aria-label': 'Replay position', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0' },
       h('div', { class: 'cm-progress__row' }, h('span', { class: 'rb-prog__t' }, 'Replay'), h('span', { class: 'rb-prog__p' }, '0:00')),
