@@ -10,7 +10,7 @@ import { runPipeline, slugify } from './pipeline/run.js';
 import { hasKey, ModelError, MODELS, PRICES } from './pipeline/claude.js';
 import { InputError, MAX_BYTES } from './pipeline/pdf.js';
 import { parseArxiv, fetchArxivPdf } from './arxiv.js';
-import { articlePage, robotsTxt, sitemapXml, llmsTxt } from './pages.js';
+import { articlePage, landingPage, robotsTxt, sitemapXml, llmsTxt } from './pages.js';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const WEB = path.join(ROOT, 'web');
@@ -353,7 +353,11 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; img-src 'none'; style-src 'none'; form-action 'none'; base-uri 'none'" });
       return res.end(html);
     }
-    if (p === '/' || p === '/index.html') return (await serveFile(res, path.join(WEB, 'index.html'))) || notFoundPage(res);
+    if (p === '/' || p === '/index.html') {
+      const template = await fs.readFile(path.join(WEB, 'index.html'), 'utf8').catch(() => null);
+      if (!template) return notFoundPage(res);
+      return sendText(res, 200, 'text/html; charset=utf-8', landingPage(template, await listExamples(), origin), { 'Content-Security-Policy': csp() });
+    }
     if ((m = p.match(/^\/a\/([^/]+)\/?$/))) {
       // The article address answers with the article itself in the HTML (title, description,
       // structured data, full text), so a parser or a link preview gets the content without scripts.

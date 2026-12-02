@@ -119,3 +119,18 @@ ${examples.map(line).join('\n')}
 - Static files send an ETag; a repeat request with If-None-Match gets 304
 `;
 }
+
+// The first page lists its articles with a script; a reader without scripts gets the same links.
+export function landingPage(template, examples, origin) {
+  const esc2 = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const links = examples.map((e) => `<li><a href="/a/${esc2(e.slug)}">${esc2(e.title)}</a>, from “${esc2(e.paperTitle)}” (${esc2(e.year)}): ${esc2(e.figures.map((f) => `${f.label} ${f.status}`).join(', '))}</li>`).join('\n        ');
+  const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Thaw', url: `${origin}/`, description: 'Turns an arXiv paper into a living article whose key figure is rebuilt as a simulation and checked against the printed figure.', hasPart: examples.map((e) => ({ '@type': 'Article', headline: e.title, url: `${origin}/a/${e.slug}` })) };
+  const head = `<link rel="canonical" href="${esc2(origin)}/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Site map for language models">
+<link rel="alternate" type="application/json" href="/api/examples" title="The articles as JSON">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thaw: papers whose figures you can move">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\u003c')}</script>
+<meta name="color-scheme"`;
+  return template.replace('<meta name="color-scheme"', () => head).replace(/(<ul class="ex-grid"[\s\S]*?<\/ul>)/, (m) => `${m}\n      <noscript><ul>\n        ${links}\n      </ul></noscript>`);
+}
