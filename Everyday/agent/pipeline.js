@@ -138,7 +138,7 @@ export async function runPipeline(opts, onProgress = () => {}, deps = {}) {
   };
   const timed = async (stage, fn, extra) => {
     emit(stage, extra);
-    if (ac.signal.aborted) throw new PipelineError('timeout', { userMessage: 'This sheet took longer than 4 minutes to process.', retryHint: 'Try again, or try a smaller sheet.', stage, code: 'timeout' });
+    if (ac.signal.aborted) throw new PipelineError('timeout', { userMessage: `This sheet took longer than ${Math.round(timeoutMs / 60000)} minutes to process.`, retryHint: 'Try again, or try a smaller sheet.', stage, code: 'timeout' });
     const s = Date.now();
     try { return await fn(); } finally { stages[stage] = (stages[stage] || 0) + (Date.now() - s); }
   };
@@ -263,7 +263,10 @@ export async function runPipeline(opts, onProgress = () => {}, deps = {}) {
     let intentional = [];
     let triageNote = null;
     if (issues.length) {
-      const ex = await timed('explain', () => triageIssues({ issues, workbook, graph, spec, ledger, signal: ac.signal }));
+      // Triage gets its own budget: a slow review must never throw away a finished proof.
+      const triageBudget = Math.max(5000, Math.min(90000, timeoutMs - (Date.now() - t0) - 20000));
+      const triageSignal = AbortSignal.any([ac.signal, AbortSignal.timeout(triageBudget)]);
+      const ex = await timed('explain', () => triageIssues({ issues, workbook, graph, spec, ledger, signal: triageSignal }));
       ({ issues, intentional } = splitByVerdict(ex.issues));
       if (ex.error) triageNote = `Issues were not reviewed by Claude (${ex.error}); showing what the checks found.`;
     }

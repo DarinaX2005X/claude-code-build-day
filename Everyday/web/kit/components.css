@@ -323,7 +323,7 @@ a.cell-ref[aria-current="true"]::after { transform: scale(1); }
   min-width: 0; height: 100%;
   padding: var(--sp-5);
   border-radius: var(--r-panel);
-  background: var(--surface);
+  background: var(--grain-img), var(--tex-ruling), var(--surface);
   box-shadow: var(--edge-light), 0 0 0 1px var(--rule), var(--shadow-rest);
   color: inherit; text-decoration: none;
 }
@@ -633,3 +633,18 @@ a.card::after, button.card::after { right: 2px; bottom: 2px; }
 @keyframes march { to { background-position: 10px 0, -10px 100%, 0 -10px, 100% 10px; } }
 @media (prefers-reduced-motion: reduce) { .is-copied::after, .dropzone[data-drag="over"]::after { animation: none; } }
 .card.brand-field { background: var(--brand-field); color: var(--on-field); }
+
+
+/* ============ ledger paper: every raised sheet carries the paper's grain and ruling ============ */
+.table-wrap, .program, .dropzone, .menu, .paper { background-image: var(--grain-img); }
+.paper-ruled { background-image: var(--grain-img), var(--tex-ruling); }
+/* status inside a card foot is a line, not a pill */
+.card__foot .status { font-size: var(--t-small); gap: 8px; }
+.card__foot .status__mark { width: 22px; height: 22px; border-radius: 5px; margin-top: -1px; }
+.card__foot .status__mark .icon { width: 14px; height: 14px; }
+/* facts under a card: separate items, no separator glyphs */
+.facts { display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); margin: 0; padding: 0; list-style: none; font-size: var(--t-small); color: var(--ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.facts > li { white-space: nowrap; }
+/* the sheet tab: a workbook's tab under the cover, carrying the real file name */
+.card__tab { position: relative; z-index: 1; align-self: flex-start; max-width: 100%; margin: calc(-1 * var(--sp-3) - 1px) 0 0 var(--sp-2); padding: 3px 12px 4px; border-radius: 0 0 6px 6px; background: var(--surface); box-shadow: 0 1px 0 var(--rule), 1px 0 0 var(--rule), -1px 0 0 var(--rule); font-size: var(--t-small); font-weight: 600; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+a.card:hover .card__tab, button.card:hover .card__tab { color: var(--brand-ink); box-shadow: 0 2px 0 var(--brand), 1px 0 0 var(--rule), -1px 0 0 var(--rule); }

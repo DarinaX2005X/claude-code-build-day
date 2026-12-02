@@ -95,6 +95,10 @@
   --dur-layout: 320ms;   /* tabs indicator, panel reveal */
   --cell-step: 14ms;     /* stagger between neighbouring cells in a flip wave */
 
+  /* ledger paper: fine ruling every 28px, used on cards and panels together with the grain */
+  --tex-ruling: repeating-linear-gradient(to bottom, transparent 0 27px, color-mix(in srgb, var(--rule) 60%, transparent) 27px 28px);
+  --dur-theme: 1100ms;
+
   color-scheme: light;
 }
 
@@ -102,13 +106,15 @@
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --paper:        #F1F3EC; /* canvas: ledger paper, green-tinted cream */
-  --surface:      #FBFCF8; /* raised sheet: cards, inputs, menus */
-  --surface-sunk: #E4EADF; /* inset: table head, code gutter, drop zone rest */
-  --rule:         #D3DBCE; /* hairlines between rows, grid lines */
+  --paper:        #E9ECE0; /* canvas: ledger paper, green-tinted, never white */
+  --surface:      #F3F2E7; /* a sheet of ledger paper lying on the canvas: cards, inputs, menus */
+  --surface-sunk: #DDE2D3; /* inset: table head, code gutter, drop zone rest */
+  --rule:         #CBD4C3; /* hairlines between rows, grid lines */
+  --hot:          #19B36E; /* bright cell: cursor and wavefront in the headline */
+  --grain-img:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .14 0 0 0 0 .11 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --line:         #7A8B80; /* field and control borders (>=3:1 on surface) */
   --ink:          #17231C; /* primary text */
-  --ink-2:        #4A5A50; /* secondary text, units, hints */
+  --ink-2:        #46564C; /* secondary text, units, hints */
   --brand:        #0E6B4E; /* ledger green: primary action, selected, proved */
   --brand-hover:  #0B5A42;
   --brand-press:  #094A36;
@@ -116,7 +122,7 @@
   --brand-tint:   #D3EBDD; /* selected cell plate, selected tab, proved chip */
   --brand-ink:    #0B5A42; /* brand text on tint */
   --brand-field:  #0E6B4E; /* large solid brand field (result band, footer) */
-  --on-field:     #F1F3EC;
+  --on-field:     #F3F2E7;
   --on-field-2:   #CBE5D5;
   --miss:         #D9412B; /* red ink: mismatch cells, money-severity marks */
   --miss-ink:     #B3321C; /* red ink as text */
@@ -128,7 +134,7 @@
   --focus:        #0E6B4E;
 
   /* proof field */
-  --pf-pending:   #DCE3D6; /* an unchecked sheet cell */
+  --pf-pending:   #D6DDCB; /* an unchecked sheet cell */
   --pf-check:     #8FD9B3; /* the recalculation wavefront */
   --pf-ok:        #2F8F66; /* matched case */
   --pf-ok-2:      #3A9C71; /* second tone so the field has grain */
@@ -146,20 +152,22 @@
 /* ---------- dark ---------- */
 [data-theme="dark"] {
   color-scheme: dark;
-  --paper:        #0F1613; /* canvas: green-black ledger cover */
-  --surface:      #18231E;
+  --paper:        #0D1411; /* canvas: green-black ledger cover */
+  --surface:      #16211C;
+  --hot:          #9BFFC9;
+  --grain-img:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --surface-sunk: #0B110E;
   --rule:         #26352E;
   --line:         #63766B;
   --ink:          #E8EFE9;
   --ink-2:        #A3B3A9;
-  --brand:        #5FD39C;
+  --brand:        #62E0A3;
   --brand-hover:  #79DEAE;
   --brand-press:  #4FC18B;
   --on-brand:     #06150E;
   --brand-tint:   #173A2B;
   --brand-ink:    #7FE0B3;
-  --brand-field:  #10402F;
+  --brand-field:  #0F3B2B;
   --on-field:     #E8EFE9;
   --on-field-2:   #9FCDB5;
   --miss:         #FF6A4D;
@@ -173,8 +181,8 @@
 
   --pf-pending:   #1E2A24;
   --pf-check:     #B9F5D5;
-  --pf-ok:        #2E8A62;
-  --pf-ok-2:      #36976C;
+  --pf-ok:        #2FA06E;
+  --pf-ok-2:      #39AE7A;
   --pf-miss:      #FF6A4D;
   --pf-cursor:    #79DEAE;
 
@@ -188,13 +196,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #0F1613; --surface: #18231E; --surface-sunk: #0B110E; --rule: #26352E; --line: #63766B;
+    --paper: #0D1411; --surface: #16211C; --hot: #9BFFC9;
+    --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --surface-sunk: #0B110E; --rule: #26352E; --line: #63766B;
     --ink: #E8EFE9; --ink-2: #A3B3A9;
-    --brand: #5FD39C; --brand-hover: #79DEAE; --brand-press: #4FC18B; --on-brand: #06150E;
-    --brand-tint: #173A2B; --brand-ink: #7FE0B3; --brand-field: #10402F; --on-field: #E8EFE9; --on-field-2: #9FCDB5;
+    --brand: #62E0A3; --brand-hover: #79DEAE; --brand-press: #4FC18B; --on-brand: #06150E;
+    --brand-tint: #173A2B; --brand-ink: #7FE0B3; --brand-field: #0F3B2B; --on-field: #E8EFE9; --on-field-2: #9FCDB5;
     --miss: #FF6A4D; --miss-ink: #FF7A5C; --miss-tint: #3A1C15;
     --warn: #E8AC4A; --warn-ink: #E8AC4A; --warn-tint: #3A2C12; --info-tint: #1F2C26; --focus: #5FD39C;
-    --pf-pending: #1E2A24; --pf-check: #B9F5D5; --pf-ok: #2E8A62; --pf-ok-2: #36976C; --pf-miss: #FF6A4D; --pf-cursor: #79DEAE;
+    --pf-pending: #1E2A24; --pf-check: #B9F5D5; --pf-ok: #2FA06E; --pf-ok-2: #39AE7A; --pf-miss: #FF6A4D; --pf-cursor: #79DEAE;
     --shadow-rest: 0 1px 0 rgb(0 0 0 / .3);
     --shadow-raise: 0 1px 2px rgb(0 0 0 / .4), 0 10px 28px -10px rgb(0 0 0 / .6);
     --shadow-float: 0 2px 6px rgb(0 0 0 / .45), 0 22px 56px -14px rgb(0 0 0 / .75);

@@ -1,24 +1,15 @@
 {
  "summary": {
-  "ranAt": "2026-12-02T10:28:23.307Z",
+  "ranAt": "2026-12-02T11:02:39.849Z",
   "model": "claude-sonnet-5-5",
-  "workbooks": 10,
-  "baselineFullyMatched": 9,
+  "workbooks": 52,
+  "baselineFullyMatched": 39,
   "baselineDoesNotRun": 0,
-  "baselineMeanMatchShare": 0.9967,
-  "tieoutFullyMatched": 10,
-  "usd": 0.404
+  "baselineMeanMatchShare": 0.8079,
+  "tieoutFullyMatched": 52,
+  "usd": 1.867
  },
  "rows": [
-  {
-   "slug": "benjamin-rogers-1129-r2bs",
-   "baselineMatched": 10000,
-   "total": 10000,
-   "compileError": null,
-   "tieoutFirstDraft": 10000,
-   "tieoutFinal": 10000,
-   "usd": 0.0107
-  },
   {
    "slug": "benjamin-rogers-1032-coal-presentation-backup",
    "baselineMatched": 10000,
@@ -26,7 +17,34 @@
    "compileError": null,
    "tieoutFirstDraft": 9999,
    "tieoutFinal": 10000,
-   "usd": 0.0478
+   "usd": 0.0477
+  },
+  {
+   "slug": "bankone-proforma-versions",
+   "baselineMatched": 1,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9998,
+   "tieoutFinal": 10000,
+   "usd": 0.0429
+  },
+  {
+   "slug": "benjamin-rogers-1129-r2bs",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.01
+  },
+  {
+   "slug": "benjamin-rogers-1057-fp-l-operating-margin-comparison",
+   "baselineMatched": 9617,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0649
   },
   {
    "slug": "chris-germany-2107-vng-nov-trpt2",
@@ -35,16 +53,7 @@
    "compileError": null,
    "tieoutFirstDraft": 10000,
    "tieoutFinal": 10000,
-   "usd": 0.0234
-  },
-  {
-   "slug": "benjamin-rogers-1057-fp-l-operating-margin-comparison",
-   "baselineMatched": 9667,
-   "total": 10000,
-   "compileError": null,
-   "tieoutFirstDraft": 10000,
-   "tieoutFinal": 10000,
-   "usd": 0.0682
+   "usd": 0.0228
   },
   {
    "slug": "chris-germany-2916-1999-2000-winter-oil-orders",
@@ -53,16 +62,7 @@
    "compileError": null,
    "tieoutFirstDraft": 10000,
    "tieoutFinal": 10000,
-   "usd": 0.0325
-  },
-  {
-   "slug": "chris-stokley-3842-slc-march-2001-from-max-sale-only",
-   "baselineMatched": 10000,
-   "total": 10000,
-   "compileError": null,
-   "tieoutFirstDraft": 10000,
-   "tieoutFinal": 10000,
-   "usd": 0.0386
+   "usd": 0.0326
   },
   {
    "slug": "dan-hyvl-4866-hl-pswap00-01",
@@ -71,7 +71,25 @@
    "compileError": null,
    "tieoutFirstDraft": 10000,
    "tieoutFinal": 10000,
-   "usd": 0.0555
+   "usd": 0.0562
+  },
+  {
+   "slug": "chris-stokley-3842-slc-march-2001-from-max-sale-only",
+   "baselineMatched": 0,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0497
+  },
+  {
+   "slug": "david-delainey-8076-pro-forma-p-l",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9992,
+   "tieoutFinal": 10000,
+   "usd": 0.0321
   },
   {
    "slug": "daren-farmer-6521-3rdrev",
@@ -80,7 +98,43 @@
    "compileError": null,
    "tieoutFirstDraft": 10000,
    "tieoutFinal": 10000,
-   "usd": 0.0394
+   "usd": 0.0405
+  },
+  {
+   "slug": "drew-fossum-8874-01-19-00stanh-mtg-final",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.034
+  },
+  {
+   "slug": "dollar-calculator-versions",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9996,
+   "tieoutFinal": 10000,
+   "usd": 0.0323
+  },
+  {
+   "slug": "gerald-nemec-11488-gallup",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0293
+  },
+  {
+   "slug": "gerald-nemec-11560-stagecoach-consumption-band",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0368
   },
   {
    "slug": "gerald-nemec-11391-costestimatecarbonblack",
@@ -89,7 +143,16 @@
    "compileError": null,
    "tieoutFirstDraft": 10000,
    "tieoutFinal": 10000,
-   "usd": 0.0537
+   "usd": 0.0545
+  },
+  {
+   "slug": "harry-arora-12178-enersaexamples-rsa-2000-12-11-00",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0197
   },
   {
    "slug": "holden-salisbury-12296-calculator",
@@ -98,7 +161,322 @@
    "compileError": null,
    "tieoutFirstDraft": 9995,
    "tieoutFinal": 10000,
-   "usd": 0.0343
+   "usd": 0.0353
+  },
+  {
+   "slug": "jeff-dasovich-14027-winterpriceproj",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0267
+  },
+  {
+   "slug": "jeff-dasovich-14163-roic-under-ferc",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.02
+  },
+  {
+   "slug": "jeff-dasovich-14206-e204-haasvilleab-sim",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0172
+  },
+  {
+   "slug": "jeffrey-a-shankman-13998-exhibit-14-scenario-4",
+   "baselineMatched": 9998,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9998,
+   "tieoutFinal": 10000,
+   "usd": 0.0443
+  },
+  {
+   "slug": "john-forney-15542-fronteracalc",
+   "baselineMatched": 104,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0367
+  },
+  {
+   "slug": "john-griffith-15593-new-preston-vpp-calculation-11-30",
+   "baselineMatched": 0,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 0,
+   "tieoutFinal": 10000,
+   "usd": 0.0355
+  },
+  {
+   "slug": "jonathan-mckay-16899-paradise-hill-farm-inc",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0222
+  },
+  {
+   "slug": "john-hodge-16248-thornborough-summary",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0781
+  },
+  {
+   "slug": "jonathan-mckay-16914-lindsay-buy",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0208
+  },
+  {
+   "slug": "jonathan-mckay-16918-coda-buy",
+   "baselineMatched": 9998,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0216
+  },
+  {
+   "slug": "juan-hernandez-17717-pjm-cinergy-prices",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0178
+  },
+  {
+   "slug": "kay-mann-19203-appendixctogeagrmt",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0093
+  },
+  {
+   "slug": "kate-symes-18217-daily-eol-graphs2",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9999,
+   "tieoutFinal": 10000,
+   "usd": 0.0363
+  },
+  {
+   "slug": "kimberly-watson-20561-index-indexmarginanalysissummaryunwind",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9997,
+   "tieoutFinal": 10000,
+   "usd": 0.0239
+  },
+  {
+   "slug": "kim-ward-20665-griffith1",
+   "baselineMatched": 102,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9997,
+   "tieoutFinal": 10000,
+   "usd": 0.0443
+  },
+  {
+   "slug": "kevin-hyatt-19594-tw01deal",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0555
+  },
+  {
+   "slug": "larry-campbell-21327-amp-cost-worksheet",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0474
+  },
+  {
+   "slug": "lindy-donoho-21965-lindylivingexpsest",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0421
+  },
+  {
+   "slug": "louise-kitchen-22668-drift-budget-2002-092801-ena",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9999,
+   "tieoutFinal": 10000,
+   "usd": 0.0236
+  },
+  {
+   "slug": "mark-taylor-25022-allowance-peaker",
+   "baselineMatched": 6,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 3,
+   "tieoutFinal": 10000,
+   "usd": 0.0419
+  },
+  {
+   "slug": "martin-cuilla-25347-testpowerarb1",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.041
+  },
+  {
+   "slug": "lindy-donoho-22186-socalintcalc",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.073
+  },
+  {
+   "slug": "mary-fischer-25809-rta-explanations",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0314
+  },
+  {
+   "slug": "mary-fischer-25813-ecm-wholesale-2ce-3ce-variance-analysis",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9997,
+   "tieoutFinal": 10000,
+   "usd": 0.043
+  },
+  {
+   "slug": "mary-fischer-25814-2-ees-cons-1ce-2ce-variance-analysis",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9989,
+   "tieoutFinal": 10000,
+   "usd": 0.0336
+  },
+  {
+   "slug": "paul-y-barbo-28502-margin-projections",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9999,
+   "tieoutFinal": 10000,
+   "usd": 0.0212
+  },
+  {
+   "slug": "phillip-allen-29936-leandercf0723",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0297
+  },
+  {
+   "slug": "phillip-allen-29904-bankone-proforma-0820-estimate",
+   "baselineMatched": 95,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 9998,
+   "tieoutFinal": 10000,
+   "usd": 0.0567
+  },
+  {
+   "slug": "sally-beck-35538-outsourcing-margin",
+   "baselineMatched": 55,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 55,
+   "tieoutFinal": 10000,
+   "usd": 0.0206
+  },
+  {
+   "slug": "randall-gay-31432-change-orders-forecasted-scc-claims",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0667
+  },
+  {
+   "slug": "shelley-corman-38752-price-imbalqtytableaug2000-sep2001-ver3",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0259
+  },
+  {
+   "slug": "southpoint-gas-model-versions",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0123
+  },
+  {
+   "slug": "tracy-geaccone-40162-2001-q1-negotiated-deals-rev1",
+   "baselineMatched": 101,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0225
+  },
+  {
+   "slug": "tracy-geaccone-40154-2001-q1-negotiated-deals",
+   "baselineMatched": 10000,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.037
+  },
+  {
+   "slug": "tracy-geaccone-40483-eott-summary-subunits",
+   "baselineMatched": 49,
+   "total": 10000,
+   "compileError": null,
+   "tieoutFirstDraft": 10000,
+   "tieoutFinal": 10000,
+   "usd": 0.0455
   }
  ]
 }

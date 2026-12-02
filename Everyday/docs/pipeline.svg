@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" width="900" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">How Tieout was built with Claude Code</title>
+<desc id="d">The main session starts one session per track. Inside a session the work goes through idea check, decisions, leads, a risk probe, skeleton, parallel builders, checks, fixes and texts with the film. Heavy tasks move to headless Claude Code on API credits with a budget cap.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1B1B1A"/></marker></defs>
+<rect width="900" height="760" fill="#F6F3EC"/>
+<text x="30" y="40" font-size="22" font-weight="700" fill="#1B1B1A">Tieout: how the work was run</text>
+<rect x="30" y="60" width="250" height="80" rx="10" fill="#FBE8B8" stroke="#1B1B1A" stroke-width="2"/>
+<text x="46" y="86" font-size="17" font-weight="700" fill="#1B1B1A">Main session</text>
+<text x="46" y="110" font-size="14" fill="#5A574F">Starts and watches the tracks</text>
+<text x="46" y="130" font-size="14" fill="#5A574F">Writes the contracts in PLAN</text>
+<rect x="340" y="60" width="250" height="80" rx="10" fill="#fff" stroke="#1B1B1A" stroke-width="2"/>
+<text x="356" y="86" font-size="17" font-weight="700" fill="#1B1B1A">One session per track</text>
+<text x="356" y="110" font-size="14" fill="#5A574F">Three tracks, one repository</text>
+<text x="356" y="130" font-size="14" fill="#5A574F">Tieout is the Everyday track</text>
+<rect x="650" y="60" width="220" height="80" rx="10" fill="#DCEBE5" stroke="#1B1B1A" stroke-width="2"/>
+<text x="666" y="86" font-size="17" font-weight="700" fill="#1B1B1A">Me (Darina)</text>
+<text x="666" y="110" font-size="14" fill="#5A574F">Decide, review, set limits</text>
+<path d="M280 100L338 100" stroke="#1B1B1A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M648 100L592 100" stroke="#1B1B1A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="175" width="270" height="122" rx="10" fill="#fff" stroke="#1B1B1A" stroke-width="2"/>
+<circle cx="54" cy="199" r="13" fill="#1F6F5C"/><text x="54" y="204" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text><text x="76" y="201" font-size="17" font-weight="700" fill="#1B1B1A">Idea and demand check</text>
+<text x="46" y="225" font-size="14" fill="#5A574F">Research agent checks facts</text>
+<text x="46" y="245" font-size="14" fill="#5A574F">against sources and quotes</text>
+<text x="46" y="265" font-size="14" fill="#5A574F">I decide: keep or change idea</text>
+<rect x="315" y="175" width="270" height="122" rx="10" fill="#fff" stroke="#1B1B1A" stroke-width="2"/>
+<circle cx="339" cy="199" r="13" fill="#1F6F5C"/><text x="339" y="204" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text><text x="361" y="201" font-size="17" font-weight="700" fill="#1B1B1A">Decisions and brief</text>
+<text x="331" y="225" font-size="14" fill="#5A574F">Agents draft the brief</text>
+<text x="331" y="245" font-size="14" fill="#5A574F">I choose angle, scope, rules</text>
+<text x="331" y="265" font-size="14" fill="#5A574F">Checked: against the brief</text>
+<rect x="600" y="175" width="270" height="122" rx="10" fill="#fff" stroke="#1B1B1A" stroke-width="2"/>
+<circle cx="624" cy="199" r="13" fill="#1F6F5C"/><text x="624" y="204" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text><text x="646" y="201" font-size="17" font-weight="700" fill="#1B1B1A">Leads</text>
+<text x="616" y="225" font-size="14" fill="#5A574F">Design lead: brand and kit</text>
+<text x="616" y="245" font-size="14" fill="#5A574F">Main: architecture, contracts</text>
+<text x="616" y="265" font-size="14" fill="#5A574F">I react to the first look</text>
+<rect x="30" y="320" width="270" height="122" rx="10" fill="#fff" stroke="#1B1B1A" stroke-width="2"/>
+<circle cx="54" cy="344" r="13" fill="#1F6F5C"/><text x="54" y="349" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text><text x="76" y="346" font-size="17" font-weight="700" fill="#1B1B1A">Riskiest dependency probe</text>
+<text x="46" y="370" font-size="14" fill="#5A574F">Can a sheet be computed</text>
+<text x="46" y="390" font-size="14" fill="#5A574F">without Excel? 10,000 runs</text>
+<text x="46" y="410" font-size="14" fill="#5A574F">in about 300 ms: go ahead</text>
+<rect x="315" y="320" width="270" height="122" rx="10" fill="#fff" stroke="#1B1B1A" stroke-width="2"/>
+<circle cx="339" cy="344" r="13" fill="#1F6F5C"/><text x="339" y="349" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">5</text><text x="361" y="346" font-size="17" font-weight="700" fill="#1B1B1A">Skeleton</text>
+<text x="331" y="370" font-size="14" fill="#5A574F">Folders, API shape, saved</text>
+<text x="331" y="390" font-size="14" fill="#5A574F">Claude replies for tests</text>
+<text x="331" y="410" font-size="14" fill="#5A574F">Checked: npm test, offline</text>
+<rect x="600" y="320" width="270" height="122" rx="10" fill="#DCEBE5" stroke="#1B1B1A" stroke-width="2"/>
+<circle cx="624" cy="344" r="13" fill="#1F6F5C"/><text x="624" y="349" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">6</text><text x="646" y="346" font-size="17" font-weight="700" fill="#1B1B1A">Builders in parallel</text>
+<text x="616" y="370" font-size="14" fill="#5A574F">CORE, PIPE, UI A, UI B, polish</text>
+<text x="616" y="390" font-size="14" fill="#5A574F">One builder per set of files</text>
+<text x="616" y="410" font-size="14" fill="#5A574F">Checked: contracts in PLAN</text>
+<rect x="30" y="465" width="270" height="122" rx="10" fill="#fff" stroke="#1B1B1A" stroke-width="2"/>
+<circle cx="54" cy="489" r="13" fill="#1F6F5C"/><text x="54" y="494" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">7</text><text x="76" y="491" font-size="17" font-weight="700" fill="#1B1B1A">Checks</text>
+<text x="46" y="515" font-size="14" fill="#5A574F">Tests, 50 sheets, mutations,</text>
+<text x="46" y="535" font-size="14" fill="#5A574F">baseline, error corpus,</text>
+<text x="46" y="555" font-size="14" fill="#5A574F">one browser round per agent</text>
+<rect x="315" y="465" width="270" height="122" rx="10" fill="#fff" stroke="#1B1B1A" stroke-width="2"/>
+<circle cx="339" cy="489" r="13" fill="#1F6F5C"/><text x="339" y="494" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">8</text><text x="361" y="491" font-size="17" font-weight="700" fill="#1B1B1A">Fixes</text>
+<text x="331" y="515" font-size="14" fill="#5A574F">Each failure goes to the owner</text>
+<text x="331" y="535" font-size="14" fill="#5A574F">Example: audit noise, diff</text>
+<text x="331" y="555" font-size="14" fill="#5A574F">Re-run the check that failed</text>
+<rect x="600" y="465" width="270" height="122" rx="10" fill="#fff" stroke="#1B1B1A" stroke-width="2"/>
+<circle cx="624" cy="489" r="13" fill="#1F6F5C"/><text x="624" y="494" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">9</text><text x="646" y="491" font-size="17" font-weight="700" fill="#1B1B1A">Texts and film</text>
+<text x="616" y="515" font-size="14" fill="#5A574F">README, tagline, video</text>
+<text x="616" y="535" font-size="14" fill="#5A574F">Numbers copied from eval files</text>
+<text x="616" y="555" font-size="14" fill="#5A574F">I review every text</text>
+<path d="M302 236L313 236" stroke="#1B1B1A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M587 236L598 236" stroke="#1B1B1A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M302 381L313 381" stroke="#1B1B1A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M587 381L598 381" stroke="#1B1B1A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M302 526L313 526" stroke="#1B1B1A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M587 526L598 526" stroke="#1B1B1A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M735 299V308.5H165V318" stroke="#1B1B1A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M735 444V453.5H165V463" stroke="#1B1B1A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M465 142V160H165V173" stroke="#1B1B1A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="615" width="840" height="118" rx="10" fill="#fff" stroke="#1B1B1A" stroke-width="2"/>
+<text x="46" y="641" font-size="17" font-weight="700" fill="#1B1B1A">Heavy tasks moved to headless Claude Code on API credits</text>
+<text x="46" y="665" font-size="14" fill="#5A574F">Design rework, film and this README run with claude -p and a hard budget per task (--max-budget-usd).</text>
+<text x="46" y="685" font-size="14" fill="#5A574F">Each task has a file of instructions and shared context. The main session checks the result and commits.</text>
+<text x="46" y="705" font-size="14" fill="#5A574F">Rule for every agent: write only your own files, stop only the processes you started.</text>
+<path d="M735 589V613" stroke="#1B1B1A" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#a)"/>
+</svg>

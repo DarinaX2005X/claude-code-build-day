@@ -44,10 +44,10 @@ function addStyle() {
 // Keyframes of a clip path built from square cells that grow open in a wave from (x, y).
 function cellFrames(x, y) {
   const W = innerWidth, H = innerHeight;
-  const cell = W < 768 ? 34 : 46;
+  const cell = W < 768 ? 24 : 32;
   const cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
   const maxD = Math.max(Math.hypot(x, y), Math.hypot(W - x, y), Math.hypot(x, H - y), Math.hypot(W - x, H - y));
-  const K = 12, frames = [];
+  const K = 18, frames = [];
   const ds = [];
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const cx = c * cell + cell / 2, cy = r * cell + cell / 2;
@@ -59,8 +59,8 @@ function cellFrames(x, y) {
     const t = k / K;
     let p = '';
     for (const [cx, cy, d] of ds) {
-      let l = (t * 1.45 - d) / 0.45; l = l < 0 ? 0 : l > 1 ? 1 : l;
-      const e = 1 - Math.pow(1 - l, 3);
+      let l = (t * 1.6 - d) / 0.6; l = l < 0 ? 0 : l > 1 ? 1 : l;
+      const e = l < 0.5 ? 4 * l * l * l : 1 - Math.pow(-2 * l + 2, 3) / 2; // ease in-out per cell
       const s = e >= 1 ? cell + 1 : cell * e;
       const h = s / 2;
       p += `M${(cx - h).toFixed(1)} ${(cy - h).toFixed(1)}h${s.toFixed(1)}v${s.toFixed(1)}h${(-s).toFixed(1)}z`;
@@ -82,7 +82,10 @@ export function setTheme(choice, origin) {
   try {
     running = document.startViewTransition(() => apply(choice));
     running.ready.then(() => {
-      document.documentElement.animate(cellFrames(o.x, o.y), { duration: 640, easing: 'linear', pseudoElement: '::view-transition-new(root)' });
+      const dur = 1100;
+      document.documentElement.animate(cellFrames(o.x, o.y), { duration: dur, easing: 'linear', pseudoElement: '::view-transition-new(root)' });
+      // the old theme dims a little as the cells of the new one open over it, so the change reads as light, not a cut
+      document.documentElement.animate([{ opacity: 1 }, { opacity: 0.55 }], { duration: dur, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-old(root)' });
     }).catch(() => {});
     running.finished.finally(() => { running = null; });
   } catch (e) { running = null; apply(choice); }

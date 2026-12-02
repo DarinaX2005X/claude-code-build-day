@@ -1,0 +1,62 @@
+benjamin-rogers-1032-coal-presentation-backup    one prompt 10000/10000  Tieout first 9999 final 10000
+bankone-proforma-versions                        one prompt 1/10000  Tieout first 9998 final 10000
+benjamin-rogers-1129-r2bs                        one prompt 10000/10000  Tieout first 10000 final 10000
+benjamin-rogers-1057-fp-l-operating-margin-compa one prompt 9617/10000  Tieout first 10000 final 10000
+chris-germany-2107-vng-nov-trpt2                 one prompt 10000/10000  Tieout first 10000 final 10000
+chris-germany-2916-1999-2000-winter-oil-orders   one prompt 10000/10000  Tieout first 10000 final 10000
+dan-hyvl-4866-hl-pswap00-01                      one prompt 10000/10000  Tieout first 10000 final 10000
+chris-stokley-3842-slc-march-2001-from-max-sale- one prompt 0/10000  Tieout first 10000 final 10000
+david-delainey-8076-pro-forma-p-l                one prompt 10000/10000  Tieout first 9992 final 10000
+daren-farmer-6521-3rdrev                         one prompt 10000/10000  Tieout first 10000 final 10000
+drew-fossum-8874-01-19-00stanh-mtg-final         one prompt 10000/10000  Tieout first 10000 final 10000
+dollar-calculator-versions                       one prompt 10000/10000  Tieout first 9996 final 10000
+gerald-nemec-11488-gallup                        one prompt 10000/10000  Tieout first 10000 final 10000
+gerald-nemec-11560-stagecoach-consumption-band   one prompt 10000/10000  Tieout first 10000 final 10000
+gerald-nemec-11391-costestimatecarbonblack       one prompt 10000/10000  Tieout first 10000 final 10000
+harry-arora-12178-enersaexamples-rsa-2000-12-11- one prompt 10000/10000  Tieout first 10000 final 10000
+holden-salisbury-12296-calculator                one prompt 10000/10000  Tieout first 9995 final 10000
+jeff-dasovich-14027-winterpriceproj              one prompt 10000/10000  Tieout first 10000 final 10000
+jeff-dasovich-14163-roic-under-ferc              one prompt 10000/10000  Tieout first 10000 final 10000
+jeff-dasovich-14206-e204-haasvilleab-sim         one prompt 10000/10000  Tieout first 10000 final 10000
+jeffrey-a-shankman-13998-exhibit-14-scenario-4   one prompt 9998/10000  Tieout first 9998 final 10000
+john-forney-15542-fronteracalc                   one prompt 104/10000  Tieout first 10000 final 10000
+john-griffith-15593-new-preston-vpp-calculation- one prompt 0/10000  Tieout first 0 final 10000
+jonathan-mckay-16899-paradise-hill-farm-inc      one prompt 10000/10000  Tieout first 10000 final 10000
+john-hodge-16248-thornborough-summary            one prompt 10000/10000  Tieout first 10000 final 10000
+jonathan-mckay-16914-lindsay-buy                 one prompt 10000/10000  Tieout first 10000 final 10000
+jonathan-mckay-16918-coda-buy                    one prompt 9998/10000  Tieout first 10000 final 10000
+juan-hernandez-17717-pjm-cinergy-prices          one prompt 10000/10000  Tieout first 10000 final 10000
+kay-mann-19203-appendixctogeagrmt                one prompt 10000/10000  Tieout first 10000 final 10000
+kate-symes-18217-daily-eol-graphs2               one prompt 10000/10000  Tieout first 9999 final 10000
+kimberly-watson-20561-index-indexmarginanalysiss one prompt 10000/10000  Tieout first 9997 final 10000
+kim-ward-20665-griffith1                         one prompt 102/10000  Tieout first 9997 final 10000
+kevin-hyatt-19594-tw01deal                       one prompt 10000/10000  Tieout first 10000 final 10000
+larry-campbell-21327-amp-cost-worksheet          one prompt 10000/10000  Tieout first 10000 final 10000
+lindy-donoho-21965-lindylivingexpsest            one prompt 10000/10000  Tieout first 10000 final 10000
+louise-kitchen-22668-drift-budget-2002-092801-en one prompt 10000/10000  Tieout first 9999 final 10000
+mark-taylor-25022-allowance-peaker               one prompt 6/10000  Tieout first 3 final 10000
+martin-cuilla-25347-testpowerarb1                one prompt 10000/10000  Tieout first 10000 final 10000
+lindy-donoho-22186-socalintcalc                  one prompt 10000/10000  Tieout first 10000 final 10000
+mary-fischer-25809-rta-explanations              one prompt 10000/10000  Tieout first 10000 final 10000
+mary-fischer-25813-ecm-wholesale-2ce-3ce-varianc one prompt 10000/10000  Tieout first 9997 final 10000
+mary-fischer-25814-2-ees-cons-1ce-2ce-variance-a one prompt 10000/10000  Tieout first 9989 final 10000
+paul-y-barbo-28502-margin-projections            one prompt 10000/10000  Tieout first 9999 final 10000
+phillip-allen-29936-leandercf0723                one prompt 10000/10000  Tieout first 10000 final 10000
+phillip-allen-29904-bankone-proforma-0820-estima one prompt 95/10000  Tieout first 9998 final 10000
+sally-beck-35538-outsourcing-margin              one prompt 55/10000  Tieout first 55 final 10000
+randall-gay-31432-change-orders-forecasted-scc-c one prompt 10000/10000  Tieout first 10000 final 10000
+shelley-corman-38752-price-imbalqtytableaug2000- one prompt 10000/10000  Tieout first 10000 final 10000
+southpoint-gas-model-versions                    one prompt 10000/10000  Tieout first 10000 final 10000
+tracy-geaccone-40162-2001-q1-negotiated-deals-re one prompt 101/10000  Tieout first 10000 final 10000
+tracy-geaccone-40154-2001-q1-negotiated-deals    one prompt 10000/10000  Tieout first 10000 final 10000
+tracy-geaccone-40483-eott-summary-subunits       one prompt 49/10000  Tieout first 10000 final 10000
+{
+ "ranAt": "2026-12-02T11:02:39.849Z",
+ "model": "claude-sonnet-5-5",
+ "workbooks": 52,
+ "baselineFullyMatched": 39,
+ "baselineDoesNotRun": 0,
+ "baselineMeanMatchShare": 0.8079,
+ "tieoutFullyMatched": 52,
+ "usd": 1.867
+}
