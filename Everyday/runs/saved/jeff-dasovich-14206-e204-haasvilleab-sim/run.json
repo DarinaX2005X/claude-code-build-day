@@ -1,0 +1,374 @@
+{
+ "toolId": "jeff-dasovich-14206-e204-haasvilleab-sim",
+ "version": 1,
+ "createdAt": "2026-12-02T10:36:28.032Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.048178,
+  "inputTokens": 9369,
+  "outputTokens": 2909,
+  "cacheReadTokens": 3495,
+  "cacheWriteTokens": 0,
+  "calls": 2
+ },
+ "timing": {
+  "totalMs": 22219,
+  "stages": {
+   "parse": 12,
+   "graph": 3,
+   "understand": 12861,
+   "prepare": 213,
+   "translate": 6430,
+   "prove": 2695,
+   "audit": 5
+  },
+  "claudeMs": 19289
+ },
+ "workbookMeta": {
+  "fileName": "jeff_dasovich__14206__E204_HaasvilleAB_sim.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Model",
+    "ref": "A1:N35",
+    "cells": 138,
+    "formulas": 39
+   },
+   {
+    "name": "REPORT",
+    "ref": "A1:J133",
+    "cells": 114,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 39,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Haasville's Garbage Recycling – Technology A vs. B NPV comparison",
+  "summary": "Compares the five-year net present cost of two garbage recycling technologies (A and B) for Haasville, based on investment, operating and materials costs, oil price, demand growth and cost of capital. Intended for planners deciding which technology is cheaper.",
+  "inputs": [
+   {
+    "cell": "Model!K5",
+    "name": "demandGrowthRate",
+    "label": "Demand Growth Rate (Value)",
+    "kind": "percent",
+    "value": 0.09333,
+    "unit": "%",
+    "min": 0.03,
+    "max": 0.15
+   },
+   {
+    "cell": "Model!J10",
+    "name": "costOfCapital",
+    "label": "Cost of Capital (Value)",
+    "kind": "percent",
+    "value": 0.12,
+    "unit": "%",
+    "min": 0.09,
+    "max": 0.15
+   },
+   {
+    "cell": "Model!J18",
+    "name": "demandYear1",
+    "label": "Demand Year 1",
+    "kind": "number",
+    "value": 1,
+    "unit": "million tons",
+    "min": 0.5,
+    "max": 2
+   },
+   {
+    "cell": "Model!E8",
+    "name": "operatingCostPerTonA",
+    "label": "Operating Cost per Ton (Tech. A)",
+    "kind": "number",
+    "value": 0.5,
+    "unit": "$ million/million tons",
+    "min": 0.3,
+    "max": 1
+   },
+   {
+    "cell": "Model!F8",
+    "name": "operatingCostPerTonB",
+    "label": "Operating Cost per Ton (Tech. B)",
+    "kind": "number",
+    "value": 0.6,
+    "unit": "$ million/million tons",
+    "min": 0.3,
+    "max": 1
+   },
+   {
+    "cell": "Model!E9",
+    "name": "materialsCostConstantA",
+    "label": "Materials Cost per Ton (constant, Tech. A)",
+    "kind": "number",
+    "value": 0.3,
+    "unit": "$ million/million tons",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Model!F9",
+    "name": "materialsCostConstantB",
+    "label": "Materials Cost per Ton (constant, Tech. B)",
+    "kind": "number",
+    "value": 0,
+    "unit": "$ million/million tons",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Model!E10",
+    "name": "materialsCostCoefficientA",
+    "label": "Materials Cost per Ton (coefficient, Tech. A)",
+    "kind": "number",
+    "value": 0.01,
+    "unit": "per $ oil price",
+    "min": 0,
+    "max": 0.05
+   },
+   {
+    "cell": "Model!F10",
+    "name": "materialsCostCoefficientB",
+    "label": "Materials Cost per Ton (coefficient, Tech. B)",
+    "kind": "number",
+    "value": 0.02,
+    "unit": "per $ oil price",
+    "min": 0,
+    "max": 0.05
+   },
+   {
+    "cell": "Model!D14",
+    "name": "oilPriceYear1",
+    "label": "Oil price Year 1",
+    "kind": "number",
+    "value": 16.95,
+    "unit": "$ per barrel",
+    "min": 8,
+    "max": 25
+   },
+   {
+    "cell": "Model!E14",
+    "name": "oilPriceYear2",
+    "label": "Oil price Year 2",
+    "kind": "number",
+    "value": 16.95,
+    "unit": "$ per barrel",
+    "min": 8,
+    "max": 25
+   },
+   {
+    "cell": "Model!F14",
+    "name": "oilPriceYear3",
+    "label": "Oil price Year 3",
+    "kind": "number",
+    "value": 16.95,
+    "unit": "$ per barrel",
+    "min": 8,
+    "max": 25
+   },
+   {
+    "cell": "Model!G14",
+    "name": "oilPriceYear4",
+    "label": "Oil price Year 4",
+    "kind": "number",
+    "value": 16.95,
+    "unit": "$ per barrel",
+    "min": 8,
+    "max": 25
+   },
+   {
+    "cell": "Model!H14",
+    "name": "oilPriceYear5",
+    "label": "Oil price Year 5",
+    "kind": "number",
+    "value": 16.95,
+    "unit": "$ per barrel",
+    "min": 8,
+    "max": 25
+   },
+   {
+    "cell": "Model!C22",
+    "name": "investmentYear0A",
+    "label": "Investment Year 0 (Tech. A)",
+    "kind": "number",
+    "value": 5.3,
+    "unit": "$ million",
+    "min": 4,
+    "max": 7
+   },
+   {
+    "cell": "Model!D22",
+    "name": "investmentYear1A",
+    "label": "Investment Year 1 (Tech. A)",
+    "kind": "number",
+    "value": 0.7,
+    "unit": "$ million",
+    "min": 0,
+    "max": 1.5
+   },
+   {
+    "cell": "Model!C31",
+    "name": "investmentYear0B",
+    "label": "Investment Year 0 (Tech. B)",
+    "kind": "number",
+    "value": 5.6,
+    "unit": "$ million",
+    "min": 4,
+    "max": 8
+   },
+   {
+    "cell": "Model!D31",
+    "name": "investmentYear1B",
+    "label": "Investment Year 1 (Tech. B)",
+    "kind": "number",
+    "value": 0.4,
+    "unit": "$ million",
+    "min": 0,
+    "max": 1.5
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Model!I27",
+    "name": "npvDifferenceAB",
+    "label": "Difference [(NPV for A)-(NPV for B)]",
+    "unit": "$ million"
+   },
+   {
+    "cell": "Model!I25",
+    "name": "npvTechA",
+    "label": "NPV for Tech. A",
+    "unit": "$ million"
+   },
+   {
+    "cell": "Model!I34",
+    "name": "npvTechB",
+    "label": "NPV for Tech. B",
+    "unit": "$ million"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Demand projection",
+    "cells": [
+     "Model!J18:N18"
+    ],
+    "explanation": "Demand starts at the Year 1 level (J18) and grows each year by the demand growth rate in K5."
+   },
+   {
+    "title": "Technology A costs and NPV",
+    "cells": [
+     "Model!C22:H25",
+     "Model!I25"
+    ],
+    "explanation": "Adds investment, operating cost (E8 × demand) and materials cost ((E9 + E10 × oil price) × demand) per year into total cost, then discounts at the cost of capital J10 to give the NPV in I25."
+   },
+   {
+    "title": "Technology B costs and NPV",
+    "cells": [
+     "Model!C31:H34",
+     "Model!I34"
+    ],
+    "explanation": "Same calculation for Technology B using its own investment and cost parameters in column F, giving the NPV in I34."
+   },
+   {
+    "title": "Comparison",
+    "cells": [
+     "Model!I27"
+    ],
+    "explanation": "Subtracts B's NPV from A's NPV; a negative value means A is cheaper, a positive value means B is cheaper."
+   },
+   {
+    "title": "Simulation report",
+    "cells": [
+     "REPORT!A6:J114"
+    ],
+    "explanation": "Stored Crystal Ball Monte Carlo results (10,000 trials) for NPV A, NPV B and their difference; it is informational and not part of the calculation."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Model!J18:N18 demand projection\n  const g = input.demandGrowthRate;\n  const d1 = input.demandYear1;\n  const d2 = (1 + g) * d1;\n  const d3 = (1 + g) * d2;\n  const d4 = (1 + g) * d3;\n  const d5 = (1 + g) * d4;\n  const demand = [d1, d2, d3, d4, d5];\n  // Model!D14:H14 oil prices\n  const oil = [input.oilPriceYear1, input.oilPriceYear2, input.oilPriceYear3, input.oilPriceYear4, input.oilPriceYear5];\n  const r = input.costOfCapital;\n  // Model!C22:I25 Tech A and Model!C31:I34 Tech B\n  function tech(inv0, inv1, opc, matConst, matCoef) {\n    // Total cost year 0 (C25 / C34)\n    const total0 = inv0;\n    let npv = total0;\n    for (let i = 0; i < 5; i++) {\n      // operating cost and materials cost per year\n      const op = opc * demand[i];\n      const mat = (matConst + matCoef * oil[i]) * demand[i];\n      const inv = i === 0 ? inv1 : 0;\n      const total = inv + op + mat;\n      // NPV discounting: year i+1 at (1+r)^(i+1)\n      npv += total / Math.pow(1 + r, i + 1);\n    }\n    return npv;\n  }\n  // Model!I25\n  const npvTechA = tech(input.investmentYear0A, input.investmentYear1A, input.operatingCostPerTonA, input.materialsCostConstantA, input.materialsCostCoefficientA);\n  // Model!I34\n  const npvTechB = tech(input.investmentYear0B, input.investmentYear1B, input.operatingCostPerTonB, input.materialsCostConstantB, input.materialsCostCoefficientB);\n  // Model!I27\n  const npvDifferenceAB = npvTechA - npvTechB;\n  return { npvDifferenceAB: npvDifferenceAB, npvTechA: npvTechA, npvTechB: npvTechB };\n}",
+ "programNotes": "Investment in year 1 (D22/D31) is the only non-zero investment in years 1-5; the year-0 cost is not discounted, while years 1-5 are discounted via Excel NPV. The Crystal Ball report is not part of the calculation.",
+ "firstDraftProgram": "function calculate(input) {\n  // Model!J18:N18 demand projection\n  const g = input.demandGrowthRate;\n  const d1 = input.demandYear1;\n  const d2 = (1 + g) * d1;\n  const d3 = (1 + g) * d2;\n  const d4 = (1 + g) * d3;\n  const d5 = (1 + g) * d4;\n  const demand = [d1, d2, d3, d4, d5];\n  // Model!D14:H14 oil prices\n  const oil = [input.oilPriceYear1, input.oilPriceYear2, input.oilPriceYear3, input.oilPriceYear4, input.oilPriceYear5];\n  const r = input.costOfCapital;\n  // Model!C22:I25 Tech A and Model!C31:I34 Tech B\n  function tech(inv0, inv1, opc, matConst, matCoef) {\n    // Total cost year 0 (C25 / C34)\n    const total0 = inv0;\n    let npv = total0;\n    for (let i = 0; i < 5; i++) {\n      // operating cost and materials cost per year\n      const op = opc * demand[i];\n      const mat = (matConst + matCoef * oil[i]) * demand[i];\n      const inv = i === 0 ? inv1 : 0;\n      const total = inv + op + mat;\n      // NPV discounting: year i+1 at (1+r)^(i+1)\n      npv += total / Math.pow(1 + r, i + 1);\n    }\n    return npv;\n  }\n  // Model!I25\n  const npvTechA = tech(input.investmentYear0A, input.investmentYear1A, input.operatingCostPerTonA, input.materialsCostConstantA, input.materialsCostCoefficientA);\n  // Model!I34\n  const npvTechB = tech(input.investmentYear0B, input.investmentYear1B, input.operatingCostPerTonB, input.materialsCostConstantB, input.materialsCostCoefficientB);\n  // Model!I27\n  const npvDifferenceAB = npvTechA - npvTechB;\n  return { npvDifferenceAB: npvDifferenceAB, npvTechA: npvTechA, npvTechB: npvTechB };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "npvDifferenceAB": 0,
+   "npvTechA": 0,
+   "npvTechB": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 57,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9942,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 2693
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 12860,
+   "usd": 0.031764,
+   "inputTokens": 5617,
+   "outputTokens": 2036,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 6429,
+   "usd": 0.016414,
+   "inputTokens": 3752,
+   "outputTokens": 873,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:36:28.033Z"
+}

@@ -1,0 +1,438 @@
+{
+ "toolId": "jeff-dasovich-14163-roic-under-ferc",
+ "version": 1,
+ "createdAt": "2026-12-02T10:36:31.738Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.062608,
+  "inputTokens": 9579,
+  "outputTokens": 4310,
+  "cacheReadTokens": 3495,
+  "cacheWriteTokens": 0,
+  "calls": 2
+ },
+ "timing": {
+  "totalMs": 31383,
+  "stages": {
+   "parse": 9,
+   "graph": 4,
+   "understand": 14804,
+   "prepare": 204,
+   "translate": 12694,
+   "prove": 3663,
+   "audit": 5
+  },
+  "claudeMs": 27497
+ },
+ "workbookMeta": {
+  "fileName": "jeff_dasovich__14163__ROIC_Under_FERC.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "FERC Analysis",
+    "ref": "A1:L64",
+    "cells": 146,
+    "formulas": 68
+   }
+  ],
+  "formulaCells": 68,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Return Calculations Under the FERC's Market Mitigation Order",
+  "summary": "Calculates the FERC benchmark power prices and the resulting return on invested capital and return on equity for a combined cycle power plant under emergency, non-emergency and base case (60%) pricing. Intended for energy analysts evaluating plant economics.",
+  "inputs": [
+   {
+    "cell": "FERC Analysis!G6",
+    "name": "leastEfficientHeatRate",
+    "label": "Least Efficient Plant Heat Rate",
+    "kind": "number",
+    "value": 20655,
+    "unit": "BTU/kWh",
+    "min": 10000,
+    "max": 30000
+   },
+   {
+    "cell": "FERC Analysis!G7",
+    "name": "benchmarkGasPrice",
+    "label": "Gas Price (per MM BTU) - FERC benchmark",
+    "kind": "number",
+    "value": 5,
+    "unit": "USD/MMBTU",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "FERC Analysis!G10",
+    "name": "fercAllowableOM",
+    "label": "FERC Allowable O&M",
+    "kind": "number",
+    "value": 6,
+    "unit": "USD/MWh",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "FERC Analysis!F23",
+    "name": "capacityEmergencyMW",
+    "label": "Capacity (MW) - Emergency Pricing",
+    "kind": "number",
+    "value": 1,
+    "unit": "MW",
+    "min": 1,
+    "max": 1000
+   },
+   {
+    "cell": "FERC Analysis!G23",
+    "name": "capacityNonEmergencyMW",
+    "label": "Capacity (MW) - Non-Emergency Pricing",
+    "kind": "number",
+    "value": 1,
+    "unit": "MW",
+    "min": 1,
+    "max": 1000
+   },
+   {
+    "cell": "FERC Analysis!H23",
+    "name": "capacityBaseCaseMW",
+    "label": "Capacity (MW) - Base Case",
+    "kind": "number",
+    "value": 1,
+    "unit": "MW",
+    "min": 1,
+    "max": 1000
+   },
+   {
+    "cell": "FERC Analysis!F24",
+    "name": "capacityFactorEmergency",
+    "label": "Capacity Factor (%) - Emergency Pricing",
+    "kind": "percent",
+    "value": 0.9,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "FERC Analysis!G24",
+    "name": "capacityFactorNonEmergency",
+    "label": "Capacity Factor (%) - Non-Emergency Pricing",
+    "kind": "percent",
+    "value": 0.9,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "FERC Analysis!H24",
+    "name": "capacityFactorBaseCase",
+    "label": "Capacity Factor (%) - Base Case",
+    "kind": "percent",
+    "value": 0.9,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "FERC Analysis!F26",
+    "name": "heatRateEmergency",
+    "label": "Plant Specific Heat Rate - Emergency Pricing",
+    "kind": "number",
+    "value": 7000,
+    "unit": "BTU/kWh",
+    "min": 5000,
+    "max": 12000
+   },
+   {
+    "cell": "FERC Analysis!G26",
+    "name": "heatRateNonEmergency",
+    "label": "Plant Specific Heat Rate - Non-Emergency Pricing",
+    "kind": "number",
+    "value": 7000,
+    "unit": "BTU/kWh",
+    "min": 5000,
+    "max": 12000
+   },
+   {
+    "cell": "FERC Analysis!H26",
+    "name": "heatRateBaseCase",
+    "label": "Plant Specific Heat Rate - Base Case",
+    "kind": "number",
+    "value": 7000,
+    "unit": "BTU/kWh",
+    "min": 5000,
+    "max": 12000
+   },
+   {
+    "cell": "FERC Analysis!F27",
+    "name": "gasPriceEmergency",
+    "label": "Gas Price (per MM BTU) - Emergency Pricing",
+    "kind": "number",
+    "value": 5,
+    "unit": "USD/MMBTU",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "FERC Analysis!G27",
+    "name": "gasPriceNonEmergency",
+    "label": "Gas Price (per MM BTU) - Non-Emergency Pricing",
+    "kind": "number",
+    "value": 5,
+    "unit": "USD/MMBTU",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "FERC Analysis!H27",
+    "name": "gasPriceBaseCase",
+    "label": "Gas Price (per MM BTU) - Base Case",
+    "kind": "number",
+    "value": 5,
+    "unit": "USD/MMBTU",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "FERC Analysis!F30",
+    "name": "plantOMEmergency",
+    "label": "Plant Specific O&M - Emergency Pricing",
+    "kind": "number",
+    "value": 3,
+    "unit": "USD/MWh",
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "FERC Analysis!G30",
+    "name": "plantOMNonEmergency",
+    "label": "Plant Specific O&M - Non-Emergency Pricing",
+    "kind": "number",
+    "value": 3,
+    "unit": "USD/MWh",
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "FERC Analysis!H30",
+    "name": "plantOMBaseCase",
+    "label": "Plant Specific O&M - Base Case",
+    "kind": "number",
+    "value": 3,
+    "unit": "USD/MWh",
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "FERC Analysis!F33",
+    "name": "capitalCostEmergency",
+    "label": "Capital Cost per MW - Emergency Pricing",
+    "kind": "number",
+    "value": 600000,
+    "unit": "USD/MW",
+    "min": 200000,
+    "max": 1500000
+   },
+   {
+    "cell": "FERC Analysis!G33",
+    "name": "capitalCostNonEmergency",
+    "label": "Capital Cost per MW - Non-Emergency Pricing",
+    "kind": "number",
+    "value": 600000,
+    "unit": "USD/MW",
+    "min": 200000,
+    "max": 1500000
+   },
+   {
+    "cell": "FERC Analysis!H33",
+    "name": "capitalCostBaseCase",
+    "label": "Capital Cost per MW - Base Case",
+    "kind": "number",
+    "value": 600000,
+    "unit": "USD/MW",
+    "min": 200000,
+    "max": 1500000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "FERC Analysis!F63",
+    "name": "roicEmergency",
+    "label": "Return on Invested Capital - Emergency Pricing",
+    "unit": "%"
+   },
+   {
+    "cell": "FERC Analysis!G63",
+    "name": "roicNonEmergency",
+    "label": "Return on Invested Capital - Non-Emergency Pricing",
+    "unit": "%"
+   },
+   {
+    "cell": "FERC Analysis!H63",
+    "name": "roicBaseCase",
+    "label": "Return on Invested Capital - Base Case",
+    "unit": "%"
+   },
+   {
+    "cell": "FERC Analysis!F64",
+    "name": "roeEmergency",
+    "label": "Return on Equity - Emergency Pricing",
+    "unit": "%"
+   },
+   {
+    "cell": "FERC Analysis!G64",
+    "name": "roeNonEmergency",
+    "label": "Return on Equity - Non-Emergency Pricing",
+    "unit": "%"
+   },
+   {
+    "cell": "FERC Analysis!H64",
+    "name": "roeBaseCase",
+    "label": "Return on Equity - Base Case",
+    "unit": "%"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "FERC benchmark price",
+    "cells": [
+     "FERC Analysis!G8",
+     "FERC Analysis!G12:G14"
+    ],
+    "explanation": "Cost of production is heat rate times gas price divided by 1000 (G8). Adding allowable O&M gives the Emergency Benchmark Price (G12); Non-Emergency is 85% (G13) and the Base Case is 60% (G14)."
+   },
+   {
+    "title": "Production and unit costs",
+    "cells": [
+     "FERC Analysis!F25:H25",
+     "FERC Analysis!F28:H28",
+     "FERC Analysis!F31:H31"
+    ],
+    "explanation": "Annual MWh produced comes from capacity, 8,760 hours and capacity factor. Market price per MWh is taken from the benchmark prices, and plant fuel cost per MWh from plant heat rate and gas price."
+   },
+   {
+    "title": "Revenue",
+    "cells": [
+     "FERC Analysis!F37:H38"
+    ],
+    "explanation": "Energy revenue is MWh produced times market price for each pricing scenario."
+   },
+   {
+    "title": "Cost of revenue",
+    "cells": [
+     "FERC Analysis!F42:H46"
+    ],
+    "explanation": "O&M and fuel make up operating expenses; depreciation is capital cost straight-lined over 30 years. Together they give total cost of revenue."
+   },
+   {
+    "title": "Operating income and financing",
+    "cells": [
+     "FERC Analysis!F48:H48",
+     "FERC Analysis!L50",
+     "FERC Analysis!F51:H52",
+     "FERC Analysis!F54:H54"
+    ],
+    "explanation": "Operating income is revenue minus costs. Debt is 65% of capital cost (L50) at 8.5% interest, deducted to reach pre-tax income."
+   },
+   {
+    "title": "Taxes and net income",
+    "cells": [
+     "FERC Analysis!F56:H57"
+    ],
+    "explanation": "A 39% income tax is applied to pre-tax income to get net income."
+   },
+   {
+    "title": "Returns",
+    "cells": [
+     "FERC Analysis!F59:H61",
+     "FERC Analysis!F63:H64"
+    ],
+    "explanation": "NOPAT is EBIT less 25% cash taxes. ROIC is NOPAT divided by capital cost; ROE is net income divided by equity (capital cost less debt)."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // FERC Analysis!G8 cost of production\n  const costOfProduction = input.leastEfficientHeatRate * input.benchmarkGasPrice / 1000;\n  // FERC Analysis!G12 emergency benchmark price\n  const benchEmergency = costOfProduction + input.fercAllowableOM;\n  // FERC Analysis!G13 non-emergency benchmark 85%\n  const benchNonEmergency = benchEmergency * 0.85;\n  // FERC Analysis!G14 base case 60%\n  const benchBase = benchEmergency * 0.6;\n  // FERC Analysis!L50 debt is based only on F33 (emergency capital cost), used by all scenarios\n  const debt = input.capitalCostEmergency * 0.65;\n  // FERC Analysis!F51:H51 interest expense\n  const interest = debt * 0.085;\n\n  function scenario(capMW, cf, heatRate, gas, om, capCost, price) {\n    // FERC Analysis!F25:H25 MWh produced\n    const mwh = capMW * (365 * 24) * cf;\n    // FERC Analysis!F31:H31 plant fuel cost per MWh\n    const fuelPerMwh = (heatRate * gas) / 1000;\n    // FERC Analysis!F37:H38 revenue\n    const revenue = mwh * price;\n    // FERC Analysis!F42:H46 costs\n    const omCost = mwh * om;\n    const fuel = fuelPerMwh * mwh;\n    const opex = omCost + fuel;\n    const depreciation = capCost / 30;\n    const totalCost = opex + depreciation;\n    // FERC Analysis!F48:H48 operating income\n    const opIncome = revenue - totalCost;\n    // FERC Analysis!F54:H54 pre-tax income\n    const pretax = opIncome - interest;\n    // FERC Analysis!F56:H57 tax and net income\n    const netIncome = pretax - pretax * 0.39;\n    // FERC Analysis!F59:H61 NOPAT\n    const nopat = opIncome - opIncome * 0.25;\n    // FERC Analysis!F63:H64 returns\n    return {\n      roic: xl.div(nopat, capCost),\n      roe: xl.div(netIncome, capCost - debt)\n    };\n  }\n\n  const e = scenario(input.capacityEmergencyMW, input.capacityFactorEmergency, input.heatRateEmergency, input.gasPriceEmergency, input.plantOMEmergency, input.capitalCostEmergency, benchEmergency);\n  const n = scenario(input.capacityNonEmergencyMW, input.capacityFactorNonEmergency, input.heatRateNonEmergency, input.gasPriceNonEmergency, input.plantOMNonEmergency, input.capitalCostNonEmergency, benchNonEmergency);\n  const b = scenario(input.capacityBaseCaseMW, input.capacityFactorBaseCase, input.heatRateBaseCase, input.gasPriceBaseCase, input.plantOMBaseCase, input.capitalCostBaseCase, benchBase);\n\n  return {\n    roicEmergency: e.roic,\n    roicNonEmergency: n.roic,\n    roicBaseCase: b.roic,\n    roeEmergency: e.roe,\n    roeNonEmergency: n.roe,\n    roeBaseCase: b.roe\n  };\n}",
+ "programNotes": "Debt (L50) and interest use only the Emergency column's capital cost (F33) for all three scenarios, so ROE for the other scenarios subtracts that debt from their own capital cost. Market prices in the base case column are taken from G14 etc. as in the sheet.",
+ "firstDraftProgram": "function calculate(input) {\n  // FERC Analysis!G8 cost of production\n  const costOfProduction = input.leastEfficientHeatRate * input.benchmarkGasPrice / 1000;\n  // FERC Analysis!G12 emergency benchmark price\n  const benchEmergency = costOfProduction + input.fercAllowableOM;\n  // FERC Analysis!G13 non-emergency benchmark 85%\n  const benchNonEmergency = benchEmergency * 0.85;\n  // FERC Analysis!G14 base case 60%\n  const benchBase = benchEmergency * 0.6;\n  // FERC Analysis!L50 debt is based only on F33 (emergency capital cost), used by all scenarios\n  const debt = input.capitalCostEmergency * 0.65;\n  // FERC Analysis!F51:H51 interest expense\n  const interest = debt * 0.085;\n\n  function scenario(capMW, cf, heatRate, gas, om, capCost, price) {\n    // FERC Analysis!F25:H25 MWh produced\n    const mwh = capMW * (365 * 24) * cf;\n    // FERC Analysis!F31:H31 plant fuel cost per MWh\n    const fuelPerMwh = (heatRate * gas) / 1000;\n    // FERC Analysis!F37:H38 revenue\n    const revenue = mwh * price;\n    // FERC Analysis!F42:H46 costs\n    const omCost = mwh * om;\n    const fuel = fuelPerMwh * mwh;\n    const opex = omCost + fuel;\n    const depreciation = capCost / 30;\n    const totalCost = opex + depreciation;\n    // FERC Analysis!F48:H48 operating income\n    const opIncome = revenue - totalCost;\n    // FERC Analysis!F54:H54 pre-tax income\n    const pretax = opIncome - interest;\n    // FERC Analysis!F56:H57 tax and net income\n    const netIncome = pretax - pretax * 0.39;\n    // FERC Analysis!F59:H61 NOPAT\n    const nopat = opIncome - opIncome * 0.25;\n    // FERC Analysis!F63:H64 returns\n    return {\n      roic: xl.div(nopat, capCost),\n      roe: xl.div(netIncome, capCost - debt)\n    };\n  }\n\n  const e = scenario(input.capacityEmergencyMW, input.capacityFactorEmergency, input.heatRateEmergency, input.gasPriceEmergency, input.plantOMEmergency, input.capitalCostEmergency, benchEmergency);\n  const n = scenario(input.capacityNonEmergencyMW, input.capacityFactorNonEmergency, input.heatRateNonEmergency, input.gasPriceNonEmergency, input.plantOMNonEmergency, input.capitalCostNonEmergency, benchNonEmergency);\n  const b = scenario(input.capacityBaseCaseMW, input.capacityFactorBaseCase, input.heatRateBaseCase, input.gasPriceBaseCase, input.plantOMBaseCase, input.capitalCostBaseCase, benchBase);\n\n  return {\n    roicEmergency: e.roic,\n    roicNonEmergency: n.roic,\n    roicBaseCase: b.roic,\n    roeEmergency: e.roe,\n    roeNonEmergency: n.roe,\n    roeBaseCase: b.roe\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "roicEmergency": 0,
+   "roicNonEmergency": 0,
+   "roicBaseCase": 0,
+   "roeEmergency": 0,
+   "roeNonEmergency": 0,
+   "roeBaseCase": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 71,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9928,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 3662
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 14804,
+   "usd": 0.037588,
+   "inputTokens": 3809,
+   "outputTokens": 2980,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 12693,
+   "usd": 0.02502,
+   "inputTokens": 5770,
+   "outputTokens": 1330,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:36:31.739Z"
+}

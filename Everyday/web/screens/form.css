@@ -48,3 +48,4 @@
 .fm-state { padding-block: var(--sp-8); }
 .fm-skel { display: grid; gap: var(--sp-4); }
 @media (prefers-reduced-motion: reduce) { .fm-out dd.is-new { animation: none; } }
+@media (max-width: 599px) { .fm-summary { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } }

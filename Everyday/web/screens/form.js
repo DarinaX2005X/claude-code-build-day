@@ -257,7 +257,7 @@ export function mount(root, { params, query, navigate }) {
         failLine.hidden = true; setBusy(false);
         showOutputs(r.outputs || {});
         lastGood = { inputs, outputs: r.outputs };
-        live.textContent = `Saved as calc #${r.calcId} · version ${r.version ?? run.version}`;
+        live.textContent = `Saved as calc ${/^\d+$/.test(String(r.calcId)) ? '#' : ''}${r.calcId} · version ${r.version ?? run.version}`;
         pushHistory({ id: r.calcId, version: r.version ?? run.version, inputs, outputs: r.outputs, at: new Date().toISOString() });
       } catch (e) {
         if (dead || my !== seq) return;
@@ -274,7 +274,7 @@ export function mount(root, { params, query, navigate }) {
       const li = h('li', 'fm-hist__item');
       const main = spec.outputs?.[0];
       const t = h('span', 'fm-hist__t');
-      t.append(h('strong', null, `Calc #${c.id}`), ` · version ${c.version}`);
+      t.append(h('strong', null, `Calc ${/^\d+$/.test(String(c.id)) ? '#' : ''}${c.id}`), ` · version ${c.version}`);
       const v = c.outputs && main ? fmtOut(c.outputs[main.name], main.unit) : '';
       const d = h('span', 'fm-hist__v', [v, c.at ? new Date(c.at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : ''].filter(Boolean).join(' · '));
       const b = h('button', 'btn btn--quiet btn--sm', 'Use these inputs'); b.type = 'button';

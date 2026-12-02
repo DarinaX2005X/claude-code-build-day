@@ -1,0 +1,407 @@
+{
+ "toolId": "kay-mann-19203-appendixctogeagrmt",
+ "version": 1,
+ "createdAt": "2026-12-02T10:40:33.144Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.046928,
+  "inputTokens": 6294,
+  "outputTokens": 3399,
+  "cacheReadTokens": 3495,
+  "cacheWriteTokens": 0,
+  "calls": 2
+ },
+ "timing": {
+  "totalMs": 23710,
+  "stages": {
+   "parse": 8,
+   "graph": 2,
+   "understand": 14426,
+   "prepare": 315,
+   "translate": 6087,
+   "prove": 2866,
+   "audit": 4
+  },
+  "claudeMs": 20512
+ },
+ "workbookMeta": {
+  "fileName": "kay_mann__19203__APPENDIXCTOGEAGRMT.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Sheet1",
+    "ref": "A1:H83",
+    "cells": 144,
+    "formulas": 23
+   },
+   {
+    "name": "Sheet2",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 23,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Appendix C – Payment and Termination Schedule",
+  "summary": "Calculates the monthly and cumulative payment percentages of the contract value for a gas turbine-generator purchase agreement, from signing through 30 days after the first unit ships. It also lists the cumulative termination exposure percentages for the buyer.",
+  "inputs": [
+   {
+    "cell": "Sheet1!E9",
+    "name": "signedAgreementPct",
+    "label": "Signed Agreement – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.05,
+    "unit": "%",
+    "min": 0,
+    "max": 0.2
+   },
+   {
+    "cell": "Sheet1!E10",
+    "name": "progressPayment1Pct",
+    "label": "Progress Payment (Feb-28-01) – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.05,
+    "unit": "%",
+    "min": 0,
+    "max": 0.2
+   },
+   {
+    "cell": "Sheet1!E11",
+    "name": "progressPayment2Pct",
+    "label": "Progress Payment 2 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E12",
+    "name": "progressPayment3Pct",
+    "label": "Progress Payment 3 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E13",
+    "name": "progressPayment4Pct",
+    "label": "Progress Payment 4 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E14",
+    "name": "progressPayment5Pct",
+    "label": "Progress Payment 5 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E15",
+    "name": "progressPayment6Pct",
+    "label": "Progress Payment 6 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E16",
+    "name": "progressPayment7Pct",
+    "label": "Progress Payment 7 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E17",
+    "name": "progressPayment8Pct",
+    "label": "Progress Payment 8 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E18",
+    "name": "progressPayment9Pct",
+    "label": "Progress Payment 9 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E19",
+    "name": "progressPayment10Pct",
+    "label": "Progress Payment 10 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E20",
+    "name": "progressPayment11Pct",
+    "label": "Progress Payment 11 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E21",
+    "name": "progressPayment12Pct",
+    "label": "Progress Payment 12 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E22",
+    "name": "progressPayment13Pct",
+    "label": "Progress Payment 13 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.04,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E23",
+    "name": "progressPayment14Pct",
+    "label": "Progress Payment 14 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.04,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E24",
+    "name": "progressPayment15Pct",
+    "label": "Progress Payment 15 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.04,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E25",
+    "name": "progressPayment16Pct",
+    "label": "Progress Payment 16 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.04,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E26",
+    "name": "progressPayment17Pct",
+    "label": "Progress Payment 17 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.04,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E27",
+    "name": "progressPayment18Pct",
+    "label": "Progress Payment 18 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.04,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E28",
+    "name": "progressPayment19Pct",
+    "label": "Progress Payment 19 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.04,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E29",
+    "name": "progressPayment20Pct",
+    "label": "Progress Payment 20 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.04,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Sheet1!E30",
+    "name": "shipGTUnit1Pct",
+    "label": "Ship GT Unit 1 – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.2,
+    "unit": "%",
+    "min": 0,
+    "max": 0.5
+   },
+   {
+    "cell": "Sheet1!E31",
+    "name": "finalPaymentPct",
+    "label": "30 Days Post GT 1 Ship Date – Monthly % of Contract",
+    "kind": "percent",
+    "value": 0.05,
+    "unit": "%",
+    "min": 0,
+    "max": 0.2
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Sheet1!F31",
+    "name": "totalCumulativePaymentPct",
+    "label": "Cumulative % of Contract after final payment",
+    "unit": "%"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Initial payments",
+    "cells": [
+     "Sheet1!E9:F10"
+    ],
+    "explanation": "The payment at signing (E9) starts the cumulative total in F9. The second payment (E10) due Feb 28, 2001 is added to it in F10."
+   },
+   {
+    "title": "Progress payments",
+    "cells": [
+     "Sheet1!E11:F29"
+    ],
+    "explanation": "Monthly progress payments, each a percentage of the contract, are added to the running total in column F (F11 to F29)."
+   },
+   {
+    "title": "Shipment-related payments",
+    "cells": [
+     "Sheet1!E30:F31"
+    ],
+    "explanation": "The payment at shipment of GT Unit 1 (E30) and the final payment 30 days later (E31) are added to the running total. F31 gives the total percent of the contract paid, which should reach 100%."
+   },
+   {
+    "title": "Termination schedule",
+    "cells": [
+     "Sheet1!H9:H31"
+    ],
+    "explanation": "Fixed reference table of the cumulative percent of the contract the buyer owes as termination charges at each stage, rising from 10% to 100%. These values are constants and do not depend on the payments."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Sheet1!F9 cumulative at signing\n  const f9 = input.signedAgreementPct;\n  // Sheet1!F10 add progress payment (Feb-28-01)\n  const f10 = f9 + input.progressPayment1Pct;\n  // Sheet1!F11\n  const f11 = f10 + input.progressPayment2Pct;\n  // Sheet1!F12\n  const f12 = f11 + input.progressPayment3Pct;\n  // Sheet1!F13\n  const f13 = f12 + input.progressPayment4Pct;\n  // Sheet1!F14\n  const f14 = f13 + input.progressPayment5Pct;\n  // Sheet1!F15\n  const f15 = f14 + input.progressPayment6Pct;\n  // Sheet1!F16\n  const f16 = f15 + input.progressPayment7Pct;\n  // Sheet1!F17\n  const f17 = f16 + input.progressPayment8Pct;\n  // Sheet1!F18\n  const f18 = f17 + input.progressPayment9Pct;\n  // Sheet1!F19\n  const f19 = f18 + input.progressPayment10Pct;\n  // Sheet1!F20\n  const f20 = f19 + input.progressPayment11Pct;\n  // Sheet1!F21\n  const f21 = f20 + input.progressPayment12Pct;\n  // Sheet1!F22\n  const f22 = f21 + input.progressPayment13Pct;\n  // Sheet1!F23\n  const f23 = f22 + input.progressPayment14Pct;\n  // Sheet1!F24\n  const f24 = f23 + input.progressPayment15Pct;\n  // Sheet1!F25\n  const f25 = f24 + input.progressPayment16Pct;\n  // Sheet1!F26\n  const f26 = f25 + input.progressPayment17Pct;\n  // Sheet1!F27\n  const f27 = f26 + input.progressPayment18Pct;\n  // Sheet1!F28\n  const f28 = f27 + input.progressPayment19Pct;\n  // Sheet1!F29\n  const f29 = f28 + input.progressPayment20Pct;\n  // Sheet1!F30 ship GT unit 1\n  const f30 = f29 + input.shipGTUnit1Pct;\n  // Sheet1!F31 final payment 30 days post ship\n  const f31 = f30 + input.finalPaymentPct;\n  return { totalCumulativePaymentPct: f31 };\n}",
+ "programNotes": "The total is a plain running sum of the inputs with no check that it equals 100%, so it can drift (current value 1.0000000000000004 from float accumulation). The termination table in column H is constant and does not affect the output.",
+ "firstDraftProgram": "function calculate(input) {\n  // Sheet1!F9 cumulative at signing\n  const f9 = input.signedAgreementPct;\n  // Sheet1!F10 add progress payment (Feb-28-01)\n  const f10 = f9 + input.progressPayment1Pct;\n  // Sheet1!F11\n  const f11 = f10 + input.progressPayment2Pct;\n  // Sheet1!F12\n  const f12 = f11 + input.progressPayment3Pct;\n  // Sheet1!F13\n  const f13 = f12 + input.progressPayment4Pct;\n  // Sheet1!F14\n  const f14 = f13 + input.progressPayment5Pct;\n  // Sheet1!F15\n  const f15 = f14 + input.progressPayment6Pct;\n  // Sheet1!F16\n  const f16 = f15 + input.progressPayment7Pct;\n  // Sheet1!F17\n  const f17 = f16 + input.progressPayment8Pct;\n  // Sheet1!F18\n  const f18 = f17 + input.progressPayment9Pct;\n  // Sheet1!F19\n  const f19 = f18 + input.progressPayment10Pct;\n  // Sheet1!F20\n  const f20 = f19 + input.progressPayment11Pct;\n  // Sheet1!F21\n  const f21 = f20 + input.progressPayment12Pct;\n  // Sheet1!F22\n  const f22 = f21 + input.progressPayment13Pct;\n  // Sheet1!F23\n  const f23 = f22 + input.progressPayment14Pct;\n  // Sheet1!F24\n  const f24 = f23 + input.progressPayment15Pct;\n  // Sheet1!F25\n  const f25 = f24 + input.progressPayment16Pct;\n  // Sheet1!F26\n  const f26 = f25 + input.progressPayment17Pct;\n  // Sheet1!F27\n  const f27 = f26 + input.progressPayment18Pct;\n  // Sheet1!F28\n  const f28 = f27 + input.progressPayment19Pct;\n  // Sheet1!F29\n  const f29 = f28 + input.progressPayment20Pct;\n  // Sheet1!F30 ship GT unit 1\n  const f30 = f29 + input.shipGTUnit1Pct;\n  // Sheet1!F31 final payment 30 days post ship\n  const f31 = f30 + input.finalPaymentPct;\n  return { totalCumulativePaymentPct: f31 };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalCumulativePaymentPct": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 71,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9928,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 2825
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 14425,
+   "usd": 0.029644,
+   "inputTokens": 2647,
+   "outputTokens": 2418,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 6087,
+   "usd": 0.017284,
+   "inputTokens": 3647,
+   "outputTokens": 981,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:40:33.146Z"
+}

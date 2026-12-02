@@ -1,0 +1,770 @@
+{
+ "toolId": "drew-fossum-8874-01-19-00stanh-mtg-final",
+ "version": 1,
+ "createdAt": "2026-12-02T10:34:55.586Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.118174,
+  "inputTokens": 22013,
+  "outputTokens": 7371,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 48743,
+  "stages": {
+   "parse": 20,
+   "graph": 8,
+   "understand": 30904,
+   "prepare": 391,
+   "translate": 9041,
+   "prove": 3079,
+   "audit": 1170,
+   "explain": 4129
+  },
+  "claudeMs": 44073
+ },
+ "workbookMeta": {
+  "fileName": "drew_fossum__8874__01_19_00StanH_mtg_final.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Cover",
+    "ref": "C9:G11",
+    "cells": 3,
+    "formulas": 0
+   },
+   {
+    "name": "NNG 99 Plan to Actuals",
+    "ref": "B1:H59",
+    "cells": 45,
+    "formulas": 6
+   },
+   {
+    "name": "NNG  99 3c3 to Actuals",
+    "ref": "B1:G35",
+    "cells": 37,
+    "formulas": 4
+   },
+   {
+    "name": "NNG  99Act to 2000 Plan",
+    "ref": "B1:AY64",
+    "cells": 86,
+    "formulas": 13
+   },
+   {
+    "name": "1 qtr SummaryNNG (2)",
+    "ref": "A2:J68",
+    "cells": 86,
+    "formulas": 25
+   },
+   {
+    "name": "TW ",
+    "ref": "A1:F69",
+    "cells": 77,
+    "formulas": 5
+   },
+   {
+    "name": "1 qtr SummaryTW",
+    "ref": "B2:J48",
+    "cells": 75,
+    "formulas": 20
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 73,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Enron Northern Natural Gas & Transwestern: 1999 Actuals, 2000 Plan and Q1 Forecast Variances",
+  "summary": "Variance bridges (in $ millions) that take Northern Natural Gas and Transwestern margin from 1999 plan or estimate to 1999 actuals and the 2000 plan, plus a first-quarter 2000 forecast. Prepared for Enron Transportation & Storage business development and management.",
+  "inputs": [
+   {
+    "cell": "NNG 99 Plan to Actuals!E9",
+    "name": "plan1999Revenues",
+    "label": "1999 Plan Revenues",
+    "kind": "number",
+    "value": 457.6,
+    "unit": "$M",
+    "min": 400,
+    "max": 500
+   },
+   {
+    "cell": "NNG 99 Plan to Actuals!E12",
+    "name": "planVarMidwest",
+    "label": "Midwest variance",
+    "kind": "number",
+    "value": -0.1,
+    "unit": "$M",
+    "min": -10,
+    "max": 10
+   },
+   {
+    "cell": "NNG 99 Plan to Actuals!E14",
+    "name": "planVarSouthOnshore",
+    "label": "South Onshore variance",
+    "kind": "number",
+    "value": -4.5,
+    "unit": "$M",
+    "min": -10,
+    "max": 10
+   },
+   {
+    "cell": "NNG 99 Plan to Actuals!E16",
+    "name": "planVarSouthOffshore",
+    "label": "South Offshore variance",
+    "kind": "number",
+    "value": -0.7,
+    "unit": "$M",
+    "min": -5,
+    "max": 5
+   },
+   {
+    "cell": "NNG 99 Plan to Actuals!E18",
+    "name": "planVarStorage",
+    "label": "Storage variance",
+    "kind": "number",
+    "value": 0.6,
+    "unit": "$M",
+    "min": -5,
+    "max": 5
+   },
+   {
+    "cell": "NNG 99 Plan to Actuals!E20",
+    "name": "planVarOther",
+    "label": "Other variance",
+    "kind": "number",
+    "value": -3,
+    "unit": "$M",
+    "min": -10,
+    "max": 5
+   },
+   {
+    "cell": "NNG 99 Plan to Actuals!E24",
+    "name": "planGlDifference",
+    "label": "G.L. to Accounting Month Difference",
+    "kind": "number",
+    "value": -0.2,
+    "unit": "$M",
+    "min": -2,
+    "max": 2
+   },
+   {
+    "cell": "NNG 99 Plan to Actuals!E31",
+    "name": "planCarlton",
+    "label": "Less: Carlton",
+    "kind": "number",
+    "value": 1.5,
+    "unit": "$M",
+    "min": 0,
+    "max": 5
+   },
+   {
+    "cell": "NNG 99 Plan to Actuals!E35",
+    "name": "addBackGri",
+    "label": "Add back GRI surcharges",
+    "kind": "number",
+    "value": 1.3,
+    "unit": "$M",
+    "min": 0,
+    "max": 5
+   },
+   {
+    "cell": "NNG 99 Plan to Actuals!E36",
+    "name": "addBackDepreciation",
+    "label": "Add back Depreciation/Revenue goal",
+    "kind": "number",
+    "value": 1.7,
+    "unit": "$M",
+    "min": 0,
+    "max": 5
+   },
+   {
+    "cell": "NNG  99 3c3 to Actuals!E9",
+    "name": "ce3Revenues",
+    "label": "1999 3CE Revenues",
+    "kind": "number",
+    "value": 447.3,
+    "unit": "$M",
+    "min": 400,
+    "max": 500
+   },
+   {
+    "cell": "NNG  99 3c3 to Actuals!E12",
+    "name": "ceVarMidwest",
+    "label": "Midwest variance",
+    "kind": "number",
+    "value": 0.2,
+    "unit": "$M",
+    "min": -5,
+    "max": 5
+   },
+   {
+    "cell": "NNG  99 3c3 to Actuals!E14",
+    "name": "ceVarSouthOnshore",
+    "label": "South Onshore variance",
+    "kind": "number",
+    "value": 1.9,
+    "unit": "$M",
+    "min": -5,
+    "max": 5
+   },
+   {
+    "cell": "NNG  99 3c3 to Actuals!E16",
+    "name": "ceVarSouthOffshore",
+    "label": "South Offshore variance",
+    "kind": "number",
+    "value": -0.5,
+    "unit": "$M",
+    "min": -5,
+    "max": 5
+   },
+   {
+    "cell": "NNG  99 3c3 to Actuals!E18",
+    "name": "ceVarStorage",
+    "label": "Storage variance",
+    "kind": "number",
+    "value": 0.5,
+    "unit": "$M",
+    "min": -5,
+    "max": 5
+   },
+   {
+    "cell": "NNG  99 3c3 to Actuals!E20",
+    "name": "ceVarOther",
+    "label": "Other variance",
+    "kind": "number",
+    "value": 0.1,
+    "unit": "$M",
+    "min": -5,
+    "max": 5
+   },
+   {
+    "cell": "NNG  99 3c3 to Actuals!E24",
+    "name": "ceGlDifference",
+    "label": "G.L. to Accounting Month Difference",
+    "kind": "number",
+    "value": 0.2,
+    "unit": "$M",
+    "min": -2,
+    "max": 2
+   },
+   {
+    "cell": "NNG  99 3c3 to Actuals!E28",
+    "name": "ceCarlton",
+    "label": "Less: Carlton",
+    "kind": "number",
+    "value": 1.5,
+    "unit": "$M",
+    "min": 0,
+    "max": 5
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E9",
+    "name": "actual1999Revenues",
+    "label": "1999 Actual Revenues",
+    "kind": "number",
+    "value": 449.7,
+    "unit": "$M",
+    "min": 400,
+    "max": 500
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E12",
+    "name": "rateDesignOneTimeBump",
+    "label": "Rate Design one time bump",
+    "kind": "number",
+    "value": -16.7,
+    "unit": "$M",
+    "min": -30,
+    "max": 0
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E13",
+    "name": "nov98RateIncreaseKept",
+    "label": "November 98 Rate increase keep",
+    "kind": "number",
+    "value": -4.4,
+    "unit": "$M",
+    "min": -10,
+    "max": 0
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E14",
+    "name": "rateDesignIncreaseEachYear",
+    "label": "Rate Design increase to each yr.",
+    "kind": "number",
+    "value": 16.5,
+    "unit": "$M",
+    "min": 0,
+    "max": 30
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E15",
+    "name": "gri",
+    "label": "GRI",
+    "kind": "number",
+    "value": -1.5,
+    "unit": "$M",
+    "min": -5,
+    "max": 5
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E16",
+    "name": "growth",
+    "label": "Growth",
+    "kind": "number",
+    "value": 3.4,
+    "unit": "$M",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E19",
+    "name": "southOnshore2000",
+    "label": "South Onshore",
+    "kind": "number",
+    "value": -21.5,
+    "unit": "$M",
+    "min": -40,
+    "max": 0
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E21",
+    "name": "southOffshore2000",
+    "label": "South Offshore",
+    "kind": "number",
+    "value": -0.4,
+    "unit": "$M",
+    "min": -5,
+    "max": 5
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E23",
+    "name": "storage2000",
+    "label": "Storage",
+    "kind": "number",
+    "value": -1,
+    "unit": "$M",
+    "min": -5,
+    "max": 5
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E25",
+    "name": "penalties",
+    "label": "Penalties",
+    "kind": "number",
+    "value": 0.2,
+    "unit": "$M",
+    "min": -2,
+    "max": 2
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E30",
+    "name": "otherRevenueManagement",
+    "label": "Other - Revenue Management",
+    "kind": "number",
+    "value": 0.6,
+    "unit": "$M",
+    "min": 0,
+    "max": 5
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E31",
+    "name": "otherBusinessDevProjects",
+    "label": "Other - Business Devel. Projects",
+    "kind": "number",
+    "value": 0.6,
+    "unit": "$M",
+    "min": 0,
+    "max": 5
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E32",
+    "name": "otherVolRateDesign",
+    "label": "Other - Vol Rate Design",
+    "kind": "number",
+    "value": 5,
+    "unit": "$M",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E33",
+    "name": "otherCarltonTermination",
+    "label": "Other - Carlton Termination",
+    "kind": "number",
+    "value": 0.3,
+    "unit": "$M",
+    "min": 0,
+    "max": 3
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E34",
+    "name": "structuredProductsRecurring",
+    "label": "Structured Products Recurring",
+    "kind": "number",
+    "value": 5,
+    "unit": "$M",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E35",
+    "name": "structuredProductsNonRecurring",
+    "label": "Structured Products Non-Recurring",
+    "kind": "number",
+    "value": 5,
+    "unit": "$M",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E36",
+    "name": "otherSbaImpact",
+    "label": "Other - SBA Impact",
+    "kind": "number",
+    "value": -0.2,
+    "unit": "$M",
+    "min": -2,
+    "max": 2
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E46",
+    "name": "plan2000GlDifference",
+    "label": "G.L. to Accounting Month Difference",
+    "kind": "number",
+    "value": -0.5,
+    "unit": "$M",
+    "min": -2,
+    "max": 2
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E50",
+    "name": "plan2000Carlton",
+    "label": "Less: Carlton",
+    "kind": "number",
+    "value": 1.5,
+    "unit": "$M",
+    "min": 0,
+    "max": 5
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E54",
+    "name": "spBaseGas",
+    "label": "SP Base Gas",
+    "kind": "number",
+    "value": 10,
+    "unit": "$M",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E55",
+    "name": "busDevelopment",
+    "label": "Bus Development",
+    "kind": "number",
+    "value": 12.7,
+    "unit": "$M",
+    "min": 0,
+    "max": 25
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E61",
+    "name": "addBackRateDesignBump",
+    "label": "One time rate design bump",
+    "kind": "number",
+    "value": 16.7,
+    "unit": "$M",
+    "min": 0,
+    "max": 30
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E62",
+    "name": "addBackNov98Rate",
+    "label": "November 98 rate increased kept",
+    "kind": "number",
+    "value": 4.4,
+    "unit": "$M",
+    "min": 0,
+    "max": 10
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "NNG  99Act to 2000 Plan!E58",
+    "name": "totalEarningsContribution",
+    "label": "Total Earnings Contribution",
+    "unit": "$M"
+   },
+   {
+    "cell": "NNG 99 Plan to Actuals!E32",
+    "name": "actualMargin1999",
+    "label": "1999 Actual Margin",
+    "unit": "$M"
+   },
+   {
+    "cell": "NNG  99Act to 2000 Plan!E63",
+    "name": "normalizedVariance",
+    "label": "Normalized 99 to 2000 variance",
+    "unit": "$M"
+   },
+   {
+    "cell": "NNG  99 3c3 to Actuals!E29",
+    "name": "margin1999From3ce",
+    "label": "1999 Margin",
+    "unit": "$M"
+   },
+   {
+    "cell": "NNG 99 Plan to Actuals!E38",
+    "name": "planToActualTotal",
+    "label": "TOTAL",
+    "unit": "$M"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "NNG 1999 Plan to Actuals",
+    "cells": [
+     "NNG 99 Plan to Actuals!E12:E22",
+     "NNG 99 Plan to Actuals!E24:E32",
+     "NNG 99 Plan to Actuals!E34:E38"
+    ],
+    "explanation": "Adds regional variances to the 1999 plan revenue to get actual revenues, then subtracts Carlton for actual margin (E32). E38 adds back GRI surcharges and depreciation to the total variance."
+   },
+   {
+    "title": "NNG 3rd Current Estimate to Actuals",
+    "cells": [
+     "NNG  99 3c3 to Actuals!E12:E29"
+    ],
+    "explanation": "Takes 3CE revenues and adds regional variances and the G.L. difference to reach 1999 actual revenues (E27). Less Carlton gives 1999 margin (E29)."
+   },
+   {
+    "title": "NNG 1999 Actuals to 2000 Plan",
+    "cells": [
+     "NNG  99Act to 2000 Plan!E12:E51"
+    ],
+    "explanation": "Sums Midwest, South, storage and penalty variances plus other revenues into the total revenue change (E39). That change is added to 1999 actuals for the 2000 Plan (E49), and Carlton is deducted for 2000 margin (E51)."
+   },
+   {
+    "title": "Earnings contribution and normalization",
+    "cells": [
+     "NNG  99Act to 2000 Plan!E54:E63"
+    ],
+    "explanation": "Adds non-revenue items (SP base gas, business development) to 2000 margin for total earnings contribution (E58). Adds back one-time items to give the normalized variance (E63)."
+   },
+   {
+    "title": "NNG Q1 forecast",
+    "cells": [
+     "1 qtr SummaryNNG (2)!E11:H27"
+    ],
+    "explanation": "Monthly Jan-Mar variances for demand, commodity, storage and DDVC are subtotaled and combined into total variance by month and quarter (row 27)."
+   },
+   {
+    "title": "Transwestern variances",
+    "cells": [],
+    "explanation": "Bridges the 3rd current estimate to 1999 actuals and the variance to the 2000 plan by region (West, East, Ignacio, San Juan). Also bridges fuel revenues from plan to actuals."
+   },
+   {
+    "title": "Transwestern Q1 forecast",
+    "cells": [
+     "1 qtr SummaryTW!E11:H38"
+    ],
+    "explanation": "Lists monthly margin items (subscriptions, unsubscribed capacity, billing adjustments), sums to total margin (row 33), and adds the fuel price variance for total Transwestern (row 38)."
+   }
+  ]
+ },
+ "specWarnings": [
+  "Dropped input TW !D23: no such cell",
+  "Dropped input TW !D25: no such cell",
+  "Dropped input TW !D26: no such cell",
+  "Dropped input TW !D27: no such cell",
+  "Dropped input TW !D28: no such cell",
+  "Dropped input TW !D43: no such cell",
+  "Dropped input TW !D44: no such cell",
+  "Dropped input TW !D46: no such cell",
+  "Dropped input TW !D47: no such cell",
+  "Dropped input TW !D61: no such cell",
+  "Dropped input TW !D64: no such cell",
+  "Dropped input TW !D65: no such cell",
+  "Dropped input TW !D67: no such cell",
+  "Dropped output TW !D32: no such cell",
+  "Dropped output TW !D49: no such cell",
+  "Dropped output TW !D69: no such cell"
+ ],
+ "program": "function calculate(input) {\n  // NNG 99 Plan to Actuals!E22 total NNG variance\n  const planTotalNng = xl.sum(input.planVarMidwest, input.planVarSouthOnshore, input.planVarSouthOffshore, input.planVarStorage, input.planVarOther);\n  // NNG 99 Plan to Actuals!E28 subtotal\n  const planSubtotal = input.planGlDifference + planTotalNng;\n  // NNG 99 Plan to Actuals!E30 actual revenues\n  const planActualRevenues = input.plan1999Revenues + planSubtotal;\n  // NNG 99 Plan to Actuals!E32 actual margin\n  const actualMargin1999 = planActualRevenues - input.planCarlton;\n  // NNG 99 Plan to Actuals!E38 total\n  const planToActualTotal = xl.sum(planTotalNng, input.addBackGri, input.addBackDepreciation);\n\n  // NNG 99 3c3 to Actuals!E22 total NNG\n  const ceTotalNng = xl.sum(input.ceVarMidwest, input.ceVarSouthOnshore, input.ceVarSouthOffshore, input.ceVarStorage, input.ceVarOther);\n  // NNG 99 3c3 to Actuals!E25 subtotal\n  const ceSubtotal = input.ceGlDifference + ceTotalNng;\n  // NNG 99 3c3 to Actuals!E27 actual revenues\n  const ceActualRevenues = input.ce3Revenues + ceSubtotal;\n  // NNG 99 3c3 to Actuals!E29 margin\n  const margin1999From3ce = ceActualRevenues - input.ceCarlton;\n\n  // NNG 99Act to 2000 Plan!E27 subtotal revenues (E12:E26, blanks are 0)\n  const subtotalRevenues = xl.sum(input.rateDesignOneTimeBump, input.nov98RateIncreaseKept, input.rateDesignIncreaseEachYear, input.gri, input.growth, input.southOnshore2000, input.southOffshore2000, input.storage2000, input.penalties);\n  // NNG 99Act to 2000 Plan!E37 subtotal other revenues\n  const subtotalOther = xl.sum(input.otherRevenueManagement, input.otherBusinessDevProjects, input.otherVolRateDesign, input.otherCarltonTermination, input.structuredProductsRecurring, input.structuredProductsNonRecurring, input.otherSbaImpact);\n  // NNG 99Act to 2000 Plan!E39 total revenues\n  const totalRevenues = subtotalRevenues + subtotalOther;\n  // NNG 99Act to 2000 Plan!E43 2000 plan less 1999 (E41, E42 blank)\n  const planLess1999 = 0 + totalRevenues + 0;\n  // NNG 99Act to 2000 Plan!E47 subtotal\n  const subtotal2000 = input.plan2000GlDifference + planLess1999;\n  // NNG 99Act to 2000 Plan!E49 2000 plan\n  const plan2000 = input.actual1999Revenues + planLess1999 + input.plan2000GlDifference;\n  // NNG 99Act to 2000 Plan!E51 2000 margin\n  const margin2000 = plan2000 - input.plan2000Carlton;\n  // NNG 99Act to 2000 Plan!E56 total margin (E52:E55)\n  const totalMargin = xl.sum(input.spBaseGas, input.busDevelopment);\n  // NNG 99Act to 2000 Plan!E58 total earnings contribution\n  const totalEarningsContribution = totalMargin + margin2000;\n  // NNG 99Act to 2000 Plan!E63 normalized variance\n  const normalizedVariance = xl.sum(subtotal2000, input.addBackRateDesignBump, input.addBackNov98Rate);\n\n  return { totalEarningsContribution, actualMargin1999, normalizedVariance, margin1999From3ce, planToActualTotal };\n}",
+ "programNotes": "The 2000 plan (E49) adds the G.L. difference directly, and the normalized variance starts from the subtotal that already includes the G.L. difference. Blank cells E41/E42 count as zero, and the 'Total Margin' sum range E52:E55 includes only the two inputs.",
+ "firstDraftProgram": "function calculate(input) {\n  // NNG 99 Plan to Actuals!E22 total NNG variance\n  const planTotalNng = xl.sum(input.planVarMidwest, input.planVarSouthOnshore, input.planVarSouthOffshore, input.planVarStorage, input.planVarOther);\n  // NNG 99 Plan to Actuals!E28 subtotal\n  const planSubtotal = input.planGlDifference + planTotalNng;\n  // NNG 99 Plan to Actuals!E30 actual revenues\n  const planActualRevenues = input.plan1999Revenues + planSubtotal;\n  // NNG 99 Plan to Actuals!E32 actual margin\n  const actualMargin1999 = planActualRevenues - input.planCarlton;\n  // NNG 99 Plan to Actuals!E38 total\n  const planToActualTotal = xl.sum(planTotalNng, input.addBackGri, input.addBackDepreciation);\n\n  // NNG 99 3c3 to Actuals!E22 total NNG\n  const ceTotalNng = xl.sum(input.ceVarMidwest, input.ceVarSouthOnshore, input.ceVarSouthOffshore, input.ceVarStorage, input.ceVarOther);\n  // NNG 99 3c3 to Actuals!E25 subtotal\n  const ceSubtotal = input.ceGlDifference + ceTotalNng;\n  // NNG 99 3c3 to Actuals!E27 actual revenues\n  const ceActualRevenues = input.ce3Revenues + ceSubtotal;\n  // NNG 99 3c3 to Actuals!E29 margin\n  const margin1999From3ce = ceActualRevenues - input.ceCarlton;\n\n  // NNG 99Act to 2000 Plan!E27 subtotal revenues (E12:E26, blanks are 0)\n  const subtotalRevenues = xl.sum(input.rateDesignOneTimeBump, input.nov98RateIncreaseKept, input.rateDesignIncreaseEachYear, input.gri, input.growth, input.southOnshore2000, input.southOffshore2000, input.storage2000, input.penalties);\n  // NNG 99Act to 2000 Plan!E37 subtotal other revenues\n  const subtotalOther = xl.sum(input.otherRevenueManagement, input.otherBusinessDevProjects, input.otherVolRateDesign, input.otherCarltonTermination, input.structuredProductsRecurring, input.structuredProductsNonRecurring, input.otherSbaImpact);\n  // NNG 99Act to 2000 Plan!E39 total revenues\n  const totalRevenues = subtotalRevenues + subtotalOther;\n  // NNG 99Act to 2000 Plan!E43 2000 plan less 1999 (E41, E42 blank)\n  const planLess1999 = 0 + totalRevenues + 0;\n  // NNG 99Act to 2000 Plan!E47 subtotal\n  const subtotal2000 = input.plan2000GlDifference + planLess1999;\n  // NNG 99Act to 2000 Plan!E49 2000 plan\n  const plan2000 = input.actual1999Revenues + planLess1999 + input.plan2000GlDifference;\n  // NNG 99Act to 2000 Plan!E51 2000 margin\n  const margin2000 = plan2000 - input.plan2000Carlton;\n  // NNG 99Act to 2000 Plan!E56 total margin (E52:E55)\n  const totalMargin = xl.sum(input.spBaseGas, input.busDevelopment);\n  // NNG 99Act to 2000 Plan!E58 total earnings contribution\n  const totalEarningsContribution = totalMargin + margin2000;\n  // NNG 99Act to 2000 Plan!E63 normalized variance\n  const normalizedVariance = xl.sum(subtotal2000, input.addBackRateDesignBump, input.addBackNov98Rate);\n\n  return { totalEarningsContribution, actualMargin1999, normalizedVariance, margin1999From3ce, planToActualTotal };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalEarningsContribution": 0,
+   "actualMargin1999": 0,
+   "normalizedVariance": 0,
+   "margin1999From3ce": 0,
+   "planToActualTotal": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 178,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9821,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 3077
+ },
+ "issues": [
+  {
+   "id": "ref-to-blank:NNG  99Act to 2000 Plan!E43",
+   "kind": "ref-to-blank",
+   "cell": "NNG  99Act to 2000 Plan!E43",
+   "severity": "risk",
+   "evidence": "NNG  99Act to 2000 Plan!E43 (=+E42+E39+E41) uses NNG  99Act to 2000 Plan!E42, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
+   "cells": [
+    "NNG  99Act to 2000 Plan!E43"
+   ],
+   "verdict": "check",
+   "title": "Total formula includes an empty cell",
+   "why": "E43 =+E42+E39+E41 includes E42, which is empty, so it counts as 0; this may be a spacer row or a missing line, and someone should confirm.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "inconsistent-formula:1 qtr SummaryNNG (2)!H21",
+   "kind": "inconsistent-formula",
+   "cell": "1 qtr SummaryNNG (2)!H21",
+   "severity": "money",
+   "evidence": "1 qtr SummaryNNG (2)!H21 has =SUM(H17:H20), but the cells above and below (H20, H22) follow the pattern =SUM(E21:G21). Today it gives -0.4; with the pattern it would give -0.2.",
+   "fix": {
+    "cell": "1 qtr SummaryNNG (2)!H21",
+    "formula": "SUM(E21:G21)"
+   },
+   "cells": [
+    "1 qtr SummaryNNG (2)!H21"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalEarningsContribution": 0,
+     "actualMargin1999": 0,
+     "normalizedVariance": 0,
+     "margin1999From3ce": 0,
+     "planToActualTotal": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Commodity subtotal sums column instead of row",
+   "why": "H21 =SUM(H17:H20) adds up the commodity lines above it, which is the normal way for a subtotal row, so the row-wise pattern in H20 and H22 does not apply here.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:1 qtr SummaryNNG (2)!H16",
+   "kind": "inconsistent-formula",
+   "cell": "1 qtr SummaryNNG (2)!H16",
+   "severity": "risk",
+   "evidence": "1 qtr SummaryNNG (2)!H16 has =SUM(H11:H15), but the cells above and below (H15, H17) follow the pattern =SUM(E16:G16). Today it gives 1.2; with the pattern it would give 1.2.",
+   "fix": {
+    "cell": "1 qtr SummaryNNG (2)!H16",
+    "formula": "SUM(E16:G16)"
+   },
+   "cells": [
+    "1 qtr SummaryNNG (2)!H16"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalEarningsContribution": 0,
+     "actualMargin1999": 0,
+     "normalizedVariance": 0,
+     "margin1999From3ce": 0,
+     "planToActualTotal": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Demand subtotal sums lines above it",
+   "why": "H16 =SUM(H11:H15) totals the demand lines above, a normal subtotal, and gives the same 1.2 as the row pattern would.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 30904,
+   "usd": 0.0814,
+   "inputTokens": 13415,
+   "outputTokens": 5440,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 9041,
+   "usd": 0.02921,
+   "inputTokens": 6670,
+   "outputTokens": 1569,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 4128,
+   "usd": 0.007564,
+   "inputTokens": 1928,
+   "outputTokens": 362,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:34:55.587Z"
+}

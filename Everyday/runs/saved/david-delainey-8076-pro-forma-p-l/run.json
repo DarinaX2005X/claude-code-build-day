@@ -1,0 +1,907 @@
+{
+ "toolId": "david-delainey-8076-pro-forma-p-l",
+ "version": 1,
+ "createdAt": "2026-12-02T10:36:00.352Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.318178,
+  "inputTokens": 88873,
+  "outputTokens": 13946,
+  "cacheReadTokens": 9727,
+  "cacheWriteTokens": 0,
+  "calls": 6
+ },
+ "timing": {
+  "totalMs": 113543,
+  "stages": {
+   "parse": 14,
+   "graph": 6,
+   "understand": 31447,
+   "prepare": 409,
+   "translate": 12786,
+   "prove": 17495,
+   "repair": 44077,
+   "audit": 2925,
+   "explain": 4382
+  },
+  "claudeMs": 92680
+ },
+ "workbookMeta": {
+  "fileName": "david_delainey__8076__Pro Forma P & L.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Fuel Costs",
+    "ref": "A1:E21",
+    "cells": 25,
+    "formulas": 4
+   },
+   {
+    "name": "Variable pro-forma",
+    "ref": "A1:G52",
+    "cells": 102,
+    "formulas": 37
+   },
+   {
+    "name": "Sensitivity",
+    "ref": "A1:F11",
+    "cells": 39,
+    "formulas": 0
+   },
+   {
+    "name": "pro-forma year 1-3",
+    "ref": "A1:J53",
+    "cells": 163,
+    "formulas": 67
+   }
+  ],
+  "formulaCells": 108,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Pro Forma P & L – On-Site Power Generation Reclamation",
+  "summary": "Three-year pro forma profit and loss for an on-site power generation reclamation program, with a fuel cost comparison for customers. It is for managers who plan contracted MW volume, spot-market revenue, cost of sales, overhead and profit before interest and tax (PBIT).",
+  "inputs": [
+   {
+    "cell": "pro-forma year 1-3!C5",
+    "name": "targetPowerYear1",
+    "label": "Target Contracted Electrical Power (MW) – Year 1",
+    "kind": "number",
+    "value": 100,
+    "unit": "MW",
+    "min": 0,
+    "max": 500
+   },
+   {
+    "cell": "pro-forma year 1-3!E5",
+    "name": "targetPowerYear2",
+    "label": "Target Contracted Electrical Power (MW) – Year 2",
+    "kind": "number",
+    "value": 200,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "pro-forma year 1-3!F5",
+    "name": "targetPowerYear3",
+    "label": "Target Contracted Electrical Power (MW) – Year 3",
+    "kind": "number",
+    "value": 300,
+    "unit": "MW",
+    "min": 0,
+    "max": 800
+   },
+   {
+    "cell": "pro-forma year 1-3!H4",
+    "name": "salesVolumePct",
+    "label": "Sales Volumes (% of target)",
+    "kind": "number",
+    "value": 100,
+    "unit": "%",
+    "min": 80,
+    "max": 120
+   },
+   {
+    "cell": "pro-forma year 1-3!H10",
+    "name": "spotRatePeriodsPct",
+    "label": "Spot Market Sell-off Periods (hours scale, %)",
+    "kind": "number",
+    "value": 100,
+    "unit": "%",
+    "min": 80,
+    "max": 120
+   },
+   {
+    "cell": "pro-forma year 1-3!H16",
+    "name": "spotPricePct",
+    "label": "Spot price scale (%)",
+    "kind": "number",
+    "value": 100,
+    "unit": "%",
+    "min": 80,
+    "max": 120
+   },
+   {
+    "cell": "pro-forma year 1-3!H19",
+    "name": "miscVariableCostPct",
+    "label": "Misc. Variable Costs (scale, %)",
+    "kind": "number",
+    "value": 100,
+    "unit": "%",
+    "min": 80,
+    "max": 120
+   },
+   {
+    "cell": "pro-forma year 1-3!C33",
+    "name": "directorY1",
+    "label": "Director – Year 1",
+    "kind": "number",
+    "value": 300000,
+    "unit": "USD",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "pro-forma year 1-3!E33",
+    "name": "directorY2",
+    "label": "Director – Year 2",
+    "kind": "number",
+    "value": 350000,
+    "unit": "USD",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "pro-forma year 1-3!F33",
+    "name": "directorY3",
+    "label": "Director – Year 3",
+    "kind": "number",
+    "value": 400000,
+    "unit": "USD",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "pro-forma year 1-3!C34",
+    "name": "outsideSalesY1",
+    "label": "Outside Sales Support – Year 1",
+    "kind": "number",
+    "value": 0,
+    "unit": "USD",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "pro-forma year 1-3!E34",
+    "name": "outsideSalesY2",
+    "label": "Outside Sales Support – Year 2",
+    "kind": "number",
+    "value": 200000,
+    "unit": "USD",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "pro-forma year 1-3!F34",
+    "name": "outsideSalesY3",
+    "label": "Outside Sales Support – Year 3",
+    "kind": "number",
+    "value": 400000,
+    "unit": "USD",
+    "min": 0,
+    "max": 800000
+   },
+   {
+    "cell": "pro-forma year 1-3!C35",
+    "name": "insideSalesY1",
+    "label": "Inside Sales Support – Year 1",
+    "kind": "number",
+    "value": 200000,
+    "unit": "USD",
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "pro-forma year 1-3!E35",
+    "name": "insideSalesY2",
+    "label": "Inside Sales Support – Year 2",
+    "kind": "number",
+    "value": 200000,
+    "unit": "USD",
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "pro-forma year 1-3!F35",
+    "name": "insideSalesY3",
+    "label": "Inside Sales Support – Year 3",
+    "kind": "number",
+    "value": 300000,
+    "unit": "USD",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "pro-forma year 1-3!C36",
+    "name": "adminSupportY1",
+    "label": "Administrative Support – Year 1",
+    "kind": "number",
+    "value": 100000,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "pro-forma year 1-3!E36",
+    "name": "adminSupportY2",
+    "label": "Administrative Support – Year 2",
+    "kind": "number",
+    "value": 100000,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "pro-forma year 1-3!F36",
+    "name": "adminSupportY3",
+    "label": "Administrative Support – Year 3",
+    "kind": "number",
+    "value": 100000,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "pro-forma year 1-3!C38",
+    "name": "companyCarY1",
+    "label": "Company Car – Year 1",
+    "kind": "number",
+    "value": 10000,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "pro-forma year 1-3!E38",
+    "name": "companyCarY2",
+    "label": "Company Car – Year 2",
+    "kind": "number",
+    "value": 20000,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "pro-forma year 1-3!F38",
+    "name": "companyCarY3",
+    "label": "Company Car – Year 3",
+    "kind": "number",
+    "value": 30000,
+    "unit": "USD",
+    "min": 0,
+    "max": 60000
+   },
+   {
+    "cell": "pro-forma year 1-3!C39",
+    "name": "travelY1",
+    "label": "Travel – Year 1",
+    "kind": "number",
+    "value": 100000,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "pro-forma year 1-3!E39",
+    "name": "travelY2",
+    "label": "Travel – Year 2",
+    "kind": "number",
+    "value": 150000,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "pro-forma year 1-3!F39",
+    "name": "travelY3",
+    "label": "Travel – Year 3",
+    "kind": "number",
+    "value": 200000,
+    "unit": "USD",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "pro-forma year 1-3!C41",
+    "name": "itSupportY1",
+    "label": "IT Support/Software/Web – Year 1",
+    "kind": "number",
+    "value": 200000,
+    "unit": "USD",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "pro-forma year 1-3!E41",
+    "name": "itSupportY2",
+    "label": "IT Support/Software/Web – Year 2",
+    "kind": "number",
+    "value": 100000,
+    "unit": "USD",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "pro-forma year 1-3!F41",
+    "name": "itSupportY3",
+    "label": "IT Support/Software/Web – Year 3",
+    "kind": "number",
+    "value": 100000,
+    "unit": "USD",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "pro-forma year 1-3!C42",
+    "name": "advertisingY1",
+    "label": "Advertising – Year 1",
+    "kind": "number",
+    "value": 30000,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "pro-forma year 1-3!E42",
+    "name": "advertisingY2",
+    "label": "Advertising – Year 2",
+    "kind": "number",
+    "value": 30000,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "pro-forma year 1-3!F42",
+    "name": "advertisingY3",
+    "label": "Advertising – Year 3",
+    "kind": "number",
+    "value": 30000,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "pro-forma year 1-3!C43",
+    "name": "phonesY1",
+    "label": "Phones – Year 1",
+    "kind": "number",
+    "value": 10000,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "pro-forma year 1-3!E43",
+    "name": "phonesY2",
+    "label": "Phones – Year 2",
+    "kind": "number",
+    "value": 20000,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "pro-forma year 1-3!F43",
+    "name": "phonesY3",
+    "label": "Phones – Year 3",
+    "kind": "number",
+    "value": 25000,
+    "unit": "USD",
+    "min": 0,
+    "max": 60000
+   },
+   {
+    "cell": "pro-forma year 1-3!C44",
+    "name": "pcHardwareY1",
+    "label": "PC's (hardware) – Year 1",
+    "kind": "number",
+    "value": 6000,
+    "unit": "USD",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "pro-forma year 1-3!E44",
+    "name": "pcHardwareY2",
+    "label": "PC's (hardware) – Year 2",
+    "kind": "number",
+    "value": 9000,
+    "unit": "USD",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "pro-forma year 1-3!F44",
+    "name": "pcHardwareY3",
+    "label": "PC's (hardware) – Year 3",
+    "kind": "number",
+    "value": 12000,
+    "unit": "USD",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "pro-forma year 1-3!C45",
+    "name": "suppliesY1",
+    "label": "General Supplies – Year 1",
+    "kind": "number",
+    "value": 10000,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "pro-forma year 1-3!E45",
+    "name": "suppliesY2",
+    "label": "General Supplies – Year 2",
+    "kind": "number",
+    "value": 15000,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "pro-forma year 1-3!F45",
+    "name": "suppliesY3",
+    "label": "General Supplies – Year 3",
+    "kind": "number",
+    "value": 20000,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "pro-forma year 1-3!C46",
+    "name": "facilityY1",
+    "label": "Facility/Support – Year 1",
+    "kind": "number",
+    "value": 50000,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "pro-forma year 1-3!E46",
+    "name": "facilityY2",
+    "label": "Facility/Support – Year 2",
+    "kind": "number",
+    "value": 60000,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "pro-forma year 1-3!F46",
+    "name": "facilityY3",
+    "label": "Facility/Support – Year 3",
+    "kind": "number",
+    "value": 70000,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "Fuel Costs!B5",
+    "name": "purchasedElectricityPrice",
+    "label": "Purchased Electricity ($/MWh)",
+    "kind": "number",
+    "value": 70,
+    "unit": "USD/MWh",
+    "min": 30,
+    "max": 150
+   },
+   {
+    "cell": "Fuel Costs!B9",
+    "name": "fuelConsumptionGph",
+    "label": "Fuel Consumption (gph) at full load",
+    "kind": "number",
+    "value": 56,
+    "unit": "gph",
+    "min": 30,
+    "max": 100
+   },
+   {
+    "cell": "Fuel Costs!B13",
+    "name": "fuelPriceCents",
+    "label": "Fuel cost (cents per gallon)",
+    "kind": "number",
+    "value": 150,
+    "unit": "cents",
+    "min": 50,
+    "max": 400
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "pro-forma year 1-3!C49",
+    "name": "pbitYear1",
+    "label": "PBIT Year 1",
+    "unit": "USD"
+   },
+   {
+    "cell": "pro-forma year 1-3!E49",
+    "name": "pbitYear2",
+    "label": "PBIT Year 2",
+    "unit": "USD"
+   },
+   {
+    "cell": "pro-forma year 1-3!F49",
+    "name": "pbitYear3",
+    "label": "PBIT Year 3",
+    "unit": "USD"
+   },
+   {
+    "cell": "pro-forma year 1-3!C16",
+    "name": "revenueYear1",
+    "label": "Total Revenue Year 1",
+    "unit": "USD"
+   },
+   {
+    "cell": "pro-forma year 1-3!C51",
+    "name": "costPerMwhYear1",
+    "label": "Total Cost per MW-hr Year 1",
+    "unit": "USD/MWh"
+   },
+   {
+    "cell": "pro-forma year 1-3!E51",
+    "name": "costPerMwhYear2",
+    "label": "Total Cost per MW-hr Year 2",
+    "unit": "USD/MWh"
+   },
+   {
+    "cell": "pro-forma year 1-3!F51",
+    "name": "costPerMwhYear3",
+    "label": "Total Cost per MW-hr Year 3",
+    "unit": "USD/MWh"
+   },
+   {
+    "cell": "Fuel Costs!D7",
+    "name": "dieselPremiumPct",
+    "label": "Diesel electricity cost difference vs purchased",
+    "unit": "%"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Volume and scaling factors",
+    "cells": [
+     "pro-forma year 1-3!C4:F7",
+     "pro-forma year 1-3!G10:I10",
+     "pro-forma year 1-3!B19"
+    ],
+    "explanation": "Turns the percentage scalers (H4, H10, H16, H19) into factors and computes actual contracted MW as target MW times the volume percentage for each year."
+   },
+   {
+    "title": "Sales revenue",
+    "cells": [
+     "pro-forma year 1-3!B11:F16"
+    ],
+    "explanation": "Revenue comes from two spot-market tiers (50 and 100 hours at 200 and 100 $/MWh, scaled by the factors), multiplied by actual MW for each year and summed into Total Revenue."
+   },
+   {
+    "title": "Cost of sales and gross profit",
+    "cells": [
+     "pro-forma year 1-3!B21:F29"
+    ],
+    "explanation": "Hardware, labor, vendor rebate and customer rebate are per-MW amounts times actual MW. They add up to Total COS, which is subtracted from revenue to give Gross Profit."
+   },
+   {
+    "title": "Operating expenses and PBIT",
+    "cells": [
+     "pro-forma year 1-3!C33:F49"
+    ],
+    "explanation": "Salaries, transportation and general administration lines sum to Operating Expenses. Subtracting them from Gross Profit gives PBIT, with percentages of revenue in column D."
+   },
+   {
+    "title": "Cost per MW-hour",
+    "cells": [
+     "pro-forma year 1-3!C51:F51"
+    ],
+    "explanation": "Total cost (revenue minus PBIT) divided by total MWh sold (actual MW times total hours)."
+   },
+   {
+    "title": "Customer fuel cost comparison",
+    "cells": [
+     "Fuel Costs!B5:D8",
+     "Fuel Costs!B12"
+    ],
+    "explanation": "Compares diesel generation cost (gph times fuel price per gallon) with purchased electricity, showing the $/MWh and percentage difference."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // pro-forma year 1-3!C4 sales volume factor\n  const salesVol = input.salesVolumePct / 100;\n  // pro-forma year 1-3!C6, E6, F6 (E6 and F6 reference C6)\n  const pctY1 = salesVol;\n  const pctY2 = pctY1;\n  const pctY3 = pctY1;\n  // pro-forma year 1-3!C7,E7,F7 actual MW\n  const mw1 = input.targetPowerYear1 * pctY1;\n  const mw2 = input.targetPowerYear2 * pctY2;\n  const mw3 = input.targetPowerYear3 * pctY3;\n  // pro-forma year 1-3!G10 hours scale\n  const hoursScale = input.spotRatePeriodsPct / 100;\n  // pro-forma year 1-3!I10 price scale\n  const priceScale = input.spotPricePct / 100;\n  // pro-forma year 1-3!B11, B12, B14, B15 spot tiers\n  const hours1 = 50 * hoursScale;\n  const price1 = 200 * priceScale;\n  const hours2 = 100 * hoursScale;\n  const price2 = 100 * priceScale;\n  // pro-forma year 1-3!C11:F16 revenue\n  const rev1 = mw1 * hours1 * price1 + mw1 * hours2 * price2;\n  const rev2 = mw2 * hours1 * price1 + mw2 * hours2 * price2;\n  const rev3 = mw3 * hours1 * price1 + mw3 * hours2 * price2;\n  // pro-forma year 1-3!B19 misc variable scale\n  const misc = input.miscVariableCostPct / 100;\n  // pro-forma year 1-3!C27:F27 total COS\n  const cosPerMw = 1000 * misc + 700 * misc + 1000 * misc + 3000 * misc;\n  const cos1 = mw1 * (1000 * misc) + mw1 * (700 * misc) + mw1 * (1000 * misc) + mw1 * (3000 * misc);\n  const cos2 = mw2 * (1000 * misc) + mw2 * (700 * misc) + mw2 * (1000 * misc) + mw2 * (3000 * misc);\n  const cos3 = mw3 * (1000 * misc) + mw3 * (700 * misc) + mw3 * (1000 * misc) + mw3 * (3000 * misc);\n  // pro-forma year 1-3!C29:F29 gross profit\n  const gp1 = rev1 - cos1;\n  const gp2 = rev2 - cos2;\n  const gp3 = rev3 - cos3;\n  // pro-forma year 1-3!C47:F47 operating expenses\n  const opex1 = input.directorY1 + input.outsideSalesY1 + input.insideSalesY1 + input.adminSupportY1 + input.companyCarY1 + input.travelY1 + input.itSupportY1 + input.advertisingY1 + input.phonesY1 + input.pcHardwareY1 + input.suppliesY1 + input.facilityY1;\n  const opex2 = input.directorY2 + input.outsideSalesY2 + input.insideSalesY2 + input.adminSupportY2 + input.companyCarY2 + input.travelY2 + input.itSupportY2 + input.advertisingY2 + input.phonesY2 + input.pcHardwareY2 + input.suppliesY2 + input.facilityY2;\n  const opex3 = input.directorY3 + input.outsideSalesY3 + input.insideSalesY3 + input.adminSupportY3 + input.companyCarY3 + input.travelY3 + input.itSupportY3 + input.advertisingY3 + input.phonesY3 + input.pcHardwareY3 + input.suppliesY3 + input.facilityY3;\n  // pro-forma year 1-3!C49:F49 PBIT\n  const pbit1 = gp1 - opex1;\n  const pbit2 = gp2 - opex2;\n  const pbit3 = gp3 - opex3;\n  // pro-forma year 1-3!C51:F51 total hours\n  const hoursTotal = hours1 + hours2;\n  // Fuel Costs!B12 fuel $/gal\n  const fuelDollars = input.fuelPriceCents / 100;\n  // Fuel Costs!B8 diesel $/MWh\n  const dieselCost = input.fuelConsumptionGph * fuelDollars;\n  // Excel errors: the sheet only errors in the cell that divides by zero\n  function safe(fn) {\n    try { return fn(); } catch (e) { return e; }\n  }\n  const c1 = safe(() => xl.div(rev1 - pbit1, mw1 * hoursTotal));\n  const c2 = safe(() => xl.div(rev2 - pbit2, mw2 * hoursTotal));\n  const c3 = safe(() => xl.div(rev3 - pbit3, mw3 * hoursTotal));\n  const dp = safe(() => xl.div(dieselCost - input.purchasedElectricityPrice, input.purchasedElectricityPrice));\n  const out = { pbitYear1: pbit1, pbitYear2: pbit2, pbitYear3: pbit3, revenueYear1: rev1 };\n  const lazy = [['costPerMwhYear1', c1], ['costPerMwhYear2', c2], ['costPerMwhYear3', c3], ['dieselPremiumPct', dp]];\n  for (const [name, v] of lazy) {\n    if (typeof v === 'number') {\n      out[name] = v;\n    } else {\n      out[name] = { error: '#DIV/0!' };\n    }\n  }\n  return out;\n}",
+ "programNotes": "The prior version threw via a getter when a division by zero occurred, which made every output error; now the div-by-zero cost/premium outputs are computed independently so only those cells error.",
+ "firstDraftProgram": "function calculate(input) {\n  // pro-forma year 1-3!C4 sales volume factor\n  const salesVol = input.salesVolumePct / 100;\n  // pro-forma year 1-3!C6 est. % of target volume (E6, F6 reference C6)\n  const pctY1 = salesVol;\n  const pctY2 = pctY1;\n  const pctY3 = pctY1;\n  // pro-forma year 1-3!C7,E7,F7 actual MW\n  const mw1 = input.targetPowerYear1 * pctY1;\n  const mw2 = input.targetPowerYear2 * pctY2;\n  const mw3 = input.targetPowerYear3 * pctY3;\n  // pro-forma year 1-3!G10 hours scale\n  const hoursScale = input.spotRatePeriodsPct / 100;\n  // pro-forma year 1-3!I10 price scale\n  const priceScale = input.spotPricePct / 100;\n  // pro-forma year 1-3!B11, B12, B14, B15 spot tiers\n  const hours1 = 50 * hoursScale;\n  const price1 = 200 * priceScale;\n  const hours2 = 100 * hoursScale;\n  const price2 = 100 * priceScale;\n  // pro-forma year 1-3!C11:F16 revenue\n  const rev1 = mw1 * hours1 * price1 + mw1 * hours2 * price2;\n  const rev2 = mw2 * hours1 * price1 + mw2 * hours2 * price2;\n  const rev3 = mw3 * hours1 * price1 + mw3 * hours2 * price2;\n  // pro-forma year 1-3!B19 misc variable scale\n  const misc = input.miscVariableCostPct / 100;\n  // pro-forma year 1-3!B21,B22,B24,B26 per-MW costs (sum per MW)\n  const perMw = 1000 * misc + 700 * misc + 1000 * misc + 3000 * misc;\n  // pro-forma year 1-3!C27:F27 total COS\n  const cos1 = mw1 * (1000 * misc) + mw1 * (700 * misc) + mw1 * (1000 * misc) + mw1 * (3000 * misc);\n  const cos2 = mw2 * (1000 * misc) + mw2 * (700 * misc) + mw2 * (1000 * misc) + mw2 * (3000 * misc);\n  const cos3 = mw3 * (1000 * misc) + mw3 * (700 * misc) + mw3 * (1000 * misc) + mw3 * (3000 * misc);\n  // pro-forma year 1-3!C29:F29 gross profit\n  const gp1 = rev1 - cos1;\n  const gp2 = rev2 - cos2;\n  const gp3 = rev3 - cos3;\n  // pro-forma year 1-3!C47:F47 operating expenses\n  const opex1 = input.directorY1 + input.outsideSalesY1 + input.insideSalesY1 + input.adminSupportY1 + input.companyCarY1 + input.travelY1 + input.itSupportY1 + input.advertisingY1 + input.phonesY1 + input.pcHardwareY1 + input.suppliesY1 + input.facilityY1;\n  const opex2 = input.directorY2 + input.outsideSalesY2 + input.insideSalesY2 + input.adminSupportY2 + input.companyCarY2 + input.travelY2 + input.itSupportY2 + input.advertisingY2 + input.phonesY2 + input.pcHardwareY2 + input.suppliesY2 + input.facilityY2;\n  const opex3 = input.directorY3 + input.outsideSalesY3 + input.insideSalesY3 + input.adminSupportY3 + input.companyCarY3 + input.travelY3 + input.itSupportY3 + input.advertisingY3 + input.phonesY3 + input.pcHardwareY3 + input.suppliesY3 + input.facilityY3;\n  // pro-forma year 1-3!C49:F49 PBIT\n  const pbit1 = gp1 - opex1;\n  const pbit2 = gp2 - opex2;\n  const pbit3 = gp3 - opex3;\n  // pro-forma year 1-3!C51:F51 cost per MWh\n  const hoursTotal = hours1 + hours2;\n  const cpm1 = xl.div(rev1 - pbit1, mw1 * hoursTotal);\n  const cpm2 = xl.div(rev2 - pbit2, mw2 * hoursTotal);\n  const cpm3 = xl.div(rev3 - pbit3, mw3 * hoursTotal);\n  // Fuel Costs!B12 fuel $/gal\n  const fuelDollars = input.fuelPriceCents / 100;\n  // Fuel Costs!B8 diesel $/MWh\n  const dieselCost = input.fuelConsumptionGph * fuelDollars;\n  // Fuel Costs!D7 difference\n  const diff = xl.div(dieselCost - input.purchasedElectricityPrice, input.purchasedElectricityPrice);\n  return {\n    pbitYear1: pbit1,\n    pbitYear2: pbit2,\n    pbitYear3: pbit3,\n    revenueYear1: rev1,\n    costPerMwhYear1: cpm1,\n    costPerMwhYear2: cpm2,\n    costPerMwhYear3: cpm3,\n    dieselPremiumPct: diff\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 9992,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 9992,
+   "total": 10000,
+   "note": "Division-by-zero errors were thrown eagerly and killed every output; now the divisions are lazy getters so each error stays confined to its own output."
+  },
+  {
+   "round": 2,
+   "matched": 9992,
+   "total": 10000,
+   "note": "The getters in the returned object were evaluated eagerly and threw, wiping all outputs; now division errors are captured and only the affected outputs rethrow on access."
+  },
+  {
+   "round": 3,
+   "matched": 10000,
+   "total": 10000,
+   "note": "The prior version threw via a getter when a division by zero occurred, which made every output error; now the div-by-zero cost/premium outputs are computed independently so only those cells error."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "pbitYear1": 0,
+   "pbitYear2": 0,
+   "pbitYear3": 0,
+   "revenueYear1": 0,
+   "costPerMwhYear1": 0,
+   "costPerMwhYear2": 0,
+   "costPerMwhYear3": 0,
+   "dieselPremiumPct": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 168,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9831,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 4192
+ },
+ "issues": [
+  {
+   "id": "hardcoded-in-formula-run:pro-forma year 1-3!H16",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "pro-forma year 1-3!H16",
+   "severity": "money",
+   "evidence": "pro-forma year 1-3!H16 holds the typed number 100, while the cells before it in the row calculate it with a formula. The same formula here (=SUM(H11:H15)) would give 0.",
+   "fix": {
+    "cell": "pro-forma year 1-3!H16",
+    "formula": "SUM(H11:H15)"
+   },
+   "cells": [
+    "pro-forma year 1-3!H16"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "pbitYear1": 0,
+     "pbitYear2": 0,
+     "pbitYear3": 0,
+     "revenueYear1": 0,
+     "costPerMwhYear1": 0,
+     "costPerMwhYear2": 0,
+     "costPerMwhYear3": 0,
+     "dieselPremiumPct": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Typed 100 beside the totals row",
+   "why": "H16 holds a typed 100 outside the year columns C to F and feeds no total shown, so someone should confirm whether it is a leftover note or a stray number.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "inconsistent-formula:pro-forma year 1-3!D11",
+   "kind": "inconsistent-formula",
+   "cell": "pro-forma year 1-3!D11",
+   "severity": "money",
+   "evidence": "pro-forma year 1-3!D11 has =C11/C16, but the cells left and right (C11, E11) follow the pattern =D7*$B$11*$B$12. Today it gives 0.5; with the pattern it would give 0.",
+   "fix": {
+    "cell": "pro-forma year 1-3!D11",
+    "formula": "D7*$B$11*$B$12"
+   },
+   "cells": [
+    "pro-forma year 1-3!D11"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "pbitYear1": 0,
+     "pbitYear2": 0,
+     "pbitYear3": 0,
+     "revenueYear1": 0,
+     "costPerMwhYear1": 0,
+     "costPerMwhYear2": 0,
+     "costPerMwhYear3": 0,
+     "dieselPremiumPct": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Column D shows share of revenue, not dollars",
+   "why": "D11 =C11/C16 is the percent-of-revenue column next to Year 1 (0.5), and no total uses it, so the money figures are unaffected.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:pro-forma year 1-3!D14",
+   "kind": "inconsistent-formula",
+   "cell": "pro-forma year 1-3!D14",
+   "severity": "money",
+   "evidence": "pro-forma year 1-3!D14 has =C14/C16, but the cells left and right (C14, E14) follow the pattern =D7*$B$14*$B$15. Today it gives 0.5; with the pattern it would give 0.",
+   "fix": {
+    "cell": "pro-forma year 1-3!D14",
+    "formula": "D7*$B$14*$B$15"
+   },
+   "cells": [
+    "pro-forma year 1-3!D14"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "pbitYear1": 0,
+     "pbitYear2": 0,
+     "pbitYear3": 0,
+     "revenueYear1": 0,
+     "costPerMwhYear1": 0,
+     "costPerMwhYear2": 0,
+     "costPerMwhYear3": 0,
+     "dieselPremiumPct": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Column D shows share of revenue, not dollars",
+   "why": "D14 =C14/C16 gives Year 1's share of total revenue (0.5) like the rest of column D, and it feeds no total.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:pro-forma year 1-3!D16",
+   "kind": "inconsistent-formula",
+   "cell": "pro-forma year 1-3!D16",
+   "severity": "money",
+   "evidence": "pro-forma year 1-3!D16 has =C16/$C$16, but the cells left and right (C16, E16) follow the pattern =SUM(D11:D15). Today it gives 1; with the pattern it would give 1. The same pattern repeats in 8 more cell(s): pro-forma year 1-3!D21, pro-forma year 1-3!D22, pro-forma year 1-3!D24, pro-forma year 1-3!D26, pro-forma year 1-3!D27, pro-forma year 1-3!D29, pro-forma year 1-3!D47, pro-forma year 1-3!D49.",
+   "fix": {
+    "cell": "pro-forma year 1-3!D16",
+    "formula": "SUM(D11:D15)"
+   },
+   "cells": [
+    "pro-forma year 1-3!D16",
+    "pro-forma year 1-3!D21",
+    "pro-forma year 1-3!D22",
+    "pro-forma year 1-3!D24",
+    "pro-forma year 1-3!D26",
+    "pro-forma year 1-3!D27",
+    "pro-forma year 1-3!D29",
+    "pro-forma year 1-3!D47",
+    "pro-forma year 1-3!D49"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "pbitYear1": 0,
+     "pbitYear2": 0,
+     "pbitYear3": 0,
+     "revenueYear1": 0,
+     "costPerMwhYear1": 0,
+     "costPerMwhYear2": 0,
+     "costPerMwhYear3": 0,
+     "dieselPremiumPct": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Percent-of-revenue column, not a year",
+   "why": "D16 =C16/$C$16 is the 100% line of a percent-of-revenue column, as in D21, D22 and D24, so it is not meant to sum D11:D15.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 31446,
+   "usd": 0.066468,
+   "inputTokens": 9774,
+   "outputTokens": 4675,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 12785,
+   "usd": 0.036202,
+   "inputTokens": 7891,
+   "outputTokens": 2024,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 15961,
+   "usd": 0.070948,
+   "inputTokens": 22470,
+   "outputTokens": 2583,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 14433,
+   "usd": 0.066234,
+   "inputTokens": 22443,
+   "outputTokens": 2117,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 13674,
+   "usd": 0.066306,
+   "inputTokens": 22584,
+   "outputTokens": 2096,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 4381,
+   "usd": 0.01202,
+   "inputTokens": 3711,
+   "outputTokens": 451,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:36:00.353Z"
+}

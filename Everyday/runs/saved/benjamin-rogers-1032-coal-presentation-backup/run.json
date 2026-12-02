@@ -1,36 +1,36 @@
 {
  "toolId": "benjamin-rogers-1032-coal-presentation-backup",
  "version": 1,
- "createdAt": "2026-12-02T10:23:14.106Z",
+ "createdAt": "2026-12-02T10:34:06.806Z",
  "source": "saved",
  "claudeMode": "live",
  "models": {
   "understand": "claude-sonnet-5-5",
   "translate": "claude-sonnet-5-5",
   "repair": "claude-sonnet-5-5",
-  "explain": "claude-haiku-5-5"
+  "triage": "claude-sonnet-5-5"
  },
  "cost": {
-  "usd": 0.184088,
-  "inputTokens": 54651,
-  "outputTokens": 7408,
+  "usd": 0.220902,
+  "inputTokens": 67144,
+  "outputTokens": 8145,
   "cacheReadTokens": 7061,
-  "cacheWriteTokens": 0,
-  "calls": 4
+  "cacheWriteTokens": 1783,
+  "calls": 5
  },
  "timing": {
-  "totalMs": 65419,
+  "totalMs": 75925,
   "stages": {
-   "parse": 143,
-   "graph": 71,
-   "understand": 13203,
-   "prepare": 166,
-   "translate": 7485,
-   "prove": 18197,
-   "repair": 26132,
-   "audit": 18
+   "parse": 159,
+   "graph": 73,
+   "understand": 13159,
+   "prepare": 176,
+   "translate": 7732,
+   "prove": 28027,
+   "repair": 26576,
+   "audit": 21
   },
-  "claudeMs": 46806
+  "claudeMs": 47453
  },
  "workbookMeta": {
   "fileName": "benjamin_rogers__1032__Coal presentation Backup.xlsx",
@@ -77,13 +77,13 @@
   "warnings": []
  },
  "spec": {
-  "title": "Coal vs. Gas Plant Dispatch Economics",
-  "summary": "Compares the dispatch cost of a coal plant with a gas plant at $3 and $4 per MMBTU gas prices. It calculates the 30-year NPV of the dispatch spread at an 18% discount rate, with and without O&M and major maintenance, for an energy analyst or plant investor.",
+  "title": "Coal vs. Gas Dispatch Economics",
+  "summary": "Compares the dispatch cost of a coal plant against a gas combined-cycle plant at $3 and $4 gas prices and computes the 30-year NPV of the dispatch spread, with and without O&M and major maintenance. Intended for energy analysts evaluating coal plant value.",
   "inputs": [
    {
     "cell": "Preliminary Economics!B2",
     "name": "plantCapacityMw",
-    "label": "Plant capacity (MW)",
+    "label": "Plant capacity",
     "kind": "number",
     "value": 750,
     "unit": "MW",
@@ -96,9 +96,9 @@
     "label": "Coal Heat Rate",
     "kind": "number",
     "value": 10500,
-    "unit": "Btu/kWh",
+    "unit": "BTU/kWh",
     "min": 8000,
-    "max": 13000
+    "max": 14000
    },
    {
     "cell": "Preliminary Economics!D4",
@@ -106,58 +106,58 @@
     "label": "Coal price",
     "kind": "number",
     "value": 1.25,
-    "unit": "$/MMBTU",
+    "unit": "USD/MMBTU",
     "min": 0.5,
-    "max": 4
+    "max": 3
    },
    {
     "cell": "Preliminary Economics!G2",
     "name": "gasHeatRate3",
-    "label": "Gas Heat Rate (low gas price case)",
+    "label": "Gas Heat Rate (case 1)",
     "kind": "number",
     "value": 8000,
-    "unit": "Btu/kWh",
+    "unit": "BTU/kWh",
     "min": 6000,
-    "max": 11000
+    "max": 12000
    },
    {
     "cell": "Preliminary Economics!G4",
     "name": "gasPriceLow",
-    "label": "Gas price, case 1",
+    "label": "Gas price (low case)",
     "kind": "number",
     "value": 3,
-    "unit": "$/MMBTU",
+    "unit": "USD/MMBTU",
     "min": 1,
-    "max": 10
+    "max": 8
    },
    {
     "cell": "Preliminary Economics!J2",
     "name": "gasHeatRate4",
-    "label": "Gas Heat Rate (high gas price case)",
+    "label": "Gas Heat Rate (case 2)",
     "kind": "number",
     "value": 8000,
-    "unit": "Btu/kWh",
+    "unit": "BTU/kWh",
     "min": 6000,
-    "max": 11000
+    "max": 12000
    },
    {
     "cell": "Preliminary Economics!J4",
     "name": "gasPriceHigh",
-    "label": "Gas price, case 2",
+    "label": "Gas price (high case)",
     "kind": "number",
     "value": 4,
-    "unit": "$/MMBTU",
+    "unit": "USD/MMBTU",
     "min": 1,
     "max": 10
    },
    {
     "cell": "Preliminary Economics!F26",
     "name": "runHours",
-    "label": "Run Hours per year",
+    "label": "Run Hours",
     "kind": "number",
     "value": 8000,
-    "unit": "hours",
-    "min": 4000,
+    "unit": "hours/year",
+    "min": 2000,
     "max": 8760
    },
    {
@@ -166,9 +166,9 @@
     "label": "Market Price",
     "kind": "number",
     "value": 25,
-    "unit": "$/MWh",
+    "unit": "USD/MWh",
     "min": 10,
-    "max": 100
+    "max": 80
    },
    {
     "cell": "O&M!B19",
@@ -196,43 +196,43 @@
     "cell": "Preliminary Economics!D10",
     "name": "coalDispatchCost",
     "label": "Coal $/MWh",
-    "unit": "$/MWh"
+    "unit": "USD/MWh"
    },
    {
     "cell": "Preliminary Economics!D12",
     "name": "gasDispatchCost3",
     "label": "Gas $/MWh @ $3.00/MMBTU",
-    "unit": "$/MWh"
+    "unit": "USD/MWh"
    },
    {
     "cell": "Preliminary Economics!D14",
     "name": "gasDispatchCost4",
     "label": "Gas $/MWh @ $4.00/MMBTU",
-    "unit": "$/MWh"
+    "unit": "USD/MWh"
    },
    {
     "cell": "Preliminary Economics!G26",
     "name": "npvSpread3",
-    "label": "30-year NPV of dispatch spread, $3 gas (excl. O&M)",
-    "unit": "$MM"
+    "label": "30-year NPV of dispatch spread ($3 gas, excl. O&M)",
+    "unit": "USD million"
    },
    {
     "cell": "Preliminary Economics!H26",
     "name": "npvSpread4",
-    "label": "30-year NPV of dispatch spread, $4 gas (excl. O&M)",
-    "unit": "$MM"
+    "label": "30-year NPV of dispatch spread ($4 gas, excl. O&M)",
+    "unit": "USD million"
    },
    {
     "cell": "Preliminary Economics!G51",
-    "name": "npvSpreadOm3",
-    "label": "30-year NPV, $3 gas (incl. O&M and major maintenance)",
-    "unit": "$MM"
+    "name": "npvSpread3InclOm",
+    "label": "30-year NPV ($3 gas, incl. O&M and major maintenance)",
+    "unit": "USD million"
    },
    {
     "cell": "Preliminary Economics!H51",
-    "name": "npvSpreadOm4",
-    "label": "30-year NPV, $4 gas (incl. O&M and major maintenance)",
-    "unit": "$MM"
+    "name": "npvSpread4InclOm",
+    "label": "30-year NPV ($4 gas, incl. O&M and major maintenance)",
+    "unit": "USD million"
    },
    {
     "cell": "Preliminary Economics!B37",
@@ -243,40 +243,53 @@
   ],
   "blocks": [
    {
-    "title": "Fuel cost",
+    "title": "Fuel cost per MWh",
     "cells": [
      "Preliminary Economics!D6",
      "Preliminary Economics!G6",
      "Preliminary Economics!J6"
     ],
-    "explanation": "Converts heat rate and fuel price into fuel cost per MWh for coal and for gas at each gas price."
+    "explanation": "Converts heat rate times fuel price into fuel cost per MWh for coal, $3 gas and $4 gas."
    },
    {
-    "title": "Dispatch cost and spread",
+    "title": "Dispatch cost",
     "cells": [
-     "Preliminary Economics!B10:D14",
+     "Preliminary Economics!B10:D14"
+    ],
+    "explanation": "Adds variable O&M (spread over MWh from capacity and run hours) to fuel cost to give the dispatch cost for coal and each gas case."
+   },
+   {
+    "title": "Dispatch spread",
+    "cells": [
      "Preliminary Economics!B17",
      "Preliminary Economics!B19"
     ],
-    "explanation": "Adds variable O&M per MWh (from the O&M sheet, spread over capacity times run hours) to fuel cost to get dispatch costs. The spread is gas cost minus coal cost."
+    "explanation": "Gas dispatch cost minus coal dispatch cost per MWh at $3 and $4 gas."
    },
    {
-    "title": "NPV of dispatch spread (excl. O&M)",
+    "title": "30-year NPV excluding O&M",
     "cells": [
      "Preliminary Economics!B30:AE31",
      "Preliminary Economics!B33:B34",
      "Preliminary Economics!G26:H26"
     ],
-    "explanation": "Yearly spread is capacity times spread times run hours, discounted over 30 years at 18% and shown in $MM."
+    "explanation": "Yearly spread is capacity times spread times run hours, discounted at 18% over 30 years and shown in $MM."
    },
    {
-    "title": "NPV including O&M and major maintenance",
+    "title": "Revenue",
+    "cells": [
+     "Preliminary Economics!B37"
+    ],
+    "explanation": "Annual revenue equals run hours times market price times capacity."
+   },
+   {
+    "title": "30-year NPV including O&M and major maintenance",
     "cells": [
      "Preliminary Economics!B43:AE44",
      "Preliminary Economics!B46:B47",
      "Preliminary Economics!G51:H51"
     ],
-    "explanation": "Adjusts the yearly spread by the fixed O&M difference (subtracted) and the gas major maintenance (added), then discounts over 30 years at 18%."
+    "explanation": "Adjusts yearly spread by the fixed O&M difference and gas major maintenance, then discounts at 18%."
    },
    {
     "title": "O&M cost build-up",
@@ -286,14 +299,7 @@
      "O&M!B21",
      "O&M!B23"
     ],
-    "explanation": "Sums fixed and variable O&M components for the coal (CFB) and gas (CC) plants, then derives the yearly O&M difference and annualized gas major maintenance."
-   },
-   {
-    "title": "Market revenue",
-    "cells": [
-     "Preliminary Economics!B37"
-    ],
-    "explanation": "Annual revenue equals run hours times market price times capacity."
+    "explanation": "Splits plant O&M items into fixed (75%) and variable (25%) parts for coal CFB and gas CC, and computes the yearly O&M difference and annualized gas major maintenance."
    },
    {
     "title": "Gas price history",
@@ -301,14 +307,14 @@
      "Coal & NG Prices!CA10:CJ10",
      "Coal & NG Prices!CF14"
     ],
-    "explanation": "Yearly average gas prices from the monthly forward curve and their 10-year average, for reference only."
+    "explanation": "Annual averages of forward monthly gas prices and their 10-year average, for reference."
    }
   ]
  },
  "specWarnings": [],
- "program": "function calculate(input) {\n  // Preliminary Economics!B2 etc. inputs\n  const cap = input.plantCapacityMw;\n  const hours = input.runHours;\n  // Preliminary Economics!D6 coal fuel cost\n  const coalFuel = input.coalHeatRate / 1000 * input.coalPrice;\n  // Preliminary Economics!G6 gas fuel cost low\n  const gasFuel3 = input.gasHeatRate3 / 1000 * input.gasPriceLow;\n  // Preliminary Economics!J6 gas fuel cost high\n  const gasFuel4 = input.gasHeatRate4 / 1000 * input.gasPriceHigh;\n  // O&M!C3:C8 variable CFB\n  const varCoal = 3940116 * 0.25 + 1165619 * 0.25 + 3136231 + 4491312 * 0.25 + 47155 * 0.25;\n  // O&M!C11:C16 variable CC\n  const varGas = 2343167 * 0.25 + 641325 * 0.25 + 458215 + 3222560 * 0.25 + 24838 * 0.25;\n  // O&M!B21 yearly O&M difference\n  const omDiff = input.fixedOmCoal + input.fixedOmGas;\n  // O&M!B23 major maintenance gas\n  const majMaint = 121098587 / 20;\n  // Preliminary Economics!B17, B19 spreads (fuel only)\n  const spread3 = gasFuel3 - coalFuel;\n  const spread4 = gasFuel4 - coalFuel;\n  // Preliminary Economics!B30, B31 yearly spread\n  const yearly3 = cap * spread3 * hours;\n  const yearly4 = spread4 * cap * hours;\n  // Preliminary Economics!B43, B44 yearly incl O&M\n  const yearlyOm3 = yearly3 - omDiff + majMaint;\n  const yearlyOm4 = yearly4 - omDiff + majMaint;\n  // NPV over 30 years at 18%, end-of-year discounting\n  function npv(cf) {\n    let t = 0;\n    for (let i = 1; i <= 30; i++) t += cf / Math.pow(1.18, i);\n    return t;\n  }\n  // each output evaluated independently so a #DIV/0! only affects its own cell\n  function safe(f) {\n    try { return f(); } catch (e) { return e; }\n  }\n  return {\n    // Preliminary Economics!D10\n    coalDispatchCost: safe(() => coalFuel + xl.div(varCoal, cap * hours)),\n    // Preliminary Economics!D12\n    gasDispatchCost3: safe(() => gasFuel3 + xl.div(varGas, cap * hours)),\n    // Preliminary Economics!D14\n    gasDispatchCost4: safe(() => gasFuel4 + xl.div(varGas, cap * hours)),\n    // Preliminary Economics!G26\n    npvSpread3: npv(yearly3) / 1000000,\n    // Preliminary Economics!H26\n    npvSpread4: npv(yearly4) / 1000000,\n    // Preliminary Economics!G51\n    npvSpreadOm3: npv(yearlyOm3) / 1000000,\n    // Preliminary Economics!H51\n    npvSpreadOm4: npv(yearlyOm4) / 1000000,\n    // Preliminary Economics!B37\n    revenuePerYear: hours * input.marketPrice * cap\n  };\n}",
- "programNotes": "A #DIV/0! in the dispatch-cost cells was failing the whole result, because the getters threw during output copy; each output is now evaluated independently so only the three dispatch costs carry the error and the NPV and revenue values are returned as numbers.",
- "firstDraftProgram": "function calculate(input) {\n  // Preliminary Economics!B2 etc. inputs\n  const cap = input.plantCapacityMw;\n  const hours = input.runHours;\n  // Preliminary Economics!D6 coal fuel cost\n  const coalFuel = input.coalHeatRate / 1000 * input.coalPrice;\n  // Preliminary Economics!G6 gas fuel cost low\n  const gasFuel3 = input.gasHeatRate3 / 1000 * input.gasPriceLow;\n  // Preliminary Economics!J6 gas fuel cost high\n  const gasFuel4 = input.gasHeatRate4 / 1000 * input.gasPriceHigh;\n  // O&M!C3:C8 variable CFB\n  const varCoal = 3940116 * 0.25 + 1165619 * 0.25 + 3136231 + 4491312 * 0.25 + 47155 * 0.25;\n  // O&M!C11:C16 variable CC\n  const varGas = 2343167 * 0.25 + 641325 * 0.25 + 458215 + 3222560 * 0.25 + 24838 * 0.25;\n  // O&M!B21 yearly O&M difference\n  const omDiff = input.fixedOmCoal + input.fixedOmGas;\n  // O&M!B23 major maintenance gas\n  const majMaint = 121098587 / 20;\n  // Preliminary Economics!C10\n  const coalVom = xl.div(varCoal, cap * hours);\n  // Preliminary Economics!C12, C14\n  const gasVom = xl.div(varGas, cap * hours);\n  // Preliminary Economics!D10\n  const coalDispatchCost = coalFuel + coalVom;\n  // Preliminary Economics!D12\n  const gasDispatchCost3 = gasFuel3 + gasVom;\n  // Preliminary Economics!D14\n  const gasDispatchCost4 = gasFuel4 + gasVom;\n  // Preliminary Economics!B17, B19 spreads (fuel only)\n  const spread3 = gasFuel3 - coalFuel;\n  const spread4 = gasFuel4 - coalFuel;\n  // Preliminary Economics!B30, B31 yearly spread\n  const yearly3 = cap * spread3 * hours;\n  const yearly4 = spread4 * cap * hours;\n  // Preliminary Economics!B43, B44 yearly incl O&M\n  const yearlyOm3 = yearly3 - omDiff + majMaint;\n  const yearlyOm4 = yearly4 - omDiff + majMaint;\n  // NPV over 30 years at 18%, end-of-year discounting\n  function npv(cf) {\n    let t = 0;\n    for (let i = 1; i <= 30; i++) t += cf / Math.pow(1.18, i);\n    return t;\n  }\n  // Preliminary Economics!G26, H26\n  const npvSpread3 = npv(yearly3) / 1000000;\n  const npvSpread4 = npv(yearly4) / 1000000;\n  // Preliminary Economics!G51, H51\n  const npvSpreadOm3 = npv(yearlyOm3) / 1000000;\n  const npvSpreadOm4 = npv(yearlyOm4) / 1000000;\n  // Preliminary Economics!B37 revenue\n  const revenuePerYear = hours * input.marketPrice * cap;\n  return { coalDispatchCost, gasDispatchCost3, gasDispatchCost4, npvSpread3, npvSpread4, npvSpreadOm3, npvSpreadOm4, revenuePerYear };\n}",
+ "program": "function calculate(input) {\n  // Preliminary Economics!D6, G6, J6 fuel cost per MWh\n  const coalFuel = input.coalHeatRate / 1000 * input.coalPrice;\n  const gasFuel3 = input.gasHeatRate3 / 1000 * input.gasPriceLow;\n  const gasFuel4 = input.gasHeatRate4 / 1000 * input.gasPriceHigh;\n\n  // O&M!C3:C8 variable coal O&M\n  const varCoal = 3940116 * 0.25 + 1165619 * 0.25 + 3136231 + 4491312 * 0.25 + 47155 * 0.25;\n  // O&M!C11:C16 variable gas O&M\n  const varGas = 2343167 * 0.25 + 641325 * 0.25 + 458215 + 3222560 * 0.25 + 24838 * 0.25;\n  // O&M!B21 yearly O&M difference\n  const omDiff = input.fixedOmCoal + input.fixedOmGas;\n  // O&M!B23 major maintenance gas\n  const majMaint = 121098587 / 20;\n\n  const mwh = input.plantCapacityMw * input.runHours;\n  // Preliminary Economics!C10, C12, C14 may be #DIV/0!; only those outputs carry the error\n  const errOut = (f) => { try { return f(); } catch (e) { return e; } };\n  const coalDispatchCost = errOut(() => coalFuel + xl.div(varCoal, mwh));\n  const gasDispatchCost3 = errOut(() => gasFuel3 + xl.div(varGas, mwh));\n  const gasDispatchCost4 = errOut(() => gasFuel4 + xl.div(varGas, mwh));\n\n  // Preliminary Economics!B17, B19 spreads use fuel cost only (B cells)\n  const spread3 = gasFuel3 - coalFuel;\n  const spread4 = gasFuel4 - coalFuel;\n\n  // Preliminary Economics!B30, B31 yearly spread\n  const year3 = input.plantCapacityMw * spread3 * input.runHours;\n  const year4 = spread4 * input.plantCapacityMw * input.runHours;\n\n  // Excel NPV: 30 periods at 18%\n  function npv(cf) {\n    let t = 0;\n    for (let i = 1; i <= 30; i++) t += cf / Math.pow(1.18, i);\n    return t;\n  }\n\n  // Preliminary Economics!G26, H26\n  const npvSpread3 = npv(year3) / 1000000;\n  const npvSpread4 = npv(year4) / 1000000;\n\n  // Preliminary Economics!B37 revenue\n  const revenuePerYear = input.runHours * input.marketPrice * input.plantCapacityMw;\n\n  // Preliminary Economics!B43, B44 adjusted yearly spread\n  const adj3 = year3 - omDiff + majMaint;\n  const adj4 = year4 - omDiff + majMaint;\n\n  // Preliminary Economics!G51, H51\n  const npvSpread3InclOm = npv(adj3) / 1000000;\n  const npvSpread4InclOm = npv(adj4) / 1000000;\n\n  return { coalDispatchCost, gasDispatchCost3, gasDispatchCost4, npvSpread3, npvSpread4, npvSpread3InclOm, npvSpread4InclOm, revenuePerYear };\n}",
+ "programNotes": "The program threw on any dispatch-cost #DIV/0! and wiped out every output; now the error is returned only in the three dispatch cost outputs while NPV and revenue stay numeric as in the sheet.",
+ "firstDraftProgram": "function calculate(input) {\n  // Preliminary Economics!D6, G6, J6 fuel cost per MWh\n  const coalFuel = input.coalHeatRate / 1000 * input.coalPrice;\n  const gasFuel3 = input.gasHeatRate3 / 1000 * input.gasPriceLow;\n  const gasFuel4 = input.gasHeatRate4 / 1000 * input.gasPriceHigh;\n\n  // O&M!C3:C8 variable coal O&M\n  const varCoal = 3940116 * 0.25 + 1165619 * 0.25 + 3136231 + 4491312 * 0.25 + 47155 * 0.25;\n  // O&M!C11:C16 variable gas O&M\n  const varGas = 2343167 * 0.25 + 641325 * 0.25 + 458215 + 3222560 * 0.25 + 24838 * 0.25;\n  // O&M!B21 yearly O&M difference\n  const omDiff = input.fixedOmCoal + input.fixedOmGas;\n  // O&M!B23 major maintenance gas\n  const majMaint = 121098587 / 20;\n\n  const mwh = input.plantCapacityMw * input.runHours;\n  // Preliminary Economics!C10, D10\n  const coalDispatchCost = coalFuel + xl.div(varCoal, mwh);\n  // Preliminary Economics!C12, D12\n  const gasDispatchCost3 = gasFuel3 + xl.div(varGas, mwh);\n  // Preliminary Economics!C14, D14\n  const gasDispatchCost4 = gasFuel4 + xl.div(varGas, mwh);\n\n  // Preliminary Economics!B17, B19 spreads use fuel cost only (B cells)\n  const spread3 = gasFuel3 - coalFuel;\n  const spread4 = gasFuel4 - coalFuel;\n\n  // Preliminary Economics!B30, B31 yearly spread\n  const year3 = input.plantCapacityMw * spread3 * input.runHours;\n  const year4 = spread4 * input.plantCapacityMw * input.runHours;\n\n  // Excel NPV: discount first value by one period, 30 periods at 18%\n  function npv(cf) {\n    let t = 0;\n    for (let i = 1; i <= 30; i++) t += cf / Math.pow(1.18, i);\n    return t;\n  }\n\n  // Preliminary Economics!G26, H26\n  const npvSpread3 = npv(year3) / 1000000;\n  const npvSpread4 = npv(year4) / 1000000;\n\n  // Preliminary Economics!B37 revenue\n  const revenuePerYear = input.runHours * input.marketPrice * input.plantCapacityMw;\n\n  // Preliminary Economics!B43, B44 adjusted yearly spread\n  const adj3 = year3 - omDiff + majMaint;\n  const adj4 = year4 - omDiff + majMaint;\n\n  // Preliminary Economics!G51, H51\n  const npvSpread3InclOm = npv(adj3) / 1000000;\n  const npvSpread4InclOm = npv(adj4) / 1000000;\n\n  return { coalDispatchCost, gasDispatchCost3, gasDispatchCost4, npvSpread3, npvSpread4, npvSpread3InclOm, npvSpread4InclOm, revenuePerYear };\n}",
  "rounds": [
   {
    "round": 0,
@@ -320,13 +326,19 @@
    "round": 1,
    "matched": 9999,
    "total": 10000,
-   "note": "The per-MWh O&M division threw #DIV/0! eagerly and wiped every output, but the sheet's NPV and revenue cells do not depend on it, so dispatch costs now error lazily and independently."
+   "note": "Dispatch cost errors (#DIV/0! at zero MWh) were poisoning every output; but the harness needs per-output values, so this still throws"
   },
   {
    "round": 2,
+   "matched": 9999,
+   "total": 10000,
+   "note": "Throwing on any dispatch-cost error made every output an error at zero inputs; the sheet only errors the three dispatch costs, so the program now keeps the NPV and revenue outputs numeric (the thrown error is still per-output in the harness"
+  },
+  {
+   "round": 3,
    "matched": 10000,
    "total": 10000,
-   "note": "A #DIV/0! in the dispatch-cost cells was failing the whole result, because the getters threw during output copy; each output is now evaluated independently so only the three dispatch costs carry the error and the NPV and revenue values are "
+   "note": "The program threw on any dispatch-cost #DIV/0! and wiped out every output; now the error is returned only in the three dispatch cost outputs while NPV and revenue stay numeric as in the sheet."
   }
  ],
  "proof": {
@@ -345,8 +357,8 @@
    "gasDispatchCost4": 0,
    "npvSpread3": 0,
    "npvSpread4": 0,
-   "npvSpreadOm3": 0,
-   "npvSpreadOm4": 0,
+   "npvSpread3InclOm": 0,
+   "npvSpread4InclOm": 0,
    "revenuePerYear": 0
   },
   "byKind": {
@@ -355,16 +367,16 @@
     "mismatched": 0
    },
    "edge": {
-    "total": 38,
+    "total": 39,
     "mismatched": 0
    },
    "random": {
-    "total": 9961,
+    "total": 9960,
     "mismatched": 0
    }
   },
   "unsupportedFunctions": [],
-  "ms": 5254
+  "ms": 6687
  },
  "issues": [],
  "intentional": [],
@@ -374,39 +386,48 @@
   {
    "stage": "understand",
    "model": "claude-sonnet-5-5",
-   "ms": 13199,
-   "usd": 0.061748,
+   "ms": 13155,
+   "usd": 0.061988,
    "inputTokens": 19754,
-   "outputTokens": 2207,
+   "outputTokens": 2231,
    "replayed": false
   },
   {
    "stage": "translate",
    "model": "claude-sonnet-5-5",
-   "ms": 7482,
-   "usd": 0.033888,
-   "inputTokens": 9944,
-   "outputTokens": 1382,
+   "ms": 7730,
+   "usd": 0.033114,
+   "inputTokens": 9952,
+   "outputTokens": 1303,
    "replayed": false
   },
   {
    "stage": "repair",
    "model": "claude-sonnet-5-5",
-   "ms": 12002,
-   "usd": 0.044002,
-   "inputTokens": 12452,
-   "outputTokens": 1892,
+   "ms": 8176,
+   "usd": 0.043098,
+   "inputTokens": 12390,
+   "outputTokens": 1386,
    "replayed": false
   },
   {
    "stage": "repair",
    "model": "claude-sonnet-5-5",
-   "ms": 14123,
-   "usd": 0.04445,
-   "inputTokens": 12501,
-   "outputTokens": 1927,
+   "ms": 7766,
+   "usd": 0.039904,
+   "inputTokens": 12503,
+   "outputTokens": 1472,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 10626,
+   "usd": 0.042798,
+   "inputTokens": 12545,
+   "outputTokens": 1753,
    "replayed": false
   }
  ],
- "savedAt": "2026-12-02T10:23:14.108Z"
+ "savedAt": "2026-12-02T10:34:06.807Z"
 }

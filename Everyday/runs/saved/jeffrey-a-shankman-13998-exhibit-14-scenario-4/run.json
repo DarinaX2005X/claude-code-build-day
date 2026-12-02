@@ -1,0 +1,539 @@
+{
+ "toolId": "jeffrey-a-shankman-13998-exhibit-14-scenario-4",
+ "version": 1,
+ "createdAt": "2026-12-02T10:37:41.890Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.209468,
+  "inputTokens": 55617,
+  "outputTokens": 9744,
+  "cacheReadTokens": 7944,
+  "cacheWriteTokens": 0,
+  "calls": 5
+ },
+ "timing": {
+  "totalMs": 83265,
+  "stages": {
+   "parse": 33,
+   "graph": 19,
+   "understand": 15587,
+   "prepare": 203,
+   "translate": 13073,
+   "prove": 12635,
+   "repair": 36287,
+   "audit": 1423,
+   "explain": 4003
+  },
+  "claudeMs": 68942
+ },
+ "workbookMeta": {
+  "fileName": "jeffrey_a_shankman__13998__Exhibit 14 (Scenario 4).xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Rate Increase Model",
+    "ref": "A1:AA109",
+    "cells": 157,
+    "formulas": 44
+   },
+   {
+    "name": "ISO Charges",
+    "ref": "A1:O29",
+    "cells": 185,
+    "formulas": 42
+   },
+   {
+    "name": "SDG&E URG",
+    "ref": "A1:T35",
+    "cells": 356,
+    "formulas": 37
+   },
+   {
+    "name": "DWR Billing Determinants",
+    "ref": "A1:L28",
+    "cells": 131,
+    "formulas": 69
+   }
+  ],
+  "formulaCells": 192,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "CPUC Rate Proceeding – SDG&E Rate Increase Model (Exhibit 14, Scenario 4)",
+  "summary": "Calculates the commodity revenue requirement for SDG&E (DWR plus utility retained generation and ISO charges), the revenue shortfall versus the current 6.5 c/kWh rate, and the resulting DWR rate increase per kWh for AB 265 and ABX1 43 customers. Intended for rate-case analysts preparing the CPUC filing.",
+  "inputs": [
+   {
+    "cell": "Rate Increase Model!C11",
+    "name": "ab265Share",
+    "label": "Capped AB 265 Customers (share of sales)",
+    "kind": "percent",
+    "value": 0.7,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Rate Increase Model!C12",
+    "name": "abx143Share",
+    "label": "Capped ABX1 43 Customers (share of sales)",
+    "kind": "percent",
+    "value": 0.3,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Rate Increase Model!E11",
+    "name": "originalDwrSalesAb265",
+    "label": "Original DWR sales, AB 265 customers",
+    "kind": "number",
+    "value": 4772.273078870193,
+    "unit": "GWh",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Rate Increase Model!E12",
+    "name": "originalDwrSalesAbx143",
+    "label": "Original DWR sales, ABX1 43 customers",
+    "kind": "number",
+    "value": 5039.778183538547,
+    "unit": "GWh",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Rate Increase Model!D13",
+    "name": "originalUrgSales",
+    "label": "Total Bundled Sales, URG",
+    "kind": "number",
+    "value": 6987.209349386416,
+    "unit": "GWh",
+    "min": 0,
+    "max": 14000
+   },
+   {
+    "cell": "Rate Increase Model!E13",
+    "name": "originalDwrSalesTotal",
+    "label": "Total Bundled Sales, DWR",
+    "kind": "number",
+    "value": 9812.05126240874,
+    "unit": "GWh",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "Rate Increase Model!G13",
+    "name": "originalTotalSales",
+    "label": "Total Bundled Sales, Total",
+    "kind": "number",
+    "value": 16799.26061179516,
+    "unit": "GWh",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "Rate Increase Model!D25",
+    "name": "dwrRevenueRequirement",
+    "label": "DWR Rev. Requirement",
+    "kind": "number",
+    "value": 2068441,
+    "unit": "$000",
+    "min": 1000000,
+    "max": 3500000
+   },
+   {
+    "cell": "Rate Increase Model!D27",
+    "name": "sdgeUrgCost",
+    "label": "SDG&E - URG",
+    "kind": "number",
+    "value": 670175.3136200698,
+    "unit": "$000",
+    "min": 300000,
+    "max": 1000000
+   },
+   {
+    "cell": "Rate Increase Model!D28",
+    "name": "ancillaryCharges",
+    "label": "SDG&E Ancillary Charges",
+    "kind": "number",
+    "value": 213045.1524139957,
+    "unit": "$000",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "Rate Increase Model!D29",
+    "name": "otherIsoCharges",
+    "label": "SDG&E Other ISO Charges",
+    "kind": "number",
+    "value": 73149.20836804548,
+    "unit": "$000",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "Rate Increase Model!D30",
+    "name": "gridMgmtCharges",
+    "label": "SDG&E Grid Mgmnt Charges (GMC)",
+    "kind": "number",
+    "value": 30621.482345745604,
+    "unit": "$000",
+    "min": 0,
+    "max": 60000
+   },
+   {
+    "cell": "Rate Increase Model!E40",
+    "name": "currentCommodityRate",
+    "label": "Current commodity rate",
+    "kind": "number",
+    "value": 6.5,
+    "unit": "c/kWh",
+    "min": 3,
+    "max": 10
+   },
+   {
+    "cell": "Rate Increase Model!G58",
+    "name": "ctcRateAbx143",
+    "label": "CTC Rate (C/kWh), ABX1 43",
+    "kind": "number",
+    "value": -0.66,
+    "unit": "c/kWh",
+    "min": -2,
+    "max": 0
+   },
+   {
+    "cell": "Rate Increase Model!I58",
+    "name": "ctcRateAb265",
+    "label": "CTC Rate (C/kWh), AB 265",
+    "kind": "number",
+    "value": 0,
+    "unit": "c/kWh",
+    "min": -2,
+    "max": 2
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Rate Increase Model!D45",
+    "name": "totalRateIncrease",
+    "label": "Total Rate Increase",
+    "unit": "$000"
+   },
+   {
+    "cell": "Rate Increase Model!D43",
+    "name": "dwrRevenuesSubjectToIncrease",
+    "label": "DWR Revenues Subject to Rate Increase",
+    "unit": "$000"
+   },
+   {
+    "cell": "Rate Increase Model!D44",
+    "name": "sdgeRevenuesSubjectToIncrease",
+    "label": "SDG&E Revenues Subject to Rate Increase",
+    "unit": "$000"
+   },
+   {
+    "cell": "Rate Increase Model!D59",
+    "name": "netDwrIncreaseSystem",
+    "label": "Net DWR Rate Increase (C/kWh), System",
+    "unit": "c/kWh"
+   },
+   {
+    "cell": "Rate Increase Model!G59",
+    "name": "netDwrIncreaseAbx143",
+    "label": "Net DWR Rate Increase (C/kWh), ABX1 43 Customers",
+    "unit": "c/kWh"
+   },
+   {
+    "cell": "Rate Increase Model!I59",
+    "name": "netDwrIncreaseAb265",
+    "label": "Net DWR Rate Increase (C/kWh), AB 265 Customers",
+    "unit": "c/kWh"
+   },
+   {
+    "cell": "Rate Increase Model!I52",
+    "name": "dwrRequirementAb265",
+    "label": "DWR Revenue Requirement, AB 265 Customers",
+    "unit": "$000"
+   },
+   {
+    "cell": "Rate Increase Model!D33",
+    "name": "totalCommodityRevenueRequirement",
+    "label": "Total Commodity Revenue Requirement",
+    "unit": "$000"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Update billing determinants",
+    "cells": [
+     "Rate Increase Model!D17:G20"
+    ],
+    "explanation": "Splits updated Oct-01 to Dec-02 bundled sales into URG and DWR portions and between AB 265 and ABX1 43 customers, using the 70/30 shares in C11:C12 and DWR sales from the DWR Billing Determinants sheet."
+   },
+   {
+    "title": "Commodity revenue requirement",
+    "cells": [
+     "Rate Increase Model!D25:D33"
+    ],
+    "explanation": "Adds the DWR revenue requirement to SDG&E's retained generation, ancillary, ISO and grid management costs to get the total commodity revenue requirement (D33)."
+   },
+   {
+    "title": "Revenues at current rate and rate increase",
+    "cells": [
+     "Rate Increase Model!D39:D45"
+    ],
+    "explanation": "Computes revenues at the current 6.5 c/kWh and subtracts them from the requirement to give the DWR, SDG&E and total revenues subject to a rate increase."
+   },
+   {
+    "title": "Customer revenue allocation and rate increase",
+    "cells": [
+     "Rate Increase Model!D52:I59"
+    ],
+    "explanation": "Allocates the DWR requirement and billed revenues between ABX1 43 and AB 265 customers, divides by sales to get c/kWh increases, and applies the CTC rate for the net DWR increase."
+   },
+   {
+    "title": "ISO charges forecast",
+    "cells": [
+     "ISO Charges!D23:O25",
+     "ISO Charges!B23:B25"
+    ],
+    "explanation": "Forecasts monthly ancillary services, other real-time and admin charges from market prices, on/off-peak loads and charge rates; totals appear in column B."
+   },
+   {
+    "title": "SDG&E URG cost",
+    "cells": [
+     "SDG&E URG!I32:T35"
+    ],
+    "explanation": "Adds fixed monthly costs to retained generation costs by month and averages them to get a per-month URG cost figure (I35)."
+   },
+   {
+    "title": "DWR billing determinants",
+    "cells": [
+     "DWR Billing Determinants!D7:L17"
+    ],
+    "explanation": "Splits quarterly DWR sales between ABX1 43 and AB 265 customers, calculates revenues at current rates, and totals periods (Jan01-Dec02, Oct01-Dec02, Mar27-Dec02)."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // DWR Billing Determinants!B7:B14 quarterly DWR sales\n  const q = [1096, 1919, 2443, 2348, 2514, 2662, 2994, 2655];\n  // Rate Increase Model!F12 ABX1 43 share of DWR sales\n  const f12 = () => xl.div(input.originalDwrSalesAbx143, input.originalDwrSalesTotal);\n  // Rate Increase Model!E14 DWR share of total sales\n  const e14 = () => xl.div(input.originalDwrSalesTotal, input.originalTotalSales);\n  // DWR Billing Determinants!D15 revenues at hardcoded 6.5\n  const d15 = () => { let s = 0; for (let i = 0; i < q.length; i++) { s += q[i] * 6.5 * 10; } return s; };\n  // DWR Billing Determinants!G15 ABX1 43 revenues\n  const g15 = () => { const f = f12(); let s = 0; for (let i = 0; i < q.length; i++) { s += q[i] * f * 6.5 * 10; } return s; };\n  // DWR Billing Determinants!B16 Oct01-Dec02 sales\n  const e19 = q[3] + q[4] + q[5] + q[6] + q[7];\n  // Rate Increase Model!G19 = E19/E20\n  const g19 = () => xl.div(e19, e14());\n  // Rate Increase Model!D19\n  const d19 = () => g19() - e19;\n  // Rate Increase Model!G17, G18\n  const g17 = () => g19() * input.ab265Share;\n  const g18 = () => g19() * input.abx143Share;\n  // Rate Increase Model!D31\n  const d31 = input.sdgeUrgCost + input.ancillaryCharges + input.otherIsoCharges + input.gridMgmtCharges;\n  // Rate Increase Model!D33\n  const d33 = d31 + input.dwrRevenueRequirement;\n  // Rate Increase Model!D39\n  const d39 = () => d15();\n  // Rate Increase Model!D40\n  const d40 = () => input.currentCommodityRate * d19() * 10;\n  // Rate Increase Model!D41\n  const d41 = () => d39() + d40();\n  // Rate Increase Model!D52\n  const d52 = input.dwrRevenueRequirement;\n  // Rate Increase Model!G52\n  const g52 = () => d52 * xl.div(g18(), e19);\n  // Rate Increase Model!I52\n  const i52 = () => d52 - g52();\n  // Rate Increase Model!D55, G55, I55\n  const d55 = () => d52 - d39();\n  const g55 = () => g52() - g15();\n  const i55 = () => d55() - g55();\n  // Rate Increase Model!D57, G57, I57\n  const d57 = () => xl.div(d55(), g19() * 10);\n  const g57 = () => xl.div(g55(), g18() * 10);\n  const i57 = () => xl.div(i55(), g17() * 10);\n  // Rate Increase Model!D58\n  const d58 = input.ctcRateAbx143 * input.abx143Share;\n  // each output evaluated independently so one error does not poison the rest\n  const safe = (fn) => { try { return fn(); } catch (e) { return e; } };\n  return {\n    // Rate Increase Model!D45\n    totalRateIncrease: safe(() => d33 - d41()),\n    // Rate Increase Model!D43\n    dwrRevenuesSubjectToIncrease: safe(() => input.dwrRevenueRequirement - d39()),\n    // Rate Increase Model!D44\n    sdgeRevenuesSubjectToIncrease: safe(() => d31 - d40()),\n    // Rate Increase Model!D59\n    netDwrIncreaseSystem: safe(() => d57() + d58),\n    // Rate Increase Model!G59\n    netDwrIncreaseAbx143: safe(() => g57() + input.ctcRateAbx143),\n    // Rate Increase Model!I52\n    dwrRequirementAb265: safe(() => i52()),\n    // Rate Increase Model!I59 subtracts CTC (quirk)\n    netDwrIncreaseAb265: safe(() => i57() - input.ctcRateAb265),\n    // Rate Increase Model!D33\n    totalCommodityRevenueRequirement: d33\n  };\n}",
+ "programNotes": "Outputs used lazy getters so any #DIV/0! poisoned all outputs; now each output is evaluated independently and its own error is returned.",
+ "firstDraftProgram": "function calculate(input) {\n  // Rate Increase Model!F12 ABX1 43 share of DWR sales\n  const f12 = input.originalDwrSalesAbx143 / input.originalDwrSalesTotal;\n  // Rate Increase Model!E14 DWR share of total sales\n  const e14 = input.originalDwrSalesTotal / input.originalTotalSales;\n  // DWR Billing Determinants!B7:B14 quarterly DWR sales\n  const q = [1096, 1919, 2443, 2348, 2514, 2662, 2994, 2655];\n  // DWR Billing Determinants!D7:D14 revenues at 6.5 (C7 hardcoded 6.5)\n  let d15 = 0;\n  // DWR Billing Determinants!G7:G14 ABX1 43 revenues at 6.5 (F7 hardcoded 6.5)\n  let g15 = 0;\n  for (let i = 0; i < q.length; i++) {\n    d15 += q[i] * 6.5 * 10;\n    g15 += q[i] * f12 * 6.5 * 10;\n  }\n  // DWR Billing Determinants!B16 Oct01-Dec02 sales\n  const b16 = q[3] + q[4] + q[5] + q[6] + q[7];\n  // Rate Increase Model!E19\n  const e19 = b16;\n  // Rate Increase Model!E20\n  const e20 = e14;\n  // Rate Increase Model!G19 total sales\n  const g19 = e19 / e20;\n  // Rate Increase Model!D19 URG sales\n  const d19 = g19 - e19;\n  // Rate Increase Model!G17 AB 265 sales\n  const g17 = g19 * input.ab265Share;\n  // Rate Increase Model!G18 ABX1 43 sales\n  const g18 = g19 * input.abx143Share;\n  // Rate Increase Model!E18\n  const e18 = g18;\n  // Rate Increase Model!D31 total URG requirement\n  const d31 = input.sdgeUrgCost + input.ancillaryCharges + input.otherIsoCharges + input.gridMgmtCharges;\n  // Rate Increase Model!D33 total commodity requirement\n  const d33 = d31 + input.dwrRevenueRequirement;\n  // Rate Increase Model!D39 DWR revenues at current rate (sheet uses hardcoded 6.5)\n  const d39 = d15;\n  // Rate Increase Model!D40 URG revenues\n  const d40 = input.currentCommodityRate * d19 * 10;\n  // Rate Increase Model!D41\n  const d41 = d39 + d40;\n  // Rate Increase Model!D43\n  const d43 = input.dwrRevenueRequirement - d39;\n  // Rate Increase Model!D44\n  const d44 = d31 - d40;\n  // Rate Increase Model!D45\n  const d45 = d33 - d41;\n  // Rate Increase Model!D52\n  const d52 = input.dwrRevenueRequirement;\n  // Rate Increase Model!G52\n  const g52 = d52 * (e18 / e19);\n  // Rate Increase Model!I52\n  const i52 = d52 - g52;\n  // Rate Increase Model!D53, G53\n  const d53 = -d39;\n  const g53 = -g15;\n  // Rate Increase Model!D55, G55, I55\n  const d55 = d52 + d53;\n  const g55 = g52 + g53;\n  const i55 = d55 - g55;\n  // Rate Increase Model!D57, G57, I57\n  const d57 = d55 / (g19 * 10);\n  const g57 = g55 / (g18 * 10);\n  const i57 = i55 / (g17 * 10);\n  // Rate Increase Model!D58 system CTC\n  const d58 = input.ctcRateAbx143 * input.abx143Share;\n  // Rate Increase Model!D59, G59 add CTC\n  const d59 = d57 + d58;\n  const g59 = g57 + input.ctcRateAbx143;\n  // Rate Increase Model!I59 subtracts CTC (inconsistent with G59)\n  const i59 = i57 - input.ctcRateAb265;\n  return {\n    totalRateIncrease: d45,\n    dwrRevenuesSubjectToIncrease: d43,\n    sdgeRevenuesSubjectToIncrease: d44,\n    netDwrIncreaseSystem: d59,\n    netDwrIncreaseAbx143: g59,\n    netDwrIncreaseAb265: i59,\n    dwrRequirementAb265: i52,\n    totalCommodityRevenueRequirement: d33\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 9998,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 9992,
+   "total": 10000,
+   "note": "Divisions now use xl.div and are evaluated lazily per output so #DIV/0! propagates only to dependent outputs as in the sheet."
+  },
+  {
+   "round": 2,
+   "matched": 10000,
+   "total": 10000,
+   "note": "Outputs used lazy getters so any #DIV/0! poisoned all outputs; now each output is evaluated independently and its own error is returned."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalRateIncrease": 0,
+   "dwrRevenuesSubjectToIncrease": 0,
+   "sdgeRevenuesSubjectToIncrease": 0,
+   "netDwrIncreaseSystem": 0,
+   "netDwrIncreaseAbx143": 0,
+   "netDwrIncreaseAb265": 0,
+   "dwrRequirementAb265": 0,
+   "totalCommodityRevenueRequirement": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 65,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9934,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 3432
+ },
+ "issues": [
+  {
+   "id": "sum-misses-row:SDG&E URG!I33",
+   "kind": "sum-misses-row",
+   "cell": "SDG&E URG!I33",
+   "severity": "money",
+   "evidence": "SDG&E URG!I33 adds up I31:I32, but SDG&E URG!I30 right above it holds 77925.469936 and is left out. Total now 44647.069936; including it gives 122572.53987. The same pattern repeats in 11 more cell(s): SDG&E URG!J33, SDG&E URG!K33, SDG&E URG!L33, SDG&E URG!M33, SDG&E URG!N33, SDG&E URG!O33, SDG&E URG!P33, SDG&E URG!Q33 and 3 more.",
+   "fix": {
+    "cell": "SDG&E URG!I33",
+    "formula": "SUM(I30:I32)"
+   },
+   "cells": [
+    "SDG&E URG!I33",
+    "SDG&E URG!J33",
+    "SDG&E URG!K33",
+    "SDG&E URG!L33",
+    "SDG&E URG!M33",
+    "SDG&E URG!N33",
+    "SDG&E URG!O33",
+    "SDG&E URG!P33",
+    "SDG&E URG!Q33",
+    "SDG&E URG!R33",
+    "SDG&E URG!S33",
+    "SDG&E URG!T33"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalRateIncrease": 0,
+     "dwrRevenuesSubjectToIncrease": 0,
+     "sdgeRevenuesSubjectToIncrease": 0,
+     "netDwrIncreaseSystem": 0,
+     "netDwrIncreaseAbx143": 0,
+     "netDwrIncreaseAb265": 0,
+     "dwrRequirementAb265": 0,
+     "totalCommodityRevenueRequirement": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Monthly total may skip row 30",
+   "why": "SDG&E URG!I33 sums only I31:I32 and leaves out I30 (77925.469936), and the same pattern runs across I33:T33, so it is unclear whether row 30 belongs in the total; nothing downstream shows a changed result.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "ref-to-blank:Rate Increase Model!E22",
+   "kind": "ref-to-blank",
+   "cell": "Rate Increase Model!E22",
+   "severity": "risk",
+   "evidence": "Rate Increase Model!E22 (=E21/E19) uses Rate Increase Model!E21, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong.",
+   "cells": [
+    "Rate Increase Model!E22"
+   ],
+   "verdict": "check",
+   "title": "Ratio built on empty cell E21",
+   "why": "Rate Increase Model!E22 divides the empty E21 by E19 and so shows 0; confirm that E21 is meant to stay blank, since no outputs change today.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "inconsistent-formula:DWR Billing Determinants!C15",
+   "kind": "inconsistent-formula",
+   "cell": "DWR Billing Determinants!C15",
+   "severity": "money",
+   "evidence": "DWR Billing Determinants!C15 has =SUM(C7:C14)/8, but the cells left and right (B15, D15) follow the pattern =SUM(C7:C14). Today it gives 6.5; with the pattern it would give 52.",
+   "fix": {
+    "cell": "DWR Billing Determinants!C15",
+    "formula": "SUM(C7:C14)"
+   },
+   "cells": [
+    "DWR Billing Determinants!C15"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalRateIncrease": 0,
+     "dwrRevenuesSubjectToIncrease": 0,
+     "sdgeRevenuesSubjectToIncrease": 0,
+     "netDwrIncreaseSystem": 0,
+     "netDwrIncreaseAbx143": 0,
+     "netDwrIncreaseAb265": 0,
+     "dwrRequirementAb265": 0,
+     "totalCommodityRevenueRequirement": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Rate column averaged instead of summed",
+   "why": "DWR Billing Determinants!C15 divides the sum by 8 to give an average of 6.5, which suits a rate column of 6.5 values, whereas summing to 52 would be meaningless.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 15586,
+   "usd": 0.059498,
+   "inputTokens": 16349,
+   "outputTokens": 2663,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 13071,
+   "usd": 0.030984,
+   "inputTokens": 6432,
+   "outputTokens": 1794,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 18290,
+   "usd": 0.04952,
+   "inputTokens": 11301,
+   "outputTokens": 2674,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 17993,
+   "usd": 0.059906,
+   "inputTokens": 18649,
+   "outputTokens": 2243,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 4002,
+   "usd": 0.00956,
+   "inputTokens": 2886,
+   "outputTokens": 370,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:37:41.891Z"
+}

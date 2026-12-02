@@ -1,0 +1,881 @@
+{
+ "toolId": "john-hodge-16248-thornborough-summary",
+ "version": 1,
+ "createdAt": "2026-12-02T10:40:09.430Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.169248,
+  "inputTokens": 37475,
+  "outputTokens": 9386,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 165001,
+  "stages": {
+   "parse": 52,
+   "graph": 13,
+   "understand": 37394,
+   "prepare": 369,
+   "translate": 51747,
+   "prove": 26446,
+   "audit": 6555,
+   "explain": 42424
+  },
+  "claudeMs": 131559
+ },
+ "workbookMeta": {
+  "fileName": "john_hodge__16248__THORNBOROUGH SUMMARY.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Cover Page",
+    "ref": "A1:N45",
+    "cells": 33,
+    "formulas": 0
+   },
+   {
+    "name": "RISKS",
+    "ref": "A2:J41",
+    "cells": 27,
+    "formulas": 10
+   },
+   {
+    "name": "Misc Notes",
+    "ref": "A2:J78",
+    "cells": 46,
+    "formulas": 10
+   },
+   {
+    "name": "PROJECT ESTIMATE",
+    "ref": "A2:M432",
+    "cells": 420,
+    "formulas": 109
+   },
+   {
+    "name": "MATL - Lateral",
+    "ref": "A1:S33",
+    "cells": 247,
+    "formulas": 1
+   },
+   {
+    "name": "MATL - Meter Sta",
+    "ref": "A1:S95",
+    "cells": 715,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 130,
+  "flags": {
+   "macros": false,
+   "externalLinks": [
+    "name DimList: [1]DIM!$G$1:$AE$76"
+   ],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": [
+   "Some formulas link to other files; those values cannot be recomputed."
+  ]
+ },
+ "spec": {
+  "title": "Thornborough Project Cost Estimate (Pipeline Lateral and Meter Station)",
+  "summary": "Estimates the total cost of a 0.5 mile 16-inch pipeline lateral and a gas meter station for FGT Facility Planning. It adds contractor, material, environmental, support, labor, engineering and right-of-way costs, then applies as-built, overhead, AFUDC and contingency percentages.",
+  "inputs": [
+   {
+    "cell": "PROJECT ESTIMATE!F17",
+    "name": "hotTapQty",
+    "label": "Hot Tap 18\" & 24\" quantity",
+    "kind": "integer",
+    "value": 2,
+    "unit": "ea.",
+    "min": 0,
+    "max": 6
+   },
+   {
+    "cell": "PROJECT ESTIMATE!I17",
+    "name": "hotTapCost",
+    "label": "Hot Tap 18\" & 24\" total",
+    "kind": "number",
+    "value": 14500,
+    "unit": "USD",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!I22",
+    "name": "reseedingCost",
+    "label": "Re-seeding",
+    "kind": "number",
+    "value": 5000,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F22",
+    "name": "reseedingLength",
+    "label": "Re-seeding length",
+    "kind": "number",
+    "value": 2640,
+    "unit": "ft",
+    "min": 0,
+    "max": 5280
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F23",
+    "name": "hayBalesLength",
+    "label": "Hay Bales length",
+    "kind": "number",
+    "value": 100,
+    "unit": "ft",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!H23",
+    "name": "hayBalesUnitCost",
+    "label": "Hay Bales unit cost",
+    "kind": "number",
+    "value": 2,
+    "unit": "USD/ft",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F24",
+    "name": "wellPointsQty",
+    "label": "Well Points quantity",
+    "kind": "integer",
+    "value": 1,
+    "unit": "ea.",
+    "min": 0,
+    "max": 5
+   },
+   {
+    "cell": "PROJECT ESTIMATE!H24",
+    "name": "wellPointsUnitCost",
+    "label": "Well Points unit cost",
+    "kind": "number",
+    "value": 8000,
+    "unit": "USD",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!H25",
+    "name": "setOnWeightUnitCost",
+    "label": "Concrete Set-on Weights unit cost",
+    "kind": "number",
+    "value": 200,
+    "unit": "USD",
+    "min": 0,
+    "max": 500
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F26",
+    "name": "siltFencingLength",
+    "label": "Silt Fencing length",
+    "kind": "number",
+    "value": 400,
+    "unit": "ft",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!H26",
+    "name": "siltFencingUnitCost",
+    "label": "Silt Fencing unit cost",
+    "kind": "number",
+    "value": 10,
+    "unit": "USD/ft",
+    "min": 0,
+    "max": 30
+   },
+   {
+    "cell": "PROJECT ESTIMATE!I27",
+    "name": "roadBoresCost",
+    "label": "Road Bores",
+    "kind": "number",
+    "value": 0,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!I28",
+    "name": "directionalDrillCost",
+    "label": "Directional Drill",
+    "kind": "number",
+    "value": 0,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F34",
+    "name": "lateralFreightRate",
+    "label": "Freight (lateral)",
+    "kind": "percent",
+    "value": 0.08,
+    "unit": "%",
+    "min": 0,
+    "max": 0.2
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F35",
+    "name": "lateralTaxRate",
+    "label": "Taxes (lateral)",
+    "kind": "percent",
+    "value": 0.08,
+    "unit": "%",
+    "min": 0,
+    "max": 0.15
+   },
+   {
+    "cell": "PROJECT ESTIMATE!H39",
+    "name": "hydrotestInspectionCost",
+    "label": "Hydrostatic Test Water Inspection (lateral)",
+    "kind": "number",
+    "value": 4000,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!H40",
+    "name": "archSurveyCost",
+    "label": "Archeological Survey",
+    "kind": "number",
+    "value": 8800,
+    "unit": "USD",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F41",
+    "name": "enronRepDays",
+    "label": "Site visit ENRON rep (lateral)",
+    "kind": "number",
+    "value": 6,
+    "unit": "days",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F45",
+    "name": "chiefInspectorDays",
+    "label": "Chief Inspector (lateral)",
+    "kind": "number",
+    "value": 22,
+    "unit": "days",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F46",
+    "name": "coordinatorDays",
+    "label": "Construction Coordinator (lateral)",
+    "kind": "number",
+    "value": 12,
+    "unit": "days",
+    "min": 0,
+    "max": 40
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F47",
+    "name": "clerkDays",
+    "label": "Clerk (lateral)",
+    "kind": "number",
+    "value": 22,
+    "unit": "days",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F48",
+    "name": "weldingInspectorDays",
+    "label": "Welding Inspector (lateral)",
+    "kind": "number",
+    "value": 20,
+    "unit": "days",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F49",
+    "name": "envInspectorDays",
+    "label": "Environmental Inspector (lateral)",
+    "kind": "number",
+    "value": 20,
+    "unit": "days",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F54",
+    "name": "hotTapCrewDays",
+    "label": "Hot Tap Crew (lateral)",
+    "kind": "number",
+    "value": 7,
+    "unit": "days",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "PROJECT ESTIMATE!H55",
+    "name": "xRayCostLateral",
+    "label": "X-Rays (lateral)",
+    "kind": "number",
+    "value": 17525,
+    "unit": "USD",
+    "min": 0,
+    "max": 40000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F59",
+    "name": "companyEmployeeDays",
+    "label": "Company Employees (lateral)",
+    "kind": "number",
+    "value": 9,
+    "unit": "days",
+    "min": 0,
+    "max": 40
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F63",
+    "name": "projectManagerDays",
+    "label": "Project Manager (lateral)",
+    "kind": "number",
+    "value": 10,
+    "unit": "days",
+    "min": 0,
+    "max": 40
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F64",
+    "name": "projectEngineerDays",
+    "label": "Project Engineer (lateral)",
+    "kind": "number",
+    "value": 20,
+    "unit": "days",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "PROJECT ESTIMATE!I66",
+    "name": "inHouseDesignCost",
+    "label": "In House Designers (lateral)",
+    "kind": "number",
+    "value": 10628.5,
+    "unit": "USD",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F70",
+    "name": "newRowAcres",
+    "label": "New ROW area",
+    "kind": "number",
+    "value": 2.4242424242424243,
+    "unit": "acres",
+    "min": 0,
+    "max": 6
+   },
+   {
+    "cell": "PROJECT ESTIMATE!H70",
+    "name": "rowPricePerAcre",
+    "label": "New ROW price per acre",
+    "kind": "number",
+    "value": 217800,
+    "unit": "USD/acre",
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F71",
+    "name": "tempWorkSpaceAcres",
+    "label": "Temp Work Space area",
+    "kind": "number",
+    "value": 2.121212121212121,
+    "unit": "acres",
+    "min": 0,
+    "max": 6
+   },
+   {
+    "cell": "PROJECT ESTIMATE!H71",
+    "name": "tempWorkSpacePrice",
+    "label": "Temp Work Space price per acre",
+    "kind": "number",
+    "value": 54450,
+    "unit": "USD/acre",
+    "min": 0,
+    "max": 200000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F73",
+    "name": "agentDays",
+    "label": "Agents (lateral)",
+    "kind": "number",
+    "value": 10,
+    "unit": "days",
+    "min": 0,
+    "max": 30
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F79",
+    "name": "blowdownMcf",
+    "label": "Blowdown & Purge gas (lateral)",
+    "kind": "number",
+    "value": 400,
+    "unit": "Mcf",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!H79",
+    "name": "gasPrice",
+    "label": "Gas price (lateral)",
+    "kind": "number",
+    "value": 5.2,
+    "unit": "USD/Mcf",
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F80",
+    "name": "asBuiltRateLateral",
+    "label": "As-built Package (lateral)",
+    "kind": "percent",
+    "value": 0.009413340120878442,
+    "unit": "%",
+    "min": 0,
+    "max": 0.05
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F81",
+    "name": "overheadRateLateral",
+    "label": "Overhead (FGT) (lateral)",
+    "kind": "percent",
+    "value": 0.2,
+    "unit": "%",
+    "min": 0,
+    "max": 0.4
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F82",
+    "name": "afudcRateLateral",
+    "label": "AFUDC (lateral)",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F83",
+    "name": "contingencyRateLateral",
+    "label": "Contingency (lateral)",
+    "kind": "percent",
+    "value": 0.14817412904259836,
+    "unit": "%",
+    "min": 0,
+    "max": 0.4
+   },
+   {
+    "cell": "PROJECT ESTIMATE!H90",
+    "name": "mechCivilDirect",
+    "label": "Mech/Civil Direct (meter station)",
+    "kind": "number",
+    "value": 125815,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!H91",
+    "name": "electricalDirect",
+    "label": "Electrical Direct (meter station)",
+    "kind": "number",
+    "value": 30500,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!H92",
+    "name": "meterMobDemob",
+    "label": "Contractor Mob/Demob (meter station)",
+    "kind": "number",
+    "value": 12000,
+    "unit": "USD",
+    "min": 0,
+    "max": 40000
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F101",
+    "name": "meterFreightRate",
+    "label": "Freight (meter station)",
+    "kind": "percent",
+    "value": 0.08,
+    "unit": "%",
+    "min": 0,
+    "max": 0.2
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F102",
+    "name": "meterTaxRate",
+    "label": "Taxes (meter station)",
+    "kind": "percent",
+    "value": 0.08,
+    "unit": "%",
+    "min": 0,
+    "max": 0.15
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F142",
+    "name": "asBuiltRateMeter",
+    "label": "As-built Package (meter station)",
+    "kind": "percent",
+    "value": 0.02,
+    "unit": "%",
+    "min": 0,
+    "max": 0.05
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F143",
+    "name": "overheadRateMeter",
+    "label": "Overhead (FGT) (meter station)",
+    "kind": "percent",
+    "value": 0.2,
+    "unit": "%",
+    "min": 0,
+    "max": 0.4
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F144",
+    "name": "afudcRateMeter",
+    "label": "AFUDC (meter station)",
+    "kind": "percent",
+    "value": 0.02,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "PROJECT ESTIMATE!F145",
+    "name": "contingencyRateMeter",
+    "label": "Contingency (meter station)",
+    "kind": "percent",
+    "value": 0.09921231898370927,
+    "unit": "%",
+    "min": 0,
+    "max": 0.4
+   },
+   {
+    "cell": "MATL - Meter Sta!S4",
+    "name": "meterMaterialTotal",
+    "label": "Meter station materials project total",
+    "kind": "number",
+    "value": 258260.8804706171,
+    "unit": "USD",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "MATL - Meter Sta!S5",
+    "name": "meterContractorSuppliedMaterial",
+    "label": "Contractor supplied material (meter station)",
+    "kind": "number",
+    "value": 3485.3390936095984,
+    "unit": "USD",
+    "min": 0,
+    "max": 20000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "PROJECT ESTIMATE!I154",
+    "name": "projectEstimatedCost",
+    "label": "PROJECT ESTIMATED COST",
+    "unit": "USD"
+   },
+   {
+    "cell": "PROJECT ESTIMATE!I152",
+    "name": "lateralTotalCost",
+    "label": "TOTAL PIPELINE LATERAL ESTIMATED COST",
+    "unit": "USD"
+   },
+   {
+    "cell": "PROJECT ESTIMATE!I150",
+    "name": "meterStationTotalCost",
+    "label": "TOTAL METER STATION ESTIMATED COST",
+    "unit": "USD"
+   },
+   {
+    "cell": "PROJECT ESTIMATE!I77",
+    "name": "lateralRowTotal",
+    "label": "Total ROW (lateral)",
+    "unit": "USD"
+   },
+   {
+    "cell": "PROJECT ESTIMATE!I36",
+    "name": "lateralMaterialTotal",
+    "label": "Total Material Cost (lateral)",
+    "unit": "USD"
+   },
+   {
+    "cell": "PROJECT ESTIMATE!I103",
+    "name": "meterMaterialCost",
+    "label": "Total Material Cost (meter station)",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Contractor installation (lateral)",
+    "cells": [
+     "PROJECT ESTIMATE!I16:I19",
+     "PROJECT ESTIMATE!I22:I30"
+    ],
+    "explanation": "Total contractor direct cost is 230,300 less the adder items. The adders (re-seeding, hay bales, well points, set-on weights, silt fencing, bores, drills) are summed in I30. Upland installation (I16) is the remainder after the hot taps and mob/demob."
+   },
+   {
+    "title": "Lateral materials",
+    "cells": [
+     "PROJECT ESTIMATE!I33:I36",
+     "MATL - Lateral!S4"
+    ],
+    "explanation": "Pulls the pipe, valves and fittings total from the lateral bill of materials, then adds freight (F34) and taxes (F35) as percentages."
+   },
+   {
+    "title": "Environmental, support, labor and engineering (lateral)",
+    "cells": [
+     "PROJECT ESTIMATE!I39:I42",
+     "PROJECT ESTIMATE!I45:I56",
+     "PROJECT ESTIMATE!I59:I60",
+     "PROJECT ESTIMATE!I63:I67"
+    ],
+    "explanation": "Each line is quantity times unit rate (days times day rate) for environmental items, inspectors, surveyors, X-rays, company labor and engineering. Subtotals are in I42, I56, I60 and I67."
+   },
+   {
+    "title": "Right of way (lateral)",
+    "cells": [
+     "PROJECT ESTIMATE!I70:I77"
+    ],
+    "explanation": "Land acreage times price per acre, plus ROW manager, agents, damages and permits. Land is the dominant cost."
+   },
+   {
+    "title": "Lateral loadings and total",
+    "cells": [
+     "PROJECT ESTIMATE!I79:I85"
+    ],
+    "explanation": "Adds gas loss, then compounds as-built, FGT overhead, AFUDC and contingency percentages on the running subtotal to reach the lateral total (I85)."
+   },
+   {
+    "title": "Meter station direct and materials",
+    "cells": [
+     "PROJECT ESTIMATE!I90:I103",
+     "MATL - Meter Sta!S4:S5"
+    ],
+    "explanation": "Contractor direct work and contractor-supplied material, plus station materials from the bill of materials (excluding contractor-supplied items) with freight and taxes."
+   },
+   {
+    "title": "Meter station support, labor, engineering, ROW",
+    "cells": [
+     "PROJECT ESTIMATE!I106:I108",
+     "PROJECT ESTIMATE!I111:I126",
+     "PROJECT ESTIMATE!I129:I138"
+    ],
+    "explanation": "Environmental, inspection, company labor, engineering and ROW costs for the meter station, computed as quantity times rate."
+   },
+   {
+    "title": "Meter station loadings and total",
+    "cells": [
+     "PROJECT ESTIMATE!I141:I147",
+     "PROJECT ESTIMATE!I150"
+    ],
+    "explanation": "Adds gas loss, then as-built, overhead, AFUDC and contingency percentages compounded, giving the meter station total."
+   },
+   {
+    "title": "Project total",
+    "cells": [
+     "PROJECT ESTIMATE!I152",
+     "PROJECT ESTIMATE!I154"
+    ],
+    "explanation": "Adds the lateral and meter station totals into the overall project estimated cost."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // MATL - Lateral!S4 bill of materials total (text 'Total' rows are ignored by SUM)\n  const lateralBom = [244.375, 292.5, 180, 'Total', 64133.14001882092, 603.1327751132109, 368.4310412284394, 'Total', 259.72222222222223, 'Total', 10230, 6900, 'Total', 350, 150, 'Total', 224, 106, 'Total', 620, 'Total', 120, 'Total', 4000, 4600];\n  const lateralBomTotal = xl.sum(lateralBom);\n\n  // PROJECT ESTIMATE!I23 hay bales\n  const hayBales = input.hayBalesUnitCost * input.hayBalesLength;\n  // PROJECT ESTIMATE!I24 well points\n  const wellPoints = input.wellPointsUnitCost * input.wellPointsQty;\n  // PROJECT ESTIMATE!F25 set-on weights quantity = re-seeding length / 24\n  const setOnQty = input.reseedingLength / 24;\n  // PROJECT ESTIMATE!I25\n  const setOnWeights = input.setOnWeightUnitCost * setOnQty;\n  // PROJECT ESTIMATE!I26 silt fencing\n  const siltFencing = input.siltFencingUnitCost * input.siltFencingLength;\n  // PROJECT ESTIMATE!I30 adders subtotal\n  const adders = input.reseedingCost + hayBales + wellPoints + setOnWeights + siltFencing + input.roadBoresCost + input.directionalDrillCost;\n  // PROJECT ESTIMATE!I19 hardcoded 230300 less adders (hot tap inputs do not feed this)\n  const upland = 230300 - adders;\n\n  // PROJECT ESTIMATE!I33-I36 lateral materials\n  const latMat = lateralBomTotal;\n  const latFreight = input.lateralFreightRate * latMat;\n  const latTax = input.lateralTaxRate * latMat;\n  const lateralMaterialTotal = latMat + latFreight + latTax;\n\n  // PROJECT ESTIMATE!I39:I42 environmental\n  const envSub = 1 * input.hydrotestInspectionCost + 1 * input.archSurveyCost + 500 * input.enronRepDays;\n\n  // PROJECT ESTIMATE!I45:I56 support\n  const support = 400 * input.chiefInspectorDays + 500 * input.coordinatorDays + 200 * input.clerkDays + 300 * input.weldingInspectorDays + 300 * input.envInspectorDays + 0 + 0 + 40 * 24 + 420 * 22 + 400 * input.hotTapCrewDays + input.xRayCostLateral * 1;\n\n  // PROJECT ESTIMATE!I59:I60 company labor\n  const labor = 380 * input.companyEmployeeDays;\n\n  // PROJECT ESTIMATE!I63:I67 engineering\n  const eng = 504 * input.projectManagerDays + 448 * input.projectEngineerDays + 3480 + input.inHouseDesignCost;\n\n  // PROJECT ESTIMATE!I70:I77 right of way\n  const rowTotal = input.newRowAcres * input.rowPricePerAcre + input.tempWorkSpaceAcres * input.tempWorkSpacePrice + 5 * 400 + input.agentDays * 400 + 0.2295684113865932 * 54450 + 500 + 1200;\n\n  // PROJECT ESTIMATE!I79 gas loss\n  const gasLat = input.blowdownMcf * input.gasPrice;\n  const latBase = upland + adders + envSub + support + labor + eng + rowTotal + lateralMaterialTotal;\n  // PROJECT ESTIMATE!I80 as-built\n  const latAsBuilt = latBase * input.asBuiltRateLateral;\n  // PROJECT ESTIMATE!I81 overhead\n  const latOverhead = (latBase + latAsBuilt + gasLat) * input.overheadRateLateral;\n  // PROJECT ESTIMATE!I82 AFUDC\n  const latAfudc = (latBase + latAsBuilt + gasLat + latOverhead) * input.afudcRateLateral;\n  // PROJECT ESTIMATE!I83 contingency\n  const latCont = (latBase + latAsBuilt + gasLat + latOverhead + latAfudc) * input.contingencyRateLateral;\n  // PROJECT ESTIMATE!I85 lateral total\n  const lateralTotalCost = latBase + gasLat + latAsBuilt + latOverhead + latAfudc + latCont;\n\n  // PROJECT ESTIMATE!I90:I93 meter direct\n  const meterDirect = input.mechCivilDirect * 1 + input.electricalDirect * 1 + input.meterMobDemob * 1;\n  // PROJECT ESTIMATE!I96:I97 contractor supplied material\n  const contrMat = input.meterContractorSuppliedMaterial;\n  // PROJECT ESTIMATE!I100:I103 meter materials\n  const mMat = input.meterMaterialTotal - input.meterContractorSuppliedMaterial;\n  const meterMaterialCost = mMat + input.meterFreightRate * mMat + input.meterTaxRate * mMat;\n\n  // PROJECT ESTIMATE!I108 environmental\n  const mEnv = 3000 * 1 + 500 * 2;\n  // PROJECT ESTIMATE!I122 support\n  const mSupport = 400 * 18 + 500 * 7 + 200 * 13 + 300 * 14 + 300 * 0 + 350 * 13 + 0 + 40 * 16 + 420 * 11 + 400 * 0 + 8300 * 1;\n  // PROJECT ESTIMATE!I126 company labor\n  const mLabor = 380 * 5;\n  // PROJECT ESTIMATE!I133 engineering\n  const mEng = 504 * 6 + 448 * 24 + 3480 * 1 + 380 * 45;\n  // PROJECT ESTIMATE!I138 ROW\n  const mRow = 5 * 400 + 1 * 1200;\n\n  // PROJECT ESTIMATE!I141 gas loss\n  const mGas = 20 * 5.2;\n  const mBase = meterDirect + contrMat + mEnv + mSupport + mLabor + mEng + mRow + meterMaterialCost + mGas;\n  // PROJECT ESTIMATE!I142 as-built\n  const mAsBuilt = mBase * input.asBuiltRateMeter;\n  // PROJECT ESTIMATE!I143 overhead\n  const mOverhead = (mBase + mAsBuilt) * input.overheadRateMeter;\n  // PROJECT ESTIMATE!I144 AFUDC\n  const mAfudc = (mBase + mAsBuilt + mOverhead) * input.afudcRateMeter;\n  // PROJECT ESTIMATE!I145 contingency\n  const mCont = (mBase + mAsBuilt + mOverhead + mAfudc) * input.contingencyRateMeter;\n  // PROJECT ESTIMATE!I147/I150 meter station total\n  const meterStationTotalCost = mBase + mAsBuilt + mOverhead + mAfudc + mCont;\n\n  // PROJECT ESTIMATE!I154 project total\n  const projectEstimatedCost = meterStationTotalCost + lateralTotalCost;\n\n  return {\n    projectEstimatedCost: projectEstimatedCost,\n    lateralTotalCost: lateralTotalCost,\n    meterStationTotalCost: meterStationTotalCost,\n    lateralRowTotal: rowTotal,\n    lateralMaterialTotal: lateralMaterialTotal,\n    meterMaterialCost: meterMaterialCost\n  };\n}",
+ "programNotes": "Upland installation is a hardcoded 230300 minus the adders, so the hot tap inputs never affect any output. Set-on weight quantity is re-seeding length/24, and the lateral materials total sums a literal bill of materials in which the text 'Total' rows are ignored.",
+ "firstDraftProgram": "function calculate(input) {\n  // MATL - Lateral!S4 bill of materials total (text 'Total' rows are ignored by SUM)\n  const lateralBom = [244.375, 292.5, 180, 'Total', 64133.14001882092, 603.1327751132109, 368.4310412284394, 'Total', 259.72222222222223, 'Total', 10230, 6900, 'Total', 350, 150, 'Total', 224, 106, 'Total', 620, 'Total', 120, 'Total', 4000, 4600];\n  const lateralBomTotal = xl.sum(lateralBom);\n\n  // PROJECT ESTIMATE!I23 hay bales\n  const hayBales = input.hayBalesUnitCost * input.hayBalesLength;\n  // PROJECT ESTIMATE!I24 well points\n  const wellPoints = input.wellPointsUnitCost * input.wellPointsQty;\n  // PROJECT ESTIMATE!F25 set-on weights quantity = re-seeding length / 24\n  const setOnQty = input.reseedingLength / 24;\n  // PROJECT ESTIMATE!I25\n  const setOnWeights = input.setOnWeightUnitCost * setOnQty;\n  // PROJECT ESTIMATE!I26 silt fencing\n  const siltFencing = input.siltFencingUnitCost * input.siltFencingLength;\n  // PROJECT ESTIMATE!I30 adders subtotal\n  const adders = input.reseedingCost + hayBales + wellPoints + setOnWeights + siltFencing + input.roadBoresCost + input.directionalDrillCost;\n  // PROJECT ESTIMATE!I19 hardcoded 230300 less adders (hot tap inputs do not feed this)\n  const upland = 230300 - adders;\n\n  // PROJECT ESTIMATE!I33-I36 lateral materials\n  const latMat = lateralBomTotal;\n  const latFreight = input.lateralFreightRate * latMat;\n  const latTax = input.lateralTaxRate * latMat;\n  const lateralMaterialTotal = latMat + latFreight + latTax;\n\n  // PROJECT ESTIMATE!I39:I42 environmental\n  const envSub = 1 * input.hydrotestInspectionCost + 1 * input.archSurveyCost + 500 * input.enronRepDays;\n\n  // PROJECT ESTIMATE!I45:I56 support\n  const support = 400 * input.chiefInspectorDays + 500 * input.coordinatorDays + 200 * input.clerkDays + 300 * input.weldingInspectorDays + 300 * input.envInspectorDays + 0 + 0 + 40 * 24 + 420 * 22 + 400 * input.hotTapCrewDays + input.xRayCostLateral * 1;\n\n  // PROJECT ESTIMATE!I59:I60 company labor\n  const labor = 380 * input.companyEmployeeDays;\n\n  // PROJECT ESTIMATE!I63:I67 engineering\n  const eng = 504 * input.projectManagerDays + 448 * input.projectEngineerDays + 3480 + input.inHouseDesignCost;\n\n  // PROJECT ESTIMATE!I70:I77 right of way\n  const rowTotal = input.newRowAcres * input.rowPricePerAcre + input.tempWorkSpaceAcres * input.tempWorkSpacePrice + 5 * 400 + input.agentDays * 400 + 0.2295684113865932 * 54450 + 500 + 1200;\n\n  // PROJECT ESTIMATE!I79 gas loss\n  const gasLat = input.blowdownMcf * input.gasPrice;\n  const latBase = upland + adders + envSub + support + labor + eng + rowTotal + lateralMaterialTotal;\n  // PROJECT ESTIMATE!I80 as-built\n  const latAsBuilt = latBase * input.asBuiltRateLateral;\n  // PROJECT ESTIMATE!I81 overhead\n  const latOverhead = (latBase + latAsBuilt + gasLat) * input.overheadRateLateral;\n  // PROJECT ESTIMATE!I82 AFUDC\n  const latAfudc = (latBase + latAsBuilt + gasLat + latOverhead) * input.afudcRateLateral;\n  // PROJECT ESTIMATE!I83 contingency\n  const latCont = (latBase + latAsBuilt + gasLat + latOverhead + latAfudc) * input.contingencyRateLateral;\n  // PROJECT ESTIMATE!I85 lateral total\n  const lateralTotalCost = latBase + gasLat + latAsBuilt + latOverhead + latAfudc + latCont;\n\n  // PROJECT ESTIMATE!I90:I93 meter direct\n  const meterDirect = input.mechCivilDirect * 1 + input.electricalDirect * 1 + input.meterMobDemob * 1;\n  // PROJECT ESTIMATE!I96:I97 contractor supplied material\n  const contrMat = input.meterContractorSuppliedMaterial;\n  // PROJECT ESTIMATE!I100:I103 meter materials\n  const mMat = input.meterMaterialTotal - input.meterContractorSuppliedMaterial;\n  const meterMaterialCost = mMat + input.meterFreightRate * mMat + input.meterTaxRate * mMat;\n\n  // PROJECT ESTIMATE!I108 environmental\n  const mEnv = 3000 * 1 + 500 * 2;\n  // PROJECT ESTIMATE!I122 support\n  const mSupport = 400 * 18 + 500 * 7 + 200 * 13 + 300 * 14 + 300 * 0 + 350 * 13 + 0 + 40 * 16 + 420 * 11 + 400 * 0 + 8300 * 1;\n  // PROJECT ESTIMATE!I126 company labor\n  const mLabor = 380 * 5;\n  // PROJECT ESTIMATE!I133 engineering\n  const mEng = 504 * 6 + 448 * 24 + 3480 * 1 + 380 * 45;\n  // PROJECT ESTIMATE!I138 ROW\n  const mRow = 5 * 400 + 1 * 1200;\n\n  // PROJECT ESTIMATE!I141 gas loss\n  const mGas = 20 * 5.2;\n  const mBase = meterDirect + contrMat + mEnv + mSupport + mLabor + mEng + mRow + meterMaterialCost + mGas;\n  // PROJECT ESTIMATE!I142 as-built\n  const mAsBuilt = mBase * input.asBuiltRateMeter;\n  // PROJECT ESTIMATE!I143 overhead\n  const mOverhead = (mBase + mAsBuilt) * input.overheadRateMeter;\n  // PROJECT ESTIMATE!I144 AFUDC\n  const mAfudc = (mBase + mAsBuilt + mOverhead) * input.afudcRateMeter;\n  // PROJECT ESTIMATE!I145 contingency\n  const mCont = (mBase + mAsBuilt + mOverhead + mAfudc) * input.contingencyRateMeter;\n  // PROJECT ESTIMATE!I147/I150 meter station total\n  const meterStationTotalCost = mBase + mAsBuilt + mOverhead + mAfudc + mCont;\n\n  // PROJECT ESTIMATE!I154 project total\n  const projectEstimatedCost = meterStationTotalCost + lateralTotalCost;\n\n  return {\n    projectEstimatedCost: projectEstimatedCost,\n    lateralTotalCost: lateralTotalCost,\n    meterStationTotalCost: meterStationTotalCost,\n    lateralRowTotal: rowTotal,\n    lateralMaterialTotal: lateralMaterialTotal,\n    meterMaterialCost: meterMaterialCost\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "projectEstimatedCost": 0,
+   "lateralTotalCost": 0,
+   "meterStationTotalCost": 0,
+   "lateralRowTotal": 0,
+   "lateralMaterialTotal": 0,
+   "meterMaterialCost": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 193,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9806,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 26166
+ },
+ "issues": [
+  {
+   "id": "hardcoded-in-formula-run:PROJECT ESTIMATE!H18",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "PROJECT ESTIMATE!H18",
+   "severity": "risk",
+   "evidence": "PROJECT ESTIMATE!H18 holds the typed number 31368, while the cells before it in the column calculate it with a formula. The same formula here (=I18/F18) would give 31368 (the same today, but it will not update when inputs change).",
+   "fix": {
+    "cell": "PROJECT ESTIMATE!H18",
+    "formula": "I18/F18"
+   },
+   "cells": [
+    "PROJECT ESTIMATE!H18"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "projectEstimatedCost": 0,
+     "lateralTotalCost": 0,
+     "meterStationTotalCost": 0,
+     "lateralRowTotal": 0,
+     "lateralMaterialTotal": 0,
+     "meterMaterialCost": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Mob/Demob unit price typed, not calculated",
+   "why": "H18 is typed as 31368 while H16 and H17 divide cost by quantity; I18 is the typed sum 18024+13344 and I16 derives from it, so H18 matches today but would not follow changes to I18 or F18.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "hardcoded-in-formula-run:PROJECT ESTIMATE!I27",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "PROJECT ESTIMATE!I27",
+   "severity": "risk",
+   "evidence": "PROJECT ESTIMATE!I27 holds the typed number 0, while the cells before it in the column calculate it with a formula. The same formula here (=H27*F27) would give 0 (the same today, but it will not update when inputs change). The same pattern repeats in 1 more cell(s): PROJECT ESTIMATE!I28.",
+   "fix": {
+    "cell": "PROJECT ESTIMATE!I27",
+    "formula": "H27*F27"
+   },
+   "cells": [
+    "PROJECT ESTIMATE!I27",
+    "PROJECT ESTIMATE!I28"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "projectEstimatedCost": 0,
+     "lateralTotalCost": 0,
+     "meterStationTotalCost": 0,
+     "lateralRowTotal": 0,
+     "lateralMaterialTotal": 0,
+     "meterMaterialCost": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Unused Road Bores lines left at zero",
+   "why": "I27 and I28 are typed 0 with a quantity of 0 in F27 for Road Bores, so they look like empty optional lines that add nothing to the I30 sum.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "ref-to-blank:PROJECT ESTIMATE!I50",
+   "kind": "ref-to-blank",
+   "cell": "PROJECT ESTIMATE!I50",
+   "severity": "risk",
+   "evidence": "PROJECT ESTIMATE!I50 (=H50*F50) uses PROJECT ESTIMATE!H50, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong. The same pattern repeats in 2 more cell(s): PROJECT ESTIMATE!I51, PROJECT ESTIMATE!I117.",
+   "cells": [
+    "PROJECT ESTIMATE!I50",
+    "PROJECT ESTIMATE!I51",
+    "PROJECT ESTIMATE!I117"
+   ],
+   "verdict": "intentional",
+   "title": "Unused day-rate lines left blank",
+   "why": "I50 multiplies a blank rate by F50, which is 0 for Electrical Inspector, so it reads as an unused optional line contributing 0 to the I56 subtotal.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 37392,
+   "usd": 0.100974,
+   "inputTokens": 22672,
+   "outputTokens": 5546,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 51744,
+   "usd": 0.059944,
+   "inputTokens": 12622,
+   "outputTokens": 3452,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 42423,
+   "usd": 0.00833,
+   "inputTokens": 2181,
+   "outputTokens": 388,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:40:09.432Z"
+}

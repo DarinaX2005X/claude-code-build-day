@@ -1,0 +1,584 @@
+{
+ "toolId": "gerald-nemec-11560-stagecoach-consumption-band",
+ "version": 1,
+ "createdAt": "2026-12-02T10:35:55.978Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.096866,
+  "inputTokens": 24404,
+  "outputTokens": 4762,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 60389,
+  "stages": {
+   "parse": 17,
+   "graph": 14,
+   "understand": 25191,
+   "prepare": 238,
+   "translate": 22478,
+   "prove": 4397,
+   "audit": 908,
+   "explain": 7146
+  },
+  "claudeMs": 54812
+ },
+ "workbookMeta": {
+  "fileName": "gerald_nemec__11560__Stagecoach Consumption Band.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Spot Price True Up",
+    "ref": "A1:N53",
+    "cells": 199,
+    "formulas": 84
+   },
+   {
+    "name": "Gas True Up",
+    "ref": "A1:R43",
+    "cells": 179,
+    "formulas": 100
+   }
+  ],
+  "formulaCells": 184,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Stagecoach Consumption Band",
+  "summary": "Calculates monthly consumption bands (target ±10%) for a compressor station in load factor and horsepower hours, classifies actual usage as Within, Above or Below Band, and builds the monthly gas nomination (minimum delivery plus lagged excess true-up) in MMBTUs. For energy contract and scheduling staff.",
+  "inputs": [
+   {
+    "cell": "Gas True Up!B4",
+    "name": "fullLoadHpHoursJan",
+    "label": "100% Load Factor HP Hrs. (Jan)",
+    "kind": "number",
+    "value": 10955031.36319463,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 15000000
+   },
+   {
+    "cell": "Gas True Up!C4",
+    "name": "fullLoadHpHoursFeb",
+    "label": "100% Load Factor HP Hrs. (Feb)",
+    "kind": "number",
+    "value": 9894867.037724182,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 15000000
+   },
+   {
+    "cell": "Gas True Up!D4",
+    "name": "fullLoadHpHoursMar",
+    "label": "100% Load Factor HP Hrs. (Mar)",
+    "kind": "number",
+    "value": 10955031.36319463,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 15000000
+   },
+   {
+    "cell": "Gas True Up!E4",
+    "name": "fullLoadHpHoursApr",
+    "label": "100% Load Factor HP Hrs. (Apr)",
+    "kind": "number",
+    "value": 10601643.254704481,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 15000000
+   },
+   {
+    "cell": "Gas True Up!F4",
+    "name": "fullLoadHpHoursMay",
+    "label": "100% Load Factor HP Hrs. (May)",
+    "kind": "number",
+    "value": 10955031.36319463,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 15000000
+   },
+   {
+    "cell": "Gas True Up!J4",
+    "name": "fullLoadHpHoursSep",
+    "label": "100% Load Factor HP Hrs. (Sep)",
+    "kind": "number",
+    "value": 10601643.254704481,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 15000000
+   },
+   {
+    "cell": "Gas True Up!K4",
+    "name": "fullLoadHpHoursOct",
+    "label": "100% Load Factor HP Hrs. (Oct)",
+    "kind": "number",
+    "value": 10955031.36319463,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 15000000
+   },
+   {
+    "cell": "Gas True Up!L4",
+    "name": "fullLoadHpHoursNov",
+    "label": "100% Load Factor HP Hrs. (Nov)",
+    "kind": "number",
+    "value": 10601643.254704481,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 15000000
+   },
+   {
+    "cell": "Gas True Up!M4",
+    "name": "fullLoadHpHoursDec",
+    "label": "100% Load Factor HP Hrs. (Dec)",
+    "kind": "number",
+    "value": 10955031.36319463,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 15000000
+   },
+   {
+    "cell": "Gas True Up!B9",
+    "name": "targetLoadJan",
+    "label": "Band Target/Baseline Usage (Jan)",
+    "kind": "percent",
+    "value": 0.8,
+    "unit": "load factor",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Gas True Up!C9",
+    "name": "targetLoadFeb",
+    "label": "Band Target/Baseline Usage (Feb)",
+    "kind": "percent",
+    "value": 0.8,
+    "unit": "load factor",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Gas True Up!D9",
+    "name": "targetLoadMar",
+    "label": "Band Target/Baseline Usage (Mar)",
+    "kind": "percent",
+    "value": 0.8,
+    "unit": "load factor",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Gas True Up!E9",
+    "name": "targetLoadApr",
+    "label": "Band Target/Baseline Usage (Apr)",
+    "kind": "percent",
+    "value": 0.7,
+    "unit": "load factor",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Gas True Up!F9",
+    "name": "targetLoadMay",
+    "label": "Band Target/Baseline Usage (May)",
+    "kind": "percent",
+    "value": 0.6,
+    "unit": "load factor",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Gas True Up!J9",
+    "name": "targetLoadSep",
+    "label": "Band Target/Baseline Usage (Sep)",
+    "kind": "percent",
+    "value": 0.6,
+    "unit": "load factor",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Gas True Up!K9",
+    "name": "targetLoadOct",
+    "label": "Band Target/Baseline Usage (Oct)",
+    "kind": "percent",
+    "value": 0.7,
+    "unit": "load factor",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Gas True Up!L9",
+    "name": "targetLoadNov",
+    "label": "Band Target/Baseline Usage (Nov)",
+    "kind": "percent",
+    "value": 0.8,
+    "unit": "load factor",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Gas True Up!M9",
+    "name": "targetLoadDec",
+    "label": "Band Target/Baseline Usage (Dec)",
+    "kind": "percent",
+    "value": 0.8,
+    "unit": "load factor",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Gas True Up!B19",
+    "name": "actualUsageJan",
+    "label": "Actual Usage (Jan)",
+    "kind": "number",
+    "value": 8500000,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 12000000
+   },
+   {
+    "cell": "Gas True Up!C19",
+    "name": "actualUsageFeb",
+    "label": "Actual Usage (Feb)",
+    "kind": "number",
+    "value": 9800000,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 12000000
+   },
+   {
+    "cell": "Gas True Up!D19",
+    "name": "actualUsageMar",
+    "label": "Actual Usage (Mar)",
+    "kind": "number",
+    "value": 7000000,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 12000000
+   },
+   {
+    "cell": "Gas True Up!E19",
+    "name": "actualUsageApr",
+    "label": "Actual Usage (Apr)",
+    "kind": "number",
+    "value": 6650000,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 12000000
+   },
+   {
+    "cell": "Gas True Up!F19",
+    "name": "actualUsageMay",
+    "label": "Actual Usage (May)",
+    "kind": "number",
+    "value": 5500000,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 12000000
+   },
+   {
+    "cell": "Gas True Up!J19",
+    "name": "actualUsageSep",
+    "label": "Actual Usage (Sep)",
+    "kind": "number",
+    "value": 7100000,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 12000000
+   },
+   {
+    "cell": "Gas True Up!K19",
+    "name": "actualUsageOct",
+    "label": "Actual Usage (Oct)",
+    "kind": "number",
+    "value": 7500000,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 12000000
+   },
+   {
+    "cell": "Gas True Up!L19",
+    "name": "actualUsageNov",
+    "label": "Actual Usage (Nov)",
+    "kind": "number",
+    "value": 9300000,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 12000000
+   },
+   {
+    "cell": "Gas True Up!M19",
+    "name": "actualUsageDec",
+    "label": "Actual Usage (Dec)",
+    "kind": "number",
+    "value": 8250000,
+    "unit": "HP hrs",
+    "min": 0,
+    "max": 12000000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Gas True Up!N24",
+    "name": "totalAnnualNomination",
+    "label": "Total Annual Nomination",
+    "unit": "MMBTU"
+   },
+   {
+    "cell": "Gas True Up!N22",
+    "name": "totalMinimumDelivery",
+    "label": "Standing Monthly Minimum Delivery (annual)",
+    "unit": "MMBTU"
+   },
+   {
+    "cell": "Gas True Up!N23",
+    "name": "totalExcessDelivery",
+    "label": "Excess Gas (True Up) Delivery (annual)",
+    "unit": "MMBTU"
+   },
+   {
+    "cell": "Gas True Up!N19",
+    "name": "totalActualUsage",
+    "label": "Actual Usage (annual)",
+    "unit": "HP hrs"
+   },
+   {
+    "cell": "Gas True Up!N13",
+    "name": "annualBandMaxHp",
+    "label": "Band Maximum Usage (annual)",
+    "unit": "HP hrs"
+   },
+   {
+    "cell": "Gas True Up!N15",
+    "name": "annualBandMinHp",
+    "label": "Band Minimum Usage (annual)",
+    "unit": "HP hrs"
+   },
+   {
+    "cell": "Gas True Up!D24",
+    "name": "marchNomination",
+    "label": "Total Monthly Nomination (Mar)",
+    "unit": "MMBTU"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Band in load factor",
+    "cells": [
+     "Gas True Up!B8:N10"
+    ],
+    "explanation": "Each month's target load factor (row 9) gets a maximum at +10% and a minimum at -10%; column N averages them."
+   },
+   {
+    "title": "Band in horsepower hours",
+    "cells": [
+     "Gas True Up!B13:N15"
+    ],
+    "explanation": "Converts the load factor band to HP hours by multiplying the 100% load factor hours (row 4) by the target, then ±10%. Column N sums the year."
+   },
+   {
+    "title": "Actual usage",
+    "cells": [
+     "Gas True Up!B19:N19"
+    ],
+    "explanation": "Monthly actual usage in HP hours with annual total."
+   },
+   {
+    "title": "Standing minimum delivery",
+    "cells": [
+     "Gas True Up!B22:N22"
+    ],
+    "explanation": "Minimum monthly gas delivered, equal to band minimum HP hours × 8,000 / 1,000,000 MMBTU."
+   },
+   {
+    "title": "Excess gas true-up",
+    "cells": [
+     "Gas True Up!B23:N23"
+    ],
+    "explanation": "Usage above the band minimum is converted to MMBTU and delivered with a two-month lag; Apr and May excess is delivered in September."
+   },
+   {
+    "title": "Total monthly nomination",
+    "cells": [
+     "Gas True Up!B24:N24"
+    ],
+    "explanation": "Sum of standing minimum and excess true-up delivery for each month and for the year."
+   },
+   {
+    "title": "Spot price band and status",
+    "cells": [
+     "Spot Price True Up!B9:K16",
+     "Spot Price True Up!B21:K21",
+     "Spot Price True Up!B25:K25",
+     "Spot Price True Up!B29:K29"
+    ],
+    "explanation": "Builds the same ±10% band and compares each example's monthly and annual actual usage to label it Above, Below or Within Band, which determines make-whole payments."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Gas True Up!B4:M4 full load HP hours (G4:I4 = 0)\n  const fl = [input.fullLoadHpHoursJan, input.fullLoadHpHoursFeb, input.fullLoadHpHoursMar, input.fullLoadHpHoursApr, input.fullLoadHpHoursMay, 0, 0, 0, input.fullLoadHpHoursSep, input.fullLoadHpHoursOct, input.fullLoadHpHoursNov, input.fullLoadHpHoursDec];\n  // Gas True Up!B9:M9 target load factors (G9:I9 = 0)\n  const tg = [input.targetLoadJan, input.targetLoadFeb, input.targetLoadMar, input.targetLoadApr, input.targetLoadMay, 0, 0, 0, input.targetLoadSep, input.targetLoadOct, input.targetLoadNov, input.targetLoadDec];\n  // Gas True Up!B19:M19 actual usage (G19:I19 = 0)\n  const act = [input.actualUsageJan, input.actualUsageFeb, input.actualUsageMar, input.actualUsageApr, input.actualUsageMay, 0, 0, 0, input.actualUsageSep, input.actualUsageOct, input.actualUsageNov, input.actualUsageDec];\n  // Gas True Up!row 14 target HP hours\n  const target = fl.map((f, i) => f * tg[i]);\n  // Gas True Up!row 13 band max\n  const bandMax = target.map(t => t * (1 + 0.1));\n  // Gas True Up!row 15 band min\n  const bandMin = target.map(t => t * (1 - 0.1));\n  // Gas True Up!N13, N15, N19\n  const annualBandMaxHp = xl.sum(bandMax);\n  const annualBandMinHp = xl.sum(bandMin);\n  const totalActualUsage = xl.sum(act);\n  // Gas True Up!row 22 standing minimum delivery\n  const minDel = bandMin.map(b => (b * 8000) / 1000000);\n  // Excess for a month index\n  const ex = (i) => act[i] > bandMin[i] ? (act[i] - bandMin[i]) * 8000 / 1000000 : 0;\n  // Gas True Up!row 23 excess delivery with lag (indices: Jan0 Feb1 Mar2 Apr3 May4 ... Sep8 Oct9 Nov10 Dec11)\n  const excess = [0, 0, ex(0), ex(1), ex(2), 0, 0, 0, ex(3) + ex(4), 0, ex(8), ex(9)];\n  // Gas True Up!N22, N23\n  const totalMinimumDelivery = xl.sum(minDel);\n  const totalExcessDelivery = xl.sum(excess);\n  // Gas True Up!D24 and N24\n  const marchNomination = minDel[2] + excess[2];\n  const totalAnnualNomination = totalMinimumDelivery + totalExcessDelivery;\n  return { totalAnnualNomination, totalMinimumDelivery, totalExcessDelivery, totalActualUsage, annualBandMaxHp, annualBandMinHp, marchNomination };\n}",
+ "programNotes": "Excess true-up uses a two-month lag; Apr and May excess both land in Sep (J23), Jun-Aug and Oct have no excess delivery, and Nov/Dec excess comes from Sep/Oct usage. Oct (K23) is hardcoded 0 and Jul-Aug columns are zeros; Dec and Nov excess in Nov/Dec usage is never delivered.",
+ "firstDraftProgram": "function calculate(input) {\n  // Gas True Up!B4:M4 full load HP hours (G4:I4 = 0)\n  const fl = [input.fullLoadHpHoursJan, input.fullLoadHpHoursFeb, input.fullLoadHpHoursMar, input.fullLoadHpHoursApr, input.fullLoadHpHoursMay, 0, 0, 0, input.fullLoadHpHoursSep, input.fullLoadHpHoursOct, input.fullLoadHpHoursNov, input.fullLoadHpHoursDec];\n  // Gas True Up!B9:M9 target load factors (G9:I9 = 0)\n  const tg = [input.targetLoadJan, input.targetLoadFeb, input.targetLoadMar, input.targetLoadApr, input.targetLoadMay, 0, 0, 0, input.targetLoadSep, input.targetLoadOct, input.targetLoadNov, input.targetLoadDec];\n  // Gas True Up!B19:M19 actual usage (G19:I19 = 0)\n  const act = [input.actualUsageJan, input.actualUsageFeb, input.actualUsageMar, input.actualUsageApr, input.actualUsageMay, 0, 0, 0, input.actualUsageSep, input.actualUsageOct, input.actualUsageNov, input.actualUsageDec];\n  // Gas True Up!row 14 target HP hours\n  const target = fl.map((f, i) => f * tg[i]);\n  // Gas True Up!row 13 band max\n  const bandMax = target.map(t => t * (1 + 0.1));\n  // Gas True Up!row 15 band min\n  const bandMin = target.map(t => t * (1 - 0.1));\n  // Gas True Up!N13, N15, N19\n  const annualBandMaxHp = xl.sum(bandMax);\n  const annualBandMinHp = xl.sum(bandMin);\n  const totalActualUsage = xl.sum(act);\n  // Gas True Up!row 22 standing minimum delivery\n  const minDel = bandMin.map(b => (b * 8000) / 1000000);\n  // Excess for a month index\n  const ex = (i) => act[i] > bandMin[i] ? (act[i] - bandMin[i]) * 8000 / 1000000 : 0;\n  // Gas True Up!row 23 excess delivery with lag (indices: Jan0 Feb1 Mar2 Apr3 May4 ... Sep8 Oct9 Nov10 Dec11)\n  const excess = [0, 0, ex(0), ex(1), ex(2), 0, 0, 0, ex(3) + ex(4), 0, ex(8), ex(9)];\n  // Gas True Up!N22, N23\n  const totalMinimumDelivery = xl.sum(minDel);\n  const totalExcessDelivery = xl.sum(excess);\n  // Gas True Up!D24 and N24\n  const marchNomination = minDel[2] + excess[2];\n  const totalAnnualNomination = totalMinimumDelivery + totalExcessDelivery;\n  return { totalAnnualNomination, totalMinimumDelivery, totalExcessDelivery, totalActualUsage, annualBandMaxHp, annualBandMinHp, marchNomination };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalAnnualNomination": 0,
+   "totalMinimumDelivery": 0,
+   "totalExcessDelivery": 0,
+   "totalActualUsage": 0,
+   "annualBandMaxHp": 0,
+   "annualBandMinHp": 0,
+   "marchNomination": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 144,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9855,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 4395
+ },
+ "issues": [
+  {
+   "id": "hardcoded-in-formula-run:Gas True Up!G23",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Gas True Up!G23",
+   "severity": "risk",
+   "evidence": "Gas True Up!G23 holds the typed number 0, while the cells before it in the row calculate it with a formula. The same formula here (=+IF(E$19>E$15,(E$19-E$15)*8000/1000000,0)) would give 0 (the same today, but it will not update when inputs change). The same pattern repeats in 1 more cell(s): Gas True Up!H23.",
+   "fix": {
+    "cell": "Gas True Up!G23",
+    "formula": "+IF(E$19>E$15,(E$19-E$15)*8000/1000000,0)"
+   },
+   "cells": [
+    "Gas True Up!G23",
+    "Gas True Up!H23"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalAnnualNomination": 0.622,
+     "totalMinimumDelivery": 0,
+     "totalExcessDelivery": 0.622,
+     "totalActualUsage": 0,
+     "annualBandMaxHp": 0,
+     "annualBandMinHp": 0,
+     "marchNomination": 0
+    },
+    "example": {
+     "inputs": {
+      "fullLoadHpHoursJan": 10955031.36319463,
+      "fullLoadHpHoursFeb": 9894867.037724182,
+      "fullLoadHpHoursMar": 10955031.36319463,
+      "fullLoadHpHoursApr": 0,
+      "fullLoadHpHoursMay": 10955031.36319463,
+      "fullLoadHpHoursSep": 10601643.254704481,
+      "fullLoadHpHoursOct": 10955031.36319463,
+      "fullLoadHpHoursNov": 10601643.254704481,
+      "fullLoadHpHoursDec": 10955031.36319463,
+      "targetLoadJan": 0.8,
+      "targetLoadFeb": 0.8,
+      "targetLoadMar": 0.8,
+      "targetLoadApr": 0.7,
+      "targetLoadMay": 0.6,
+      "targetLoadSep": 0.6,
+      "targetLoadOct": 0.7,
+      "targetLoadNov": 0.8,
+      "targetLoadDec": 0.8,
+      "actualUsageJan": 8500000,
+      "actualUsageFeb": 9800000,
+      "actualUsageMar": 7000000,
+      "actualUsageApr": 6650000,
+      "actualUsageMay": 5500000,
+      "actualUsageSep": 7100000,
+      "actualUsageOct": 7500000,
+      "actualUsageNov": 9300000,
+      "actualUsageDec": 8250000
+     },
+     "output": "totalAnnualNomination",
+     "before": 550993.16194,
+     "after": 604193.16194
+    },
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Typed 0 replaces true-up formula in G23:H23",
+   "why": "Gas True Up!G23 (and H23) hold a typed 0 where the neighbouring months calculate the excess gas true-up, so if usage in those months goes above band the annual Total Annual Nomination (N24) and Excess Gas (N23) will be understated.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 25190,
+   "usd": 0.066566,
+   "inputTokens": 16668,
+   "outputTokens": 3306,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 22477,
+   "usd": 0.026466,
+   "inputTokens": 6658,
+   "outputTokens": 1297,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 7145,
+   "usd": 0.003834,
+   "inputTokens": 1078,
+   "outputTokens": 159,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:35:55.979Z"
+}

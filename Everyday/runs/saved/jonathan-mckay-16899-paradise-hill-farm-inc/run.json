@@ -1,0 +1,478 @@
+{
+ "toolId": "jonathan-mckay-16899-paradise-hill-farm-inc",
+ "version": 1,
+ "createdAt": "2026-12-02T10:38:24.869Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.07119,
+  "inputTokens": 14755,
+  "outputTokens": 4133,
+  "cacheReadTokens": 3495,
+  "cacheWriteTokens": 0,
+  "calls": 2
+ },
+ "timing": {
+  "totalMs": 51870,
+  "stages": {
+   "parse": 8,
+   "graph": 9,
+   "understand": 27128,
+   "prepare": 196,
+   "translate": 7965,
+   "prove": 16553,
+   "audit": 11
+  },
+  "claudeMs": 35092
+ },
+ "workbookMeta": {
+  "fileName": "jonathan_mckay__16899__Paradise Hill Farm Inc..xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Deal Sheet - Buy from Mckay",
+    "ref": "A1:Q37",
+    "cells": 147,
+    "formulas": 56
+   },
+   {
+    "name": "Deal Sheet -sell to client",
+    "ref": "A1:Q37",
+    "cells": 146,
+    "formulas": 56
+   }
+  ],
+  "formulaCells": 112,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Enron Direct Deal Sheet - Paradise Hill Farm Inc.",
+  "summary": "Calculates the term length and monthly gas volumes with fuel surcharge for a deal with Paradise Hill Farm Inc. The deal is booked twice: buying from McKay at 5.65 and selling to the client at 6.80. Used by originators and traders.",
+  "inputs": [
+   {
+    "cell": "Deal Sheet - Buy from Mckay!B6",
+    "name": "dealStartDate",
+    "label": "Deal Start Date",
+    "kind": "number",
+    "value": 37104,
+    "unit": "date",
+    "min": 36500,
+    "max": 40000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!B7",
+    "name": "dealEndDate",
+    "label": "Deal End Date",
+    "kind": "number",
+    "value": 37833,
+    "unit": "date",
+    "min": 36500,
+    "max": 42000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!B10",
+    "name": "fuelRate",
+    "label": "Fuel Rate %",
+    "kind": "percent",
+    "value": 0.01561,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!C15",
+    "name": "rate11VolumeJan",
+    "label": "Rate 11 Volume - January",
+    "kind": "number",
+    "value": 100,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!C16",
+    "name": "rate11VolumeFeb",
+    "label": "Rate 11 Volume - February",
+    "kind": "number",
+    "value": 600,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!C17",
+    "name": "rate11VolumeMar",
+    "label": "Rate 11 Volume - March",
+    "kind": "number",
+    "value": 500,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!C18",
+    "name": "rate11VolumeApr",
+    "label": "Rate 11 Volume - April",
+    "kind": "number",
+    "value": 400,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!C19",
+    "name": "rate11VolumeMay",
+    "label": "Rate 11 Volume - May",
+    "kind": "number",
+    "value": 300,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!C20",
+    "name": "rate11VolumeJun",
+    "label": "Rate 11 Volume - June",
+    "kind": "number",
+    "value": 200,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!C21",
+    "name": "rate11VolumeJul",
+    "label": "Rate 11 Volume - July",
+    "kind": "number",
+    "value": 100,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!C22",
+    "name": "rate11VolumeAug",
+    "label": "Rate 11 Volume - August",
+    "kind": "number",
+    "value": 100,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!C23",
+    "name": "rate11VolumeSep",
+    "label": "Rate 11 Volume - September",
+    "kind": "number",
+    "value": 325,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!C24",
+    "name": "rate11VolumeOct",
+    "label": "Rate 11 Volume - October",
+    "kind": "number",
+    "value": 400,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!C25",
+    "name": "rate11VolumeNov",
+    "label": "Rate 11 Volume - November",
+    "kind": "number",
+    "value": 500,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!C26",
+    "name": "rate11VolumeDec",
+    "label": "Rate 11 Volume - December",
+    "kind": "number",
+    "value": 600,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!D15",
+    "name": "rate13VolumeJan",
+    "label": "Rate 13 Volume - January",
+    "kind": "number",
+    "value": 0,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!D16",
+    "name": "rate13VolumeFeb",
+    "label": "Rate 13 Volume - February",
+    "kind": "number",
+    "value": 0,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!D17",
+    "name": "rate13VolumeMar",
+    "label": "Rate 13 Volume - March",
+    "kind": "number",
+    "value": 0,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!D18",
+    "name": "rate13VolumeApr",
+    "label": "Rate 13 Volume - April",
+    "kind": "number",
+    "value": 0,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!D19",
+    "name": "rate13VolumeMay",
+    "label": "Rate 13 Volume - May",
+    "kind": "number",
+    "value": 0,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!D20",
+    "name": "rate13VolumeJun",
+    "label": "Rate 13 Volume - June",
+    "kind": "number",
+    "value": 0,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!D21",
+    "name": "rate13VolumeJul",
+    "label": "Rate 13 Volume - July",
+    "kind": "number",
+    "value": 0,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!D22",
+    "name": "rate13VolumeAug",
+    "label": "Rate 13 Volume - August",
+    "kind": "number",
+    "value": 0,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!D23",
+    "name": "rate13VolumeSep",
+    "label": "Rate 13 Volume - September",
+    "kind": "number",
+    "value": 0,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!D24",
+    "name": "rate13VolumeOct",
+    "label": "Rate 13 Volume - October",
+    "kind": "number",
+    "value": 0,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!D25",
+    "name": "rate13VolumeNov",
+    "label": "Rate 13 Volume - November",
+    "kind": "number",
+    "value": 0,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!D26",
+    "name": "rate13VolumeDec",
+    "label": "Rate 13 Volume - December",
+    "kind": "number",
+    "value": 0,
+    "unit": "GJ",
+    "min": 0,
+    "max": 2000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Deal Sheet - Buy from Mckay!G28",
+    "name": "totalVolumeWithFuel",
+    "label": "Total volume including fuel",
+    "unit": "GJ"
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!E28",
+    "name": "totalCombinedVolume",
+    "label": "Total combined volume",
+    "unit": "GJ"
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!F28",
+    "name": "totalFuel",
+    "label": "Total fuel",
+    "unit": "GJ"
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!B8",
+    "name": "termMonths",
+    "label": "Term Duration (months)",
+    "unit": "months"
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!C28",
+    "name": "totalRate11Volume",
+    "label": "Total Rate 11 Volume",
+    "unit": "GJ"
+   },
+   {
+    "cell": "Deal Sheet - Buy from Mckay!D28",
+    "name": "totalRate13Volume",
+    "label": "Total Rate 13 Volume",
+    "unit": "GJ"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Term duration",
+    "cells": [
+     "Deal Sheet - Buy from Mckay!B8"
+    ],
+    "explanation": "Converts the days between the deal start date (B6) and end date (B7) into rounded months, using 365/12 days per month."
+   },
+   {
+    "title": "Start month marker",
+    "cells": [
+     "Deal Sheet - Buy from Mckay!P1",
+     "Deal Sheet - Buy from Mckay!Q1",
+     "Deal Sheet - Buy from Mckay!A15:A26"
+    ],
+    "explanation": "Finds the month name of the start date via the month list in N1:O12 and flags the matching row in the monthly table with 'Start Month'."
+   },
+   {
+    "title": "Monthly volumes and fuel",
+    "cells": [
+     "Deal Sheet - Buy from Mckay!E15:G26"
+    ],
+    "explanation": "For each month, adds Rate 11 and Rate 13 volumes, calculates fuel as volume times fuel rate (B10), and gives total volume rounded to whole units."
+   },
+   {
+    "title": "Totals",
+    "cells": [
+     "Deal Sheet - Buy from Mckay!C28:G28"
+    ],
+    "explanation": "Sums each volume, fuel and total column over the 12 months. The sell-to-client sheet repeats this logic with its own price of 6.80."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Deal Sheet - Buy from Mckay!B8 term months\n  const termMonths = xl.round((input.dealEndDate - input.dealStartDate) / (365 / 12), 0);\n  // Deal Sheet - Buy from Mckay!B10 fuel rate\n  const fuelRate = input.fuelRate;\n  // Deal Sheet - Buy from Mckay!C15:C26 rate 11 volumes\n  const r11 = [input.rate11VolumeJan, input.rate11VolumeFeb, input.rate11VolumeMar, input.rate11VolumeApr, input.rate11VolumeMay, input.rate11VolumeJun, input.rate11VolumeJul, input.rate11VolumeAug, input.rate11VolumeSep, input.rate11VolumeOct, input.rate11VolumeNov, input.rate11VolumeDec];\n  // Deal Sheet - Buy from Mckay!D15:D26 rate 13 volumes\n  const r13 = [input.rate13VolumeJan, input.rate13VolumeFeb, input.rate13VolumeMar, input.rate13VolumeApr, input.rate13VolumeMay, input.rate13VolumeJun, input.rate13VolumeJul, input.rate13VolumeAug, input.rate13VolumeSep, input.rate13VolumeOct, input.rate13VolumeNov, input.rate13VolumeDec];\n  const combined = [];\n  const fuel = [];\n  const withFuel = [];\n  for (let i = 0; i < 12; i++) {\n    // Deal Sheet - Buy from Mckay!E15:E26 combined volume\n    const e = xl.num(r11[i]) + xl.num(r13[i]);\n    // Deal Sheet - Buy from Mckay!F15:F26 fuel\n    const f = xl.round(e * xl.num(fuelRate), 2);\n    // Deal Sheet - Buy from Mckay!G15:G26 total with fuel\n    const g = xl.round(e + f, 0);\n    combined.push(e);\n    fuel.push(f);\n    withFuel.push(g);\n  }\n  // Deal Sheet - Buy from Mckay!C28:G28 totals\n  return {\n    totalVolumeWithFuel: xl.sum(withFuel),\n    totalCombinedVolume: xl.sum(combined),\n    totalFuel: xl.sum(fuel),\n    termMonths: termMonths,\n    totalRate11Volume: xl.sum(r11),\n    totalRate13Volume: xl.sum(r13)\n  };\n}",
+ "programNotes": "Fuel is rounded to 2 decimals per month and total volume is rounded to whole units per month before summing, so totals differ from rounding the raw sums.",
+ "firstDraftProgram": "function calculate(input) {\n  // Deal Sheet - Buy from Mckay!B8 term months\n  const termMonths = xl.round((input.dealEndDate - input.dealStartDate) / (365 / 12), 0);\n  // Deal Sheet - Buy from Mckay!B10 fuel rate\n  const fuelRate = input.fuelRate;\n  // Deal Sheet - Buy from Mckay!C15:C26 rate 11 volumes\n  const r11 = [input.rate11VolumeJan, input.rate11VolumeFeb, input.rate11VolumeMar, input.rate11VolumeApr, input.rate11VolumeMay, input.rate11VolumeJun, input.rate11VolumeJul, input.rate11VolumeAug, input.rate11VolumeSep, input.rate11VolumeOct, input.rate11VolumeNov, input.rate11VolumeDec];\n  // Deal Sheet - Buy from Mckay!D15:D26 rate 13 volumes\n  const r13 = [input.rate13VolumeJan, input.rate13VolumeFeb, input.rate13VolumeMar, input.rate13VolumeApr, input.rate13VolumeMay, input.rate13VolumeJun, input.rate13VolumeJul, input.rate13VolumeAug, input.rate13VolumeSep, input.rate13VolumeOct, input.rate13VolumeNov, input.rate13VolumeDec];\n  const combined = [];\n  const fuel = [];\n  const withFuel = [];\n  for (let i = 0; i < 12; i++) {\n    // Deal Sheet - Buy from Mckay!E15:E26 combined volume\n    const e = xl.num(r11[i]) + xl.num(r13[i]);\n    // Deal Sheet - Buy from Mckay!F15:F26 fuel\n    const f = xl.round(e * xl.num(fuelRate), 2);\n    // Deal Sheet - Buy from Mckay!G15:G26 total with fuel\n    const g = xl.round(e + f, 0);\n    combined.push(e);\n    fuel.push(f);\n    withFuel.push(g);\n  }\n  // Deal Sheet - Buy from Mckay!C28:G28 totals\n  return {\n    totalVolumeWithFuel: xl.sum(withFuel),\n    totalCombinedVolume: xl.sum(combined),\n    totalFuel: xl.sum(fuel),\n    termMonths: termMonths,\n    totalRate11Volume: xl.sum(r11),\n    totalRate13Volume: xl.sum(r13)\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalVolumeWithFuel": 0,
+   "totalCombinedVolume": 0,
+   "totalFuel": 0,
+   "termMonths": 0,
+   "totalRate11Volume": 0,
+   "totalRate13Volume": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 96,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9903,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 16551
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 27128,
+   "usd": 0.050258,
+   "inputTokens": 9289,
+   "outputTokens": 3151,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 7964,
+   "usd": 0.020932,
+   "inputTokens": 5466,
+   "outputTokens": 982,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:38:24.870Z"
+}

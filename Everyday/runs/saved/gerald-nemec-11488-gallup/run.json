@@ -1,0 +1,682 @@
+{
+ "toolId": "gerald-nemec-11488-gallup",
+ "version": 1,
+ "createdAt": "2026-12-02T10:35:35.200Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.09482,
+  "inputTokens": 15771,
+  "outputTokens": 6284,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 51718,
+  "stages": {
+   "parse": 18,
+   "graph": 6,
+   "understand": 19777,
+   "prepare": 260,
+   "translate": 17529,
+   "prove": 6410,
+   "audit": 2600,
+   "explain": 5118
+  },
+  "claudeMs": 42420
+ },
+ "workbookMeta": {
+  "fileName": "gerald_nemec__11488__Gallup.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Rate 19",
+    "ref": "A1:K57",
+    "cells": 124,
+    "formulas": 69
+   },
+   {
+    "name": "Rate 21",
+    "ref": "A1:K52",
+    "cells": 102,
+    "formulas": 53
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 122,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Gallup Electric Compressor – Coincidental Peak Demand Rebate Calculation",
+  "summary": "Calculates the demand rebate for the Transwestern Gallup electric compressor under Rate 19 (2nd quarter) and Rate 21 (3rd and 4th quarter). It compares the demand charge received with the electric demand and energy charges, including PUC surcharge and gross receipts tax, to arrive at the total rebate.",
+  "inputs": [
+   {
+    "cell": "Rate 19!F10",
+    "name": "rate19KwJuly",
+    "label": "Kw (first month)",
+    "kind": "number",
+    "value": 8275.2,
+    "unit": "kW",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "Rate 19!G10",
+    "name": "rate19KwAugust",
+    "label": "Kw (second month)",
+    "kind": "number",
+    "value": 9254,
+    "unit": "kW",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "Rate 19!F12",
+    "name": "rate19DemandChargeFirstMonth",
+    "label": "Demand Charges/10,000 Kw (first month)",
+    "kind": "number",
+    "value": 130721,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "Rate 19!G12",
+    "name": "rate19DemandChargeSecondMonth",
+    "label": "Demand Charges/10,000 Kw (second month)",
+    "kind": "number",
+    "value": 130721,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "Rate 19!E15",
+    "name": "rate19TransmissionRate",
+    "label": "Transmission Rate",
+    "kind": "number",
+    "value": 3.11,
+    "unit": "USD/kW",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "Rate 19!E16",
+    "name": "rate19DistributionRate",
+    "label": "Distribution Rate",
+    "kind": "number",
+    "value": 0.5,
+    "unit": "USD/kW",
+    "min": 0,
+    "max": 5
+   },
+   {
+    "cell": "Rate 19!E19",
+    "name": "rate19DemandPucSurcharge",
+    "label": "PUC Surcharge (demand)",
+    "kind": "percent",
+    "value": 0.005,
+    "unit": "%",
+    "min": 0,
+    "max": 0.05
+   },
+   {
+    "cell": "Rate 19!E22",
+    "name": "rate19DemandGrossReceiptsTax",
+    "label": "Gross Receipts Tax (demand)",
+    "kind": "percent",
+    "value": 0.05875,
+    "unit": "%",
+    "min": 0,
+    "max": 0.15
+   },
+   {
+    "cell": "Rate 19!F27",
+    "name": "rate19KwhFirstMonth",
+    "label": "Kwh (first month)",
+    "kind": "number",
+    "value": 4231512,
+    "unit": "kWh",
+    "min": 0,
+    "max": 10000000
+   },
+   {
+    "cell": "Rate 19!G27",
+    "name": "rate19KwhSecondMonth",
+    "label": "Kwh (second month)",
+    "kind": "number",
+    "value": 5097423,
+    "unit": "kWh",
+    "min": 0,
+    "max": 10000000
+   },
+   {
+    "cell": "Rate 19!E29",
+    "name": "energyChargeRate19",
+    "label": "Energy Charge Rate 19",
+    "kind": "number",
+    "value": 0.033727,
+    "unit": "USD/kWh",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Rate 19!E30",
+    "name": "energyChargeRate21",
+    "label": "Energy Charge Rate 21",
+    "kind": "number",
+    "value": 0.01762,
+    "unit": "USD/kWh",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "Rate 19!E37",
+    "name": "rate19EnergyPucSurcharge",
+    "label": "PUC Surcharge (energy)",
+    "kind": "percent",
+    "value": 0.005,
+    "unit": "%",
+    "min": 0,
+    "max": 0.05
+   },
+   {
+    "cell": "Rate 19!E40",
+    "name": "rate19EnergyGrossReceiptsTax",
+    "label": "Gross Receipts Tax (energy)",
+    "kind": "percent",
+    "value": 0.05875,
+    "unit": "%",
+    "min": 0,
+    "max": 0.15
+   },
+   {
+    "cell": "Rate 21!F10",
+    "name": "rate21GenKwMonth1",
+    "label": "Kw - Generation (month 1)",
+    "kind": "number",
+    "value": 4876.8,
+    "unit": "kW",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "Rate 21!G10",
+    "name": "rate21GenKwMonth2",
+    "label": "Kw - Generation (month 2)",
+    "kind": "number",
+    "value": 8890,
+    "unit": "kW",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "Rate 21!H10",
+    "name": "rate21GenKwMonth3",
+    "label": "Kw - Generation (month 3)",
+    "kind": "number",
+    "value": 8918,
+    "unit": "kW",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "Rate 21!K10",
+    "name": "rate21GenKwQ4",
+    "label": "Kw - Generation (4th Quarter)",
+    "kind": "number",
+    "value": 6854,
+    "unit": "kW",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "Rate 21!F11",
+    "name": "rate21TransKwMonth1",
+    "label": "Kw - Transmission (month 1)",
+    "kind": "number",
+    "value": 7372.8,
+    "unit": "kW",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "Rate 21!G11",
+    "name": "rate21TransKwMonth2",
+    "label": "Kw - Transmission (month 2)",
+    "kind": "number",
+    "value": 9427.2,
+    "unit": "kW",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "Rate 21!H11",
+    "name": "rate21TransKwMonth3",
+    "label": "Kw - Transmission (month 3)",
+    "kind": "number",
+    "value": 8621,
+    "unit": "kW",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "Rate 21!K11",
+    "name": "rate21TransKwQ4",
+    "label": "Kw - Transmission (4th Quarter)",
+    "kind": "number",
+    "value": 7574,
+    "unit": "kW",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "Rate 21!F13",
+    "name": "rate21DemandChargeMonth1",
+    "label": "Demand Charges/10,000 Kw (month 1)",
+    "kind": "number",
+    "value": 130721,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "Rate 21!G13",
+    "name": "rate21DemandChargeMonth2",
+    "label": "Demand Charges/10,000 Kw (month 2)",
+    "kind": "number",
+    "value": 130721,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "Rate 21!H13",
+    "name": "rate21DemandChargeMonth3",
+    "label": "Demand Charges/10,000 Kw (month 3)",
+    "kind": "number",
+    "value": 130721,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "Rate 21!K13",
+    "name": "rate21DemandChargeQ4",
+    "label": "Demand Charges/10,000 Kw (4th Quarter)",
+    "kind": "number",
+    "value": 130721,
+    "unit": "USD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "Rate 21!E16",
+    "name": "rate21GenerationRate",
+    "label": "Generation Rate",
+    "kind": "number",
+    "value": 8.86,
+    "unit": "USD/kW",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "Rate 21!E17",
+    "name": "rate21DistributionRate",
+    "label": "Distribution Rate",
+    "kind": "number",
+    "value": 3.35,
+    "unit": "USD/kW",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "Rate 21!E20",
+    "name": "rate21PucSurcharge",
+    "label": "PUC Surcharge",
+    "kind": "percent",
+    "value": 0.005,
+    "unit": "%",
+    "min": 0,
+    "max": 0.05
+   },
+   {
+    "cell": "Rate 21!E23",
+    "name": "rate21GrossReceiptsTax",
+    "label": "Gross Receipts Tax",
+    "kind": "percent",
+    "value": 0.05875,
+    "unit": "%",
+    "min": 0,
+    "max": 0.15
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Rate 19!I45",
+    "name": "rate19TotalRebate",
+    "label": "Total Rebate (Rate 19)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Rate 19!G48",
+    "name": "rate19CumulativeTotal",
+    "label": "Cumulative Total (Rate 19)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Rate 21!I26",
+    "name": "rate21QuarterRebate",
+    "label": "Total Rebate (Rate 21, 3rd Quarter)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Rate 21!H29",
+    "name": "rate21CumulativeTotal",
+    "label": "Cumulative Total (Rate 21, 3rd Quarter)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Rate 21!K29",
+    "name": "rate21Q4Rebate",
+    "label": "Total Rebate (4th Quarter)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Rate 19!I23",
+    "name": "rate19TotalDemandCharge",
+    "label": "Total Demand Charge (Rate 19)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Rate 19!I41",
+    "name": "rate19TotalEnergyCharge",
+    "label": "Total Energy Charge (Rate 19)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Rate 21!I24",
+    "name": "rate21TotalDemandCharge",
+    "label": "Total Demand Charge (Rate 21)",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Horsepower and demand volumes",
+    "cells": [
+     "Rate 19!F9:I10",
+     "Rate 21!F9:K11"
+    ],
+    "explanation": "Converts the metered kW into horsepower and totals kW by month and quarter. Rate 21 adds generation and transmission kW."
+   },
+   {
+    "title": "Kw charge (Rate 19)",
+    "cells": [
+     "Rate 19!F15:I17"
+    ],
+    "explanation": "Multiplies monthly kW by the transmission and distribution rates in E15:E16 to get the subtotal kW charge."
+   },
+   {
+    "title": "Demand taxes and total demand charge (Rate 19)",
+    "cells": [
+     "Rate 19!F19:I23"
+    ],
+    "explanation": "Adds the PUC surcharge and the gross receipts tax to the kW charge to give the Total Demand Charge."
+   },
+   {
+    "title": "Demand rebate (Rate 19)",
+    "cells": [
+     "Rate 19!F25:I25"
+    ],
+    "explanation": "The demand charge received (row 12) minus the total demand charge in row 23 gives the demand rebate."
+   },
+   {
+    "title": "Energy charge difference and passthrough",
+    "cells": [
+     "Rate 19!F27:I35"
+    ],
+    "explanation": "Prices kWh at the Rate 19 and Rate 21 energy rates, takes the difference, and applies the passthrough credit to get the subtotal energy charge."
+   },
+   {
+    "title": "Energy taxes and energy payment",
+    "cells": [
+     "Rate 19!F37:I43"
+    ],
+    "explanation": "Adds PUC surcharge and gross receipts tax to the energy subtotal. The total becomes the energy payment."
+   },
+   {
+    "title": "Total rebate and cumulative (Rate 19)",
+    "cells": [
+     "Rate 19!F45:I45",
+     "Rate 19!F48:G48"
+    ],
+    "explanation": "Total rebate is the demand rebate less the energy payment, accumulated across the months."
+   },
+   {
+    "title": "Demand charge (Rate 21)",
+    "cells": [
+     "Rate 21!F16:K24"
+    ],
+    "explanation": "Calculates generation and distribution charges per kW, then adds PUC surcharge and gross receipts tax to get the total demand charge per month, with Q4 in column K."
+   },
+   {
+    "title": "Rebate and cumulative (Rate 21)",
+    "cells": [
+     "Rate 21!F26:K26",
+     "Rate 21!F29:K29"
+    ],
+    "explanation": "Rebate equals demand charges received minus the total demand charge, accumulated through the 3rd quarter; the 4th quarter is shown separately."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Rate 19!F15:G15 transmission charge\n  const f15 = input.rate19KwJuly * input.rate19TransmissionRate;\n  const g15 = input.rate19KwAugust * input.rate19TransmissionRate;\n  // Rate 19!F16:G16 distribution charge\n  const f16 = input.rate19KwJuly * input.rate19DistributionRate;\n  const g16 = input.rate19KwAugust * input.rate19DistributionRate;\n  // Rate 19!F17:G17 subtotal kW charge\n  const f17 = f15 + f16;\n  const g17 = g15 + g16;\n  // Rate 19!F19:G19 PUC surcharge\n  const f19 = f17 * input.rate19DemandPucSurcharge;\n  const g19 = g17 * input.rate19DemandPucSurcharge;\n  // Rate 19!F20:G20 subtotal before GRT\n  const f20 = f17 + f19;\n  const g20 = g17 + g19;\n  // Rate 19!F22:G22 gross receipts tax\n  const f22 = f20 * input.rate19DemandGrossReceiptsTax;\n  const g22 = g20 * input.rate19DemandGrossReceiptsTax;\n  // Rate 19!F23:G23 total demand charge\n  const f23 = f20 + f22;\n  const g23 = g20 + g22;\n  // Rate 19!I23\n  const rate19TotalDemandCharge = f23 + g23;\n  // Rate 19!F25:G25 demand rebate\n  const f25 = input.rate19DemandChargeFirstMonth - f23;\n  const g25 = input.rate19DemandChargeSecondMonth - g23;\n  // Rate 19!E31 energy rate difference\n  const e31 = input.energyChargeRate19 - input.energyChargeRate21;\n  // Rate 19!F31:G31\n  const f31 = input.rate19KwhFirstMonth * e31;\n  const g31 = input.rate19KwhSecondMonth * e31;\n  // Rate 19!D34:E34 hardcoded passthrough credits\n  const d34 = -0.0072917435;\n  const e34 = -0.009473893;\n  // Rate 19!F34:G34\n  const f34 = input.rate19KwhFirstMonth * d34;\n  const g34 = input.rate19KwhSecondMonth * e34;\n  // Rate 19!F35:G35 subtotal energy charge\n  const f35 = f31 + f34;\n  const g35 = g31 + g34;\n  // Rate 19!F37:G37 PUC surcharge\n  const f37 = f35 * input.rate19EnergyPucSurcharge;\n  const g37 = g35 * input.rate19EnergyPucSurcharge;\n  // Rate 19!F38:G38\n  const f38 = f35 + f37;\n  const g38 = g35 + g37;\n  // Rate 19!F40:G40 GRT\n  const f40 = f38 * input.rate19EnergyGrossReceiptsTax;\n  const g40 = g38 * input.rate19EnergyGrossReceiptsTax;\n  // Rate 19!F41:G41 total energy charge\n  const f41 = f38 + f40;\n  const g41 = g38 + g40;\n  // Rate 19!I41\n  const rate19TotalEnergyCharge = f41 + g41;\n  // Rate 19!F45:G45 total rebate\n  const f45 = f25 - f41;\n  const g45 = g25 - g41;\n  // Rate 19!I45\n  const rate19TotalRebate = f45 + g45;\n  // Rate 19!G48\n  const rate19CumulativeTotal = g45 + f45;\n\n  // Rate 21 per-column demand charge\n  function r21(gen, trans) {\n    // Rate 21!row16 generation, row17 distribution\n    const gc = gen * input.rate21GenerationRate;\n    const dc = trans * input.rate21DistributionRate;\n    // Rate 21!row18 subtotal\n    const sub = gc + dc;\n    // Rate 21!row20 PUC\n    const puc = sub * input.rate21PucSurcharge;\n    // Rate 21!row21\n    const pre = sub + puc;\n    // Rate 21!row23 GRT\n    const grt = pre * input.rate21GrossReceiptsTax;\n    // Rate 21!row24\n    return pre + grt;\n  }\n  const f24 = r21(input.rate21GenKwMonth1, input.rate21TransKwMonth1);\n  const g24 = r21(input.rate21GenKwMonth2, input.rate21TransKwMonth2);\n  const h24 = r21(input.rate21GenKwMonth3, input.rate21TransKwMonth3);\n  const k24 = r21(input.rate21GenKwQ4, input.rate21TransKwQ4);\n  // Rate 21!I24\n  const rate21TotalDemandCharge = f24 + g24 + h24;\n  // Rate 21!F26:H26, K26 rebates\n  const f26 = input.rate21DemandChargeMonth1 - f24;\n  const g26 = input.rate21DemandChargeMonth2 - g24;\n  const h26 = input.rate21DemandChargeMonth3 - h24;\n  const k26 = input.rate21DemandChargeQ4 - k24;\n  // Rate 21!I26\n  const rate21QuarterRebate = f26 + g26 + h26;\n  // Rate 21!F29:H29 cumulative\n  const f29 = f26;\n  const g29 = f29 + g26;\n  const h29 = g29 + h26;\n  // Rate 21!K29\n  const rate21Q4Rebate = k26;\n\n  return {\n    rate19TotalRebate,\n    rate19CumulativeTotal,\n    rate21QuarterRebate,\n    rate21CumulativeTotal: h29,\n    rate21Q4Rebate,\n    rate19TotalDemandCharge,\n    rate19TotalEnergyCharge,\n    rate21TotalDemandCharge\n  };\n}",
+ "programNotes": "Energy passthrough credits (-0.0072917435 and -0.009473893 per kWh) are hardcoded in Rate 19!D34:E34 and applied to the first and second months respectively; the demand rebate subtracts the total demand charge from the demand charge input value as-is (not scaled by kW/10,000).",
+ "firstDraftProgram": "function calculate(input) {\n  // Rate 19!F15:G15 transmission charge\n  const f15 = input.rate19KwJuly * input.rate19TransmissionRate;\n  const g15 = input.rate19KwAugust * input.rate19TransmissionRate;\n  // Rate 19!F16:G16 distribution charge\n  const f16 = input.rate19KwJuly * input.rate19DistributionRate;\n  const g16 = input.rate19KwAugust * input.rate19DistributionRate;\n  // Rate 19!F17:G17 subtotal kW charge\n  const f17 = f15 + f16;\n  const g17 = g15 + g16;\n  // Rate 19!F19:G19 PUC surcharge\n  const f19 = f17 * input.rate19DemandPucSurcharge;\n  const g19 = g17 * input.rate19DemandPucSurcharge;\n  // Rate 19!F20:G20 subtotal before GRT\n  const f20 = f17 + f19;\n  const g20 = g17 + g19;\n  // Rate 19!F22:G22 gross receipts tax\n  const f22 = f20 * input.rate19DemandGrossReceiptsTax;\n  const g22 = g20 * input.rate19DemandGrossReceiptsTax;\n  // Rate 19!F23:G23 total demand charge\n  const f23 = f20 + f22;\n  const g23 = g20 + g22;\n  // Rate 19!I23\n  const rate19TotalDemandCharge = f23 + g23;\n  // Rate 19!F25:G25 demand rebate\n  const f25 = input.rate19DemandChargeFirstMonth - f23;\n  const g25 = input.rate19DemandChargeSecondMonth - g23;\n  // Rate 19!E31 energy rate difference\n  const e31 = input.energyChargeRate19 - input.energyChargeRate21;\n  // Rate 19!F31:G31\n  const f31 = input.rate19KwhFirstMonth * e31;\n  const g31 = input.rate19KwhSecondMonth * e31;\n  // Rate 19!D34:E34 hardcoded passthrough credits\n  const d34 = -0.0072917435;\n  const e34 = -0.009473893;\n  // Rate 19!F34:G34\n  const f34 = input.rate19KwhFirstMonth * d34;\n  const g34 = input.rate19KwhSecondMonth * e34;\n  // Rate 19!F35:G35 subtotal energy charge\n  const f35 = f31 + f34;\n  const g35 = g31 + g34;\n  // Rate 19!F37:G37 PUC surcharge\n  const f37 = f35 * input.rate19EnergyPucSurcharge;\n  const g37 = g35 * input.rate19EnergyPucSurcharge;\n  // Rate 19!F38:G38\n  const f38 = f35 + f37;\n  const g38 = g35 + g37;\n  // Rate 19!F40:G40 GRT\n  const f40 = f38 * input.rate19EnergyGrossReceiptsTax;\n  const g40 = g38 * input.rate19EnergyGrossReceiptsTax;\n  // Rate 19!F41:G41 total energy charge\n  const f41 = f38 + f40;\n  const g41 = g38 + g40;\n  // Rate 19!I41\n  const rate19TotalEnergyCharge = f41 + g41;\n  // Rate 19!F45:G45 total rebate\n  const f45 = f25 - f41;\n  const g45 = g25 - g41;\n  // Rate 19!I45\n  const rate19TotalRebate = f45 + g45;\n  // Rate 19!G48\n  const rate19CumulativeTotal = g45 + f45;\n\n  // Rate 21 per-column demand charge\n  function r21(gen, trans) {\n    // Rate 21!row16 generation, row17 distribution\n    const gc = gen * input.rate21GenerationRate;\n    const dc = trans * input.rate21DistributionRate;\n    // Rate 21!row18 subtotal\n    const sub = gc + dc;\n    // Rate 21!row20 PUC\n    const puc = sub * input.rate21PucSurcharge;\n    // Rate 21!row21\n    const pre = sub + puc;\n    // Rate 21!row23 GRT\n    const grt = pre * input.rate21GrossReceiptsTax;\n    // Rate 21!row24\n    return pre + grt;\n  }\n  const f24 = r21(input.rate21GenKwMonth1, input.rate21TransKwMonth1);\n  const g24 = r21(input.rate21GenKwMonth2, input.rate21TransKwMonth2);\n  const h24 = r21(input.rate21GenKwMonth3, input.rate21TransKwMonth3);\n  const k24 = r21(input.rate21GenKwQ4, input.rate21TransKwQ4);\n  // Rate 21!I24\n  const rate21TotalDemandCharge = f24 + g24 + h24;\n  // Rate 21!F26:H26, K26 rebates\n  const f26 = input.rate21DemandChargeMonth1 - f24;\n  const g26 = input.rate21DemandChargeMonth2 - g24;\n  const h26 = input.rate21DemandChargeMonth3 - h24;\n  const k26 = input.rate21DemandChargeQ4 - k24;\n  // Rate 21!I26\n  const rate21QuarterRebate = f26 + g26 + h26;\n  // Rate 21!F29:H29 cumulative\n  const f29 = f26;\n  const g29 = f29 + g26;\n  const h29 = g29 + h26;\n  // Rate 21!K29\n  const rate21Q4Rebate = k26;\n\n  return {\n    rate19TotalRebate,\n    rate19CumulativeTotal,\n    rate21QuarterRebate,\n    rate21CumulativeTotal: h29,\n    rate21Q4Rebate,\n    rate19TotalDemandCharge,\n    rate19TotalEnergyCharge,\n    rate21TotalDemandCharge\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "rate19TotalRebate": 0,
+   "rate19CumulativeTotal": 0,
+   "rate21QuarterRebate": 0,
+   "rate21CumulativeTotal": 0,
+   "rate21Q4Rebate": 0,
+   "rate19TotalDemandCharge": 0,
+   "rate19TotalEnergyCharge": 0,
+   "rate21TotalDemandCharge": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 114,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9885,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 6408
+ },
+ "issues": [],
+ "intentional": [
+  {
+   "id": "sum-misses-row:Rate 19!F35",
+   "kind": "sum-misses-row",
+   "cell": "Rate 19!F35",
+   "severity": "money",
+   "evidence": "Rate 19!F35 adds up F31:F34, but Rate 19!F30 right above it holds 74559.24144 and is left out. Total now 37301.863663; including it gives 111861.1051. The same pattern repeats in 1 more cell(s): Rate 19!G35.",
+   "fix": {
+    "cell": "Rate 19!F35",
+    "formula": "SUM(F30:F34)"
+   },
+   "cells": [
+    "Rate 19!F35",
+    "Rate 19!G35"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "rate19TotalRebate": 0.827,
+     "rate19CumulativeTotal": 0.827,
+     "rate21QuarterRebate": 0,
+     "rate21CumulativeTotal": 0,
+     "rate21Q4Rebate": 0,
+     "rate19TotalDemandCharge": 0,
+     "rate19TotalEnergyCharge": 0.827,
+     "rate21TotalDemandCharge": 0
+    },
+    "example": {
+     "inputs": {
+      "rate19KwJuly": 8275.2,
+      "rate19KwAugust": 9254,
+      "rate19DemandChargeFirstMonth": 130721,
+      "rate19DemandChargeSecondMonth": 130721,
+      "rate19TransmissionRate": 3.11,
+      "rate19DistributionRate": 0.5,
+      "rate19DemandPucSurcharge": 0.005,
+      "rate19DemandGrossReceiptsTax": 0.05875,
+      "rate19KwhFirstMonth": 4231512,
+      "rate19KwhSecondMonth": 5097423,
+      "energyChargeRate19": 0.033727,
+      "energyChargeRate21": 0.01762,
+      "rate19EnergyPucSurcharge": 0.005,
+      "rate19EnergyGrossReceiptsTax": 0.05875,
+      "rate21GenKwMonth1": 4876.8,
+      "rate21GenKwMonth2": 8890,
+      "rate21GenKwMonth3": 8918,
+      "rate21GenKwQ4": 6854,
+      "rate21TransKwMonth1": 7372.8,
+      "rate21TransKwMonth2": 9427.2,
+      "rate21TransKwMonth3": 8621,
+      "rate21TransKwQ4": 7574,
+      "rate21DemandChargeMonth1": 130721,
+      "rate21DemandChargeMonth2": 130721,
+      "rate21DemandChargeMonth3": 130721,
+      "rate21DemandChargeQ4": 130721,
+      "rate21GenerationRate": 8.86,
+      "rate21DistributionRate": 3.35,
+      "rate21PucSurcharge": 0.005,
+      "rate21GrossReceiptsTax": 0.05875
+     },
+     "output": "rate19TotalRebate",
+     "before": 118440.87463,
+     "after": 39106.579774
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Energy subtotal skips Rate 21 energy row",
+   "why": "Rate 19!F35 sums F31:F34 and leaves out F30, which is a separate Rate 21 energy charge already added into the total by I30 (=SUM(E30:H30)), so adding it to F35 would double count.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Rate 19!I25",
+   "kind": "inconsistent-formula",
+   "cell": "Rate 19!I25",
+   "severity": "risk",
+   "evidence": "Rate 19!I25 has =SUM(F25:H25), but the cells above and below (I24, I26) follow the pattern =SUM(F25:G25). Today it gives 194108.87311; with the pattern it would give 194108.87311. The same pattern repeats in 4 more cell(s): Rate 21!I9, Rate 21!I18, Rate 21!I21, Rate 21!I24.",
+   "fix": {
+    "cell": "Rate 19!I25",
+    "formula": "SUM(F25:G25)"
+   },
+   "cells": [
+    "Rate 19!I25",
+    "Rate 21!I9",
+    "Rate 21!I18",
+    "Rate 21!I21",
+    "Rate 21!I24"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "rate19TotalRebate": 0,
+     "rate19CumulativeTotal": 0,
+     "rate21QuarterRebate": 0,
+     "rate21CumulativeTotal": 0,
+     "rate21Q4Rebate": 0,
+     "rate19TotalDemandCharge": 0,
+     "rate19TotalEnergyCharge": 0,
+     "rate21TotalDemandCharge": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Total sums one extra empty column",
+   "why": "Rate 19!I25 uses SUM(F25:H25) instead of SUM(F25:G25), but both give 194108.873113975, so the money is unaffected.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 19775,
+   "usd": 0.051182,
+   "inputTokens": 6786,
+   "outputTokens": 3744,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 17528,
+   "usd": 0.037436,
+   "inputTokens": 7153,
+   "outputTokens": 2295,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 5117,
+   "usd": 0.006202,
+   "inputTokens": 1832,
+   "outputTokens": 245,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:35:35.201Z"
+}

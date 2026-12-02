@@ -1,36 +1,36 @@
 {
  "toolId": "daren-farmer-6521-3rdrev",
  "version": 1,
- "createdAt": "2026-12-02T10:24:22.230Z",
+ "createdAt": "2026-12-02T10:34:43.478Z",
  "source": "saved",
  "claudeMode": "live",
  "models": {
   "understand": "claude-sonnet-5-5",
   "translate": "claude-sonnet-5-5",
   "repair": "claude-sonnet-5-5",
-  "explain": "claude-haiku-5-5"
+  "triage": "claude-sonnet-5-5"
  },
  "cost": {
-  "usd": 0.095775,
-  "inputTokens": 29210,
-  "outputTokens": 8401,
-  "cacheReadTokens": 4320,
+  "usd": 0.105462,
+  "inputTokens": 22547,
+  "outputTokens": 5993,
+  "cacheReadTokens": 4378,
   "cacheWriteTokens": 0,
   "calls": 3
  },
  "timing": {
-  "totalMs": 68108,
+  "totalMs": 54000,
   "stages": {
-   "parse": 15,
-   "graph": 9,
-   "understand": 21994,
-   "prepare": 388,
-   "translate": 12530,
-   "prove": 9612,
-   "audit": 14696,
-   "explain": 8863
+   "parse": 12,
+   "graph": 8,
+   "understand": 17613,
+   "prepare": 309,
+   "translate": 13034,
+   "prove": 8403,
+   "audit": 8898,
+   "explain": 5722
   },
-  "claudeMs": 43372
+  "claudeMs": 36365
  },
  "workbookMeta": {
   "fileName": "daren_farmer__6521__3rdrev.xlsx",
@@ -66,11 +66,11 @@
  },
  "spec": {
   "title": "Third Party Storage Revenue",
-  "summary": "Calculates third-party storage revenue from Cannon, Sempra, AIG, CLECO and CILCO contracts, spread by month and totaled per year (1997-2000). Intended for finance staff tracking contract payments and revenue recognition.",
+  "summary": "Calculates third-party storage revenue by customer contract (Cannon, Sempra, AIG, CLECO, CILCO), spreads payments into monthly revenue, and totals income received per year from 1997 to 2000.",
   "inputs": [
    {
     "cell": "Sheet1!D4",
-    "name": "cannon97MonthlyRevenue",
+    "name": "cannon1997Monthly",
     "label": "Cannon 1997 per month (1/98 - 3/98)",
     "kind": "number",
     "value": 50000,
@@ -80,8 +80,8 @@
    },
    {
     "cell": "Sheet1!C7",
-    "name": "cannon98Payment1",
-    "label": "Cannon 1998 payment received Jan. 1998",
+    "name": "cannon1998Payment1",
+    "label": "Cannon 1998 payment received Jan. 1998 (1)",
     "kind": "number",
     "value": 90000,
     "unit": "USD",
@@ -90,8 +90,8 @@
    },
    {
     "cell": "Sheet1!C8",
-    "name": "cannon98Payment2",
-    "label": "Cannon 1998 payment received Jan. 1998",
+    "name": "cannon1998Payment2",
+    "label": "Cannon 1998 payment received Jan. 1998 (2)",
     "kind": "number",
     "value": 160000,
     "unit": "USD",
@@ -100,8 +100,8 @@
    },
    {
     "cell": "Sheet1!C9",
-    "name": "cannon98Payment3",
-    "label": "Cannon 1998 payment received Mar. 1998",
+    "name": "cannon1998Payment3",
+    "label": "Cannon 1998 payment received Mar. 1998 (1)",
     "kind": "number",
     "value": 317000,
     "unit": "USD",
@@ -110,8 +110,8 @@
    },
    {
     "cell": "Sheet1!C10",
-    "name": "cannon98Payment4",
-    "label": "Cannon 1998 payment received Mar. 1998",
+    "name": "cannon1998Payment4",
+    "label": "Cannon 1998 payment received Mar. 1998 (2)",
     "kind": "number",
     "value": 1025000,
     "unit": "USD",
@@ -120,7 +120,7 @@
    },
    {
     "cell": "Sheet1!C11",
-    "name": "cannon98Due1",
+    "name": "cannon1998Due1",
     "label": "Cannon 1998 payment due December 1998 (1)",
     "kind": "number",
     "value": 208320,
@@ -130,7 +130,7 @@
    },
    {
     "cell": "Sheet1!C12",
-    "name": "cannon98Due2",
+    "name": "cannon1998Due2",
     "label": "Cannon 1998 payment due December 1998 (2)",
     "kind": "number",
     "value": 202026.8,
@@ -140,7 +140,7 @@
    },
    {
     "cell": "Sheet1!C13",
-    "name": "cannon98Due3",
+    "name": "cannon1998Due3",
     "label": "Cannon 1998 payment due December 1998 (3)",
     "kind": "number",
     "value": 100000,
@@ -150,7 +150,7 @@
    },
    {
     "cell": "Sheet1!C19",
-    "name": "cannon99DueOct98",
+    "name": "cannon1999DueOct1998",
     "label": "Cannon 1999 payment due Oct. 1998",
     "kind": "number",
     "value": 175000,
@@ -160,7 +160,7 @@
    },
    {
     "cell": "Sheet1!C20",
-    "name": "cannon99DueJan99",
+    "name": "cannon1999DueJan1999",
     "label": "Cannon 1999 payment due Jan. 1999",
     "kind": "number",
     "value": 987000,
@@ -171,7 +171,7 @@
    {
     "cell": "Sheet1!C23",
     "name": "cannon2000Payment",
-    "label": "Cannon Interest 2000 payment due Nov. 19, 1999",
+    "label": "Cannon 2000 payment due Nov. 19, 1999",
     "kind": "number",
     "value": 700000,
     "unit": "USD",
@@ -190,7 +190,7 @@
    },
    {
     "cell": "Sheet1!C27",
-    "name": "sempra1Due1",
+    "name": "sempra1DueDec1",
     "label": "Sempra #1 payment due December 1998 (1)",
     "kind": "number",
     "value": 35000,
@@ -200,7 +200,7 @@
    },
    {
     "cell": "Sheet1!C28",
-    "name": "sempra1Due2",
+    "name": "sempra1DueDec2",
     "label": "Sempra #1 payment due December 1998 (2)",
     "kind": "number",
     "value": 20000,
@@ -210,7 +210,7 @@
    },
    {
     "cell": "Sheet1!C29",
-    "name": "sempra1DueFeb99",
+    "name": "sempra1DueFeb1999",
     "label": "Sempra #1 payment due February 1999",
     "kind": "number",
     "value": 110000,
@@ -226,7 +226,7 @@
     "value": 220000,
     "unit": "USD",
     "min": 0,
-    "max": 440000
+    "max": 450000
    },
    {
     "cell": "Sheet1!C37",
@@ -236,17 +236,17 @@
     "value": 185000,
     "unit": "USD",
     "min": 0,
-    "max": 370000
+    "max": 400000
    },
    {
     "cell": "Sheet1!C38",
-    "name": "sempraContractDue",
+    "name": "sempra1279851503Due",
     "label": "Sempra 12-79851-503 payment due Dec. 1, 1999",
     "kind": "number",
     "value": 36500,
     "unit": "USD",
     "min": 0,
-    "max": 75000
+    "max": 80000
    },
    {
     "cell": "Sheet1!C43",
@@ -270,8 +270,8 @@
    },
    {
     "cell": "Sheet1!B54",
-    "name": "cilcoDemandJan98",
-    "label": "CILCO demand charge (Jan. 1998)",
+    "name": "cilcoDemand1",
+    "label": "CILCO demand fee (month 1)",
     "kind": "number",
     "value": 100000,
     "unit": "USD",
@@ -280,8 +280,8 @@
    },
    {
     "cell": "Sheet1!B55",
-    "name": "cilcoDemandFeb98",
-    "label": "CILCO demand charge (Feb. 1998)",
+    "name": "cilcoDemand2",
+    "label": "CILCO demand fee (month 2)",
     "kind": "number",
     "value": 100000,
     "unit": "USD",
@@ -290,8 +290,8 @@
    },
    {
     "cell": "Sheet1!B56",
-    "name": "cilcoDemandMar98",
-    "label": "CILCO demand charge (Mar. 1998)",
+    "name": "cilcoDemand3",
+    "label": "CILCO demand fee (month 3)",
     "kind": "number",
     "value": 100000,
     "unit": "USD",
@@ -300,7 +300,7 @@
    },
    {
     "cell": "Sheet1!D57",
-    "name": "cilcoMonthly1998",
+    "name": "cilco1998Monthly",
     "label": "CILCO per month 4/98 - 12/98",
     "kind": "number",
     "value": 50000,
@@ -310,7 +310,7 @@
    },
    {
     "cell": "Sheet1!D58",
-    "name": "cilcoMonthly1999",
+    "name": "cilco1999Monthly",
     "label": "CILCO per month 1/99 - 12/99",
     "kind": "number",
     "value": 50000,
@@ -320,7 +320,7 @@
    },
    {
     "cell": "Sheet1!D59",
-    "name": "cilcoMonthly2000",
+    "name": "cilco2000Monthly",
     "label": "CILCO per month 1/00 - 3/00",
     "kind": "number",
     "value": 50000,
@@ -330,7 +330,7 @@
    },
    {
     "cell": "Sheet1!C95",
-    "name": "sempraFeb99Additional",
+    "name": "sempra299Additional",
     "label": "Sempra 2/99 additional deal",
     "kind": "number",
     "value": 110000,
@@ -340,143 +340,130 @@
    },
    {
     "cell": "Sheet1!C96",
-    "name": "sempraDec99Additional",
+    "name": "sempra1299Additional",
     "label": "Sempra 12/99 additional deal",
     "kind": "number",
     "value": 36500,
     "unit": "USD",
     "min": 0,
-    "max": 75000
+    "max": 80000
    }
   ],
   "outputs": [
    {
     "cell": "Sheet1!C65",
-    "name": "totalIncomeAllYears",
+    "name": "totalIncome",
     "label": "Total income received 1997-2000",
     "unit": "USD"
    },
    {
     "cell": "Sheet1!N112",
-    "name": "grandTotalRevenue",
-    "label": "Total revenue (1998, 1999, 2000)",
+    "name": "totalRevenueSummary",
+    "label": "Total revenue (summary)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!N75",
+    "name": "revenue1998Monthly",
+    "label": "1998 revenue by month total",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!C62",
+    "name": "income1998",
+    "label": "Income received in 1998",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!C63",
+    "name": "income1999",
+    "label": "Income received in 1999",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!N97",
+    "name": "revenue1999Total",
+    "label": "Total 1999 revenue",
     "unit": "USD"
    },
    {
     "cell": "Sheet1!D16",
-    "name": "cannon98DueDecember",
-    "label": "Cannon 1998 payments due December 1998",
+    "name": "cannonDueDec1998",
+    "label": "Cannon payments due December 1998",
     "unit": "USD"
    },
    {
-    "cell": "Sheet1!C24",
-    "name": "cannon2000Total",
-    "label": "Cannon Interest 2000 total",
-    "unit": "USD"
-   },
-   {
-    "cell": "Sheet1!N85",
-    "name": "cannon99Revenue1999",
-    "label": "Cannon 99 revenue in 1999",
-    "unit": "USD"
-   },
-   {
-    "cell": "Sheet1!N101",
-    "name": "cannon99Revenue2000",
-    "label": "Cannon 99 revenue in 2000",
-    "unit": "USD"
-   },
-   {
-    "cell": "Sheet1!N89",
-    "name": "sempra3Revenue1999",
-    "label": "Sempra #3 revenue 1999",
-    "unit": "USD"
-   },
-   {
-    "cell": "Sheet1!M75",
-    "name": "revenueDec1998",
-    "label": "Total revenue December 1998",
+    "cell": "Sheet1!D15",
+    "name": "cannon1998Monthly",
+    "label": "Cannon 1998 per month",
     "unit": "USD"
    }
   ],
   "blocks": [
    {
-    "title": "Cannon payments",
+    "title": "Cannon contracts",
     "cells": [
-     "Sheet1!C7:C14",
-     "Sheet1!D15:D16",
-     "Sheet1!C19:C21",
-     "Sheet1!C23:C24"
+     "Sheet1!C14:D16",
+     "Sheet1!C21",
+     "Sheet1!C24"
     ],
-    "explanation": "Lists Cannon payments by contract year and sums them. The 1998 received payments are spread over 12 months (D15), and the December payments are summed in D16."
+    "explanation": "Sums Cannon payments for 1998, 1999 and 2000 and derives the 1998 monthly revenue (received payments over 12 months) and amounts due December 1998."
    },
    {
     "title": "Sempra, AIG and CLECO",
     "cells": [
-     "Sheet1!C26:C30",
-     "Sheet1!D31:D32",
-     "Sheet1!C36:C39",
-     "Sheet1!D40:D41",
-     "Sheet1!C43:C44",
-     "Sheet1!D45",
-     "Sheet1!C48:C49",
-     "Sheet1!D50"
+     "Sheet1!C30:D34",
+     "Sheet1!C39:D41",
+     "Sheet1!C44:D45",
+     "Sheet1!C49:D50"
     ],
-    "explanation": "Totals each customer's payments and converts them to monthly revenue over their service periods (e.g. Sempra #1 over 8 months, AIG over 9, CLECO over 5)."
+    "explanation": "Totals each customer's payments and spreads them over their service months (Sempra #1 over 8, Sempra #2 and #3 over 7, AIG over 9, CLECO over 5)."
    },
    {
     "title": "CILCO demand and injection/withdrawal fees",
     "cells": [
-     "Sheet1!B54:D56",
-     "Sheet1!D57:D59"
+     "Sheet1!C54:D56"
     ],
-    "explanation": "Each early-1998 month combines a demand charge with a 1.5% injection/withdrawal fee on volumes. After that, CILCO pays a flat monthly amount through March 2000."
+    "explanation": "Adds the demand charge to the injection/withdrawal fee (volume times 1.5%) for each of the three months."
    },
    {
     "title": "Income received by year",
     "cells": [
      "Sheet1!C61:C65"
     ],
-    "explanation": "Sums cash income received in 1997, 1998, 1999 and 2000, and totals them in C65."
+    "explanation": "Totals cash income per year (1997, 1998, 1999, 2000) and the grand total in C65."
    },
    {
-    "title": "1998 revenue by month",
+    "title": "1998 monthly revenue",
     "cells": [
      "Sheet1!B68:N75",
-     "Sheet1!M76:M80",
-     "Sheet1!N81"
+     "Sheet1!M76:N81"
     ],
-    "explanation": "Allocates each contract's monthly revenue across the months of 1998, totals each month, and adds the additional December deals for the 1998 total (N81)."
+    "explanation": "Spreads each contract's revenue across the months of 1998, totals by month and customer, and adds the additional December 1998 deals."
    },
    {
-    "title": "1999 revenue by month",
+    "title": "1999 monthly revenue",
     "cells": [
      "Sheet1!B85:N93",
      "Sheet1!N95:N97"
     ],
-    "explanation": "Spreads Cannon 1999, Cannon 1998 carryover, Sempra #3 and CILCO across 1999 months, then adds the additional Sempra deals to get total 1999 revenue."
+    "explanation": "Monthly revenue for 1999 per customer, plus additional Sempra deals, giving total 1999 revenue."
    },
    {
-    "title": "2000 revenue by month",
+    "title": "2000 monthly revenue and grand total",
     "cells": [
      "Sheet1!B101:N104",
-     "Sheet1!B108:N110"
-    ],
-    "explanation": "Allocates remaining Cannon 1999, Cannon 2000 (spread over 13 months) and CILCO revenue into 2000 months."
-   },
-   {
-    "title": "Grand total",
-    "cells": [
+     "Sheet1!B108:N110",
      "Sheet1!N112"
     ],
-    "explanation": "Adds the 1998, 1999 and 2000 revenue totals into one overall revenue figure."
+    "explanation": "Monthly revenue for 2000 from Cannon 99, Cannon 00 and CILCO, and a combined total across the years."
    }
   ]
  },
  "specWarnings": [],
- "program": "function calculate(input) {\n  // Sheet1!D4 Cannon 97 monthly\n  const d4 = input.cannon97MonthlyRevenue;\n  // Sheet1!C14 sum of Cannon 1998 payments\n  const c14 = input.cannon98Payment1 + input.cannon98Payment2 + input.cannon98Payment3 + input.cannon98Payment4 + input.cannon98Due1 + input.cannon98Due2 + input.cannon98Due3;\n  // Sheet1!D15 1998 received payments spread over 12 months\n  const d15 = (input.cannon98Payment1 + input.cannon98Payment2 + input.cannon98Payment3 + input.cannon98Payment4) / 12;\n  // Sheet1!D16 December payments\n  const d16 = input.cannon98Due1 + input.cannon98Due2 + input.cannon98Due3;\n  // Sheet1!C21 Cannon 1999 total\n  const c21 = input.cannon99DueOct98 + input.cannon99DueJan99;\n  // Sheet1!C24 Cannon 2000 total\n  const c24 = input.cannon2000Payment;\n  // Sheet1!C30 Sempra #1 total\n  const c30 = input.sempra1Received + input.sempra1Due1 + input.sempra1Due2 + input.sempra1DueFeb99;\n  // Sheet1!D31 Sempra #1 monthly\n  const d31 = input.sempra1Received / 8;\n  // Sheet1!C39 Sempra #2/#3 total\n  const c39 = input.sempra2Received + input.sempra3Due + input.sempraContractDue;\n  // Sheet1!D40 Sempra #2 monthly\n  const d40 = input.sempra2Received / 7;\n  // Sheet1!D41 Sempra #3 monthly (C37/7)\n  const d41 = input.sempra3Due / 7;\n  // Sheet1!D45 AIG monthly\n  const d45 = input.aigPayment / 9;\n  // Sheet1!C49 CLECO total\n  const c49 = input.clecoPayment;\n  // Sheet1!D50 CLECO monthly\n  const d50 = c49 / 5;\n  // Sheet1!D54:D56 CILCO demand plus fee\n  const d54 = input.cilcoDemandJan98 + 811396 * 0.015;\n  const d55 = input.cilcoDemandFeb98 + 382000 * 0.015;\n  const d56 = input.cilcoDemandMar98 + 258873 * 0.015;\n  const d57 = input.cilcoMonthly1998;\n  const d58 = input.cilcoMonthly1999;\n  const d59 = input.cilcoMonthly2000;\n  // Sheet1!C61 income 1997 = SUM(B68:D72): Cannon97 x3 + Sempra rows empty + AIG x3 (rows 69-71 empty in B:D)\n  const c61 = d4 * 3 + d45 * 3;\n  // Sheet1!C62 income 1998\n  const c62 = (d54 + d55 + d56) + d57 * 9 + c49 + c39 + c30 + c14 + input.cannon99DueOct98;\n  // Sheet1!C63 income 1999\n  const c63 = input.cannon99DueJan99 + d58 * 12 + input.cannon2000Payment;\n  // Sheet1!C64 income 2000\n  const c64 = d59 * 3;\n  // Sheet1!C65 total income\n  const c65 = c61 + c62 + c63 + c64;\n  // Sheet1!N68:N74 1998 row totals\n  const n68 = d4 * 3;\n  const n69 = d15 * 9;\n  const n70 = d31 * 8;\n  const n71 = d40 * 7;\n  const n72 = d45 * 3;\n  const n73 = d50 * 4;\n  const n74 = d54 + d55 + d56 + d57 * 9;\n  // Sheet1!M75 December 1998 total (M68:M74)\n  const m75 = d15 + d31 + d40 + d50 + d57;\n  // Sheet1!N75\n  const n75 = n68 + n69 + n70 + n71 + n72 + n73 + n74;\n  // Sheet1!N81 1998 total with additional deals\n  const n81 = input.cannon98Due1 + input.cannon98Due2 + input.cannon98Due3 + input.sempra1Due1 + input.sempra1Due2 + n75;\n  // Sheet1!N85 Cannon 99 in 1999 (9 months)\n  const n85 = (c21 / 12) * 9;\n  // Sheet1!N89 Sempra #3 1999 (7 months)\n  const n89 = d41 * 7;\n  // Sheet1!N93 1999 total of months\n  const n93 = n85 + d15 * 3 + n89 + d50 + d58 * 12;\n  // Sheet1!N95, N96, N97\n  const n97 = n93 + input.sempraFeb99Additional + input.sempraDec99Additional;\n  // Sheet1!N101 Cannon 99 in 2000 (3 months)\n  const n101 = (c21 / 12) * 3;\n  // Sheet1!N104 2000 total\n  const n104 = n101 + (c24 / 13) * 11 + d58 * 3;\n  // Sheet1!N110 Cannon 00 in B109:C109\n  const n110 = (c24 / 13) * 2;\n  // Sheet1!N112 grand total\n  const n112 = n81 + n97 + n104 + n110;\n  return { totalIncomeAllYears: c65, grandTotalRevenue: n112, cannon98DueDecember: d16, cannon2000Total: c24, cannon99Revenue1999: n85, cannon99Revenue2000: n101, sempra3Revenue1999: n89, revenueDec1998: m75 };\n}",
- "programNotes": "C61 sums B68:D72 which only captures Cannon 97 and AIG months (3 each); Sempra #3 monthly (D41) uses C37/7 while its 1999 row spans 7 months; the Sempra additional deals and Cannon 2000 spread over 13 months (11 in 2000 plus 2 in rows 109) are reproduced as in the sheet.",
- "firstDraftProgram": "function calculate(input) {\n  // Sheet1!D4 Cannon 97 monthly\n  const d4 = input.cannon97MonthlyRevenue;\n  // Sheet1!C14 sum of Cannon 1998 payments\n  const c14 = input.cannon98Payment1 + input.cannon98Payment2 + input.cannon98Payment3 + input.cannon98Payment4 + input.cannon98Due1 + input.cannon98Due2 + input.cannon98Due3;\n  // Sheet1!D15 1998 received payments spread over 12 months\n  const d15 = (input.cannon98Payment1 + input.cannon98Payment2 + input.cannon98Payment3 + input.cannon98Payment4) / 12;\n  // Sheet1!D16 December payments\n  const d16 = input.cannon98Due1 + input.cannon98Due2 + input.cannon98Due3;\n  // Sheet1!C21 Cannon 1999 total\n  const c21 = input.cannon99DueOct98 + input.cannon99DueJan99;\n  // Sheet1!C24 Cannon 2000 total\n  const c24 = input.cannon2000Payment;\n  // Sheet1!C30 Sempra #1 total\n  const c30 = input.sempra1Received + input.sempra1Due1 + input.sempra1Due2 + input.sempra1DueFeb99;\n  // Sheet1!D31 Sempra #1 monthly\n  const d31 = input.sempra1Received / 8;\n  // Sheet1!C39 Sempra #2/#3 total\n  const c39 = input.sempra2Received + input.sempra3Due + input.sempraContractDue;\n  // Sheet1!D40 Sempra #2 monthly\n  const d40 = input.sempra2Received / 7;\n  // Sheet1!D41 Sempra #3 monthly (C37/7)\n  const d41 = input.sempra3Due / 7;\n  // Sheet1!D45 AIG monthly\n  const d45 = input.aigPayment / 9;\n  // Sheet1!C49 CLECO total\n  const c49 = input.clecoPayment;\n  // Sheet1!D50 CLECO monthly\n  const d50 = c49 / 5;\n  // Sheet1!D54:D56 CILCO demand plus fee\n  const d54 = input.cilcoDemandJan98 + 811396 * 0.015;\n  const d55 = input.cilcoDemandFeb98 + 382000 * 0.015;\n  const d56 = input.cilcoDemandMar98 + 258873 * 0.015;\n  const d57 = input.cilcoMonthly1998;\n  const d58 = input.cilcoMonthly1999;\n  const d59 = input.cilcoMonthly2000;\n  // Sheet1!C61 income 1997 = SUM(B68:D72): Cannon97 x3 + Sempra rows empty + AIG x3 (rows 69-71 empty in B:D)\n  const c61 = d4 * 3 + d45 * 3;\n  // Sheet1!C62 income 1998\n  const c62 = (d54 + d55 + d56) + d57 * 9 + c49 + c39 + c30 + c14 + input.cannon99DueOct98;\n  // Sheet1!C63 income 1999\n  const c63 = input.cannon99DueJan99 + d58 * 12 + input.cannon2000Payment;\n  // Sheet1!C64 income 2000\n  const c64 = d59 * 3;\n  // Sheet1!C65 total income\n  const c65 = c61 + c62 + c63 + c64;\n  // Sheet1!N68:N74 1998 row totals\n  const n68 = d4 * 3;\n  const n69 = d15 * 9;\n  const n70 = d31 * 8;\n  const n71 = d40 * 7;\n  const n72 = d45 * 3;\n  const n73 = d50 * 4;\n  const n74 = d54 + d55 + d56 + d57 * 9;\n  // Sheet1!M75 December 1998 total (M68:M74)\n  const m75 = d15 + d31 + d40 + d50 + d57;\n  // Sheet1!N75\n  const n75 = n68 + n69 + n70 + n71 + n72 + n73 + n74;\n  // Sheet1!N81 1998 total with additional deals\n  const n81 = input.cannon98Due1 + input.cannon98Due2 + input.cannon98Due3 + input.sempra1Due1 + input.sempra1Due2 + n75;\n  // Sheet1!N85 Cannon 99 in 1999 (9 months)\n  const n85 = (c21 / 12) * 9;\n  // Sheet1!N89 Sempra #3 1999 (7 months)\n  const n89 = d41 * 7;\n  // Sheet1!N93 1999 total of months\n  const n93 = n85 + d15 * 3 + n89 + d50 + d58 * 12;\n  // Sheet1!N95, N96, N97\n  const n97 = n93 + input.sempraFeb99Additional + input.sempraDec99Additional;\n  // Sheet1!N101 Cannon 99 in 2000 (3 months)\n  const n101 = (c21 / 12) * 3;\n  // Sheet1!N104 2000 total\n  const n104 = n101 + (c24 / 13) * 11 + d58 * 3;\n  // Sheet1!N110 Cannon 00 in B109:C109\n  const n110 = (c24 / 13) * 2;\n  // Sheet1!N112 grand total\n  const n112 = n81 + n97 + n104 + n110;\n  return { totalIncomeAllYears: c65, grandTotalRevenue: n112, cannon98DueDecember: d16, cannon2000Total: c24, cannon99Revenue1999: n85, cannon99Revenue2000: n101, sempra3Revenue1999: n89, revenueDec1998: m75 };\n}",
+ "program": "function calculate(input) {\n  // Sheet1!C14 Cannon 1998 total\n  const c14 = xl.sum(input.cannon1998Payment1, input.cannon1998Payment2, input.cannon1998Payment3, input.cannon1998Payment4, input.cannon1998Due1, input.cannon1998Due2, input.cannon1998Due3);\n  // Sheet1!D15 Cannon 1998 per month (received payments / 12)\n  const d15 = xl.sum(input.cannon1998Payment1, input.cannon1998Payment2, input.cannon1998Payment3, input.cannon1998Payment4) / 12;\n  // Sheet1!D16 Cannon due December 1998\n  const d16 = xl.sum(input.cannon1998Due1, input.cannon1998Due2, input.cannon1998Due3);\n  // Sheet1!C21 Cannon 1999 total\n  const c21 = xl.sum(input.cannon1999DueOct1998, input.cannon1999DueJan1999);\n  // Sheet1!C23 Cannon 2000\n  const c23 = input.cannon2000Payment;\n  // Sheet1!C30 Sempra #1 total\n  const c30 = xl.sum(input.sempra1Received, input.sempra1DueDec1, input.sempra1DueDec2, input.sempra1DueFeb1999);\n  // Sheet1!D31 Sempra #1 monthly\n  const d31 = input.sempra1Received / 8;\n  // Sheet1!C39 Sempra #2/#3 total\n  const c39 = xl.sum(input.sempra2Received, input.sempra3Due, input.sempra1279851503Due);\n  // Sheet1!D40 and D41\n  const d40 = input.sempra2Received / 7;\n  const d41 = input.sempra3Due / 7;\n  // Sheet1!C44, D45 AIG\n  const c44 = input.aigPayment;\n  const d45 = c44 / 9;\n  // Sheet1!C49, D50 CLECO\n  const c49 = input.clecoPayment;\n  const d50 = c49 / 5;\n  // Sheet1!D54:D56 CILCO demand + inj/wd fee\n  const d54 = input.cilcoDemand1 + 811396 * 0.015;\n  const d55 = input.cilcoDemand2 + 382000 * 0.015;\n  const d56 = input.cilcoDemand3 + 258873 * 0.015;\n  const d57 = input.cilco1998Monthly;\n  const d58 = input.cilco1999Monthly;\n  const d59 = input.cilco2000Monthly;\n  const d4 = input.cannon1997Monthly;\n  // Sheet1!C61 income 1997 =SUM(B68:D72): B68:D68 (3 x D4), row69 none in B:D, row70 none, row71 none, row72 3 x D45\n  const c61 = 3 * d4 + 3 * d45;\n  // Sheet1!C62 income 1998\n  const c62 = (d54 + d55 + d56) + d57 * 9 + c49 + c39 + c30 + c14 + input.cannon1999DueOct1998;\n  // Sheet1!C63 income 1999\n  const c63 = input.cannon1999DueJan1999 + d58 * 12 + c23;\n  // Sheet1!C64 income 2000\n  const c64 = d59 * 3;\n  // Sheet1!C65 total income\n  const c65 = c61 + c62 + c63 + c64;\n  // Sheet1!N68:N74 1998 revenue rows\n  const n68 = 3 * d4;\n  const n69 = 9 * d15;\n  const n70 = 8 * d31;\n  const n71 = 7 * d40;\n  const n72 = 3 * d45;\n  const n73 = 4 * d50;\n  const n74 = d54 + d55 + d56 + 9 * d57;\n  // Sheet1!N75\n  const n75 = n68 + n69 + n70 + n71 + n72 + n73 + n74;\n  // Sheet1!N81 additional December 1998 deals\n  const n81 = input.cannon1998Due1 + input.cannon1998Due2 + input.cannon1998Due3 + input.sempra1DueDec1 + input.sempra1DueDec2 + n75;\n  // Sheet1!N93 1999 monthly revenue\n  const n93 = 9 * (c21 / 12) + 3 * d15 + 7 * d41 + d50 + 12 * d58;\n  // Sheet1!N95:N97\n  const n97 = n93 + input.sempra299Additional + input.sempra1299Additional;\n  // Sheet1!N104 2000 revenue\n  const n104 = 3 * (c21 / 12) + 11 * (c23 / 13) + 3 * d58;\n  // Sheet1!N110\n  const n110 = 2 * (c23 / 13);\n  // Sheet1!N112 total\n  const n112 = n81 + n97 + n104 + n110;\n  return { totalIncome: c65, totalRevenueSummary: n112, revenue1998Monthly: n75, income1998: c62, income1999: c63, revenue1999Total: n97, cannonDueDec1998: d16, cannon1998Monthly: d15 };\n}",
+ "programNotes": "Income 1997 sums B68:D72 (Cannon 97 and AIG cells only); C62 includes Cannon Oct-1998 payment C19 and C14 although C21 is also spread in 1999; the 1998 additional-deal block double counts December amounts; the CILCO inj/wd fees are hardcoded volumes times 1.5%.",
+ "firstDraftProgram": "function calculate(input) {\n  // Sheet1!C14 Cannon 1998 total\n  const c14 = xl.sum(input.cannon1998Payment1, input.cannon1998Payment2, input.cannon1998Payment3, input.cannon1998Payment4, input.cannon1998Due1, input.cannon1998Due2, input.cannon1998Due3);\n  // Sheet1!D15 Cannon 1998 per month (received payments / 12)\n  const d15 = xl.sum(input.cannon1998Payment1, input.cannon1998Payment2, input.cannon1998Payment3, input.cannon1998Payment4) / 12;\n  // Sheet1!D16 Cannon due December 1998\n  const d16 = xl.sum(input.cannon1998Due1, input.cannon1998Due2, input.cannon1998Due3);\n  // Sheet1!C21 Cannon 1999 total\n  const c21 = xl.sum(input.cannon1999DueOct1998, input.cannon1999DueJan1999);\n  // Sheet1!C23 Cannon 2000\n  const c23 = input.cannon2000Payment;\n  // Sheet1!C30 Sempra #1 total\n  const c30 = xl.sum(input.sempra1Received, input.sempra1DueDec1, input.sempra1DueDec2, input.sempra1DueFeb1999);\n  // Sheet1!D31 Sempra #1 monthly\n  const d31 = input.sempra1Received / 8;\n  // Sheet1!C39 Sempra #2/#3 total\n  const c39 = xl.sum(input.sempra2Received, input.sempra3Due, input.sempra1279851503Due);\n  // Sheet1!D40 and D41\n  const d40 = input.sempra2Received / 7;\n  const d41 = input.sempra3Due / 7;\n  // Sheet1!C44, D45 AIG\n  const c44 = input.aigPayment;\n  const d45 = c44 / 9;\n  // Sheet1!C49, D50 CLECO\n  const c49 = input.clecoPayment;\n  const d50 = c49 / 5;\n  // Sheet1!D54:D56 CILCO demand + inj/wd fee\n  const d54 = input.cilcoDemand1 + 811396 * 0.015;\n  const d55 = input.cilcoDemand2 + 382000 * 0.015;\n  const d56 = input.cilcoDemand3 + 258873 * 0.015;\n  const d57 = input.cilco1998Monthly;\n  const d58 = input.cilco1999Monthly;\n  const d59 = input.cilco2000Monthly;\n  const d4 = input.cannon1997Monthly;\n  // Sheet1!C61 income 1997 =SUM(B68:D72): B68:D68 (3 x D4), row69 none in B:D, row70 none, row71 none, row72 3 x D45\n  const c61 = 3 * d4 + 3 * d45;\n  // Sheet1!C62 income 1998\n  const c62 = (d54 + d55 + d56) + d57 * 9 + c49 + c39 + c30 + c14 + input.cannon1999DueOct1998;\n  // Sheet1!C63 income 1999\n  const c63 = input.cannon1999DueJan1999 + d58 * 12 + c23;\n  // Sheet1!C64 income 2000\n  const c64 = d59 * 3;\n  // Sheet1!C65 total income\n  const c65 = c61 + c62 + c63 + c64;\n  // Sheet1!N68:N74 1998 revenue rows\n  const n68 = 3 * d4;\n  const n69 = 9 * d15;\n  const n70 = 8 * d31;\n  const n71 = 7 * d40;\n  const n72 = 3 * d45;\n  const n73 = 4 * d50;\n  const n74 = d54 + d55 + d56 + 9 * d57;\n  // Sheet1!N75\n  const n75 = n68 + n69 + n70 + n71 + n72 + n73 + n74;\n  // Sheet1!N81 additional December 1998 deals\n  const n81 = input.cannon1998Due1 + input.cannon1998Due2 + input.cannon1998Due3 + input.sempra1DueDec1 + input.sempra1DueDec2 + n75;\n  // Sheet1!N93 1999 monthly revenue\n  const n93 = 9 * (c21 / 12) + 3 * d15 + 7 * d41 + d50 + 12 * d58;\n  // Sheet1!N95:N97\n  const n97 = n93 + input.sempra299Additional + input.sempra1299Additional;\n  // Sheet1!N104 2000 revenue\n  const n104 = 3 * (c21 / 12) + 11 * (c23 / 13) + 3 * d58;\n  // Sheet1!N110\n  const n110 = 2 * (c23 / 13);\n  // Sheet1!N112 total\n  const n112 = n81 + n97 + n104 + n110;\n  return { totalIncome: c65, totalRevenueSummary: n112, revenue1998Monthly: n75, income1998: c62, income1999: c63, revenue1999Total: n97, cannonDueDec1998: d16, cannon1998Monthly: d15 };\n}",
  "rounds": [
   {
    "round": 0,
@@ -496,14 +483,14 @@
    "rel": 1e-9
   },
   "perOutput": {
-   "totalIncomeAllYears": 0,
-   "grandTotalRevenue": 0,
-   "cannon98DueDecember": 0,
-   "cannon2000Total": 0,
-   "cannon99Revenue1999": 0,
-   "cannon99Revenue2000": 0,
-   "sempra3Revenue1999": 0,
-   "revenueDec1998": 0
+   "totalIncome": 0,
+   "totalRevenueSummary": 0,
+   "revenue1998Monthly": 0,
+   "income1998": 0,
+   "income1999": 0,
+   "revenue1999Total": 0,
+   "cannonDueDec1998": 0,
+   "cannon1998Monthly": 0
   },
   "byKind": {
    "observed": {
@@ -511,726 +498,18 @@
     "mismatched": 0
    },
    "edge": {
-    "total": 96,
+    "total": 98,
     "mismatched": 0
    },
    "random": {
-    "total": 9903,
+    "total": 9901,
     "mismatched": 0
    }
   },
   "unsupportedFunctions": [],
-  "ms": 9608
+  "ms": 8397
  },
  "issues": [
-  {
-   "id": "hardcoded-in-formula-run:Sheet1!D57",
-   "kind": "hardcoded-in-formula-run",
-   "cell": "Sheet1!D57",
-   "severity": "money",
-   "evidence": "Sheet1!D57 holds the typed number 50000, while the cells before it in the column calculate it with a formula. The same formula here (=SUM(B57:C57)) would give 0.",
-   "fix": {
-    "cell": "Sheet1!D57",
-    "formula": "SUM(B57:C57)"
-   },
-   "impact": {
-    "outputsChanged": {
-     "totalIncomeAllYears": 0,
-     "grandTotalRevenue": 0,
-     "cannon98DueDecember": 0,
-     "cannon2000Total": 0,
-     "cannon99Revenue1999": 0,
-     "cannon99Revenue2000": 0,
-     "sempra3Revenue1999": 0,
-     "revenueDec1998": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "error",
-   "title": "Typed 50000 replaces a formula in D57",
-   "why": "Sheet1!D57 holds a typed 50000 while the cells above calculate with SUM, so the total will not update if the inputs in B57:C57 change.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "hardcoded-in-formula-run:Sheet1!D58",
-   "kind": "hardcoded-in-formula-run",
-   "cell": "Sheet1!D58",
-   "severity": "money",
-   "evidence": "Sheet1!D58 holds the typed number 50000, while the cells before it in the column calculate it with a formula. The same formula here (=SUM(B58:C58)) would give 0.",
-   "fix": {
-    "cell": "Sheet1!D58",
-    "formula": "SUM(B58:C58)"
-   },
-   "impact": {
-    "outputsChanged": {
-     "totalIncomeAllYears": 0,
-     "grandTotalRevenue": 0,
-     "cannon98DueDecember": 0,
-     "cannon2000Total": 0,
-     "cannon99Revenue1999": 0,
-     "cannon99Revenue2000": 0,
-     "sempra3Revenue1999": 0,
-     "revenueDec1998": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "error",
-   "title": "Typed 50000 replaces a formula in D58",
-   "why": "Sheet1!D58 holds a typed 50000 while the cells above calculate with SUM, so the 1999 total will not follow changes to B58:C58.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!D16",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!D16",
-   "severity": "money",
-   "evidence": "Sheet1!D16 adds up C11:C13, but Sheet1!C10 right above it holds 1025000 and is left out. Total now 510346.8; including it gives 1535346.8.",
-   "fix": {
-    "cell": "Sheet1!D16",
-    "formula": "SUM(C10:C13)"
-   },
-   "impact": {
-    "outputsChanged": {
-     "totalIncomeAllYears": 0,
-     "grandTotalRevenue": 0,
-     "cannon98DueDecember": 0.998,
-     "cannon2000Total": 0,
-     "cannon99Revenue1999": 0,
-     "cannon99Revenue2000": 0,
-     "sempra3Revenue1999": 0,
-     "revenueDec1998": 0
-    },
-    "example": {
-     "inputs": {
-      "cannon97MonthlyRevenue": 50000,
-      "cannon98Payment1": 90000,
-      "cannon98Payment2": 160000,
-      "cannon98Payment3": 317000,
-      "cannon98Payment4": 1025000,
-      "cannon98Due1": 208320,
-      "cannon98Due2": 202026.8,
-      "cannon98Due3": 100000,
-      "cannon99DueOct98": 175000,
-      "cannon99DueJan99": 987000,
-      "cannon2000Payment": 700000,
-      "sempra1Received": 190000,
-      "sempra1Due1": 35000,
-      "sempra1Due2": 20000,
-      "sempra1DueFeb99": 110000,
-      "sempra2Received": 220000,
-      "sempra3Due": 185000,
-      "sempraContractDue": 36500,
-      "aigPayment": 130000,
-      "clecoPayment": 75000,
-      "cilcoDemandJan98": 100000,
-      "cilcoDemandFeb98": 100000,
-      "cilcoDemandMar98": 100000,
-      "cilcoMonthly1998": 50000,
-      "cilcoMonthly1999": 50000,
-      "cilcoMonthly2000": 50000,
-      "sempraFeb99Additional": 110000,
-      "sempraDec99Additional": 36500
-     },
-     "output": "cannon98DueDecember",
-     "before": 510346.8,
-     "after": 1535346.8
-    },
-    "cases": 1000
-   },
-   "verdict": "error",
-   "title": "December 1998 payment total skips a row",
-   "why": "Sheet1!D16 sums C11:C13 and leaves out C10 (1025000), so the Cannon 1998 December amount is understated by about 1 million.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!D54",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!D54",
-   "severity": "money",
-   "evidence": "Sheet1!D54 adds up B54:C54, but Sheet1!A54 right before it holds 35796 and is left out. Total now 112170.94; including it gives 147966.94.",
-   "fix": {
-    "cell": "Sheet1!D54",
-    "formula": "SUM(A54:C54)"
-   },
-   "impact": {
-    "outputsChanged": {
-     "totalIncomeAllYears": 1,
-     "grandTotalRevenue": 1,
-     "cannon98DueDecember": 0,
-     "cannon2000Total": 0,
-     "cannon99Revenue1999": 0,
-     "cannon99Revenue2000": 0,
-     "sempra3Revenue1999": 0,
-     "revenueDec1998": 0
-    },
-    "example": {
-     "inputs": {
-      "cannon97MonthlyRevenue": 50000,
-      "cannon98Payment1": 90000,
-      "cannon98Payment2": 160000,
-      "cannon98Payment3": 317000,
-      "cannon98Payment4": 1025000,
-      "cannon98Due1": 208320,
-      "cannon98Due2": 202026.8,
-      "cannon98Due3": 100000,
-      "cannon99DueOct98": 175000,
-      "cannon99DueJan99": 987000,
-      "cannon2000Payment": 700000,
-      "sempra1Received": 190000,
-      "sempra1Due1": 35000,
-      "sempra1Due2": 20000,
-      "sempra1DueFeb99": 110000,
-      "sempra2Received": 220000,
-      "sempra3Due": 185000,
-      "sempraContractDue": 36500,
-      "aigPayment": 130000,
-      "clecoPayment": 75000,
-      "cilcoDemandJan98": 100000,
-      "cilcoDemandFeb98": 100000,
-      "cilcoDemandMar98": 100000,
-      "cilcoMonthly1998": 50000,
-      "cilcoMonthly1999": 50000,
-      "cilcoMonthly2000": 50000,
-      "sempraFeb99Additional": 110000,
-      "sempraDec99Additional": 36500
-     },
-     "output": "totalIncomeAllYears",
-     "before": 6550964.1683,
-     "after": 6586760.1683
-    },
-    "cases": 1000
-   },
-   "verdict": "error",
-   "title": "Month total omits the A54 amount",
-   "why": "Sheet1!D54 sums B54:C54 and skips A54 (35796), so the total income figure for this row is understated.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!D55",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!D55",
-   "severity": "money",
-   "evidence": "Sheet1!D55 adds up B55:C55, but Sheet1!A55 right before it holds 35827 and is left out. Total now 105730; including it gives 141557.",
-   "fix": {
-    "cell": "Sheet1!D55",
-    "formula": "SUM(A55:C55)"
-   },
-   "impact": {
-    "outputsChanged": {
-     "totalIncomeAllYears": 1,
-     "grandTotalRevenue": 1,
-     "cannon98DueDecember": 0,
-     "cannon2000Total": 0,
-     "cannon99Revenue1999": 0,
-     "cannon99Revenue2000": 0,
-     "sempra3Revenue1999": 0,
-     "revenueDec1998": 0
-    },
-    "example": {
-     "inputs": {
-      "cannon97MonthlyRevenue": 50000,
-      "cannon98Payment1": 90000,
-      "cannon98Payment2": 160000,
-      "cannon98Payment3": 317000,
-      "cannon98Payment4": 1025000,
-      "cannon98Due1": 208320,
-      "cannon98Due2": 202026.8,
-      "cannon98Due3": 100000,
-      "cannon99DueOct98": 175000,
-      "cannon99DueJan99": 987000,
-      "cannon2000Payment": 700000,
-      "sempra1Received": 190000,
-      "sempra1Due1": 35000,
-      "sempra1Due2": 20000,
-      "sempra1DueFeb99": 110000,
-      "sempra2Received": 220000,
-      "sempra3Due": 185000,
-      "sempraContractDue": 36500,
-      "aigPayment": 130000,
-      "clecoPayment": 75000,
-      "cilcoDemandJan98": 100000,
-      "cilcoDemandFeb98": 100000,
-      "cilcoDemandMar98": 100000,
-      "cilcoMonthly1998": 50000,
-      "cilcoMonthly1999": 50000,
-      "cilcoMonthly2000": 50000,
-      "sempraFeb99Additional": 110000,
-      "sempraDec99Additional": 36500
-     },
-     "output": "totalIncomeAllYears",
-     "before": 6550964.1683,
-     "after": 6586791.1683
-    },
-    "cases": 1000
-   },
-   "verdict": "error",
-   "title": "Month total omits the A55 amount",
-   "why": "Sheet1!D55 sums B55:C55 and skips A55 (35827), understating the row total that feeds the income figures.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!D56",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!D56",
-   "severity": "money",
-   "evidence": "Sheet1!D56 adds up B56:C56, but Sheet1!A56 right before it holds 35855 and is left out. Total now 103883.095; including it gives 139738.095.",
-   "fix": {
-    "cell": "Sheet1!D56",
-    "formula": "SUM(A56:C56)"
-   },
-   "impact": {
-    "outputsChanged": {
-     "totalIncomeAllYears": 1,
-     "grandTotalRevenue": 1,
-     "cannon98DueDecember": 0,
-     "cannon2000Total": 0,
-     "cannon99Revenue1999": 0,
-     "cannon99Revenue2000": 0,
-     "sempra3Revenue1999": 0,
-     "revenueDec1998": 0
-    },
-    "example": {
-     "inputs": {
-      "cannon97MonthlyRevenue": 50000,
-      "cannon98Payment1": 90000,
-      "cannon98Payment2": 160000,
-      "cannon98Payment3": 317000,
-      "cannon98Payment4": 1025000,
-      "cannon98Due1": 208320,
-      "cannon98Due2": 202026.8,
-      "cannon98Due3": 100000,
-      "cannon99DueOct98": 175000,
-      "cannon99DueJan99": 987000,
-      "cannon2000Payment": 700000,
-      "sempra1Received": 190000,
-      "sempra1Due1": 35000,
-      "sempra1Due2": 20000,
-      "sempra1DueFeb99": 110000,
-      "sempra2Received": 220000,
-      "sempra3Due": 185000,
-      "sempraContractDue": 36500,
-      "aigPayment": 130000,
-      "clecoPayment": 75000,
-      "cilcoDemandJan98": 100000,
-      "cilcoDemandFeb98": 100000,
-      "cilcoDemandMar98": 100000,
-      "cilcoMonthly1998": 50000,
-      "cilcoMonthly1999": 50000,
-      "cilcoMonthly2000": 50000,
-      "sempraFeb99Additional": 110000,
-      "sempraDec99Additional": 36500
-     },
-     "output": "totalIncomeAllYears",
-     "before": 6550964.1683,
-     "after": 6586819.1683
-    },
-    "cases": 1000
-   },
-   "verdict": "error",
-   "title": "Month total omits the A56 amount",
-   "why": "Sheet1!D56 sums B56:C56 and skips A56 (35855), understating this row total in the income figures.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!E75",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!E75",
-   "severity": "money",
-   "evidence": "Sheet1!E75 adds up E68:E74, but Sheet1!E67 right above it holds 35886 and is left out. Total now 182666.66667; including it gives 218552.66667.",
-   "fix": {
-    "cell": "Sheet1!E75",
-    "formula": "SUM(E67:E74)"
-   },
-   "impact": {
-    "outputsChanged": {
-     "totalIncomeAllYears": 0,
-     "grandTotalRevenue": 0,
-     "cannon98DueDecember": 0,
-     "cannon2000Total": 0,
-     "cannon99Revenue1999": 0,
-     "cannon99Revenue2000": 0,
-     "sempra3Revenue1999": 0,
-     "revenueDec1998": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "error",
-   "title": "Column total skips row 67",
-   "why": "Sheet1!E75 sums E68:E74 and leaves out E67 (35886), so the revenue total for this month is understated.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!F75",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!F75",
-   "severity": "money",
-   "evidence": "Sheet1!F75 adds up F68:F74, but Sheet1!F67 right above it holds 35916 and is left out. Total now 206416.66667; including it gives 242332.66667.",
-   "fix": {
-    "cell": "Sheet1!F75",
-    "formula": "SUM(F67:F74)"
-   },
-   "impact": {
-    "outputsChanged": {
-     "totalIncomeAllYears": 0,
-     "grandTotalRevenue": 0,
-     "cannon98DueDecember": 0,
-     "cannon2000Total": 0,
-     "cannon99Revenue1999": 0,
-     "cannon99Revenue2000": 0,
-     "sempra3Revenue1999": 0,
-     "revenueDec1998": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "error",
-   "title": "Column total skips row 67",
-   "why": "Sheet1!F75 sums F68:F74 and leaves out F67 (35916), understating the total revenue for this column.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!G75",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!G75",
-   "severity": "money",
-   "evidence": "Sheet1!G75 adds up G68:G74, but Sheet1!G67 right above it holds 35947 and is left out. Total now 237845.2381; including it gives 273792.2381.",
-   "fix": {
-    "cell": "Sheet1!G75",
-    "formula": "SUM(G67:G74)"
-   },
-   "impact": {
-    "outputsChanged": {
-     "totalIncomeAllYears": 0,
-     "grandTotalRevenue": 0,
-     "cannon98DueDecember": 0,
-     "cannon2000Total": 0,
-     "cannon99Revenue1999": 0,
-     "cannon99Revenue2000": 0,
-     "sempra3Revenue1999": 0,
-     "revenueDec1998": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "error",
-   "title": "Column total skips row 67",
-   "why": "Sheet1!G75 sums G68:G74 and leaves out G67 (35947), understating the total revenue for this column.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!H75",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!H75",
-   "severity": "money",
-   "evidence": "Sheet1!H75 adds up H68:H74, but Sheet1!H67 right above it holds 35977 and is left out. Total now 237845.2381; including it gives 273822.2381.",
-   "fix": {
-    "cell": "Sheet1!H75",
-    "formula": "SUM(H67:H74)"
-   },
-   "impact": {
-    "outputsChanged": {
-     "totalIncomeAllYears": 0,
-     "grandTotalRevenue": 0,
-     "cannon98DueDecember": 0,
-     "cannon2000Total": 0,
-     "cannon99Revenue1999": 0,
-     "cannon99Revenue2000": 0,
-     "sempra3Revenue1999": 0,
-     "revenueDec1998": 0
-    },
-    "example": null,
-    "cases": 1000
-   },
-   "verdict": "error",
-   "title": "Column total skips row 67",
-   "why": "Sheet1!H75 sums H68:H74 and leaves out H67 (35977), understating the total revenue for this column.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!I75",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!I75",
-   "severity": "money",
-   "evidence": "Sheet1!I75 adds up I68:I74, but Sheet1!I67 right above it holds 36008 and is left out. Total now 237845.2381; including it gives 273853.2381.",
-   "fix": {
-    "cell": "Sheet1!I75",
-    "formula": "SUM(I67:I74)"
-   },
-   "verdict": "error",
-   "title": "Column total skips row 67",
-   "why": "Sheet1!I75 sums I68:I74 and leaves out I67 (36008), understating the total revenue for this column.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!J75",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!J75",
-   "severity": "money",
-   "evidence": "Sheet1!J75 adds up J68:J74, but Sheet1!J67 right above it holds 36039 and is left out. Total now 252845.2381; including it gives 288884.2381.",
-   "fix": {
-    "cell": "Sheet1!J75",
-    "formula": "SUM(J67:J74)"
-   },
-   "verdict": "error",
-   "title": "Column total skips row 67",
-   "why": "Sheet1!J75 sums J68:J74 and leaves out J67 (36039), understating the total revenue for this column.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!K75",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!K75",
-   "severity": "money",
-   "evidence": "Sheet1!K75 adds up K68:K74, but Sheet1!K67 right above it holds 36069 and is left out. Total now 252845.2381; including it gives 288914.2381.",
-   "fix": {
-    "cell": "Sheet1!K75",
-    "formula": "SUM(K67:K74)"
-   },
-   "verdict": "error",
-   "title": "Column total skips row 67",
-   "why": "Sheet1!K75 sums K68:K74 and leaves out K67 (36069), understating the total revenue for this column.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!L75",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!L75",
-   "severity": "money",
-   "evidence": "Sheet1!L75 adds up L68:L74, but Sheet1!L67 right above it holds 36100 and is left out. Total now 252845.2381; including it gives 288945.2381.",
-   "fix": {
-    "cell": "Sheet1!L75",
-    "formula": "SUM(L67:L74)"
-   },
-   "verdict": "error",
-   "title": "Column total skips row 67",
-   "why": "Sheet1!L75 sums L68:L74 and leaves out L67 (36100), understating the total revenue feeding the yearly totals.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!M75",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!M75",
-   "severity": "money",
-   "evidence": "Sheet1!M75 adds up M68:M74, but Sheet1!M67 right above it holds 36130 and is left out. Total now 252845.2381; including it gives 288975.2381.",
-   "fix": {
-    "cell": "Sheet1!M75",
-    "formula": "SUM(M67:M74)"
-   },
-   "verdict": "error",
-   "title": "December total skips row 67",
-   "why": "Sheet1!M75 sums M68:M74 and leaves out M67 (36130), so the Total revenue December 1998 figure is understated.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!B93",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!B93",
-   "severity": "money",
-   "evidence": "Sheet1!B93 adds up B85:B92, but Sheet1!B84 right above it holds 36161 and is left out. Total now 197666.66667; including it gives 233827.66667.",
-   "fix": {
-    "cell": "Sheet1!B93",
-    "formula": "SUM(B84:B92)"
-   },
-   "verdict": "error",
-   "title": "Sempra total skips row 84",
-   "why": "Sheet1!B93 sums B85:B92 and leaves out B84 (36161), understating the Sempra 1999 revenue total.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!C93",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!C93",
-   "severity": "money",
-   "evidence": "Sheet1!C93 adds up C85:C92, but Sheet1!C84 right above it holds 36192 and is left out. Total now 182666.66667; including it gives 218858.66667.",
-   "fix": {
-    "cell": "Sheet1!C93",
-    "formula": "SUM(C84:C92)"
-   },
-   "verdict": "error",
-   "title": "Sempra total skips row 84",
-   "why": "Sheet1!C93 sums C85:C92 and leaves out C84 (36192), understating the Sempra 1999 revenue total.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!D93",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!D93",
-   "severity": "money",
-   "evidence": "Sheet1!D93 adds up D85:D92, but Sheet1!D84 right above it holds 36220 and is left out. Total now 182666.66667; including it gives 218886.66667.",
-   "fix": {
-    "cell": "Sheet1!D93",
-    "formula": "SUM(D84:D92)"
-   },
-   "verdict": "error",
-   "title": "Sempra total skips row 84",
-   "why": "Sheet1!D93 sums D85:D92 and leaves out D84 (36220), understating the Sempra 1999 revenue total.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!E104",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!E104",
-   "severity": "money",
-   "evidence": "Sheet1!E104 adds up E101:E103, but Sheet1!E100 right above it holds 36617 and is left out. Total now 53846.153846; including it gives 90463.153846.",
-   "fix": {
-    "cell": "Sheet1!E104",
-    "formula": "SUM(E100:E103)"
-   },
-   "verdict": "error",
-   "title": "Cannon total skips row 100",
-   "why": "Sheet1!E104 sums E101:E103 and leaves out E100 (36617), understating the Cannon 99 revenue total for 2000.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!F104",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!F104",
-   "severity": "money",
-   "evidence": "Sheet1!F104 adds up F101:F103, but Sheet1!F100 right above it holds 36647 and is left out. Total now 53846.153846; including it gives 90493.153846.",
-   "fix": {
-    "cell": "Sheet1!F104",
-    "formula": "SUM(F100:F103)"
-   },
-   "verdict": "error",
-   "title": "Cannon total skips row 100",
-   "why": "Sheet1!F104 sums F101:F103 and leaves out F100 (36647), understating the Cannon 99 revenue total.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!G104",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!G104",
-   "severity": "money",
-   "evidence": "Sheet1!G104 adds up G101:G103, but Sheet1!G100 right above it holds 36678 and is left out. Total now 53846.153846; including it gives 90524.153846.",
-   "fix": {
-    "cell": "Sheet1!G104",
-    "formula": "SUM(G100:G103)"
-   },
-   "verdict": "error",
-   "title": "Cannon total skips row 100",
-   "why": "Sheet1!G104 sums G101:G103 and leaves out G100 (36678), understating the Cannon 99 revenue total.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!H104",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!H104",
-   "severity": "money",
-   "evidence": "Sheet1!H104 adds up H101:H103, but Sheet1!H100 right above it holds 36708 and is left out. Total now 53846.153846; including it gives 90554.153846.",
-   "fix": {
-    "cell": "Sheet1!H104",
-    "formula": "SUM(H100:H103)"
-   },
-   "verdict": "error",
-   "title": "Cannon total skips row 100",
-   "why": "Sheet1!H104 sums H101:H103 and leaves out H100 (36708), understating the Cannon 99 revenue total.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!I104",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!I104",
-   "severity": "money",
-   "evidence": "Sheet1!I104 adds up I101:I103, but Sheet1!I100 right above it holds 36739 and is left out. Total now 53846.153846; including it gives 90585.153846.",
-   "fix": {
-    "cell": "Sheet1!I104",
-    "formula": "SUM(I100:I103)"
-   },
-   "verdict": "error",
-   "title": "Cannon total skips row 100",
-   "why": "Sheet1!I104 sums I101:I103 and leaves out I100 (36739), understating the Cannon 99 revenue total.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!J104",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!J104",
-   "severity": "money",
-   "evidence": "Sheet1!J104 adds up J101:J103, but Sheet1!J100 right above it holds 36770 and is left out. Total now 53846.153846; including it gives 90616.153846.",
-   "fix": {
-    "cell": "Sheet1!J104",
-    "formula": "SUM(J100:J103)"
-   },
-   "verdict": "error",
-   "title": "Cannon total skips row 100",
-   "why": "Sheet1!J104 sums J101:J103 and leaves out J100 (36770), understating the Cannon 99 revenue total.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!K104",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!K104",
-   "severity": "money",
-   "evidence": "Sheet1!K104 adds up K101:K103, but Sheet1!K100 right above it holds 36800 and is left out. Total now 53846.153846; including it gives 90646.153846.",
-   "fix": {
-    "cell": "Sheet1!K104",
-    "formula": "SUM(K100:K103)"
-   },
-   "verdict": "error",
-   "title": "Cannon total skips row 100",
-   "why": "Sheet1!K104 sums K101:K103 and leaves out K100 (36800), understating the Cannon 99 revenue total.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!L104",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!L104",
-   "severity": "money",
-   "evidence": "Sheet1!L104 adds up L101:L103, but Sheet1!L100 right above it holds 36831 and is left out. Total now 53846.153846; including it gives 90677.153846.",
-   "fix": {
-    "cell": "Sheet1!L104",
-    "formula": "SUM(L100:L103)"
-   },
-   "verdict": "error",
-   "title": "Cannon total skips row 100",
-   "why": "Sheet1!L104 sums L101:L103 and leaves out L100 (36831), understating the Cannon 99 revenue total that feeds the yearly figures.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
-  {
-   "id": "sum-misses-row:Sheet1!M104",
-   "kind": "sum-misses-row",
-   "cell": "Sheet1!M104",
-   "severity": "money",
-   "evidence": "Sheet1!M104 adds up M101:M103, but Sheet1!M100 right above it holds 36861 and is left out. Total now 53846.153846; including it gives 90707.153846.",
-   "fix": {
-    "cell": "Sheet1!M104",
-    "formula": "SUM(M100:M103)"
-   },
-   "verdict": "error",
-   "title": "Cannon total skips row 100",
-   "why": "Sheet1!M104 sums M101:M103 and leaves out M100 (36861), understating the Cannon 99 revenue total.",
-   "triaged": true,
-   "triageModel": "claude-haiku-5-5"
-  },
   {
    "id": "inconsistent-formula:Sheet1!N89",
    "kind": "inconsistent-formula",
@@ -1241,44 +520,359 @@
     "cell": "Sheet1!N89",
     "formula": "SUM(B89:M89)"
    },
+   "cells": [
+    "Sheet1!N89"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalIncome": 0,
+     "totalRevenueSummary": 0,
+     "revenue1998Monthly": 0,
+     "income1998": 0,
+     "income1999": 0,
+     "revenue1999Total": 0,
+     "cannonDueDec1998": 0,
+     "cannon1998Monthly": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
    "verdict": "error",
-   "title": "Sempra yearly total covers only July to December",
-   "why": "Sheet1!N89 sums G89:M89 instead of B89:M89 used by its neighbours, so the Sempra #3 1999 revenue of this row is understated by about 20000.",
+   "title": "Row total in N89 skips columns B to F",
+   "why": "N89 sums only G89:M89 while neighbouring totals sum B:M, so any amount entered in B89:F89 would be left out of the row total even though it gives the same result today.",
    "triaged": true,
-   "triageModel": "claude-haiku-5-5"
+   "triageModel": "claude-sonnet-5-5"
   }
  ],
- "intentional": [],
+ "intentional": [
+  {
+   "id": "hardcoded-in-formula-run:Sheet1!D57",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Sheet1!D57",
+   "severity": "money",
+   "evidence": "Sheet1!D57 holds the typed number 50000, while the cells before it in the column calculate it with a formula. The same formula here (=SUM(B57:C57)) would give 0. The same pattern repeats in 1 more cell(s): Sheet1!D58.",
+   "fix": {
+    "cell": "Sheet1!D57",
+    "formula": "SUM(B57:C57)"
+   },
+   "cells": [
+    "Sheet1!D57",
+    "Sheet1!D58"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalIncome": 0,
+     "totalRevenueSummary": 0,
+     "revenue1998Monthly": 0,
+     "income1998": 0,
+     "income1999": 0,
+     "revenue1999Total": 0,
+     "cannonDueDec1998": 0,
+     "cannon1998Monthly": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Typed monthly rate of 50000 in D57",
+   "why": "D57 and D58 are labelled 'Per Month' rate inputs (E57) that other cells such as C63 and B92 reference, so a typed 50000 is a deliberate assumption and SUM(B57:C57) would wrongly give 0.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "sum-misses-row:Sheet1!E75",
+   "kind": "sum-misses-row",
+   "cell": "Sheet1!E75",
+   "severity": "money",
+   "evidence": "Sheet1!E75 adds up E68:E74, but Sheet1!E67 right above it holds 35886 and is left out. Total now 182666.66667; including it gives 218552.66667. The same pattern repeats in 8 more cell(s): Sheet1!F75, Sheet1!G75, Sheet1!H75, Sheet1!I75, Sheet1!J75, Sheet1!K75, Sheet1!L75, Sheet1!M75.",
+   "fix": {
+    "cell": "Sheet1!E75",
+    "formula": "SUM(E67:E74)"
+   },
+   "cells": [
+    "Sheet1!E75",
+    "Sheet1!F75",
+    "Sheet1!G75",
+    "Sheet1!H75",
+    "Sheet1!I75",
+    "Sheet1!J75",
+    "Sheet1!K75",
+    "Sheet1!L75",
+    "Sheet1!M75"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalIncome": 0,
+     "totalRevenueSummary": 0,
+     "revenue1998Monthly": 0,
+     "income1998": 0,
+     "income1999": 0,
+     "revenue1999Total": 0,
+     "cannonDueDec1998": 0,
+     "cannon1998Monthly": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Monthly total skips date row E67",
+   "why": "E67 holds 36886-style date serial 35886, which is a month header and not an amount, so leaving it out of SUM(E68:E74) is correct and adding it would inflate the total.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "sum-misses-row:Sheet1!B93",
+   "kind": "sum-misses-row",
+   "cell": "Sheet1!B93",
+   "severity": "money",
+   "evidence": "Sheet1!B93 adds up B85:B92, but Sheet1!B84 right above it holds 36161 and is left out. Total now 197666.66667; including it gives 233827.66667. The same pattern repeats in 2 more cell(s): Sheet1!C93, Sheet1!D93.",
+   "fix": {
+    "cell": "Sheet1!B93",
+    "formula": "SUM(B84:B92)"
+   },
+   "cells": [
+    "Sheet1!B93",
+    "Sheet1!C93",
+    "Sheet1!D93"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalIncome": 0,
+     "totalRevenueSummary": 1,
+     "revenue1998Monthly": 0,
+     "income1998": 0,
+     "income1999": 0,
+     "revenue1999Total": 1,
+     "cannonDueDec1998": 0,
+     "cannon1998Monthly": 0
+    },
+    "example": {
+     "inputs": {
+      "cannon1997Monthly": 50000,
+      "cannon1998Payment1": 90000,
+      "cannon1998Payment2": 160000,
+      "cannon1998Payment3": 317000,
+      "cannon1998Payment4": 1025000,
+      "cannon1998Due1": 208320,
+      "cannon1998Due2": 202026.8,
+      "cannon1998Due3": 100000,
+      "cannon1999DueOct1998": 175000,
+      "cannon1999DueJan1999": 987000,
+      "cannon2000Payment": 700000,
+      "sempra1Received": 190000,
+      "sempra1DueDec1": 35000,
+      "sempra1DueDec2": 20000,
+      "sempra1DueFeb1999": 110000,
+      "sempra2Received": 220000,
+      "sempra3Due": 185000,
+      "sempra1279851503Due": 36500,
+      "aigPayment": 130000,
+      "clecoPayment": 75000,
+      "cilcoDemand1": 100000,
+      "cilcoDemand2": 100000,
+      "cilcoDemand3": 100000,
+      "cilco1998Monthly": 50000,
+      "cilco1999Monthly": 50000,
+      "cilco2000Monthly": 50000,
+      "sempra299Additional": 110000,
+      "sempra1299Additional": 36500
+     },
+     "output": "totalRevenueSummary",
+     "before": 6550964.1683,
+     "after": 6587125.1683
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Total skips date header in B84",
+   "why": "B84 contains 36161, a date serial used as the month heading, so SUM(B85:B92) correctly excludes it and including it would add a fake amount.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "sum-misses-row:Sheet1!E104",
+   "kind": "sum-misses-row",
+   "cell": "Sheet1!E104",
+   "severity": "money",
+   "evidence": "Sheet1!E104 adds up E101:E103, but Sheet1!E100 right above it holds 36617 and is left out. Total now 53846.153846; including it gives 90463.153846. The same pattern repeats in 8 more cell(s): Sheet1!F104, Sheet1!G104, Sheet1!H104, Sheet1!I104, Sheet1!J104, Sheet1!K104, Sheet1!L104, Sheet1!M104.",
+   "fix": {
+    "cell": "Sheet1!E104",
+    "formula": "SUM(E100:E103)"
+   },
+   "cells": [
+    "Sheet1!E104",
+    "Sheet1!F104",
+    "Sheet1!G104",
+    "Sheet1!H104",
+    "Sheet1!I104",
+    "Sheet1!J104",
+    "Sheet1!K104",
+    "Sheet1!L104",
+    "Sheet1!M104"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalIncome": 0,
+     "totalRevenueSummary": 1,
+     "revenue1998Monthly": 0,
+     "income1998": 0,
+     "income1999": 0,
+     "revenue1999Total": 0,
+     "cannonDueDec1998": 0,
+     "cannon1998Monthly": 0
+    },
+    "example": {
+     "inputs": {
+      "cannon1997Monthly": 50000,
+      "cannon1998Payment1": 90000,
+      "cannon1998Payment2": 160000,
+      "cannon1998Payment3": 317000,
+      "cannon1998Payment4": 1025000,
+      "cannon1998Due1": 208320,
+      "cannon1998Due2": 202026.8,
+      "cannon1998Due3": 100000,
+      "cannon1999DueOct1998": 175000,
+      "cannon1999DueJan1999": 987000,
+      "cannon2000Payment": 700000,
+      "sempra1Received": 190000,
+      "sempra1DueDec1": 35000,
+      "sempra1DueDec2": 20000,
+      "sempra1DueFeb1999": 110000,
+      "sempra2Received": 220000,
+      "sempra3Due": 185000,
+      "sempra1279851503Due": 36500,
+      "aigPayment": 130000,
+      "clecoPayment": 75000,
+      "cilcoDemand1": 100000,
+      "cilcoDemand2": 100000,
+      "cilcoDemand3": 100000,
+      "cilco1998Monthly": 50000,
+      "cilco1999Monthly": 50000,
+      "cilco2000Monthly": 50000,
+      "sempra299Additional": 110000,
+      "sempra1299Additional": 36500
+     },
+     "output": "totalRevenueSummary",
+     "before": 6550964.1683,
+     "after": 6587581.1683
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Total skips date header in E100",
+   "why": "E100 holds 36617, a date serial for the month heading, so SUM(E101:E103) correctly leaves it out and including it would overstate revenue.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "sum-misses-row:Sheet1!B110",
+   "kind": "sum-misses-row",
+   "cell": "Sheet1!B110",
+   "severity": "money",
+   "evidence": "Sheet1!B110 adds up B108:B109, but Sheet1!B107 right above it holds 36526 and is left out. Total now 53846.153846; including it gives 90372.153846. The same pattern repeats in 11 more cell(s): Sheet1!C110, Sheet1!D110, Sheet1!E110, Sheet1!F110, Sheet1!G110, Sheet1!H110, Sheet1!I110, Sheet1!J110 and 3 more.",
+   "fix": {
+    "cell": "Sheet1!B110",
+    "formula": "SUM(B107:B109)"
+   },
+   "cells": [
+    "Sheet1!B110",
+    "Sheet1!C110",
+    "Sheet1!D110",
+    "Sheet1!E110",
+    "Sheet1!F110",
+    "Sheet1!G110",
+    "Sheet1!H110",
+    "Sheet1!I110",
+    "Sheet1!J110",
+    "Sheet1!K110",
+    "Sheet1!L110",
+    "Sheet1!M110"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalIncome": 0,
+     "totalRevenueSummary": 1,
+     "revenue1998Monthly": 0,
+     "income1998": 0,
+     "income1999": 0,
+     "revenue1999Total": 0,
+     "cannonDueDec1998": 0,
+     "cannon1998Monthly": 0
+    },
+    "example": {
+     "inputs": {
+      "cannon1997Monthly": 50000,
+      "cannon1998Payment1": 90000,
+      "cannon1998Payment2": 160000,
+      "cannon1998Payment3": 317000,
+      "cannon1998Payment4": 1025000,
+      "cannon1998Due1": 208320,
+      "cannon1998Due2": 202026.8,
+      "cannon1998Due3": 100000,
+      "cannon1999DueOct1998": 175000,
+      "cannon1999DueJan1999": 987000,
+      "cannon2000Payment": 700000,
+      "sempra1Received": 190000,
+      "sempra1DueDec1": 35000,
+      "sempra1DueDec2": 20000,
+      "sempra1DueFeb1999": 110000,
+      "sempra2Received": 220000,
+      "sempra3Due": 185000,
+      "sempra1279851503Due": 36500,
+      "aigPayment": 130000,
+      "clecoPayment": 75000,
+      "cilcoDemand1": 100000,
+      "cilcoDemand2": 100000,
+      "cilcoDemand3": 100000,
+      "cilco1998Monthly": 50000,
+      "cilco1999Monthly": 50000,
+      "cilco2000Monthly": 50000,
+      "sempra299Additional": 110000,
+      "sempra1299Additional": 36500
+     },
+     "output": "totalRevenueSummary",
+     "before": 6550964.1683,
+     "after": 6587490.1683
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Total skips date header in B107",
+   "why": "B107 holds 36526, a date serial for the month heading, so SUM(B108:B109) correctly leaves it out and including it would overstate revenue.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
  "status": "proved",
  "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
  "calls": [
   {
    "stage": "understand",
    "model": "claude-sonnet-5-5",
-   "ms": 21993,
-   "usd": 0.052218,
+   "ms": 17613,
+   "usd": 0.049858,
    "inputTokens": 8109,
-   "outputTokens": 3583,
+   "outputTokens": 3347,
    "replayed": false
   },
   {
    "stage": "translate",
    "model": "claude-sonnet-5-5",
-   "ms": 12518,
-   "usd": 0.041074,
-   "inputTokens": 9327,
-   "outputTokens": 2224,
+   "ms": 13032,
+   "usd": 0.037884,
+   "inputTokens": 8917,
+   "outputTokens": 1987,
    "replayed": false
   },
   {
    "stage": "explain",
-   "model": "claude-haiku-5-5",
-   "ms": 8861,
-   "usd": 0.002483,
-   "inputTokens": 11774,
-   "outputTokens": 2594,
+   "model": "claude-sonnet-5-5",
+   "ms": 5720,
+   "usd": 0.01772,
+   "inputTokens": 5521,
+   "outputTokens": 659,
    "replayed": false
   }
  ],
- "savedAt": "2026-12-02T10:24:22.231Z"
+ "savedAt": "2026-12-02T10:34:43.479Z"
 }

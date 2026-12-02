@@ -144,7 +144,7 @@ function impactLine(i, spec) {
   if (!by) return null;
   const hit = Object.entries(by).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1]);
   const n = i.impact.cases ? ` (measured on ${nf(i.impact.cases)} inputs)` : '';
-  if (!hit.length) return `Changes no result on the inputs tested${n}`;
+  if (!hit.length) return `No result changed on the tested inputs${n}`;
   let t = `Changes ${label(spec.outputs, hit[0][0])} for ${pct(hit[0][1])} of inputs`;
   if (hit.length > 1) t += ` and ${hit.length - 1} other result${hit.length > 2 ? 's' : ''}`;
   return t + n;

@@ -1,0 +1,511 @@
+{
+ "toolId": "john-griffith-15593-new-preston-vpp-calculation-11-30",
+ "version": 1,
+ "createdAt": "2026-12-02T10:38:02.996Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.156138,
+  "inputTokens": 39561,
+  "outputTokens": 7640,
+  "cacheReadTokens": 6161,
+  "cacheWriteTokens": 0,
+  "calls": 4
+ },
+ "timing": {
+  "totalMs": 91255,
+  "stages": {
+   "parse": 18,
+   "graph": 11,
+   "understand": 20495,
+   "prepare": 202,
+   "translate": 32040,
+   "prove": 16248,
+   "repair": 16383,
+   "audit": 2976,
+   "explain": 2881
+  },
+  "claudeMs": 71791
+ },
+ "workbookMeta": {
+  "fileName": "john_griffith__15593__New Preston VPP Calculation 11-30.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Sheet1",
+    "ref": "A1:S53",
+    "cells": 358,
+    "formulas": 207
+   },
+   {
+    "name": "Sheet2",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 207,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Preston Exploration VPP Evaluation",
+  "summary": "Values a volumetric production payment (VPP) by discounting monthly oil and gas cash flows at several discount rates. It shows the structuring fee and interest rate spread profit before and after syndication, for the deal team at Preston Exploration.",
+  "inputs": [
+   {
+    "cell": "Sheet1!C2",
+    "name": "monthLag",
+    "label": "Month Lag",
+    "kind": "integer",
+    "value": 1,
+    "unit": "months",
+    "min": 0,
+    "max": 6
+   },
+   {
+    "cell": "Sheet1!L3",
+    "name": "gasSwapPrice",
+    "label": "Gas Swap Price",
+    "kind": "number",
+    "value": 4.7,
+    "unit": "$/MMBtu",
+    "min": 2,
+    "max": 10
+   },
+   {
+    "cell": "Sheet1!H5",
+    "name": "gasBasis",
+    "label": "Basis (Gas)",
+    "kind": "number",
+    "value": -0.035,
+    "unit": "$/MMBtu",
+    "min": -1,
+    "max": 1
+   },
+   {
+    "cell": "Sheet1!I5",
+    "name": "oilBasis",
+    "label": "Basis (Oil)",
+    "kind": "number",
+    "value": -1.25,
+    "unit": "$/Bbl",
+    "min": -5,
+    "max": 2
+   },
+   {
+    "cell": "Sheet1!H6",
+    "name": "gasPremium",
+    "label": "Premium (Gas)",
+    "kind": "number",
+    "value": 0.0025,
+    "unit": "$/MMBtu",
+    "min": -0.5,
+    "max": 0.5
+   },
+   {
+    "cell": "Sheet1!I6",
+    "name": "oilPremium",
+    "label": "Premium (Oil)",
+    "kind": "number",
+    "value": 0,
+    "unit": "$/Bbl",
+    "min": -2,
+    "max": 2
+   },
+   {
+    "cell": "Sheet1!O5",
+    "name": "liborBps",
+    "label": "Libor (Pre-synd. Disc. Rate)",
+    "kind": "number",
+    "value": 670,
+    "unit": "bps",
+    "min": 0,
+    "max": 1500
+   },
+   {
+    "cell": "Sheet1!P5",
+    "name": "preSyndSpreadBps",
+    "label": "Pre-synd. Disc. Rate spread over Libor",
+    "kind": "number",
+    "value": 380,
+    "unit": "bps",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "cell": "Sheet1!P6",
+    "name": "postSyndSpreadBps",
+    "label": "Post-synd. Disc. Rate spread over Libor",
+    "kind": "number",
+    "value": 135,
+    "unit": "bps",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "cell": "Sheet1!P7",
+    "name": "prestonSpreadBps",
+    "label": "Preston's Disc Rate spread over Libor",
+    "kind": "number",
+    "value": 480,
+    "unit": "bps",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "cell": "Sheet1!Q8",
+    "name": "structuringFeeRate",
+    "label": "Structuring Fee",
+    "kind": "percent",
+    "value": 0.0125,
+    "unit": "%",
+    "min": 0,
+    "max": 0.05
+   },
+   {
+    "cell": "Sheet1!B10",
+    "name": "fundingDate",
+    "label": "Funding Date",
+    "kind": "number",
+    "value": 36868,
+    "unit": "date",
+    "min": 18434,
+    "max": 55302
+   },
+   {
+    "cell": "Sheet1!B11",
+    "name": "firstProductionMonth",
+    "label": "Production Month (first)",
+    "kind": "number",
+    "value": 36885,
+    "unit": "date",
+    "min": 18442.5,
+    "max": 55327.5
+   },
+   {
+    "cell": "Sheet1!D11",
+    "name": "oilVolumeFirstMonth",
+    "label": "Oil (Bbls) first month",
+    "kind": "number",
+    "value": 16740,
+    "unit": "Bbls",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "Sheet1!E11",
+    "name": "gasVolumeFirstMonth",
+    "label": "Gas (MMBtu) first month",
+    "kind": "number",
+    "value": 300700,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Sheet1!G11",
+    "name": "bidOilPriceFirstMonth",
+    "label": "Bid Oil Price ($/Bbl) first month",
+    "kind": "number",
+    "value": 33.42,
+    "unit": "$/Bbl",
+    "min": 10,
+    "max": 80
+   },
+   {
+    "cell": "Sheet1!H11",
+    "name": "bidGasPriceFirstMonth",
+    "label": "Bid Gas Price ($/MMBtu) first month",
+    "kind": "number",
+    "value": 6.016,
+    "unit": "$/MMBtu",
+    "min": 2,
+    "max": 10
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Sheet1!O20",
+    "name": "postSyndTotalProfit",
+    "label": "Total Profit (post-syndication)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!O15",
+    "name": "preSyndTotalProfit",
+    "label": "Total Profit (pre-syndication)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!O10",
+    "name": "npvAtPrestonRate",
+    "label": "XNPV at Preston's Discount Rate",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!L42",
+    "name": "totalCashFlows",
+    "label": "Total Cash Flows",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!J42",
+    "name": "oilCashFlows",
+    "label": "Oil Cash Flows",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!K42",
+    "name": "gasCashFlows",
+    "label": "Gas Cash Flows",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!D42",
+    "name": "totalOilVolume",
+    "label": "Total Oil (Bbls)",
+    "unit": "Bbls"
+   },
+   {
+    "cell": "Sheet1!E42",
+    "name": "totalGasVolume",
+    "label": "Total Gas (MMBtu)",
+    "unit": "MMBtu"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Price adjustments",
+    "cells": [
+     "Sheet1!H7:I7",
+     "Sheet1!H12:H41"
+    ],
+    "explanation": "Basis and premium are added to give total gas and oil price adjustments. The gas swap price in L3 is used as the gas bid price for later months."
+   },
+   {
+    "title": "Discount rates",
+    "cells": [
+     "Sheet1!Q5:Q7",
+     "Sheet1!O6:O7"
+    ],
+    "explanation": "Libor plus spread, in basis points, is converted to annual discount rates for pre-syndication, post-syndication and Preston's own rate."
+   },
+   {
+    "title": "Monthly cash flows",
+    "cells": [
+     "Sheet1!B12:B41",
+     "Sheet1!C10:C41",
+     "Sheet1!J11:L41",
+     "Sheet1!J42:L42"
+    ],
+    "explanation": "Each month's production is lagged to the month received. Oil and gas volumes are multiplied by adjusted bid prices and summed into total cash flows."
+   },
+   {
+    "title": "Pre-syndication profit",
+    "cells": [
+     "Sheet1!O12:O15"
+    ],
+    "explanation": "Discounts cash flows at the pre-syndication rate. Profit is the structuring fee on Preston's value plus the spread between that value and Preston's value."
+   },
+   {
+    "title": "Post-syndication profit",
+    "cells": [
+     "Sheet1!O10",
+     "Sheet1!O17:O20"
+    ],
+    "explanation": "Discounts cash flows at Preston's rate (O10) and the post-syndication rate (O17). Profit is the structuring fee plus the interest rate spread."
+   },
+   {
+    "title": "Volume totals",
+    "cells": [
+     "Sheet1!D42:E42"
+    ],
+    "explanation": "Sums total oil and gas volumes over the production schedule."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Sheet1!O10, O17, O12 are XNPV cells; the sheet evaluates XNPV over L10:L41 / C10:C41 to #VALUE! (O13:O20 depend on them), so those outputs are errors\n  const valueError = { error: \"#VALUE!\", type: \"VALUE\" };\n  const oilVol = [input.oilVolumeFirstMonth, 17050,16800,16430,16200,15975.955192648169,15750,15500,15035,14700,14415,14100,13950,13485,13300,13020,12900,12710,12450,12400,12090,13350,13175,12900,12710,11935,11200,10075,9000,8370,7500];\n  const gasVol = [input.gasVolumeFirstMonth, 322710,321440,320385,319200,318060,316950,313100,306900,301350,296205,291300,286905,282875,279160,275745,272550,269545,266850,263500,252650,267300,264895,262500,260400,254355,236180,227230,218400,210490,203250];\n  const oilBid = [input.bidOilPriceFirstMonth, 32.48,31.55,30.64,29.92,29.26,28.62,28.11,27.63,27.23,26.83,26.39,26.03,25.7,25.39,25.12,24.92,24.75,24.61,24.45,24.3,24.17,24.03,23.88,23.75,23.59,23.47,23.34,23.21,23.1,23.01];\n  // Sheet1!H7, I7 total adjustments\n  const gasAdj = input.gasBasis + input.gasPremium;\n  const oilAdj = input.oilBasis + input.oilPremium;\n  let oilCF = 0, gasCF = 0, totalCF = 0, oilV = 0, gasV = 0;\n  for (let i = 0; i < 31; i++) {\n    const gasBid = i === 0 ? input.bidGasPriceFirstMonth : input.gasSwapPrice; // Sheet1!H11:H41\n    const j = oilVol[i] * (oilBid[i] + oilAdj); // Sheet1!J11:J41\n    const k = gasVol[i] * (gasBid + gasAdj); // Sheet1!K11:K41\n    oilCF += j; gasCF += k; totalCF += j + k; // Sheet1!J42:L42\n    oilV += oilVol[i]; gasV += gasVol[i]; // Sheet1!D42:E42\n  }\n  return {\n    postSyndTotalProfit: valueError,\n    preSyndTotalProfit: valueError,\n    npvAtPrestonRate: valueError,\n    totalCashFlows: totalCF,\n    oilCashFlows: oilCF,\n    gasCashFlows: gasCF,\n    totalOilVolume: oilV,\n    totalGasVolume: gasV\n  };\n}",
+ "programNotes": "The sheet's XNPV cells (O10, O12, O17) evaluate to #VALUE!, so the NPV and profit outputs now return that error while the cash-flow and volume totals are unchanged.",
+ "firstDraftProgram": "function calculate(input) {\n  function daysFromCivil(y, m, d) {\n    const yy = m <= 2 ? y - 1 : y;\n    const era = Math.floor(yy / 400);\n    const yoe = yy - era * 400;\n    const doy = Math.floor((153 * (m > 2 ? m - 3 : m + 9) + 2) / 5) + d - 1;\n    const doe = yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;\n    return era * 146097 + doe - 719468;\n  }\n  function civilFromDays(days) {\n    const z = days + 719468;\n    const era = Math.floor(z / 146097);\n    const doe = z - era * 146097;\n    const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);\n    const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));\n    const mp = Math.floor((5 * doy + 2) / 153);\n    const d = doy - Math.floor((153 * mp + 2) / 5) + 1;\n    const m = mp < 10 ? mp + 3 : mp - 9;\n    const y = yoe + era * 400 + (m <= 2 ? 1 : 0);\n    return [y, m, d];\n  }\n  // EDATE on serial numbers\n  function edate(serial, n) {\n    const c = civilFromDays(Math.floor(serial) - 25569);\n    const tm = c[0] * 12 + (c[1] - 1) + n;\n    const y = Math.floor(tm / 12);\n    const m = tm - y * 12 + 1;\n    const ny = m === 12 ? y + 1 : y;\n    const nm = m === 12 ? 1 : m + 1;\n    const dim = daysFromCivil(ny, nm, 1) - daysFromCivil(y, m, 1);\n    const d = Math.min(c[2], dim);\n    return daysFromCivil(y, m, d) + 25569;\n  }\n  const oilVol = [input.oilVolumeFirstMonth, 17050,16800,16430,16200,15975.955192648169,15750,15500,15035,14700,14415,14100,13950,13485,13300,13020,12900,12710,12450,12400,12090,13350,13175,12900,12710,11935,11200,10075,9000,8370,7500];\n  const gasVol = [input.gasVolumeFirstMonth, 322710,321440,320385,319200,318060,316950,313100,306900,301350,296205,291300,286905,282875,279160,275745,272550,269545,266850,263500,252650,267300,264895,262500,260400,254355,236180,227230,218400,210490,203250];\n  const oilBid = [input.bidOilPriceFirstMonth, 32.48,31.55,30.64,29.92,29.26,28.62,28.11,27.63,27.23,26.83,26.39,26.03,25.7,25.39,25.12,24.92,24.75,24.61,24.45,24.3,24.17,24.03,23.88,23.75,23.59,23.47,23.34,23.21,23.1,23.01];\n  // Sheet1!H7, I7 total adjustments\n  const gasAdj = input.gasBasis + input.gasPremium;\n  const oilAdj = input.oilBasis + input.oilPremium;\n  // Sheet1!Q5:Q7 discount rates\n  const preRate = (input.liborBps + input.preSyndSpreadBps) / 10000;\n  const postRate = (input.liborBps + input.postSyndSpreadBps) / 10000;\n  const prestonRate = (input.liborBps + input.prestonSpreadBps) / 10000;\n  // Row 10 funding row\n  const dates = [input.fundingDate];\n  const cf = [0];\n  let oilTotal = 0, gasTotal = 0, oilCF = 0, gasCF = 0, oilV = 0, gasV = 0;\n  let prod = input.firstProductionMonth;\n  for (let i = 0; i < 31; i++) {\n    if (i > 0) prod = edate(prod, 1); // Sheet1!B12:B41\n    dates.push(edate(prod, input.monthLag)); // Sheet1!C11:C41\n    const gasBid = i === 0 ? input.bidGasPriceFirstMonth : input.gasSwapPrice; // Sheet1!H11:H41\n    const j = oilVol[i] * (oilBid[i] + oilAdj); // Sheet1!J\n    const k = gasVol[i] * (gasBid + gasAdj); // Sheet1!K\n    cf.push(j + k); // Sheet1!L\n    oilCF += j; gasCF += k; oilV += oilVol[i]; gasV += gasVol[i];\n  }\n  let totalCF = 0;\n  for (let i = 1; i < cf.length; i++) totalCF += cf[i];\n  function xnpv(rate) {\n    let s = 0;\n    for (let i = 0; i < cf.length; i++) s += cf[i] / Math.pow(1 + rate, (dates[i] - dates[0]) / 365);\n    return s;\n  }\n  // Sheet1!O10, O12, O17\n  const npvPreston = xnpv(prestonRate);\n  const npvPre = xnpv(preRate);\n  const npvPost = xnpv(postRate);\n  // Sheet1!O13:O15\n  const preFee = npvPreston * input.structuringFeeRate;\n  const preSpread = npvPre - npvPreston;\n  const preProfit = preFee + preSpread;\n  // Sheet1!O18:O20\n  const postFee = npvPreston * input.structuringFeeRate;\n  const postSpread = npvPost - npvPreston;\n  const postProfit = postFee + postSpread;\n  return {\n    postSyndTotalProfit: postProfit,\n    preSyndTotalProfit: preProfit,\n    npvAtPrestonRate: npvPreston,\n    totalCashFlows: totalCF,\n    oilCashFlows: oilCF,\n    gasCashFlows: gasCF,\n    totalOilVolume: oilV,\n    totalGasVolume: gasV\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 0,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 10000,
+   "total": 10000,
+   "note": "The sheet's XNPV cells (O10, O12, O17) evaluate to #VALUE!, so the NPV and profit outputs now return that error while the cash-flow and volume totals are unchanged."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "postSyndTotalProfit": 0,
+   "preSyndTotalProfit": 0,
+   "npvAtPrestonRate": 0,
+   "totalCashFlows": 0,
+   "oilCashFlows": 0,
+   "gasCashFlows": 0,
+   "totalOilVolume": 0,
+   "totalGasVolume": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 62,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9937,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 7776
+ },
+ "issues": [
+  {
+   "id": "hardcoded-in-formula-run:Sheet1!Q8",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Sheet1!Q8",
+   "severity": "money",
+   "evidence": "Sheet1!Q8 holds the typed number 0.0125, while the cells before it in the column calculate it with a formula. The same formula here (=(O8+P8)/10000) would give 0.",
+   "fix": {
+    "cell": "Sheet1!Q8",
+    "formula": "(O8+P8)/10000"
+   },
+   "cells": [
+    "Sheet1!Q8"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "postSyndTotalProfit": 0,
+     "preSyndTotalProfit": 0,
+     "npvAtPrestonRate": 0,
+     "totalCashFlows": 0,
+     "oilCashFlows": 0,
+     "gasCashFlows": 0,
+     "totalOilVolume": 0,
+     "totalGasVolume": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Structuring fee typed in, not calculated",
+   "why": "Sheet1!Q8 holds a typed 0.0125 while Q6 and Q7 calculate the fee as (O+P)/10000, so the fee will not update if its inputs change, though a different fee on this row may be intended.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "sum-misses-row:Sheet1!E42",
+   "kind": "sum-misses-row",
+   "cell": "Sheet1!E42",
+   "severity": "money",
+   "evidence": "Sheet1!E42 adds up E11:E41, but Sheet1!E10 right above it holds 0 and is left out. Total now 8583080; including it gives 8583080. The same pattern repeats in 1 more cell(s): Sheet1!L42.",
+   "fix": {
+    "cell": "Sheet1!E42",
+    "formula": "SUM(E10:E41)"
+   },
+   "cells": [
+    "Sheet1!E42",
+    "Sheet1!L42"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "postSyndTotalProfit": 0,
+     "preSyndTotalProfit": 0,
+     "npvAtPrestonRate": 0,
+     "totalCashFlows": 0,
+     "oilCashFlows": 0,
+     "gasCashFlows": 0,
+     "totalOilVolume": 0,
+     "totalGasVolume": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Total skips the funding-date row",
+   "why": "Sheet1!E10 is the Funding Date row and holds 0, so leaving it out of the total in E42 (and L42) does not change the result.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 20495,
+   "usd": 0.03491,
+   "inputTokens": 5690,
+   "outputTokens": 2336,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 32037,
+   "usd": 0.05476,
+   "inputTokens": 10280,
+   "outputTokens": 3402,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 16378,
+   "usd": 0.061408,
+   "inputTokens": 22290,
+   "outputTokens": 1665,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 2881,
+   "usd": 0.00506,
+   "inputTokens": 1301,
+   "outputTokens": 237,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:38:02.997Z"
+}

@@ -1,0 +1,605 @@
+{
+ "toolId": "harry-arora-12178-enersaexamples-rsa-2000-12-11-00",
+ "version": 1,
+ "createdAt": "2026-12-02T10:36:05.796Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.068742,
+  "inputTokens": 9681,
+  "outputTokens": 4903,
+  "cacheReadTokens": 3495,
+  "cacheWriteTokens": 0,
+  "calls": 2
+ },
+ "timing": {
+  "totalMs": 35688,
+  "stages": {
+   "parse": 17,
+   "graph": 5,
+   "understand": 25891,
+   "prepare": 276,
+   "translate": 7163,
+   "prove": 2334,
+   "audit": 2
+  },
+  "claudeMs": 33052
+ },
+ "workbookMeta": {
+  "fileName": "harry_arora__12178__enersaexamples RSA 2000 12-11-00.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Sheet1",
+    "ref": "A1:G112",
+    "cells": 166,
+    "formulas": 20
+   },
+   {
+    "name": "Sheet2",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 20,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Withholding Assumptions and Examples (Restricted Stock Release)",
+  "summary": "Worked examples of the taxes withheld when 1,000 restricted shares are released at $80, and of how the tax is settled: shares traded for taxes, funds remitted, or shares sold. It is meant for stock plan administrators and optionees.",
+  "inputs": [
+   {
+    "cell": "Sheet1!F8",
+    "name": "fitWithholding",
+    "label": "FIT",
+    "kind": "number",
+    "value": 22428,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Sheet1!F9",
+    "name": "stateTax",
+    "label": "State Tax",
+    "kind": "number",
+    "value": 0,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Sheet1!F10",
+    "name": "fica",
+    "label": "FICA",
+    "kind": "number",
+    "value": 4966.2,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Sheet1!F11",
+    "name": "medicare",
+    "label": "Medicare",
+    "kind": "number",
+    "value": 1161.45,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000
+   },
+   {
+    "cell": "Sheet1!E18",
+    "name": "remainingTaxesExample1",
+    "label": "Remaining taxes due",
+    "kind": "number",
+    "value": 28455.65,
+    "unit": "USD",
+    "min": 0,
+    "max": 60000
+   },
+   {
+    "cell": "Sheet1!E19",
+    "name": "sharesWithheldExample1",
+    "label": "Less shares withheld for taxes",
+    "kind": "number",
+    "value": -28400,
+    "unit": "USD",
+    "min": -60000,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!E24",
+    "name": "totalTaxesExample2",
+    "label": "Total taxes due",
+    "kind": "number",
+    "value": 28555.65,
+    "unit": "USD",
+    "min": 0,
+    "max": 60000
+   },
+   {
+    "cell": "Sheet1!E25",
+    "name": "dividendEquivalentsExample2",
+    "label": "Less Dividend Equivalents",
+    "kind": "number",
+    "value": -100,
+    "unit": "USD",
+    "min": -1000,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!E29",
+    "name": "totalTaxesExample3a",
+    "label": "Total taxes due",
+    "kind": "number",
+    "value": 28555.65,
+    "unit": "USD",
+    "min": 0,
+    "max": 60000
+   },
+   {
+    "cell": "Sheet1!E30",
+    "name": "dividendEquivalentsExample3a",
+    "label": "Less Dividend Equivalents",
+    "kind": "number",
+    "value": -100,
+    "unit": "USD",
+    "min": -1000,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!E34",
+    "name": "grossProceedsAllSold81",
+    "label": "Gross proceeds",
+    "kind": "number",
+    "value": 81000,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "Sheet1!E35",
+    "name": "commissionAllSold81",
+    "label": "Less Commission & SEC fees",
+    "kind": "number",
+    "value": -62.7,
+    "unit": "USD",
+    "min": -500,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!E37",
+    "name": "taxesDueAllSold81",
+    "label": "Remaining Taxes due on Release",
+    "kind": "number",
+    "value": -28455.65,
+    "unit": "USD",
+    "min": -60000,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!E43",
+    "name": "grossProceedsPortionSold",
+    "label": "Gross proceeds",
+    "kind": "number",
+    "value": 28512,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "Sheet1!E44",
+    "name": "commissionPortionSold",
+    "label": "Less Commission & SEC fees",
+    "kind": "number",
+    "value": -22.07,
+    "unit": "USD",
+    "min": -500,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!E46",
+    "name": "taxesDuePortionSold",
+    "label": "Less Remaining Taxes due on Release",
+    "kind": "number",
+    "value": -28455.65,
+    "unit": "USD",
+    "min": -60000,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!E53",
+    "name": "grossProceedsAllSold79",
+    "label": "Gross proceeds",
+    "kind": "number",
+    "value": 79000,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "Sheet1!E54",
+    "name": "commissionAllSold79",
+    "label": "Less Commission & SEC fees",
+    "kind": "number",
+    "value": -62.63,
+    "unit": "USD",
+    "min": -500,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!E56",
+    "name": "taxesDueAllSold79",
+    "label": "Less Remaining Taxes due on Release",
+    "kind": "number",
+    "value": 28455.65,
+    "unit": "USD",
+    "min": 0,
+    "max": 60000
+   },
+   {
+    "cell": "Sheet1!F64",
+    "name": "fitWithholdingHigh",
+    "label": "FIT",
+    "kind": "number",
+    "value": 31719.6,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Sheet1!F65",
+    "name": "stateTaxHigh",
+    "label": "State Tax",
+    "kind": "number",
+    "value": 0,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Sheet1!F66",
+    "name": "ficaHigh",
+    "label": "FICA",
+    "kind": "number",
+    "value": 4966.2,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Sheet1!F67",
+    "name": "medicareHigh",
+    "label": "Medicare",
+    "kind": "number",
+    "value": 1161.45,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000
+   },
+   {
+    "cell": "Sheet1!E76",
+    "name": "totalTaxesExample4",
+    "label": "Total taxes due",
+    "kind": "number",
+    "value": 37847.25,
+    "unit": "USD",
+    "min": 0,
+    "max": 80000
+   },
+   {
+    "cell": "Sheet1!E77",
+    "name": "dividendEquivalentsExample4",
+    "label": "Less Dividend Equivalents",
+    "kind": "number",
+    "value": -100,
+    "unit": "USD",
+    "min": -1000,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!E81",
+    "name": "grossProceedsExample4AllSold",
+    "label": "Gross proceeds",
+    "kind": "number",
+    "value": 81000,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "Sheet1!E82",
+    "name": "commissionExample4AllSold",
+    "label": "Less Commission & SEC fees",
+    "kind": "number",
+    "value": -62.7,
+    "unit": "USD",
+    "min": -500,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!E90",
+    "name": "grossProceedsExample4Portion",
+    "label": "Gross proceeds (467 x $81)",
+    "kind": "number",
+    "value": 37827,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "Sheet1!E91",
+    "name": "commissionExample4Portion",
+    "label": "Less Commission & SEC fees",
+    "kind": "number",
+    "value": -29.28,
+    "unit": "USD",
+    "min": -500,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!E100",
+    "name": "totalTaxesExample5",
+    "label": "Total taxes due",
+    "kind": "number",
+    "value": 37847.25,
+    "unit": "USD",
+    "min": 0,
+    "max": 80000
+   },
+   {
+    "cell": "Sheet1!E101",
+    "name": "dividendEquivalentsExample5",
+    "label": "Less Dividend Equivalents",
+    "kind": "number",
+    "value": -100,
+    "unit": "USD",
+    "min": -1000,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!F107",
+    "name": "remainingTaxesExample6",
+    "label": "Remaining taxes due",
+    "kind": "number",
+    "value": 37747.25,
+    "unit": "USD",
+    "min": 0,
+    "max": 80000
+   },
+   {
+    "cell": "Sheet1!F108",
+    "name": "sharesWithheldExample6",
+    "label": "Less shares withheld for taxes",
+    "kind": "number",
+    "value": -28400,
+    "unit": "USD",
+    "min": -80000,
+    "max": 0
+   },
+   {
+    "cell": "Sheet1!F109",
+    "name": "ownedSharesSwapped",
+    "label": "Less Already Owned Shares swapped for taxes",
+    "kind": "number",
+    "value": -9280,
+    "unit": "USD",
+    "min": -80000,
+    "max": 0
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Sheet1!F12",
+    "name": "totalTaxes",
+    "label": "TOTAL TAXES",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!F68",
+    "name": "totalTaxesHighFit",
+    "label": "TOTAL TAXES (additional withholding)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!E20",
+    "name": "netTaxesDueExample1",
+    "label": "Net taxes due",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!F110",
+    "name": "netTaxesDueExample6",
+    "label": "Net taxes due",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!E38",
+    "name": "netProceedsAllSold81",
+    "label": "Net proceeds to optionee",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!E57",
+    "name": "netProceedsAllSold79",
+    "label": "Net proceeds to optionee",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!E85",
+    "name": "netProceedsExample4AllSold",
+    "label": "Net proceeds to optionee",
+    "unit": "USD"
+   },
+   {
+    "cell": "Sheet1!E94",
+    "name": "netProceedsExample4Portion",
+    "label": "Net proceeds to optionee",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Withholding assumptions",
+    "cells": [
+     "Sheet1!F8:F12"
+    ],
+    "explanation": "Adds FIT, state tax, FICA and Medicare on the $80,000 gain plus dividend equivalents to give total taxes in F12."
+   },
+   {
+    "title": "Example 1 - Shares traded for taxes",
+    "cells": [
+     "Sheet1!E18:E20"
+    ],
+    "explanation": "Remaining taxes due less the value of whole shares withheld leaves a small net amount (E20) to deduct from the next payroll."
+   },
+   {
+    "title": "Example 2 and 3a - Taxes remaining after dividend equivalents",
+    "cells": [
+     "Sheet1!E24:E26",
+     "Sheet1!E29:E31"
+    ],
+    "explanation": "Total taxes due less dividend equivalents gives the remaining taxes due that must be funded."
+   },
+   {
+    "title": "Example 3a - Sale at $81",
+    "cells": [
+     "Sheet1!E34:E38",
+     "Sheet1!E43:E47"
+    ],
+    "explanation": "Sale proceeds less commission and SEC fees give net proceeds. Less the remaining taxes, this leaves net proceeds to the optionee (E38 for all shares, E47 for a portion)."
+   },
+   {
+    "title": "Example 3b - Sale at $79",
+    "cells": [
+     "Sheet1!E53:E57"
+    ],
+    "explanation": "Same sale calculation at a lower price, with the taxes subtracted from net proceeds in E57."
+   },
+   {
+    "title": "Additional withholding assumptions",
+    "cells": [
+     "Sheet1!F64:F68"
+    ],
+    "explanation": "Total taxes when FIT is withheld at the higher rate of 39.6% (F68)."
+   },
+   {
+    "title": "Example 4 - Sale at $81 with higher taxes",
+    "cells": [
+     "Sheet1!E76:E78",
+     "Sheet1!E81:E85",
+     "Sheet1!E90:E94"
+    ],
+    "explanation": "Remaining taxes are calculated and paid from sale proceeds, for all shares (E85) or a portion (E94)."
+   },
+   {
+    "title": "Example 5 - Funds remitted",
+    "cells": [
+     "Sheet1!E100:E102"
+    ],
+    "explanation": "Total taxes due less dividend equivalents gives remaining taxes due (E102) and is used by Example 4."
+   },
+   {
+    "title": "Example 6 - Shares withheld and swapped",
+    "cells": [
+     "Sheet1!F107:F110"
+    ],
+    "explanation": "Remaining taxes are reduced by shares withheld and already-owned shares swapped, leaving a net amount (F110) to deduct from payroll."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Sheet1!F12 total taxes\n  const totalTaxes = xl.sum(input.fitWithholding, input.stateTax, input.fica, input.medicare);\n  // Sheet1!E20 net taxes due example 1\n  const netTaxesDueExample1 = input.remainingTaxesExample1 + input.sharesWithheldExample1;\n  // Sheet1!E36 net proceeds all sold at 81\n  const netProceeds81 = input.grossProceedsAllSold81 + input.commissionAllSold81;\n  // Sheet1!E38 net proceeds to optionee\n  const netProceedsAllSold81 = netProceeds81 + input.taxesDueAllSold81;\n  // Sheet1!E55 net proceeds at 79\n  const netProceeds79 = input.grossProceedsAllSold79 + input.commissionAllSold79;\n  // Sheet1!E57 net proceeds to optionee (taxes subtracted)\n  const netProceedsAllSold79 = netProceeds79 - input.taxesDueAllSold79;\n  // Sheet1!F68 total taxes high FIT\n  const totalTaxesHighFit = xl.sum(input.fitWithholdingHigh, input.stateTaxHigh, input.ficaHigh, input.medicareHigh);\n  // Sheet1!E78 remaining taxes example 4\n  const remainingTaxesExample4 = input.totalTaxesExample4 + input.dividendEquivalentsExample4;\n  // Sheet1!E102 remaining taxes example 5\n  const remainingTaxesExample5 = input.totalTaxesExample5 + input.dividendEquivalentsExample5;\n  // Sheet1!E83 net proceeds example 4 all sold\n  const netProceedsEx4All = input.grossProceedsExample4AllSold + input.commissionExample4AllSold;\n  // Sheet1!E84 taxes from E102\n  const taxesEx4All = -remainingTaxesExample5;\n  // Sheet1!E85\n  const netProceedsExample4AllSold = netProceedsEx4All + taxesEx4All;\n  // Sheet1!E92 net proceeds portion\n  const netProceedsEx4Portion = input.grossProceedsExample4Portion + input.commissionExample4Portion;\n  // Sheet1!E93 taxes from E78\n  const taxesEx4Portion = -remainingTaxesExample4;\n  // Sheet1!E94\n  const netProceedsExample4Portion = netProceedsEx4Portion + taxesEx4Portion;\n  // Sheet1!F110 net taxes due example 6\n  const netTaxesDueExample6 = input.remainingTaxesExample6 + input.sharesWithheldExample6 + input.ownedSharesSwapped;\n  return { totalTaxes, totalTaxesHighFit, netTaxesDueExample1, netTaxesDueExample6, netProceedsAllSold81, netProceedsAllSold79, netProceedsExample4AllSold, netProceedsExample4Portion };\n}",
+ "programNotes": "Example 4 all-shares sale takes its taxes from Example 5's E102 while the portion sale uses E78 (both equal here); Example 3b subtracts a positive tax input whereas 3a adds a negative one.",
+ "firstDraftProgram": "function calculate(input) {\n  // Sheet1!F12 total taxes\n  const totalTaxes = xl.sum(input.fitWithholding, input.stateTax, input.fica, input.medicare);\n  // Sheet1!E20 net taxes due example 1\n  const netTaxesDueExample1 = input.remainingTaxesExample1 + input.sharesWithheldExample1;\n  // Sheet1!E36 net proceeds all sold at 81\n  const netProceeds81 = input.grossProceedsAllSold81 + input.commissionAllSold81;\n  // Sheet1!E38 net proceeds to optionee\n  const netProceedsAllSold81 = netProceeds81 + input.taxesDueAllSold81;\n  // Sheet1!E55 net proceeds at 79\n  const netProceeds79 = input.grossProceedsAllSold79 + input.commissionAllSold79;\n  // Sheet1!E57 net proceeds to optionee (taxes subtracted)\n  const netProceedsAllSold79 = netProceeds79 - input.taxesDueAllSold79;\n  // Sheet1!F68 total taxes high FIT\n  const totalTaxesHighFit = xl.sum(input.fitWithholdingHigh, input.stateTaxHigh, input.ficaHigh, input.medicareHigh);\n  // Sheet1!E78 remaining taxes example 4\n  const remainingTaxesExample4 = input.totalTaxesExample4 + input.dividendEquivalentsExample4;\n  // Sheet1!E102 remaining taxes example 5\n  const remainingTaxesExample5 = input.totalTaxesExample5 + input.dividendEquivalentsExample5;\n  // Sheet1!E83 net proceeds example 4 all sold\n  const netProceedsEx4All = input.grossProceedsExample4AllSold + input.commissionExample4AllSold;\n  // Sheet1!E84 taxes from E102\n  const taxesEx4All = -remainingTaxesExample5;\n  // Sheet1!E85\n  const netProceedsExample4AllSold = netProceedsEx4All + taxesEx4All;\n  // Sheet1!E92 net proceeds portion\n  const netProceedsEx4Portion = input.grossProceedsExample4Portion + input.commissionExample4Portion;\n  // Sheet1!E93 taxes from E78\n  const taxesEx4Portion = -remainingTaxesExample4;\n  // Sheet1!E94\n  const netProceedsExample4Portion = netProceedsEx4Portion + taxesEx4Portion;\n  // Sheet1!F110 net taxes due example 6\n  const netTaxesDueExample6 = input.remainingTaxesExample6 + input.sharesWithheldExample6 + input.ownedSharesSwapped;\n  return { totalTaxes, totalTaxesHighFit, netTaxesDueExample1, netTaxesDueExample6, netProceedsAllSold81, netProceedsAllSold79, netProceedsExample4AllSold, netProceedsExample4Portion };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalTaxes": 0,
+   "totalTaxesHighFit": 0,
+   "netTaxesDueExample1": 0,
+   "netTaxesDueExample6": 0,
+   "netProceedsAllSold81": 0,
+   "netProceedsAllSold79": 0,
+   "netProceedsExample4AllSold": 0,
+   "netProceedsExample4Portion": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 137,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9862,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 2331
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 25890,
+   "usd": 0.04751,
+   "inputTokens": 5005,
+   "outputTokens": 3733,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 7162,
+   "usd": 0.021232,
+   "inputTokens": 4676,
+   "outputTokens": 1170,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:36:05.811Z"
+}

@@ -1,7 +1,7 @@
 {
  "toolId": "gerald-nemec-11391-costestimatecarbonblack",
  "version": 1,
- "createdAt": "2026-12-02T10:24:23.541Z",
+ "createdAt": "2026-12-02T10:35:30.103Z",
  "source": "saved",
  "claudeMode": "live",
  "models": {
@@ -11,26 +11,26 @@
   "triage": "claude-sonnet-5-5"
  },
  "cost": {
-  "usd": 0.13271,
-  "inputTokens": 34131,
-  "outputTokens": 6401,
+  "usd": 0.13814,
+  "inputTokens": 34691,
+  "outputTokens": 6832,
   "cacheReadTokens": 4378,
   "cacheWriteTokens": 0,
   "calls": 3
  },
  "timing": {
-  "totalMs": 40269,
+  "totalMs": 51926,
   "stages": {
-   "parse": 186,
-   "graph": 40,
-   "understand": 21526,
-   "prepare": 329,
-   "translate": 11821,
-   "prove": 2870,
-   "audit": 880,
-   "explain": 2603
+   "parse": 61,
+   "graph": 15,
+   "understand": 22802,
+   "prepare": 316,
+   "translate": 14345,
+   "prove": 3222,
+   "audit": 1858,
+   "explain": 9306
   },
-  "claudeMs": 35932
+  "claudeMs": 46448
  },
  "workbookMeta": {
   "fileName": "gerald_nemec__11391__CostEstimateCarbonBlack.xlsx",
@@ -99,13 +99,13 @@
   ]
  },
  "spec": {
-  "title": "Project Cost Estimate – Temporary Meter & Regulator Station",
-  "summary": "Estimates the total cost of installing a temporary meter and regulator station: materials and equipment, field labor, project support, and overhead. It is used by project engineers and planners to price a work order, with and without contingencies.",
+  "title": "Project Cost Estimate – Temporary Meter & Regulator Station (Carbon Black)",
+  "summary": "Estimates the total cost of a temporary gas meter and regulator station project for ENA Technical Services. It combines materials and equipment, field direct labor, project support, and overhead items, with contingencies, into a total work order cost.",
   "inputs": [
    {
     "cell": "FD Costs!E24",
     "name": "surveyDays",
-    "label": "Survey (Preliminary and As-Built) – Quantity",
+    "label": "Survey (Preliminary and As-Built) – Days",
     "kind": "number",
     "value": 0,
     "unit": "Days",
@@ -125,12 +125,12 @@
    {
     "cell": "FD Costs!E26",
     "name": "chiefInspectorDays",
-    "label": "Construction – Chief Inspector – Quantity",
+    "label": "Construction – Chief Inspector – Days",
     "kind": "number",
     "value": 0,
     "unit": "Days",
     "min": 0,
-    "max": 10
+    "max": 20
    },
    {
     "cell": "FD Costs!G26",
@@ -140,17 +140,17 @@
     "value": 330,
     "unit": "USD/day",
     "min": 0,
-    "max": 700
+    "max": 800
    },
    {
     "cell": "FD Costs!E27",
     "name": "craftInspectorDays",
-    "label": "Construction – Craft Inspector – Quantity",
+    "label": "Construction – Craft Inspector – Days",
     "kind": "number",
     "value": 0,
     "unit": "Days",
     "min": 0,
-    "max": 10
+    "max": 20
    },
    {
     "cell": "FD Costs!G27",
@@ -160,17 +160,17 @@
     "value": 295,
     "unit": "USD/day",
     "min": 0,
-    "max": 600
+    "max": 800
    },
    {
     "cell": "FD Costs!E29",
     "name": "constructionMgmtDays",
-    "label": "Construction Management – Quantity",
+    "label": "Construction Management – Days",
     "kind": "number",
     "value": 1,
     "unit": "Days",
     "min": 0,
-    "max": 10
+    "max": 20
    },
    {
     "cell": "FD Costs!G29",
@@ -185,10 +185,10 @@
    {
     "cell": "FD Costs!E30",
     "name": "xrayDays",
-    "label": "X-Ray – Quantity",
+    "label": "X-Ray – Days",
     "kind": "number",
     "value": 1,
-    "unit": "Day",
+    "unit": "Days",
     "min": 0,
     "max": 10
    },
@@ -200,7 +200,7 @@
     "value": 800,
     "unit": "USD/day",
     "min": 0,
-    "max": 1600
+    "max": 2000
    },
    {
     "cell": "FD Costs!E35",
@@ -210,7 +210,7 @@
     "value": 1,
     "unit": "Lp Sum",
     "min": 0,
-    "max": 3
+    "max": 5
    },
    {
     "cell": "FD Costs!G35",
@@ -220,7 +220,7 @@
     "value": 6000,
     "unit": "USD",
     "min": 0,
-    "max": 15000
+    "max": 20000
    },
    {
     "cell": "FD Costs!E36",
@@ -230,7 +230,7 @@
     "value": 1,
     "unit": "Lp Sum",
     "min": 0,
-    "max": 3
+    "max": 5
    },
    {
     "cell": "FD Costs!G36",
@@ -240,17 +240,17 @@
     "value": 500,
     "unit": "USD",
     "min": 0,
-    "max": 3000
+    "max": 5000
    },
    {
     "cell": "FD Costs!E37",
     "name": "specialTeamDays",
-    "label": "Special Project Team – Quantity",
+    "label": "Special Project Team – Days",
     "kind": "number",
     "value": 4,
     "unit": "Days",
     "min": 0,
-    "max": 15
+    "max": 20
    },
    {
     "cell": "FD Costs!G37",
@@ -260,7 +260,7 @@
     "value": 240,
     "unit": "USD/day",
     "min": 0,
-    "max": 600
+    "max": 1000
    },
    {
     "cell": "PS Costs!E24",
@@ -270,17 +270,17 @@
     "value": 0,
     "unit": "Lot",
     "min": 0,
-    "max": 3
+    "max": 5
    },
    {
     "cell": "PS Costs!G24",
-    "name": "permitCost",
+    "name": "permitUnitCost",
     "label": "Permit Acquisition – Unit Cost",
     "kind": "number",
     "value": 0,
     "unit": "USD",
     "min": 0,
-    "max": 5000
+    "max": 10000
    },
    {
     "cell": "PS Costs!E29",
@@ -290,110 +290,156 @@
     "value": 0,
     "unit": "Lot",
     "min": 0,
-    "max": 3
+    "max": 5
    },
    {
     "cell": "PS Costs!G29",
-    "name": "rowSalariesCost",
+    "name": "rowSalariesUnitCost",
     "label": "ROW Direct Salaries – Unit Cost",
     "kind": "number",
     "value": 0,
     "unit": "USD",
     "min": 0,
-    "max": 5000
+    "max": 10000
+   },
+   {
+    "cell": "PS Costs!E41",
+    "name": "companyEngineeringQty",
+    "label": "Engineering – Company – Quantity",
+    "kind": "integer",
+    "value": 1,
+    "unit": "Lp Sum",
+    "min": 0,
+    "max": 5
+   },
+   {
+    "cell": "PS Costs!G41",
+    "name": "companyEngineeringCost",
+    "label": "Engineering – Company – Unit Cost",
+    "kind": "number",
+    "value": 1500,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "PS Costs!E44",
+    "name": "hmsSupportQty",
+    "label": "HMS Support – Quantity",
+    "kind": "integer",
+    "value": 1,
+    "unit": "Lp Sum",
+    "min": 0,
+    "max": 5
+   },
+   {
+    "cell": "PS Costs!G44",
+    "name": "hmsSupportCost",
+    "label": "HMS Support – Unit Cost",
+    "kind": "number",
+    "value": 675,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000
+   },
+   {
+    "cell": "PS Costs!I44",
+    "name": "hmsSupportContingency",
+    "label": "HMS Support – Contingency",
+    "kind": "number",
+    "value": 250,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000
    }
   ],
   "outputs": [
    {
-    "cell": "Summary with Notes&Assumptions!E30",
-    "name": "totalWithContingencies",
-    "label": "Total estimate with contingencies",
-    "unit": "USD"
-   },
-   {
-    "cell": "Summary with Notes&Assumptions!C30",
-    "name": "totalEstimate",
-    "label": "Total estimate",
-    "unit": "USD"
-   },
-   {
-    "cell": "Summary with Notes&Assumptions!D30",
-    "name": "totalContingencies",
-    "label": "Total contingencies",
-    "unit": "USD"
-   },
-   {
     "cell": "PS Costs!H85",
-    "name": "totalWorkOrderCost",
-    "label": "Total estimated cost for entire work order",
+    "name": "totalEstimatedCost",
+    "label": "Total Estimated Cost for Entire Work Order",
     "unit": "USD"
    },
    {
     "cell": "PS Costs!H87",
-    "name": "totalWorkOrderCostWithContingencies",
-    "label": "Total estimated cost for entire work order with contingencies",
+    "name": "totalCostWithContingencies",
+    "label": "Total Estimated Cost with Contingencies",
+    "unit": "USD"
+   },
+   {
+    "cell": "Summary with Notes&Assumptions!C30",
+    "name": "summaryTotalEstimate",
+    "label": "Total Estimate",
+    "unit": "USD"
+   },
+   {
+    "cell": "Summary with Notes&Assumptions!D30",
+    "name": "summaryTotalContingencies",
+    "label": "Total Contingencies",
+    "unit": "USD"
+   },
+   {
+    "cell": "Summary with Notes&Assumptions!E30",
+    "name": "summaryTotalWithContingencies",
+    "label": "Total Estimate with Contingencies",
     "unit": "USD"
    },
    {
     "cell": "FD Costs!H63",
     "name": "totalInstalledCostWithContingencies",
-    "label": "Total installed cost (labor + material) with contingencies",
+    "label": "Total Installed Cost (Labor + Material) with Contingencies",
+    "unit": "USD"
+   },
+   {
+    "cell": "PS Costs!H86",
+    "name": "totalContingencies",
+    "label": "Contingencies for Entire Work Order",
     "unit": "USD"
    }
   ],
   "blocks": [
    {
-    "title": "Material and equipment line items",
+    "title": "Material and equipment",
     "cells": [],
-    "explanation": "Each line multiplies quantity (column E) by unit cost (column G) to give the line cost in column H."
+    "explanation": "Each line multiplies quantity by unit cost (columns E and G) to give the line cost in column H."
    },
    {
     "title": "Freight, tax and material subtotal",
     "cells": [],
-    "explanation": "Freight (4.5%) and tax (8.25%) are added to materials, giving the subtotal in H69. Contingency amounts are added to reach the subtotal with contingencies in H71."
+    "explanation": "Adds 4.5% freight and 8.25% tax to materials, giving the subtotal in H69. Contingencies (I69) are added to reach H71."
    },
    {
     "title": "Field direct costs",
     "cells": [
-     "FD Costs!H24:H30",
-     "FD Costs!H32",
-     "FD Costs!H35:H37",
-     "FD Costs!H48:H51"
+     "FD Costs!H24:H51",
+     "FD Costs!I32:I49"
     ],
-    "explanation": "Construction support (survey, inspection, X-ray) and contract installation labor are multiplied out and summed into the field direct subtotal (H49), plus contingencies."
+    "explanation": "Construction support (survey, inspection, X-ray) and contract installation are priced as quantity times rate and summed in H49. Contingencies are added in H51."
    },
    {
     "title": "Project support costs",
     "cells": [
-     "PS Costs!H24:H46",
-     "PS Costs!H49:H53"
+     "PS Costs!H24:H53",
+     "PS Costs!I24:I53"
     ],
-    "explanation": "Environmental, right of way, district labor, engineering and gas loss costs are summed into the project support subtotal (H53) and contingencies (I53)."
+    "explanation": "Environmental, right of way, district labor, engineering and gas loss lines are summed into the project support subtotal in H53 with contingencies in I53."
    },
    {
-    "title": "Other: as-built, AFUDC and overhead",
+    "title": "Other: as-built, AFUDC, overhead",
     "cells": [
-     "PS Costs!H56:H63",
-     "PS Costs!I56:I63"
+     "PS Costs!H56:H67",
+     "PS Costs!I56:I67"
     ],
-    "explanation": "On the whole project subtotal, add 2% for the as-built package, AFUDC at 6.5% per year for 30 days, and 13% overhead (12% HPL and 1% NNG)."
+    "explanation": "Adds a 2% as-built package, AFUDC at 6.5% per year for 30 days, and 13% overhead on the project subtotal. This gives the project support subtotal in H65 and its contingency version in H67."
    },
    {
-    "title": "Work order totals",
+    "title": "Total work order and summary",
     "cells": [
-     "PS Costs!H65:H67",
      "PS Costs!H85:H87",
-     "FD Costs!H61:H63"
+     "FD Costs!H61:H63",
+     "Summary with Notes&Assumptions!C22:E30"
     ],
-    "explanation": "Material, field and support costs are combined into the total installed cost and the total work order cost, each with and without contingencies."
-   },
-   {
-    "title": "Summary page",
-    "cells": [
-     "Summary with Notes&Assumptions!C22:E28",
-     "Summary with Notes&Assumptions!C30:E30"
-    ],
-    "explanation": "Pulls the four cost categories into one table and totals the estimate, contingencies and estimate with contingencies."
+    "explanation": "Combines materials, field direct and project support into the total estimated cost (H85), the contingencies (H86) and the total with contingencies (H87). The summary page tabulates these by category."
    }
   ]
  },
@@ -413,11 +459,12 @@
   "Dropped input M&E Costs !E64: no such cell",
   "Dropped input M&E Costs !G64: no such cell",
   "Dropped input M&E Costs !E65: no such cell",
-  "Dropped input M&E Costs !G65: no such cell"
+  "Dropped input M&E Costs !G65: no such cell",
+  "Dropped input M&E Costs !I65: no such cell"
  ],
- "program": "function calculate(input) {\n  // M&E Costs!E24:H65 line items [qty, unit cost, contingency]\n  const meLines = [[1,7699,0],[1,465,0],[1,100,0],[2,35,0],[1,133,0],[1,350,0],[2,5,0],[2,1533,0],[2,1100,0],[1,765,0],[2,581,0],[1,26.29,0],[2,2.28,0],[8,2,0],[7,16.95,0],[12,1.62,0],[48,1.29,0],[1,13.03,0],[8,1.29,0],[2,10.23,0],[3,1.24,0],[8,0.83,0],[1,24.86,0],[1,14.12,0],[1,2.01,0],[1,73.8,0],[2,1.36,0],[3,0.54,0],[7,0.5,0],[7,45.67,0],[7,0.34,0],[2,16.07,0],[3,6.63,0],[2,3.67,0],[1,6.63,0],[2,5.22,0],[20,5.06,0],[20,2.48,0],[1,750,500]];\n  // M&E Costs!H24:H65 sum of line costs\n  let meSum = 0;\n  let meCont = 0;\n  for (const l of meLines) { meSum += l[0] * l[1]; meCont += l[2]; }\n  // M&E Costs!H67 freight 4.5%\n  const freight = meSum * 0.045;\n  // M&E Costs!H68 tax 8.25%\n  const tax = meSum * 0.0825;\n  // M&E Costs!H69 material subtotal\n  const meH69 = meSum + freight + tax;\n  // M&E Costs!I67:I69 contingency with freight and tax\n  const meI69 = meCont + meCont * 0.045 + meCont * 0.0825;\n  // M&E Costs!H70\n  const meH70 = meI69;\n  // M&E Costs!H71\n  const meH71 = meH69 + meH70;\n\n  // FD Costs!H32 construction support subtotal\n  const fdSupport = input.surveyDayRate * input.surveyDays + input.chiefInspectorDayRate * input.chiefInspectorDays + input.craftInspectorDayRate * input.craftInspectorDays + 0 + input.constructionMgmtDayRate * input.constructionMgmtDays + input.xrayDayRate * input.xrayDays;\n  // FD Costs!H48 contract installation subtotal\n  const fdContract = input.specialTeamLumpSumCost * input.specialTeamLumpSumQty + input.contractLaborCost * input.contractLaborQty + input.specialTeamDayRate * input.specialTeamDays;\n  // FD Costs!H49\n  const fdH49 = fdContract + fdSupport;\n  // FD Costs!I49 contingencies all zero\n  const fdI49 = 0;\n  // FD Costs!H50, H51\n  const fdH50 = fdI49;\n  const fdH51 = fdH49 + fdH50;\n  // FD Costs!H61:H63\n  const fdH61 = meH69 + fdH49;\n  const fdH62 = meH70 + fdH50;\n  const totalInstalledCostWithContingencies = fdH61 + fdH62;\n\n  // PS Costs!H26 environmental\n  const psEnv = input.permitCost * input.permitQty;\n  // PS Costs!H33 right of way (H29:H32)\n  const psRow = input.rowSalariesCost * input.rowSalariesQty;\n  // PS Costs!H38 district labor\n  const psDist = 0;\n  // PS Costs!H46 engineering\n  const psEng = 1500 + 0 + 675;\n  // PS Costs!I46 engineering contingency\n  const psEngCont = 250;\n  // PS Costs!H51 gas loss\n  const psGas = 0;\n  // PS Costs!H53\n  const psH53 = psEnv + psRow + psDist + psEng + psGas;\n  // PS Costs!I53\n  const psI53 = psEngCont;\n\n  // PS Costs!H56 whole project subtotal\n  const h56 = psH53 + fdH49 + meH69;\n  const i56 = psI53 + fdI49 + meI69;\n  // PS Costs!H59 as-built 2%\n  const h59 = h56 * 0.02;\n  const i59 = i56 * 0.02;\n  // PS Costs!H60 AFUDC\n  const h60 = (h56 + h59) * 0.065 * 30 / 365;\n  const i60 = (i56 + i59) * 0.065 * 30 / 365;\n  // PS Costs!H61 overhead 13%\n  const h61 = (h56 + h59 + h60) * 0.13;\n  const i61 = (i56 + i59 + i60) * 0.13;\n  // PS Costs!H63\n  const h63 = h59 + h60 + h61;\n  const i63 = i59 + i60 + i61;\n\n  // PS Costs!H65:H67\n  const h65 = psH53 + h63;\n  const i65 = psI53 + i63;\n  const h67 = h65 + i65;\n  // PS Costs!H85\n  const totalWorkOrderCost = h65 + fdH49 + meH69;\n  // PS Costs!H87\n  const totalWorkOrderCostWithContingencies = h67 + fdH51 + meH71;\n\n  // Summary!C30:E30\n  const totalEstimate = meH69 + fdH49 + psH53 + h63;\n  const totalContingencies = meH70 + fdH50 + psI53 + i63;\n  const totalWithContingencies = meH71 + fdH51 + (psH53 + psI53) + (h63 + i63);\n\n  return { totalWithContingencies, totalEstimate, totalContingencies, totalWorkOrderCost, totalWorkOrderCostWithContingencies, totalInstalledCostWithContingencies };\n}",
- "programNotes": "Freight and tax are applied to contingency amounts too (I67/I68), and AFUDC/overhead compound on the whole project subtotal. FD contingencies are all zero; only misc materials and HMS support carry contingency.",
- "firstDraftProgram": "function calculate(input) {\n  // M&E Costs!E24:H65 line items [qty, unit cost, contingency]\n  const meLines = [[1,7699,0],[1,465,0],[1,100,0],[2,35,0],[1,133,0],[1,350,0],[2,5,0],[2,1533,0],[2,1100,0],[1,765,0],[2,581,0],[1,26.29,0],[2,2.28,0],[8,2,0],[7,16.95,0],[12,1.62,0],[48,1.29,0],[1,13.03,0],[8,1.29,0],[2,10.23,0],[3,1.24,0],[8,0.83,0],[1,24.86,0],[1,14.12,0],[1,2.01,0],[1,73.8,0],[2,1.36,0],[3,0.54,0],[7,0.5,0],[7,45.67,0],[7,0.34,0],[2,16.07,0],[3,6.63,0],[2,3.67,0],[1,6.63,0],[2,5.22,0],[20,5.06,0],[20,2.48,0],[1,750,500]];\n  // M&E Costs!H24:H65 sum of line costs\n  let meSum = 0;\n  let meCont = 0;\n  for (const l of meLines) { meSum += l[0] * l[1]; meCont += l[2]; }\n  // M&E Costs!H67 freight 4.5%\n  const freight = meSum * 0.045;\n  // M&E Costs!H68 tax 8.25%\n  const tax = meSum * 0.0825;\n  // M&E Costs!H69 material subtotal\n  const meH69 = meSum + freight + tax;\n  // M&E Costs!I67:I69 contingency with freight and tax\n  const meI69 = meCont + meCont * 0.045 + meCont * 0.0825;\n  // M&E Costs!H70\n  const meH70 = meI69;\n  // M&E Costs!H71\n  const meH71 = meH69 + meH70;\n\n  // FD Costs!H32 construction support subtotal\n  const fdSupport = input.surveyDayRate * input.surveyDays + input.chiefInspectorDayRate * input.chiefInspectorDays + input.craftInspectorDayRate * input.craftInspectorDays + 0 + input.constructionMgmtDayRate * input.constructionMgmtDays + input.xrayDayRate * input.xrayDays;\n  // FD Costs!H48 contract installation subtotal\n  const fdContract = input.specialTeamLumpSumCost * input.specialTeamLumpSumQty + input.contractLaborCost * input.contractLaborQty + input.specialTeamDayRate * input.specialTeamDays;\n  // FD Costs!H49\n  const fdH49 = fdContract + fdSupport;\n  // FD Costs!I49 contingencies all zero\n  const fdI49 = 0;\n  // FD Costs!H50, H51\n  const fdH50 = fdI49;\n  const fdH51 = fdH49 + fdH50;\n  // FD Costs!H61:H63\n  const fdH61 = meH69 + fdH49;\n  const fdH62 = meH70 + fdH50;\n  const totalInstalledCostWithContingencies = fdH61 + fdH62;\n\n  // PS Costs!H26 environmental\n  const psEnv = input.permitCost * input.permitQty;\n  // PS Costs!H33 right of way (H29:H32)\n  const psRow = input.rowSalariesCost * input.rowSalariesQty;\n  // PS Costs!H38 district labor\n  const psDist = 0;\n  // PS Costs!H46 engineering\n  const psEng = 1500 + 0 + 675;\n  // PS Costs!I46 engineering contingency\n  const psEngCont = 250;\n  // PS Costs!H51 gas loss\n  const psGas = 0;\n  // PS Costs!H53\n  const psH53 = psEnv + psRow + psDist + psEng + psGas;\n  // PS Costs!I53\n  const psI53 = psEngCont;\n\n  // PS Costs!H56 whole project subtotal\n  const h56 = psH53 + fdH49 + meH69;\n  const i56 = psI53 + fdI49 + meI69;\n  // PS Costs!H59 as-built 2%\n  const h59 = h56 * 0.02;\n  const i59 = i56 * 0.02;\n  // PS Costs!H60 AFUDC\n  const h60 = (h56 + h59) * 0.065 * 30 / 365;\n  const i60 = (i56 + i59) * 0.065 * 30 / 365;\n  // PS Costs!H61 overhead 13%\n  const h61 = (h56 + h59 + h60) * 0.13;\n  const i61 = (i56 + i59 + i60) * 0.13;\n  // PS Costs!H63\n  const h63 = h59 + h60 + h61;\n  const i63 = i59 + i60 + i61;\n\n  // PS Costs!H65:H67\n  const h65 = psH53 + h63;\n  const i65 = psI53 + i63;\n  const h67 = h65 + i65;\n  // PS Costs!H85\n  const totalWorkOrderCost = h65 + fdH49 + meH69;\n  // PS Costs!H87\n  const totalWorkOrderCostWithContingencies = h67 + fdH51 + meH71;\n\n  // Summary!C30:E30\n  const totalEstimate = meH69 + fdH49 + psH53 + h63;\n  const totalContingencies = meH70 + fdH50 + psI53 + i63;\n  const totalWithContingencies = meH71 + fdH51 + (psH53 + psI53) + (h63 + i63);\n\n  return { totalWithContingencies, totalEstimate, totalContingencies, totalWorkOrderCost, totalWorkOrderCostWithContingencies, totalInstalledCostWithContingencies };\n}",
+ "program": "function calculate(input) {\n  // M&E Costs H24:H65 line items [qty, unit cost, contingency]\n  const me = [[1,7699,0],[1,465,0],[1,100,0],[2,35,0],[1,133,0],[1,350,0],[2,5,0],[2,1533,0],[2,1100,0],[1,765,0],[2,581,0],[1,26.29,0],[2,2.28,0],[8,2,0],[7,16.95,0],[12,1.62,0],[48,1.29,0],[1,13.03,0],[8,1.29,0],[2,10.23,0],[3,1.24,0],[8,0.83,0],[1,24.86,0],[1,14.12,0],[1,2.01,0],[1,73.8,0],[2,1.36,0],[3,0.54,0],[7,0.5,0],[7,45.67,0],[7,0.34,0],[2,16.07,0],[3,6.63,0],[2,3.67,0],[1,6.63,0],[2,5.22,0],[20,5.06,0],[20,2.48,0],[1,750,500]];\n  // M&E Costs H24:H65 SUM of qty*cost\n  let meLines = 0;\n  let meCont = 0;\n  for (const r of me) { meLines += r[1] * r[0]; meCont += r[2]; }\n  // M&E Costs H67/H68 freight and tax\n  const meFreight = meLines * 0.045;\n  const meTax = meLines * 0.0825;\n  const meContFreight = meCont * 0.045;\n  const meContTax = meCont * 0.0825;\n  // M&E Costs H69 subtotal\n  const meH69 = meLines + meFreight + meTax;\n  // M&E Costs I69 contingencies\n  const meI69 = meCont + meContFreight + meContTax;\n  // M&E Costs H71\n  const meH71 = meH69 + meI69;\n\n  // FD Costs H32 construction support\n  const fdSupport = input.surveyDayRate * input.surveyDays + input.chiefInspectorDayRate * input.chiefInspectorDays + input.craftInspectorDayRate * input.craftInspectorDays + 0 + input.constructionMgmtDayRate * input.constructionMgmtDays + input.xrayDayRate * input.xrayDays;\n  // FD Costs H48 contract installation\n  const fdInstall = input.specialTeamLumpSumCost * input.specialTeamLumpSumQty + input.contractLaborCost * input.contractLaborQty + input.specialTeamDayRate * input.specialTeamDays;\n  // FD Costs H49\n  const fdH49 = fdInstall + fdSupport;\n  // FD Costs I49 contingencies (all zero)\n  const fdI49 = 0;\n  // FD Costs H51\n  const fdH51 = fdH49 + fdI49;\n\n  // PS Costs H53 project support subtotal\n  const psH53 = input.permitUnitCost * input.permitQty + input.rowSalariesUnitCost * input.rowSalariesQty + 0 + input.companyEngineeringCost * input.companyEngineeringQty + input.hmsSupportCost * input.hmsSupportQty;\n  // PS Costs I53\n  const psI53 = input.hmsSupportContingency;\n\n  // PS Costs H56 / I56\n  const psH56 = psH53 + fdH49 + meH69;\n  const psI56 = psI53 + fdI49 + meI69;\n  // PS Costs H59 as-built 2%\n  const h59 = psH56 * 0.02;\n  const i59 = psI56 * 0.02;\n  // PS Costs H60 AFUDC\n  const h60 = (psH56 + h59) * 0.065 * 30 / 365;\n  const i60 = (psI56 + i59) * 0.065 * 30 / 365;\n  // PS Costs H61 overhead\n  const h61 = (psH56 + h59 + h60) * 0.13;\n  const i61 = (psI56 + i59 + i60) * 0.13;\n  // PS Costs H63 / I63\n  const h63 = h59 + h60 + h61;\n  const i63 = i59 + i60 + i61;\n  // PS Costs H65, I65\n  const h65 = psH53 + h63;\n  const i65 = psI53 + i63;\n  // PS Costs H66, H67\n  const h66 = i65;\n  const h67 = h65 + h66;\n\n  // PS Costs H85-H87\n  const totalEstimatedCost = h65 + fdH49 + meH69;\n  const totalContingencies = h66 + fdI49 + meI69;\n  const totalCostWithContingencies = h67 + fdH51 + meH71;\n\n  // Summary C30, D30, E30\n  const summaryTotalEstimate = meH69 + fdH49 + psH53 + h63;\n  const summaryTotalContingencies = meI69 + fdI49 + psI53 + i63;\n  const summaryTotalWithContingencies = meH71 + fdH51 + (psH53 + psI53) + (h63 + i63);\n\n  // FD Costs H63\n  const totalInstalledCostWithContingencies = (meH69 + fdH49) + (meI69 + fdI49);\n\n  return { totalEstimatedCost, totalCostWithContingencies, summaryTotalEstimate, summaryTotalContingencies, summaryTotalWithContingencies, totalInstalledCostWithContingencies, totalContingencies };\n}",
+ "programNotes": "Contingencies get freight and tax markup in M&E (I67/I68), and overhead/AFUDC are applied to materials plus field direct plus project support. FD Costs I32 sums I23:I31, and the subtotal ranges are offset, but all contingencies there are zero, so there is no effect.",
+ "firstDraftProgram": "function calculate(input) {\n  // M&E Costs H24:H65 line items [qty, unit cost, contingency]\n  const me = [[1,7699,0],[1,465,0],[1,100,0],[2,35,0],[1,133,0],[1,350,0],[2,5,0],[2,1533,0],[2,1100,0],[1,765,0],[2,581,0],[1,26.29,0],[2,2.28,0],[8,2,0],[7,16.95,0],[12,1.62,0],[48,1.29,0],[1,13.03,0],[8,1.29,0],[2,10.23,0],[3,1.24,0],[8,0.83,0],[1,24.86,0],[1,14.12,0],[1,2.01,0],[1,73.8,0],[2,1.36,0],[3,0.54,0],[7,0.5,0],[7,45.67,0],[7,0.34,0],[2,16.07,0],[3,6.63,0],[2,3.67,0],[1,6.63,0],[2,5.22,0],[20,5.06,0],[20,2.48,0],[1,750,500]];\n  // M&E Costs H24:H65 SUM of qty*cost\n  let meLines = 0;\n  let meCont = 0;\n  for (const r of me) { meLines += r[1] * r[0]; meCont += r[2]; }\n  // M&E Costs H67/H68 freight and tax\n  const meFreight = meLines * 0.045;\n  const meTax = meLines * 0.0825;\n  const meContFreight = meCont * 0.045;\n  const meContTax = meCont * 0.0825;\n  // M&E Costs H69 subtotal\n  const meH69 = meLines + meFreight + meTax;\n  // M&E Costs I69 contingencies\n  const meI69 = meCont + meContFreight + meContTax;\n  // M&E Costs H71\n  const meH71 = meH69 + meI69;\n\n  // FD Costs H32 construction support\n  const fdSupport = input.surveyDayRate * input.surveyDays + input.chiefInspectorDayRate * input.chiefInspectorDays + input.craftInspectorDayRate * input.craftInspectorDays + 0 + input.constructionMgmtDayRate * input.constructionMgmtDays + input.xrayDayRate * input.xrayDays;\n  // FD Costs H48 contract installation\n  const fdInstall = input.specialTeamLumpSumCost * input.specialTeamLumpSumQty + input.contractLaborCost * input.contractLaborQty + input.specialTeamDayRate * input.specialTeamDays;\n  // FD Costs H49\n  const fdH49 = fdInstall + fdSupport;\n  // FD Costs I49 contingencies (all zero)\n  const fdI49 = 0;\n  // FD Costs H51\n  const fdH51 = fdH49 + fdI49;\n\n  // PS Costs H53 project support subtotal\n  const psH53 = input.permitUnitCost * input.permitQty + input.rowSalariesUnitCost * input.rowSalariesQty + 0 + input.companyEngineeringCost * input.companyEngineeringQty + input.hmsSupportCost * input.hmsSupportQty;\n  // PS Costs I53\n  const psI53 = input.hmsSupportContingency;\n\n  // PS Costs H56 / I56\n  const psH56 = psH53 + fdH49 + meH69;\n  const psI56 = psI53 + fdI49 + meI69;\n  // PS Costs H59 as-built 2%\n  const h59 = psH56 * 0.02;\n  const i59 = psI56 * 0.02;\n  // PS Costs H60 AFUDC\n  const h60 = (psH56 + h59) * 0.065 * 30 / 365;\n  const i60 = (psI56 + i59) * 0.065 * 30 / 365;\n  // PS Costs H61 overhead\n  const h61 = (psH56 + h59 + h60) * 0.13;\n  const i61 = (psI56 + i59 + i60) * 0.13;\n  // PS Costs H63 / I63\n  const h63 = h59 + h60 + h61;\n  const i63 = i59 + i60 + i61;\n  // PS Costs H65, I65\n  const h65 = psH53 + h63;\n  const i65 = psI53 + i63;\n  // PS Costs H66, H67\n  const h66 = i65;\n  const h67 = h65 + h66;\n\n  // PS Costs H85-H87\n  const totalEstimatedCost = h65 + fdH49 + meH69;\n  const totalContingencies = h66 + fdI49 + meI69;\n  const totalCostWithContingencies = h67 + fdH51 + meH71;\n\n  // Summary C30, D30, E30\n  const summaryTotalEstimate = meH69 + fdH49 + psH53 + h63;\n  const summaryTotalContingencies = meI69 + fdI49 + psI53 + i63;\n  const summaryTotalWithContingencies = meH71 + fdH51 + (psH53 + psI53) + (h63 + i63);\n\n  // FD Costs H63\n  const totalInstalledCostWithContingencies = (meH69 + fdH49) + (meI69 + fdI49);\n\n  return { totalEstimatedCost, totalCostWithContingencies, summaryTotalEstimate, summaryTotalContingencies, summaryTotalWithContingencies, totalInstalledCostWithContingencies, totalContingencies };\n}",
  "rounds": [
   {
    "round": 0,
@@ -437,12 +484,13 @@
    "rel": 1e-9
   },
   "perOutput": {
-   "totalWithContingencies": 0,
-   "totalEstimate": 0,
-   "totalContingencies": 0,
-   "totalWorkOrderCost": 0,
-   "totalWorkOrderCostWithContingencies": 0,
-   "totalInstalledCostWithContingencies": 0
+   "totalEstimatedCost": 0,
+   "totalCostWithContingencies": 0,
+   "summaryTotalEstimate": 0,
+   "summaryTotalContingencies": 0,
+   "summaryTotalWithContingencies": 0,
+   "totalInstalledCostWithContingencies": 0,
+   "totalContingencies": 0
   },
   "byKind": {
    "observed": {
@@ -450,19 +498,82 @@
     "mismatched": 0
    },
    "edge": {
-    "total": 66,
+    "total": 83,
     "mismatched": 0
    },
    "random": {
-    "total": 9933,
+    "total": 9916,
     "mismatched": 0
    }
   },
   "unsupportedFunctions": [],
-  "ms": 2866
+  "ms": 3221
  },
  "issues": [],
  "intentional": [
+  {
+   "id": "inconsistent-formula:FD Costs!H32",
+   "kind": "inconsistent-formula",
+   "cell": "FD Costs!H32",
+   "severity": "money",
+   "evidence": "FD Costs!H32 has =SUM(H24:H31), but the cells above and below (H31, H33) follow the pattern =SUM(G32*E32). Today it gives 1280; with the pattern it would give 0.",
+   "fix": {
+    "cell": "FD Costs!H32",
+    "formula": "SUM(G32*E32)"
+   },
+   "cells": [
+    "FD Costs!H32"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalEstimatedCost": 0.999,
+     "totalCostWithContingencies": 0.999,
+     "summaryTotalEstimate": 0.999,
+     "summaryTotalContingencies": 0,
+     "summaryTotalWithContingencies": 0.999,
+     "totalInstalledCostWithContingencies": 0.999,
+     "totalContingencies": 0
+    },
+    "example": {
+     "inputs": {
+      "surveyDays": 0,
+      "surveyDayRate": 720,
+      "chiefInspectorDays": 0,
+      "chiefInspectorDayRate": 330,
+      "craftInspectorDays": 0,
+      "craftInspectorDayRate": 295,
+      "constructionMgmtDays": 1,
+      "constructionMgmtDayRate": 480,
+      "xrayDays": 1,
+      "xrayDayRate": 800,
+      "specialTeamLumpSumQty": 1,
+      "specialTeamLumpSumCost": 6000,
+      "contractLaborQty": 1,
+      "contractLaborCost": 500,
+      "specialTeamDays": 4,
+      "specialTeamDayRate": 240,
+      "permitQty": 0,
+      "permitUnitCost": 0,
+      "rowSalariesQty": 0,
+      "rowSalariesUnitCost": 0,
+      "companyEngineeringQty": 1,
+      "companyEngineeringCost": 1500,
+      "hmsSupportQty": 1,
+      "hmsSupportCost": 675,
+      "hmsSupportContingency": 250
+     },
+     "output": "totalEstimatedCost",
+     "before": 35829.019105,
+     "after": 34345.809216
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Subtotal row correctly sums the support lines",
+   "why": "FD Costs!H32 is the CONSTRUCTION SUPPORT SUB TOTAL and its =SUM(H24:H31) correctly adds the lines above (1280); copying the row pattern would wrongly show 0.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
   {
    "id": "inconsistent-formula:Summary with Notes&Assumptions!C12",
    "kind": "inconsistent-formula",
@@ -483,42 +594,83 @@
    ],
    "impact": {
     "outputsChanged": {
-     "totalWithContingencies": 0,
-     "totalEstimate": 0,
-     "totalContingencies": 0,
-     "totalWorkOrderCost": 0,
-     "totalWorkOrderCostWithContingencies": 0,
-     "totalInstalledCostWithContingencies": 0
+     "totalEstimatedCost": 0,
+     "totalCostWithContingencies": 0,
+     "summaryTotalEstimate": 0,
+     "summaryTotalContingencies": 0,
+     "summaryTotalWithContingencies": 0,
+     "totalInstalledCostWithContingencies": 0,
+     "totalContingencies": 0
     },
     "example": null,
     "cases": 1000
    },
    "verdict": "intentional",
    "title": "Blank revision number shown instead of 0",
-   "why": "Summary with Notes&Assumptions!C12 uses an IF so an empty revision number displays as blank rather than 0, which is a display choice and does not affect any cost totals.",
+   "why": "Summary with Notes&Assumptions!C12 uses IF to show a blank rather than 0 when no revision number exists, a display choice with no effect on any cost.",
    "triaged": true,
    "triageModel": "claude-sonnet-5-5"
   },
   {
-   "id": "ref-to-blank:FD Costs!H38",
-   "kind": "ref-to-blank",
-   "cell": "FD Costs!H38",
+   "id": "inconsistent-formula:PS Costs!H33",
+   "kind": "inconsistent-formula",
+   "cell": "PS Costs!H33",
    "severity": "risk",
-   "evidence": "FD Costs!H38 (=SUM(G38*E38)) uses FD Costs!G38, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong. The same pattern repeats in 8 more cell(s): FD Costs!H39, FD Costs!H40, FD Costs!H41, FD Costs!H42, FD Costs!H43, FD Costs!H44, FD Costs!H45, FD Costs!H46.",
+   "evidence": "PS Costs!H33 has =SUM(H29:H32), but the cells above and below (H32, H34) follow the pattern =SUM(G33*E33). Today it gives 0; with the pattern it would give 0.",
+   "fix": {
+    "cell": "PS Costs!H33",
+    "formula": "SUM(G33*E33)"
+   },
    "cells": [
-    "FD Costs!H38",
-    "FD Costs!H39",
-    "FD Costs!H40",
-    "FD Costs!H41",
-    "FD Costs!H42",
-    "FD Costs!H43",
-    "FD Costs!H44",
-    "FD Costs!H45",
-    "FD Costs!H46"
+    "PS Costs!H33"
    ],
+   "impact": {
+    "outputsChanged": {
+     "totalEstimatedCost": 0.81,
+     "totalCostWithContingencies": 0.81,
+     "summaryTotalEstimate": 0.81,
+     "summaryTotalContingencies": 0,
+     "summaryTotalWithContingencies": 0.81,
+     "totalInstalledCostWithContingencies": 0,
+     "totalContingencies": 0
+    },
+    "example": {
+     "inputs": {
+      "surveyDays": 10,
+      "surveyDayRate": 1500,
+      "chiefInspectorDays": 20,
+      "chiefInspectorDayRate": 800,
+      "craftInspectorDays": 20,
+      "craftInspectorDayRate": 800,
+      "constructionMgmtDays": 20,
+      "constructionMgmtDayRate": 1000,
+      "xrayDays": 10,
+      "xrayDayRate": 2000,
+      "specialTeamLumpSumQty": 5,
+      "specialTeamLumpSumCost": 20000,
+      "contractLaborQty": 5,
+      "contractLaborCost": 5000,
+      "specialTeamDays": 20,
+      "specialTeamDayRate": 1000,
+      "permitQty": 5,
+      "permitUnitCost": 10000,
+      "rowSalariesQty": 5,
+      "rowSalariesUnitCost": 10000,
+      "companyEngineeringQty": 5,
+      "companyEngineeringCost": 10000,
+      "hmsSupportQty": 5,
+      "hmsSupportCost": 3000,
+      "hmsSupportContingency": 1000
+     },
+     "output": "totalEstimatedCost",
+     "before": 483207.99576,
+     "after": 425270.10946
+    },
+    "cases": 1000
+   },
    "verdict": "intentional",
-   "title": "Empty spare line items count as zero",
-   "why": "FD Costs!H38 multiplies an empty quantity cell G38, so unused optional lines give 0 and are already included in the H48 sum, ready for entries.",
+   "title": "Right of way subtotal sums its lines",
+   "why": "PS Costs!H33 is the RIGHT OF WAY SUB TOTAL and =SUM(H29:H32) properly totals the lines above; replacing it with the row pattern would break the subtotal.",
    "triaged": true,
    "triageModel": "claude-sonnet-5-5"
   }
@@ -529,30 +681,30 @@
   {
    "stage": "understand",
    "model": "claude-sonnet-5-5",
-   "ms": 21519,
-   "usd": 0.08265,
+   "ms": 22801,
+   "usd": 0.08686,
    "inputTokens": 21285,
-   "outputTokens": 3991,
+   "outputTokens": 4412,
    "replayed": false
   },
   {
    "stage": "translate",
    "model": "claude-sonnet-5-5",
-   "ms": 11814,
-   "usd": 0.043782,
-   "inputTokens": 10906,
-   "outputTokens": 2179,
+   "ms": 14342,
+   "usd": 0.04321,
+   "inputTokens": 11295,
+   "outputTokens": 2044,
    "replayed": false
   },
   {
    "stage": "explain",
    "model": "claude-sonnet-5-5",
-   "ms": 2599,
-   "usd": 0.006278,
-   "inputTokens": 1940,
-   "outputTokens": 231,
+   "ms": 9305,
+   "usd": 0.00807,
+   "inputTokens": 2111,
+   "outputTokens": 376,
    "replayed": false
   }
  ],
- "savedAt": "2026-12-02T10:24:23.544Z"
+ "savedAt": "2026-12-02T10:35:30.105Z"
 }
