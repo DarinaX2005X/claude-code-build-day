@@ -3,12 +3,13 @@
 const W = 1920, H = 1080;
 // v4 time warp: the film is authored in source time; reading holds in the hook play at quarter speed.
 // WARP: [outT, srcT] knots, linear between, identity offset after the last knot.
-const WARP = [[0, 0], [3.35, 3.35], [5.05, 3.75], [6.4, 5.1], [7.95, 5.7], [9.35, 6.1], [10.75, 6.35], [13.2, 8.6], [15.0, 9.0]];
+const WARP = [[0, 0], [3.35, 3.35], [5.05, 3.75], [6.4, 5.1], [7.95, 5.7], [9.35, 6.1], [10.75, 6.35], [13.2, 8.6], [15.0, 9.0], [35.6, 29.6], [36.4, 31.0], [37.1, 31.7], [39.5, 33.5]];
 const ADD = 15.0 - 9.0, DUR = 92 + ADD;
 function w2s(t) { for (let i = 1; i < WARP.length; i++) if (t <= WARP[i][0]) { const [o0, s0] = WARP[i - 1], [o1, s1] = WARP[i]; return s0 + (t - o0) / (o1 - o0) * (s1 - s0); } return t - ADD; }
 function s2w(s) { for (let i = 1; i < WARP.length; i++) if (s <= WARP[i][1]) { const [o0, s0] = WARP[i - 1], [o1, s1] = WARP[i]; return o0 + (s - s0) / (s1 - s0) * (o1 - o0); } return s + ADD; }
 const cv = document.getElementById('c');
-const ctx = cv.getContext('2d');
+let ctx = cv.getContext('2d');
+const winCv = document.createElement('canvas'); winCv.width = 1600; winCv.height = 1000; const winCx = winCv.getContext('2d');
 
 // ---------- palette ----------
 const C = {
@@ -470,10 +471,34 @@ const FAIL_CROP = [420, 40, 1100, 619];
 const lerp4 = (a, b, p) => a.map((v, i) => lerp(v, b[i], p));
 const BAR = 54;
 // a real page inside a simple browser window: rect = outer [x,y,w,h]; content is 16:9; crop = [x,y,w,h] in page pixels
+// 2.5D: while a window moves it turns in depth (strips with per-strip perspective scale); settled it is flat
+function winTilt(t, a, b) { return (1 - expoOut(seg(t, a, a + .85))) * .95 - (b ? expoIn(seg(t, b - .35, b)) * .8 : 0); }
 function winCrop(name, ft, crop, rect, url, o = {}) {
   const im = footFrame(name, ft); const [x, y, w, h] = rect;
-  ctx.save(); ctx.globalAlpha *= (o.a ?? 1);
-  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 70; ctx.shadowOffsetY = 26; plate(x, y, w, h, 20, '#e7e0d2'); ctx.restore();
+  const th = o.tilt || 0;
+  if (Math.abs(th) > .004 && w <= winCv.width && h <= winCv.height) {
+    const main = ctx; ctx = winCx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, winCv.width, winCv.height);
+    ctx.save(); ctx.translate(-x, -y); winBody(im, crop, rect, url); ctx.restore(); ctx = main;
+    const cx = x + w / 2, cy = y + h / 2, f = 1500, cs = Math.cos(th), sn = Math.sin(th);
+    const pr = X => { const sc = f / (f + X * sn); return [cx + X * cs * sc, sc]; };
+    const [lx, ls] = pr(-w / 2), [rx, rs] = pr(w / 2);
+    ctx.save(); ctx.globalAlpha *= (o.a ?? 1);
+    // shadow grows with the lift
+    ctx.save(); ctx.filter = `blur(${Math.round(40 + 50 * Math.abs(th))}px)`; ctx.fillStyle = `rgba(0,0,0,${.45 + .2 * Math.abs(th)})`; const dy = 26 + 60 * Math.abs(th);
+    ctx.beginPath(); ctx.moveTo(lx, cy - h / 2 * ls + dy); ctx.lineTo(rx, cy - h / 2 * rs + dy); ctx.lineTo(rx, cy + h / 2 * rs + dy); ctx.lineTo(lx, cy + h / 2 * ls + dy); ctx.fill(); ctx.restore();
+    const N = 64;
+    for (let i = 0; i < N; i++) { const X0 = -w / 2 + w * i / N, X1 = X0 + w / N; const [s0x, s0] = pr(X0), [s1x, s1] = pr(X1); const sc = (s0 + s1) / 2;
+      ctx.drawImage(winCv, w * i / N, 0, w / N + .5, h, Math.min(s0x, s1x), cy - h / 2 * sc, Math.abs(s1x - s0x) + .8, h * sc); }
+    ctx.restore();
+  } else {
+    ctx.save(); ctx.globalAlpha *= (o.a ?? 1);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 70; ctx.shadowOffsetY = 26; plate(x, y, w, h, 20, '#e7e0d2'); ctx.restore();
+    winBody(im, crop, rect, url); ctx.restore();
+  }
+  return (px, py) => [x + (px - crop[0]) / crop[2] * w, y + BAR + (py - crop[1]) / crop[3] * (h - BAR)];
+}
+function winBody(im, crop, rect, url) {
+  const [x, y, w, h] = rect;
   ctx.save(); rrect(x, y, w, h, 20); ctx.clip();
   ctx.fillStyle = '#e7e0d2'; ctx.fillRect(x, y, w, BAR);
   [0, 1, 2].forEach(i => ring(x + 28 + i * 24, y + BAR / 2, 7, '#a79f90', 0, '#bdb5a5'));
@@ -481,8 +506,7 @@ function winCrop(name, ft, crop, rect, url, o = {}) {
   plate(x + 120, y + 8, uw, BAR - 16, (BAR - 16) / 2, '#f6f2ea'); txt(url, x + 140, y + BAR / 2 + 8, uf, C.ink2);
   if (im) ctx.drawImage(im, crop[0], crop[1], crop[2], crop[3], x, y + BAR, w, h - BAR);
   else { ctx.fillStyle = C.paper; ctx.fillRect(x, y + BAR, w, h - BAR); }
-  ctx.restore(); ctx.restore();
-  return (px, py) => [x + (px - crop[0]) / crop[2] * w, y + BAR + (py - crop[1]) / crop[3] * (h - BAR)];
+  ctx.restore();
 }
 const winH = w => Math.round(w * 9 / 16) + BAR;
 // plain wrapped lines of one caption, measured
@@ -503,11 +527,11 @@ scene(26.6, 30.2, (t) => {
   const zin = inOut(seg(t, 27.3, 28.4));
   const crop = lerp4([0, 0, 1920, 1080], LAND_CROP, zin);
   const WW = 1440; const rect = [lerp(2000, 240, arrive), 100, WW, winH(WW)];
-  const map = winCrop('landing', fi / 30, crop, rect, 'localhost:5317');
+  const map = winCrop('landing', fi / 30, crop, rect, 'localhost:5317', { tilt: winTilt(t, 26.6) });
   const btn = map(BTN[0], BTN[1]); const bs = rect[2] / crop[2];
   const press = seg(t, 29.45, 29.6); const fill = expoIn(seg(t, 29.65, 30.2));
   if (press > 0) { const k = 1 - .08 * Math.sin(Math.PI * press) + fill * 40; plate(btn[0] - BTN[2] * bs * k, btn[1] - BTN[3] * bs * k, BTN[2] * 2 * bs * k, BTN[3] * 2 * bs * k, 10 * bs * (1 + fill * 10), '#0b6e80'); if (fill < .6) txt('Build article', btn[0], btn[1] + 8 * bs, F(700, Math.round(19 * bs)), '#fff', { align: 'center', a: 1 - fill / .6 }); }
-  if (L && L.mouse && t > 26.6 && fill < .3) { const mp = L.mouse[fi]; if (mp) { const p = t > 29.1 ? map(BTN[0], BTN[1]) : map(mp[0], mp[1]); const tr = expoOut(seg(t, 28.8, 29.4)); const m0 = map(mp[0], mp[1]); cursor(lerp(m0[0], p[0], tr) + 4, lerp(m0[1], p[1], tr) + 8, 1.3, press > 0 ? 1 : 0); } }
+  if (L && L.mouse && t > 27.3 && fill < .3) { const mp = L.mouse[fi]; if (mp) { const p = t > 29.1 ? map(BTN[0], BTN[1]) : map(mp[0], mp[1]); const tr = expoOut(seg(t, 28.8, 29.4)); const m0 = map(mp[0], mp[1]); cursor(lerp(m0[0], p[0], tr) + 4, lerp(m0[1], p[1], tr) + 8, 1.3, press > 0 ? 1 : 0); } }
   land('Paste an arXiv link on the landing page', 240, 1050, F(850, 58), C.light, t, 26.9, { out: 29.5 });
   grain(t, .05);
 });
@@ -527,7 +551,7 @@ scene(30.0, 41.2, (t) => {
   const arrive = expoOut(seg(t, 30.0, 30.6)); const WW = 1240;
   const rect = [lerp(1920, 640, arrive), 150, WW, winH(WW)];
   const bc = cropKeys(t, [[30.0, FULL], [30.9, FULL], [31.7, BC1], [33.5, BC1], [34.4, BC2], [36.9, BC2], [37.8, BC3], [40.4, BC3], [41.2, FULL]]);
-  winCrop('build', ft, bc, rect, BUILD_URL);
+  winCrop('build', ft, bc, rect, BUILD_URL, { tilt: winTilt(t, 30.0, 41.0) });
   replayTag(t, seg(t, 30.1, 30.4) * (1 - seg(t, 40.9, 41.2)), 'Replay of a saved run, sped up');
   for (let i = 0; i < STAGES.length; i++) {
     const s = STAGES[i]; const end = i < STAGES.length - 1 ? STAGES[i + 1].t - .15 : 40.9;
@@ -609,7 +633,7 @@ scene(51.4, 55.6, (t) => {
   field('#0f6f80', '#06303a', .75, .25, 1.1);
   whip(t, 51.4, 55.4, true, true);
   const p = expoOut(seg(t, 51.4, 52.0)); const WW = 1240;
-  winCrop('build', WR_T + (t - 51.4) * .8, cropKeys(t, [[51.4, FULL], [52.1, FULL], [52.9, WR1], [55.6, WR1]]), [lerp(1920, 640, p), 150, WW, winH(WW)], BUILD_URL);
+  winCrop('build', WR_T + (t - 51.4) * .8, cropKeys(t, [[51.4, FULL], [52.1, FULL], [52.9, WR1], [55.6, WR1]]), [lerp(1920, 640, p), 150, WW, winH(WW)], BUILD_URL, { tilt: winTilt(t, 51.4, 55.4) });
   replayTag(t, seg(t, 51.5, 51.8) * (1 - seg(t, 55.3, 55.6)), 'Replay of a saved run, sped up');
   land('WRITE', 80, 300, F(900, 96), C.paper, t, 51.6, { out: 55.2, exitDy: -80 });
   para('Claude Haiku 5.5 writes a short article in plain language.', 80, 420, F(420, 48, 'SI'), C.paper, t, 52.0, { out: 55.2, maxW: 520, lh: 60 });
@@ -627,7 +651,7 @@ scene(55.4, 68.2, (t) => {
   const crop = cropKeys(t, [[55.4, FULL], [57.0, FULL], [58.2, ART_PAIR], [67.6, ART_PAIR]]);
   const arrive = expoOut(seg(t, 55.4, 56.2)); const WW = 1480;
   const rect = [lerp(2000, 220, arrive), 40, WW, winH(WW)];
-  const map = winCrop('article', Math.max(0, ft), crop, rect, 'localhost:5317/a/sir-epidemic-2026');
+  const map = winCrop('article', Math.max(0, ft), crop, rect, 'localhost:5317/a/sir-epidemic-2026', { tilt: winTilt(t, 55.4, 68.0) });
   if (A && A.mouse && play > 0) { const mp = A.mouse[fi]; if (mp) { const [sx, sy] = map(mp[0], mp[1]); if (sx > rect[0] && sx < rect[0] + WW && sy > rect[1] + BAR && sy < rect[1] + rect[3]) cursor(sx, sy, 1.25, A.down[fi] ? .6 : 0); } }
   const cf = F(850, 56);
   land('The finished article for the SIR paper.', 220, 1040, cf, C.paper, t, 56.1, { out: 58.0 });
@@ -645,7 +669,7 @@ scene(68.0, 75.2, (t) => {
   whip(t, 68.0, 75.0, true, true);
   const p = expoOut(seg(t, 68, 68.6)); const WW = 1260;
   const crop = cropKeys(t, [[68.0, FULL], [70.0, FULL], [71.2, FAIL_CROP], [72.6, FAIL_CROP], [73.8, [420, 40, 640, 360]], [75, [420, 40, 640, 360]]]);
-  winCrop('fail', 0, crop, [lerp(2000, 330, p), 30, WW, winH(WW)], 'localhost:5317/a/opinion-clusters-2001');
+  winCrop('fail', 0, crop, [lerp(2000, 330, p), 30, WW, winH(WW)], 'localhost:5317/a/opinion-clusters-2001', { tilt: winTilt(t, 68.0, 75.0) });
   chain(90, 930, [['When it misses,', F(850, 96), C.paper, 68.4], ['it says so.', F(420, 104, 'SI'), '#f6c1b2', 68.9]], t, { out: 74.8 });
   const n = window.D.op.notes[0];
   land('“' + n.split('.')[0] + '.”', 90, 1015, F(500, 46), '#f6c1b2', t, 69.8, { out: 74.8, rise: 20 });
