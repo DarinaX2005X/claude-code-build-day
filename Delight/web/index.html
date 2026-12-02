@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thaw: papers whose figures you can move</title>
+<meta name="description" content="Give Thaw an arXiv paper. It rebuilds the main figure as a working simulation, checks it against the printed figure and writes a short article with sliders.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f6f2ea'/%3E%3Ccircle cx='6' cy='23' r='2.4' fill='none' stroke='%2318202c' stroke-width='1.8'/%3E%3Ccircle cx='11.5' cy='15.5' r='2.4' fill='none' stroke='%2318202c' stroke-width='1.8'/%3E%3Cpath d='M13.6 13C16 9 18.5 7 21 7.6c3.2.8 4 6 6.4 13' fill='none' stroke='%230b6e80' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/schibsted-grotesk/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('thaw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles/tokens.css">
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/landing.css">
+</head>
+<body>
+<a class="skip" href="#start">Skip to the paper link</a>
+
+<header class="wrap topbar">
+  <a class="wordmark" href="/" aria-label="Thaw, home"><span data-mark></span>Thaw</a>
+  <nav class="top-nav" aria-label="Page">
+    <a class="top-nav__link" href="#examples">Examples</a>
+    <a class="top-nav__link" href="#checks">What is checked</a>
+    <div data-theme-switch></div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__text">
+      <h1 id="hero-title" class="t-display hero__title">Papers whose figures you can <span class="plate">move</span></h1>
+      <p class="t-lead hero__lead">Give Thaw an arXiv paper. It rebuilds the main figure as a working simulation, checks it point by point against the printed one, and writes a short article with sliders you can send to students and colleagues.</p>
+
+      <form class="source" id="start" novalidate aria-describedby="source-help">
+        <div class="source__row" data-drop>
+          <label class="vh" for="arxiv">arXiv link or ID</label>
+          <input class="input source__input" id="arxiv" name="arxiv" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="arxiv.org/abs/2003.06031 or 2003.06031">
+          <button class="btn btn--primary source__go" type="submit"><span class="btn__label">Build article</span></button>
+        </div>
+        <p class="source__help t-small" id="source-help">
+          <span>Or drop a PDF anywhere here,</span>
+          <label class="source__file link" for="pdf">choose a PDF</label><input class="vh" id="pdf" name="pdf" type="file" accept="application/pdf,.pdf">
+          <span class="source__file-name" data-file-name></span>
+        </p>
+        <div class="source__error" data-error role="alert" aria-live="assertive"></div>
+      </form>
+    </div>
+    <div class="hero__field" data-thaw-field aria-hidden="true"></div>
+  </section>
+
+  <section class="examples" id="examples" aria-labelledby="ex-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="ex-title">Open a finished article</h2>
+        <p class="t-quiet">Saved runs that open instantly. Each shows the paper's figure beside its live rebuild, with the measured difference.</p>
+      </div>
+      <ul class="ex-grid" role="list" data-examples aria-busy="true">
+        <li class="ex-skel"></li><li class="ex-skel"></li><li class="ex-skel"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="checks" id="checks" aria-labelledby="checks-title">
+    <div class="wrap checks__inner">
+      <div class="checks__text">
+        <h2 id="checks-title">Every live figure is checked against the printed one</h2>
+        <ol class="checks__steps" role="list">
+          <li><b>Reads the paper</b> with its figures and takes every parameter with the page and sentence it came from.</li>
+          <li><b>Reads points off the original figure</b>, the way you would with a ruler and a printout.</li>
+          <li><b>Writes the model as code</b> and runs it at the paper's own values, in your browser.</li>
+          <li><b>Plain code compares the two</b>, point by point, as an error scaled to the height of the axis. No model grades its own work.</li>
+        </ol>
+      </div>
+      <figure class="checks__scene">
+        <div class="checks__plot" data-check-plot></div>
+        <figcaption class="checks__legend">
+          <span class="pill" data-status="reproduced" data-glyph="reproduced">Under 6%: reproduced</span>
+          <span class="pill" data-status="partial" data-glyph="partial">Under 15%: close, the gap is named</span>
+          <span class="pill" data-status="failed" data-glyph="failed">Above: not reproduced, said plainly</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__word" data-thaw-word aria-hidden="true"></div>
+  <div class="wrap foot__row">
+    <p class="foot__line">Thaw turns papers into articles you can move, and shows where the rebuild matches the paper and where it does not.</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#start">Build from arXiv</a>
+      <a href="#examples">Examples</a>
+      <a href="#checks">What is checked</a>
+    </nav>
+    <p class="foot__note t-small t-faint">Original figures are shown under each paper's licence, with a link to the arXiv page.</p>
+  </div>
+</footer>
+
+<script type="module" src="/js/landing.js"></script>
+</body>
+</html>

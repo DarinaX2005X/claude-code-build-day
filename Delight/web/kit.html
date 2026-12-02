@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thaw kit</title>
+<meta name="robots" content="noindex">
+<script>try{var t=localStorage.getItem('thaw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="/styles/tokens.css">
+<link rel="stylesheet" href="/styles/base.css">
+<style>
+  .k-sec { padding-block: var(--s-7); border-top: 1px solid var(--rule); display: grid; gap: var(--s-5); }
+  .k-row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+  .k-sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-3); }
+  .k-sw div { border-radius: var(--r-2); padding: var(--s-3); min-height: 84px; display: flex; align-items: flex-end; font-size: var(--t-small); font-weight: var(--w-strong); box-shadow: inset 0 0 0 1px var(--rule); }
+  .k-grid { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .k-ph { display: grid; place-items: center; height: 100%; color: var(--ink-3); font-size: var(--t-small); }
+  .k-cv { position: relative; height: 260px; }
+</style>
+</head>
+<body>
+<header class="wrap topbar">
+  <a class="wordmark" href="/"><span data-mark></span>Thaw</a>
+  <div data-theme-switch></div>
+</header>
+<main class="wrap">
+  <section class="k-sec" style="border-top:0">
+    <h1 class="t-display">Kit</h1>
+    <p class="t-lead">Tokens and primitives for every Thaw screen. Theme follows the system until changed with the page button.</p>
+  </section>
+
+  <section class="k-sec">
+    <h2>Type</h2>
+    <p class="t-display">Display 100</p>
+    <h1>H1 article title, 56</h1>
+    <h2>H2 section, 34</h2>
+    <h3>H3 card title, 20</h3>
+    <p class="dek">Dek: one sentence under the title that says what the reader will be able to move and see.</p>
+    <div class="prose">
+      <p>Prose is set in Source Serif 4 at 18 to 20 px with a 66 character measure. In the SIRD model the infection rate <span class="var">β</span> sets how fast the epidemic grows; the paper fixes it at 0.34 per day <a class="ref" href="#">p. 4</a>. A <a href="#">link in prose</a> sits on a thin live underline and fills a plate on hover. Inline <code>simulate(p)</code> code.</p>
+      <h2>A heading inside the article</h2>
+      <p>Numbers compared in figures use tabular figures: <span class="num" style="font-family:var(--font-sans)">0.031 0.112 0.231 1 234.50</span>.</p>
+      <blockquote>A quoted sentence from the paper, kept verbatim, with its page.</blockquote>
+    </div>
+  </section>
+
+  <section class="k-sec">
+    <h2>Colour</h2>
+    <div class="k-sw" data-swatches></div>
+  </section>
+
+  <section class="k-sec">
+    <h2>Buttons, chips, links</h2>
+    <div class="k-row">
+      <button class="btn btn--primary">Build article</button>
+      <button class="btn">Copy link</button>
+      <button class="btn btn--ghost">Reset to paper values</button>
+      <button class="btn btn--sm">Edit text</button>
+      <button class="btn btn--primary" aria-busy="true" disabled><span class="btn__label">Starting</span></button>
+      <button class="btn" disabled>Disabled</button>
+    </div>
+    <div class="k-row">
+      <button class="chip" aria-pressed="true">All</button>
+      <button class="chip" aria-pressed="false">Physics</button>
+      <button class="chip" aria-pressed="false">Epidemiology</button>
+      <a class="link" href="#">Text link</a>
+      <a class="nav-back" href="#">Back to all</a>
+      <a class="nav-next" href="#" style="margin-left:auto">Next: Ising model</a>
+    </div>
+  </section>
+
+  <section class="k-sec">
+    <h2>Fields</h2>
+    <div class="k-grid">
+      <div class="field"><label class="field__label" for="k1">arXiv link or ID</label><input class="input" id="k1" placeholder="2003.06031"><span class="field__help">A link from arxiv.org or the bare number.</span></div>
+      <div class="field"><label class="field__label" for="k2">arXiv link or ID</label><input class="input" id="k2" value="arxiv.org/xyz" aria-invalid="true"><span class="field__error">That does not look like an arXiv link or ID.</span></div>
+      <div class="field"><label class="field__label" for="k3">Article text</label><textarea class="textarea" id="k3">Editable paragraph.</textarea></div>
+    </div>
+  </section>
+
+  <section class="k-sec">
+    <h2>Sliders with the paper's value</h2>
+    <div class="k-grid" data-sliders></div>
+  </section>
+
+  <section class="k-sec">
+    <h2>Status</h2>
+    <div class="k-row">
+      <span class="pill" data-status="reproduced" data-glyph="reproduced">Matches Figure 3 within 3.1%</span>
+      <span class="pill" data-status="partial" data-glyph="partial">Close to Figure 2, off by 11.2% on Recovered</span>
+      <span class="pill" data-status="failed" data-glyph="failed">Could not reproduce Figure 4</span>
+      <span class="pill" data-status="saved" data-glyph="saved">Saved run, 2 Dec 2026</span>
+      <button class="btn btn--sm" data-toast>Show a toast</button>
+    </div>
+    <div class="notice" data-tone="fail" data-notice-art><div>Add an Anthropic API key to <code>.env</code> to build new papers. The examples below are saved runs and work without one.</div></div>
+  </section>
+
+  <section class="k-sec">
+    <h2>Figure: original and live</h2>
+    <figure class="wrap--figure" style="width:100%">
+      <div class="figpair">
+        <div class="figpane figpane--paper">
+          <div class="figpane__label"><span>Figure 3 in the paper</span><span class="t-faint">p. 7</span></div>
+          <div class="figpane__frame"><div class="k-ph">original figure crop</div></div>
+        </div>
+        <div class="figpane figpane--live">
+          <div class="figpane__label"><span>Live, at the paper's values</span><span class="pill" data-status="reproduced" data-glyph="reproduced">within 3.1%</span></div>
+          <div class="figpane__frame"><div class="k-ph">live chart</div></div>
+        </div>
+      </div>
+      <figcaption class="figcaption"><b>Figure 3.</b> Infected share over 160 days for the paper's β and γ. Open circles are points read off the original figure.</figcaption>
+    </figure>
+  </section>
+
+  <section class="k-sec">
+    <h2>Cards with generated covers</h2>
+    <ul class="k-grid" role="list" data-cards style="padding:0"></ul>
+  </section>
+
+  <section class="k-sec">
+    <h2>States</h2>
+    <div class="k-grid" data-states></div>
+  </section>
+
+  <section class="k-sec">
+    <h2>Signature</h2>
+    <div class="k-cv" data-field></div>
+    <div class="k-cv" data-word style="height:200px"></div>
+  </section>
+</main>
+<script type="module">
+import { initTheme } from "/js/brand/theme.js";
+import { markSVG, statusGlyph } from "/js/brand/marks.js";
+import { sliderHTML, initSlider } from "/js/brand/slider.js";
+import { toast } from "/js/brand/toast.js";
+import { initCover } from "/js/brand/cover.js";
+import { stateHTML } from "/js/brand/states.js";
+import { initThawField } from "/js/brand/thaw-field.js";
+import { initThawWord } from "/js/brand/thaw-word.js";
+
+document.querySelectorAll("[data-mark]").forEach((el) => { el.outerHTML = markSVG(); });
+document.querySelectorAll("[data-glyph]").forEach((el) => el.insertAdjacentHTML("afterbegin", statusGlyph(el.dataset.glyph)));
+document.querySelector("[data-notice-art]").insertAdjacentHTML("afterbegin", statusGlyph("failed"));
+initTheme();
+
+const sw = ["paper","sheet","inset","ink","ink-2","ink-3","rule","grid","paper-ink","live","live-wash","ok","part","fail","s1","s2","s3","s4","s5"];
+document.querySelector("[data-swatches]").innerHTML = sw.map((n) => `<div style="background:var(--${n});color:${["ink","ink-2","ink-3","paper-ink","live","ok","part","fail","s1","s2","s3","s4","s5"].includes(n) ? "var(--paper)" : "var(--ink)"}">--${n}</div>`).join("");
+
+const fmt2 = (v) => Number(v).toFixed(2);
+const sl = document.querySelector("[data-sliders]");
+sl.innerHTML = [
+  sliderHTML({ id: "s-beta", label: "Infection rate β, 1/day", min: 0, max: 1, step: 0.01, value: 0.34, paperValue: 0.34, format: fmt2 }),
+  sliderHTML({ id: "s-gamma", label: "Recovery rate γ, 1/day", min: 0, max: 0.5, step: 0.01, value: 0.21, paperValue: 0.1, format: fmt2 }),
+  sliderHTML({ id: "s-n", label: "Population N", min: 100, max: 10000, step: 100, value: 2500, format: (v) => Number(v).toLocaleString("en") }),
+].join("");
+sl.querySelectorAll(".slider").forEach((el, i) => initSlider(el, { format: i === 2 ? (v) => Number(v).toLocaleString("en") : fmt2 }));
+
+document.querySelector("[data-toast]").addEventListener("click", () => toast("Link copied"));
+
+const ex = await fetch("/assets/examples.mock.json").then((r) => r.json());
+const cards = document.querySelector("[data-cards]");
+cards.innerHTML = ex.slice(0, 3).map((e) => `<li style="display:flex"><a class="card" href="#" style="flex:1"><div class="card__cover"></div><div class="card__body"><span class="pill" data-status="${e.status}">${statusGlyph(e.status)}${e.figureLabel}</span><h3 class="card__title">${e.title}</h3><p class="card__meta">${e.field}, ${e.year}</p></div></a></li>`).join("");
+cards.querySelectorAll(".card").forEach((c, i) => initCover(c, c.querySelector(".card__cover"), ex[i].preview, { status: ex[i].status }));
+
+document.querySelector("[data-states]").innerHTML =
+  stateHTML({ art: "empty", title: "No articles yet", text: "Paste an arXiv link to build the first one.", actionHTML: '<button class="btn btn--primary">Build article</button>' }) +
+  stateHTML({ art: "error", title: "Could not reproduce Figure 4", text: "The live curve stays more than 15% away from the printed points. The article says so and shows both." }) +
+  stateHTML({ art: "notfound", title: "No article at this address", text: "It may have been renamed. The saved examples are on the first page.", actionHTML: '<a class="btn" href="/">Back to all</a>' });
+
+initThawField(document.querySelector("[data-field]"));
+initThawWord(document.querySelector("[data-word]"));
+</script>
+</body>
+</html>

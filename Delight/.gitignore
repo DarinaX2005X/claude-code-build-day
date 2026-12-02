@@ -8,3 +8,7 @@ data/cache/
 test-results/
 playwright-report/
 *.log
+# Figures from papers without a redistribution license are cut from arXiv at runtime, not committed
+data/runs/money-exchange-2000/*.png
+data/runs/opinion-clusters-2001/*.png
+data/runs/covid-sird-2020/*.png
