@@ -50,6 +50,7 @@ export const validateConfig = (config) => request('/api/targets/validate', { met
 /** startRun({ target_id | config, kind = 'swarm', options? }) → { run_id } */
 export const startRun = (spec) => request('/api/runs', { method: 'POST', body: { kind: 'swarm', ...spec } });
 export const fixRun = (id) => request(`/api/runs/${enc(id)}/fix`, { method: 'POST', body: {} });
+export const getRun = (id) => request(`/api/runs/${enc(id)}`);
 export const listSaved = () => request('/api/saved');
 export const getSaved = (id) => request(`/api/saved/${enc(id)}`, { timeout: 30000 });
 export const getCompare = () => request('/api/compare');

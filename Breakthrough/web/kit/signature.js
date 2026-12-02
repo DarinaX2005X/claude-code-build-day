@@ -68,8 +68,8 @@ export function mountSeam(host, options = {}) {
       bands: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => g(`--seam-${i}`)),
       bed: g('--seam-bed'), void: g('--seam-void'), edge: g('--seam-void-edge'),
       grain: parseFloat(g('--seam-grain')) || 0.07,
-      canary: g('--canary'), breach: g('--breach'), fixed: g('--fixed'), ink: g('--ink'), ink3: g('--ink-3'),
-      surface: g('--surface'), canvas: g('--canvas'),
+      canary: g('--canary') || '#d9a441', breach: g('--breach') || '#d64545', fixed: g('--fixed') || '#2f9e6b', ink: g('--ink') || '#222222', ink3: g('--ink-3') || '#777777',
+      surface: g('--surface') || '#ffffff', canvas: g('--canvas') || '#f5f3ee',
       ids: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => g(`--id-${i}`)),
     };
   }

@@ -224,6 +224,12 @@ export async function mount(root, params = {}, ctx = {}) {
     if (!api) return fail({ message: 'The app shell did not provide the API.' }, start);
     if (mode === 'live') {
       playing = true;
+      try { await api.getRun(id); } catch (e) {
+        if (disposed) return;
+        if (e?.status === 404 || e?.code === 'not_found' || e?.code === 'unknown_run') {
+          return fail(e, start);
+        }
+      }
       try {
         closeStream = api.streamRun(id, onEvent, { onState: (st) => {
           if (disposed || s.ended || s.error) return;
