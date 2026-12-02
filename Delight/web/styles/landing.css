@@ -266,3 +266,25 @@ a.card:hover .card__folio { border-top-color: var(--live); }
 @media (min-width: 900px) { .foot__row { grid-template-columns: 1fr auto; align-items: start; } .foot__note { grid-column: 1 / -1; } }
 .foot__line { font-size: var(--t-ui); line-height: 1.5; max-width: 40rem; color: var(--ink-2); }
 @media (max-width: 640px) { .foot__word { aspect-ratio: 3.4 / 1; } .foot { padding-top: var(--s-6); } }
+
+/* steps read as one sequence, not four numbered cards: each drawing sits on a line
+   that runs from reading the paper to the check; the ordered list carries the order */
+.step { background: none; box-shadow: none; overflow: visible; border-radius: 0; }
+.step::before, .step__no { display: none; }
+.step__scene {
+  position: relative; z-index: 1;
+  border: 0 !important;
+  border-radius: var(--r-2);
+  background: var(--sheet);
+  box-shadow: 0 0 0 1px var(--edge), var(--shadow-rest);
+}
+.step__text { padding: var(--s-3) var(--s-4); }
+.step__text h3 { padding-right: 0; }
+.checks__steps { position: relative; gap: var(--s-5); }
+@media (min-width: 520px) {
+  .checks__steps::before {
+    content: ""; position: absolute; z-index: 0;
+    left: 86px; top: var(--s-5); bottom: var(--s-5); width: 2px;
+    background: var(--rule-strong);
+  }
+}

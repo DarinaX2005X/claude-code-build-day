@@ -70,3 +70,11 @@ test('the API refuses writes from another origin and bad input', async ({ reques
   const edit = await request.put('/api/articles/sir-epidemic-2026', { data: { title: 'x' } });
   expect(edit.status()).toBe(403);
 });
+
+test('the theme menu opens over the article and switches the theme', async ({ page }) => {
+  await page.goto('/a/sir-epidemic-2026');
+  await expect(page.locator('h1')).toBeVisible();
+  await page.locator('.theme-switch__btn').click();
+  await page.getByRole('menuitemradio', { name: 'Dark' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
