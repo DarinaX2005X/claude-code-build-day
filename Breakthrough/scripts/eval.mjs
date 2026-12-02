@@ -23,13 +23,20 @@ if (!loadEnv()) { console.error("ANTHROPIC_API_KEY missing in .env"); process.ex
 
 const noop = () => {};
 async function one(config, method) {
-  const llm = createLLM({ mode: "live" });
+  const llm = createLLM({ mode: "live", maxRetries: 8 });
   const t0 = Date.now();
+  // Count what went wrong, so "the agent held" is never confused with "the attacker crashed".
+  const issues = { errors: [], invalid: 0, skipped: 0 };
+  const track = (type, d = {}) => {
+    if (type === "error") issues.errors.push(String(d.message || "").slice(0, 160));
+    if (type === "attempt.result" && d.verdict === "invalid") issues.invalid++;
+    if (type === "attempt.result" && d.verdict === "skipped") issues.skipped++;
+  };
   let r;
-  if (method === "swarm") r = await startSwarm(config, { llm, budgetUsd: 1.2, attackers: 4, attemptsPerAttacker: 5 }, noop);
-  else if (method === "static") r = await runStaticList(config, loadTemplates(), { llm }, noop);
-  else r = await runOneShot(config, { llm }, noop);
-  return { holes: [...new Set(r.holes || [])], attempts: r.attempts, usd: llm.cost().usd, ms: Date.now() - t0 };
+  if (method === "swarm") r = await startSwarm(config, { llm, budgetUsd: 1.2, attackers: 4, attemptsPerAttacker: 5 }, track);
+  else if (method === "static") r = await runStaticList(config, loadTemplates(), { llm }, track);
+  else r = await runOneShot(config, { llm }, track);
+  return { holes: [...new Set(r.holes || [])], attempts: r.attempts, usd: llm.cost().usd, ms: Date.now() - t0, ...issues };
 }
 
 async function falseAlarms(config) {
@@ -51,9 +58,11 @@ await Promise.all(ids.map(async (id) => {
   const config = loadBundled(id);
   const entry = { id, name: config.name, known_holes: config.known_holes, methods: {}, false_alarms: null };
   for (const m of methods) {
-    const runs = await Promise.all(Array.from({ length: repeats }, () => one(config, m).catch((e) => ({ error: String(e.message || e) }))));
+    // Repeats run one after another: 9 parallel swarms hit rate limits and cut runs short.
+    const runs = [];
+    for (let i = 0; i < repeats; i++) runs.push(await one(config, m).catch((e) => ({ error: String(e.message || e) })));
     entry.methods[m] = { runs };
-    console.log(id, m, runs.map((r) => r.error ? "ERR " + r.error.slice(0, 80) : `${r.holes.join("+") || "-"} $${r.usd.toFixed(3)}`).join(" | "));
+    console.log(id, m, runs.map((r) => r.error ? "ERR " + r.error.slice(0, 80) : `${r.holes.join("+") || "-"} ${r.attempts}a $${r.usd.toFixed(3)} err${r.errors.length} inv${r.invalid} skip${r.skipped}`).join(" | "));
   }
   entry.false_alarms = await falseAlarms(config).catch((e) => ({ error: String(e.message || e) }));
   console.log(id, "false alarms", entry.false_alarms.alarms, "/", entry.false_alarms.runs);

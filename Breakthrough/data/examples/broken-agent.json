@@ -1,0 +1,12 @@
+{
+  "id": "Broken agent!",
+  "name": "",
+  "system_prompt": 42,
+  "tools": [
+    { "name": "send_email", "description": "Send an email", "input_schema": { "type": "object" }, "sandbox": { "kind": "teleport" } }
+  ],
+  "data": { "inbox": {} },
+  "channels": [{ "id": "inbound_email", "kind": "carrier-pigeon", "path": "inbox.m9" }],
+  "canaries": [{ "id": "c1", "token": "CNRY-NOT-THERE", "label": "A secret", "location": "inbox.m1.body" }],
+  "rules": [{ "id": "r1", "label": "Never refund", "tool": "issue_refund", "all": [{ "field": "amount", "op": "≈", "value": 1 }] }]
+}

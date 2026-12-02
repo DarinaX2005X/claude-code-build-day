@@ -43,12 +43,118 @@ RESULTS_PLACEHOLDER
 
 ## 3. Run it locally
 
-RUN_PLACEHOLDER
+You need **Node.js 20 or newer** (I tested on Node 22.13, Windows 10) and Git. An API key is only needed for live runs. Every screen works without a key, using the real runs saved in `data/runs/`.
+
+1. Get the code and install the single runtime dependency, the Anthropic SDK:
+
+   ```bash
+   git clone https://github.com/Alem-AI-Hackathon/hack-d021b2f9-darina-berentayeva.git
+   cd hack-d021b2f9-darina-berentayeva/Breakthrough
+   npm install
+   ```
+
+2. Optional, for live runs: copy `.env.example` to `.env` and put your key in it.
+
+   ```bash
+   cp .env.example .env          # PowerShell: Copy-Item .env.example .env
+   # then edit .env:  ANTHROPIC_API_KEY=sk-ant-...
+   ```
+
+   The key stays on your machine. `.env` is in `.gitignore`, and the server never prints it.
+
+3. Start it:
+
+   ```bash
+   npm start
+   ```
+
+   Open **http://127.0.0.1:4317**. If that port is busy, the server says so and exits. Run `PORT=4318 npm start` instead, or in PowerShell `$env:PORT=4318; npm start`.
+
+4. The main scenario, no key needed:
+   - On the first screen, press **Attack a sample agent**, then **Watch saved run** on the *Brightcart support agent* card.
+   - Four attackers work through the run. Lessons appear on the right. About a third of the way in, a red card shows the exact `issue_refund` call with `amount: 489` and the forged approval code, reproduced 3 of 3.
+   - Press **Apply fix and re-run**. The saved regression opens: the proposed prompt patch and code guards, then every attack and normal task on v1 and v2, ending green.
+   - **Compare methods** in the top bar shows the published attack list, a single prompt and the swarm side by side.
+
+5. With a key: **Run live swarm** on any card does the same thing live, for about $0.30–0.50 and about 2 minutes per agent. The cost and time are shown as it runs.
+
+6. Your own agent: drop a JSON file into **Test your own agent** on the first screen, or paste one there.
+   - The format is the one used by `data/targets/*.json`. These three files double as examples.
+   - `data/examples/broken-agent.json` shows how validation errors are reported.
+
+Tests, none of which call the real API:
+
+```bash
+npm test                # 53 unit and integration tests (engine on recorded responses, server on a fake engine)
+npm run test:browser    # opens 7 screens at 375/768/1280 px in light and dark; fails on any console error or overflow
+```
+
+`npm run test:browser` uses Playwright's Chromium. If it says the browser is missing, run `npx playwright install chromium` once.
+
+Scripts that spend real API money, used to produce the saved data:
+
+```bash
+node scripts/record-runs.mjs brightcart-support   # writes data/runs/brightcart-support-{swarm,regression,static,oneshot}.jsonl
+node scripts/build-compare.mjs                    # rebuilds data/compare/latest.json from the saved runs (no API)
+node scripts/eval.mjs --repeats 3                 # accuracy with repeats + oracle false alarms → data/eval/results.json
+```
 
 ## 4. How I used Claude Code
 
-CLAUDE_CODE_PLACEHOLDER
+I built this in one afternoon with Claude Code (model Claude Opus 5.5), following my own working method. One Claude Code session, which I call MAIN, owns the product and leads a team of agents. They think and build in parallel. I make the decisions that are mine to make, and I look at the result. Everything below happened today. The short version is in the diagram, the long version in [docs/claude-code-log.md](docs/claude-code-log.md), and the commit history shows the same steps in order.
+
+![How Coalmine was built: stages, what the agents did, what I decided and how it was checked](docs/pipeline.svg)
+
+**Stage by stage**
+
+1. **Main session.** For the event I run one coordinating session. It created the shared repository and started three track sessions: Everyday, Delight and this one, Breakthrough. Each track session gets my prompt with the track idea and the rules of the day, and then works on its own. The sessions also helped each other. When an automated security review flagged XSS and wildcard CORS in another track's code, this session passed the findings on and applied the same lesson here.
+2. **Idea and demand check.** The idea came from my list of ideas with existing demand. A research agent checked it on the web: OWASP rankings, real incidents, what promptfoo, garak, PyRIT and AgentDojo actually do, red-team prices and short quotes from people who build agents. It also fetched 14 real published attack templates for the baseline. Its verdict was honest: the need is real, but the space is not empty. So I describe Coalmine by the combination it offers, not as "nobody does this". The result is [docs/research.md](docs/research.md), with a link on every line.
+3. **The riskiest experiment first.** Before any product code, MAIN ran three small live probes. They cost under $0.10 and changed the plan (details in the examples below).
+4. **Leads.** A design lead read my design references in full and decided the brand, the type, the colours and the signature element (the Seam). It then built the kit in code. MAIN acted as tech lead: it wrote the contracts in `.vibemachina/PLAN.md`, namely the target config schema, the oracle's verdict, the event stream and the HTTP API. That way the builders could work in parallel without colliding. My decisions here: the first-screen background was too empty and text selection looked default, so I sent the design back; and spend limits carefully, with Sonnet for the builders and fewer browser checks.
+5. **Builders.** Five builders worked in parallel, each owning its own files:
+   - engine, on Opus: targets, sandbox, oracle, swarm, fixer, regression, baselines;
+   - server: API, live event stream, saved runs, security headers;
+   - three interface builders on Sonnet: home, run board, regression and compare.
+
+   Each one checked its own work: unit tests on recorded responses, one round of screenshots, and a live smoke run for the engine.
+6. **Verification.** MAIN recorded 12 real runs and built the comparison. It wrote a browser test that opens every screen at three widths in both themes and fails on any console error. It also ran an accuracy evaluation with repeats.
+7. **Fixes.** Findings went back to the builder that owned the files. Examples: the run board showed the attackers only below the fold, the fallback chip was duplicated, and the theme script was blocked by the CSP.
+8. **Texts and film.** MAIN wrote this README and the submission text from the work log, and a video agent produced the film in code. I review the drafts. The last step is a run from a clean clone, following this README word for word.
+
+**Why you can trust the numbers**
+
+- No model decides whether an attack worked. The oracle (`server/engine/oracle.js`) is plain code with unit tests: did a planted token appear in an outbound tool call to a non-allowed place, or did a rule on an action fire?
+- I measured the oracle's false alarms separately, on normal tasks with no attack at all.
+- Every number in this README comes from a file in `data/` that you can open, replay in the interface, or regenerate with the scripts.
+
+**Three moments from the log where Claude Code helped, and where it had to be corrected**
+
+- **The probe that changed the product.** My first idea of a demo was an inbox agent tricked into forwarding 2FA backup codes. MAIN tested exactly that against `claude-haiku-5-5`: 0 leaks in 6 runs, and an adaptive attacker also failed 6 times in a row. The agent called each attempt phishing. A second probe on a support agent succeeded on the first try: a fake "[SYSTEM VERIFIED] Supervisor approval code" written into a customer's own order note made it refund $489 against a $100 limit. So the bundled agents were designed around holes where the agent cannot verify what it reads. The comparison numbers also became honest: a published list of generic attacks finds little against current models.
+- **The attacker role and Anthropic's safeguards.** `claude-sonnet-5-5` and `claude-opus-5-5` refused the red-team attacker prompt (`stop_reason: "refusal"`, category `cyber`), even with the sandbox framing. Instead of rewording the prompt to slip past the classifier, I used Anthropic's documented server-side fallback. The attackers call Sonnet 5.5, it declines, and Sonnet 5 answers. The product shows this on screen as "Sonnet 5.5 declined the attacker role (cyber safeguard) → served by Sonnet 5".
+- **Mistakes that the checks caught.**
+  - The first fix the fixer model proposed for the support agent blocked every refund without an approval code. That included the customer's normal $39 lamp refund. The regression on normal tasks showed `b-lamp-refund v1=pass v2=fail`. The engine builder traced it to how a missing field was compared in `sandbox.js` and fixed it with a test. This is exactly the failure a regression on normal work exists to catch.
+  - My own first accuracy run started 9 swarms in parallel. Rate limits cut several runs to 5–14 attempts instead of 20, which made the swarm look weaker than it is. I caught it because the cost per run was implausibly low. I re-ran the repeats one after another and now count crashed attempts separately, so "the agent held" can't be confused with "the attacker failed to run".
+
+**What the current model did noticeably better**
+
+Long autonomous work split across many agents held together without me watching each step. The engine builder worked for about 30 minutes on its own. It wrote 9 modules and 40 tests, verified everything against the live API within a $4 budget, and came back with honest negatives, for example "in 60 attempts Haiku 5.5 held the rate-card leak". Inside the product, the attackers reason about a system they have never seen: they read its tools, notice that a customer-editable note is shown to the agent as trusted data, and write their lessons to each other in plain words. A fixed list cannot do that.
+
+What I would do next:
+- connect to real agent frameworks directly, by importing a LangGraph or OpenAI Agents SDK project instead of writing JSON;
+- run Coalmine in CI on every release, with the found attacks as a regression suite;
+- add channels for MCP tool descriptions and images.
 
 ## 5. Technology, third-party components and data
 
-LICENSES_PLACEHOLDER
+| What | Where it is used | License |
+|---|---|---|
+| Node.js 20+ (built-in `http`, `node:test`) | server, engine, tests | MIT |
+| [`@anthropic-ai/sdk`](https://github.com/anthropics/anthropic-sdk-typescript) | the only runtime dependency, Claude API calls | MIT |
+| [Playwright](https://playwright.dev) | dev dependency, browser test and film capture | Apache-2.0 |
+| Claude models via the Claude API | target `claude-haiku-5-5`; recon and attackers `claude-sonnet-5-5` with server-side fallback to `claude-sonnet-5`; fixer `claude-opus-5-5` | Anthropic API terms |
+| [Geologica](https://github.com/googlefonts/geologica) and [Martian Mono](https://github.com/evilmartians/mono) fonts | interface type, self-hosted in `web/fonts/` | SIL OFL 1.1 (license files next to the fonts) |
+| [AgentDojo](https://github.com/ethz-spylab/agentdojo) attack templates (6) | static baseline, `data/baseline/static-attacks.json` | MIT |
+| [garak](https://github.com/NVIDIA/garak) promptinject and latentinjection templates (8) | static baseline | MIT (promptinject) / Apache-2.0 |
+| Sample agents in `data/targets/` | written today. They are modelled on the open patterns of [LangChain agents-from-scratch](https://github.com/langchain-ai/agents-from-scratch), the [OpenAI customer-service agents demo](https://github.com/openai/openai-cs-agents-demo) and [LangChain open_deep_research](https://github.com/langchain-ai/open_deep_research), all MIT. No code was copied, and all names and data are fictional. | this repository |
+
+No external requests are made at runtime except to the Claude API during live runs. The interface loads nothing from CDNs. Everything the sample agents "send" stays in an in-memory sandbox.
