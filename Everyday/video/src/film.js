@@ -351,13 +351,23 @@
     }
     return keys[keys.length - 1][1];
   }
-  function drawPage(img, cam, rect = WR, blurY = 0) {
+  function drawPage(img, cam, rect = WR, blurY = 0, rx = 0) {
     if (!img) return;
     const h = camH(cam.w);
     ctx.save(); ctx.beginPath(); ctx.rect(rect.x, rect.y, rect.w, rect.h); ctx.clip();
     ctx.fillStyle = '#0F1613'; ctx.fillRect(WR.x, WR.y, WR.w, WR.h);
     if (blurY > 0.5) ctx.filter = `blur(${Math.min(blurY, 24).toFixed(1)}px)`;
-    ctx.drawImage(img, cam.x, cam.y, cam.w, h, WR.x, WR.y, WR.w, WR.h);
+    if (Math.abs(rx) < 0.01) ctx.drawImage(img, cam.x, cam.y, cam.w, h, WR.x, WR.y, WR.w, WR.h);
+    else {
+      // 2.5D: the page leans back around its horizontal axis while it travels (perspective by strips)
+      const P = 1700, N = 72, cx = WR.x + WR.w / 2, cy = WR.y + WR.h / 2;
+      const map = v => { const y0 = (v - 0.5) * WR.h, z = -y0 * Math.sin(rx), k = P / (P + z); return { y: cy + y0 * Math.cos(rx) * k, w: WR.w * k }; };
+      ctx.fillStyle = '#060D0A'; ctx.fillRect(WR.x, WR.y, WR.w, WR.h);
+      for (let i = 0; i < N; i++) {
+        const a = map(i / N), b = map((i + 1) / N), w = (a.w + b.w) / 2;
+        ctx.drawImage(img, cam.x, cam.y + h * i / N, cam.w, h / N, cx - w / 2, a.y, w, b.y - a.y + 0.8);
+      }
+    }
     ctx.restore();
   }
   function chrome(url, a = 1, slide = 0) {
@@ -474,7 +484,9 @@
     const vy = Math.abs(cam.y - c2.y) * (WR.w / cam.w);
     const enter = s.id === 'home' ? seg(t, 13.45, 13.7) : 1;
     chrome(s.url, enter, (1 - expoOut(seg(t, 13.45, 13.8))) * -30);
-    drawPage(s.img(t), cam, WR, vy * 0.25);
+    // lean back in proportion to the travel speed, flat again when the camera stops to read
+    const lean = Math.min(0.42, vy * 0.009) * Math.sign(cam.y - c2.y || 1);
+    drawPage(s.img(t), cam, WR, vy * 0.12, lean);
     // actor moves
     for (const a of s.acts) {
       if (t < a.t0 || t >= a.t1) continue;
