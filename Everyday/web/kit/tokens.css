@@ -1,0 +1,208 @@
+/* Tieout tokens. Every screen takes values from here; nobody types a raw value.
+   Theme: no attribute = follow the system; data-theme="light" | "dark" on <html> forces one.
+   data-theme also works on any subtree (the kit page shows both themes side by side). */
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/InstrumentSans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../fonts/InstrumentSans-latin-ext.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/JetBrainsMono-latin-ext.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Metric-close fallback so the swap does not shift the layout */
+@font-face {
+  font-family: "Instrument Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 97%;
+  ascent-override: 96%;
+  descent-override: 25%;
+}
+
+:root {
+  /* ---------- type ---------- */
+  --font-sans: "Instrument Sans", "Instrument Fallback", system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* role: size / line-height / weight / width(stretch) / tracking */
+  --t-display: clamp(48px, 8.4vw, 120px);   --lh-display: .94; --w-display: 700; --s-display: 82%;  --tr-display: -.035em;
+  --t-h1:      clamp(34px, 4.4vw, 52px);    --lh-h1: 1.02;     --w-h1: 700;      --s-h1: 86%;       --tr-h1: -.025em;
+  --t-h2:      28px;                        --lh-h2: 1.15;     --w-h2: 650;      --s-h2: 92%;       --tr-h2: -.015em;
+  --t-h3:      20px;                        --lh-h3: 1.3;      --w-h3: 600;
+  --t-figure:  clamp(40px, 5vw, 64px);      --lh-figure: 1;    --w-figure: 650;  --s-figure: 84%;   /* result numbers, always tabular */
+  --t-body:    17px;                        --lh-body: 1.55;   --w-body: 400;
+  --t-ui:      15px;                        --lh-ui: 1.4;      --w-ui: 500;     /* buttons, labels, table cells, menus */
+  --t-small:   13px;                        --lh-small: 1.4;   --w-small: 500;  /* hints, units, cell refs; never essential-and-pale */
+  --t-code:    14px;                        --lh-code: 1.65;
+
+  /* ---------- space (4-based) ---------- */
+  --sp-1: 4px;   /* icon to label */
+  --sp-2: 8px;   /* related controls, chip gap */
+  --sp-3: 12px;  /* label to field, row padding */
+  --sp-4: 16px;  /* card padding (phone), gutter (phone), group gap */
+  --sp-5: 24px;  /* card padding, grid gutter, heading to body */
+  --sp-6: 32px;  /* between groups inside a section */
+  --sp-7: 48px;  /* section padding (phone) */
+  --sp-8: 72px;  /* between sections */
+  --sp-9: 120px; /* hero and footer air */
+
+  /* ---------- grid ---------- */
+  --content: 1200px;       /* one content width for every section and the footer */
+  --reading: 68ch;         /* body text measure */
+  --gutter: 24px;          /* 12 columns, 24px gutter on desktop */
+  --page-pad: clamp(16px, 4vw, 40px);
+
+  /* ---------- radii: cell / control / panel ---------- */
+  --r-cell: 3px;     /* proof cells, cell refs, table cells, chips' inner marks */
+  --r-control: 9px;  /* buttons, inputs, chips, tabs, menus items */
+  --r-panel: 16px;   /* cards, panels, drop zone, menus, toasts */
+
+  /* ---------- controls ---------- */
+  --h-control: 44px;     /* button and field height; also minimum hit target */
+  --h-control-sm: 36px;  /* dense rows only; hit area still padded to 44 */
+  --focus-width: 2px;
+  --focus-gap: 2px;
+
+  /* ---------- motion ---------- */
+  --ease: cubic-bezier(.23, 1, .32, 1);          /* default ease-out */
+  --ease-spring: cubic-bezier(.34, 1.36, .64, 1); /* press release, cell flip settle */
+  --ease-in: cubic-bezier(.55, 0, .75, .2);       /* exits */
+  --dur-press: 110ms;
+  --dur-hover: 180ms;
+  --dur-pop: 220ms;      /* menus, toasts */
+  --dur-layout: 320ms;   /* tabs indicator, panel reveal */
+  --cell-step: 14ms;     /* stagger between neighbouring cells in a flip wave */
+
+  color-scheme: light;
+}
+
+/* ---------- light (default) ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --paper:        #F1F3EC; /* canvas: ledger paper, green-tinted cream */
+  --surface:      #FBFCF8; /* raised sheet: cards, inputs, menus */
+  --surface-sunk: #E4EADF; /* inset: table head, code gutter, drop zone rest */
+  --rule:         #D3DBCE; /* hairlines between rows, grid lines */
+  --line:         #7A8B80; /* field and control borders (>=3:1 on surface) */
+  --ink:          #17231C; /* primary text */
+  --ink-2:        #4A5A50; /* secondary text, units, hints */
+  --brand:        #0E6B4E; /* ledger green: primary action, selected, proved */
+  --brand-hover:  #0B5A42;
+  --brand-press:  #094A36;
+  --on-brand:     #F7FAF5;
+  --brand-tint:   #D3EBDD; /* selected cell plate, selected tab, proved chip */
+  --brand-ink:    #0B5A42; /* brand text on tint */
+  --brand-field:  #0E6B4E; /* large solid brand field (result band, footer) */
+  --on-field:     #F1F3EC;
+  --on-field-2:   #BFDCCB;
+  --miss:         #D9412B; /* red ink: mismatch cells, money-severity marks */
+  --miss-ink:     #B3321C; /* red ink as text */
+  --miss-tint:    #FBE3DC;
+  --warn:         #C98A1E; /* risk severity mark */
+  --warn-ink:     #8A5A0B;
+  --warn-tint:    #F8EBCF;
+  --info-tint:    #E4EADF;
+  --focus:        #0E6B4E;
+
+  /* proof field */
+  --pf-pending:   #DCE3D6; /* an unchecked sheet cell */
+  --pf-check:     #8FD9B3; /* the recalculation wavefront */
+  --pf-ok:        #2F8F66; /* matched case */
+  --pf-ok-2:      #3A9C71; /* second tone so the field has grain */
+  --pf-miss:      #D9412B;
+  --pf-cursor:    #0E6B4E;
+
+  /* elevation: one light from the top left; tight contact + wide tinted soft */
+  --shadow-rest:  0 1px 0 rgb(23 35 28 / .06), 0 1px 2px rgb(23 35 28 / .06);
+  --shadow-raise: 0 1px 2px rgb(23 35 28 / .08), 0 8px 24px -8px rgb(30 70 50 / .18);
+  --shadow-float: 0 2px 4px rgb(23 35 28 / .08), 0 18px 48px -12px rgb(30 70 50 / .28);
+  --edge-light:   inset 0 1px 0 rgb(255 255 255 / .7);  /* bright top edge of raised sheets */
+  --grain-opacity: .035;
+}
+
+/* ---------- dark ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:        #0F1613; /* canvas: green-black ledger cover */
+  --surface:      #18231E;
+  --surface-sunk: #0B110E;
+  --rule:         #26352E;
+  --line:         #63766B;
+  --ink:          #E8EFE9;
+  --ink-2:        #A3B3A9;
+  --brand:        #5FD39C;
+  --brand-hover:  #79DEAE;
+  --brand-press:  #4FC18B;
+  --on-brand:     #06150E;
+  --brand-tint:   #173A2B;
+  --brand-ink:    #7FE0B3;
+  --brand-field:  #10402F;
+  --on-field:     #E8EFE9;
+  --on-field-2:   #9FCDB5;
+  --miss:         #FF6A4D;
+  --miss-ink:     #FF7A5C;
+  --miss-tint:    #3A1C15;
+  --warn:         #E8AC4A;
+  --warn-ink:     #E8AC4A;
+  --warn-tint:    #3A2C12;
+  --info-tint:    #1F2C26;
+  --focus:        #5FD39C;
+
+  --pf-pending:   #1E2A24;
+  --pf-check:     #B9F5D5;
+  --pf-ok:        #2E8A62;
+  --pf-ok-2:      #36976C;
+  --pf-miss:      #FF6A4D;
+  --pf-cursor:    #79DEAE;
+
+  --shadow-rest:  0 1px 0 rgb(0 0 0 / .3);
+  --shadow-raise: 0 1px 2px rgb(0 0 0 / .4), 0 10px 28px -10px rgb(0 0 0 / .6);
+  --shadow-float: 0 2px 6px rgb(0 0 0 / .45), 0 22px 56px -14px rgb(0 0 0 / .75);
+  --edge-light:   inset 0 1px 0 rgb(255 255 255 / .06);
+  --grain-opacity: .05;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0F1613; --surface: #18231E; --surface-sunk: #0B110E; --rule: #26352E; --line: #63766B;
+    --ink: #E8EFE9; --ink-2: #A3B3A9;
+    --brand: #5FD39C; --brand-hover: #79DEAE; --brand-press: #4FC18B; --on-brand: #06150E;
+    --brand-tint: #173A2B; --brand-ink: #7FE0B3; --brand-field: #10402F; --on-field: #E8EFE9; --on-field-2: #9FCDB5;
+    --miss: #FF6A4D; --miss-ink: #FF7A5C; --miss-tint: #3A1C15;
+    --warn: #E8AC4A; --warn-ink: #E8AC4A; --warn-tint: #3A2C12; --info-tint: #1F2C26; --focus: #5FD39C;
+    --pf-pending: #1E2A24; --pf-check: #B9F5D5; --pf-ok: #2E8A62; --pf-ok-2: #36976C; --pf-miss: #FF6A4D; --pf-cursor: #79DEAE;
+    --shadow-rest: 0 1px 0 rgb(0 0 0 / .3);
+    --shadow-raise: 0 1px 2px rgb(0 0 0 / .4), 0 10px 28px -10px rgb(0 0 0 / .6);
+    --shadow-float: 0 2px 6px rgb(0 0 0 / .45), 0 22px 56px -14px rgb(0 0 0 / .75);
+    --edge-light: inset 0 1px 0 rgb(255 255 255 / .06);
+    --grain-opacity: .05;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-press: 0ms; --dur-hover: 0ms; --dur-pop: 120ms; --dur-layout: 0ms; --cell-step: 0ms; }
+}

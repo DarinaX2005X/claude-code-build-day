@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyday dev page</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { margin: 0 auto; max-width: 960px; padding: 16px; }
+  pre { background: #8881; padding: 12px; overflow: auto; max-height: 60vh; font-size: 12px; }
+  section { margin: 16px 0; }
+  button, input { font: inherit; }
+  #calc label { display: block; margin: 4px 0; }
+</style>
+</head>
+<body>
+<h1>Everyday: dev page</h1>
+<p>Placeholder for builders. Upload a sheet, watch the job, see the Run JSON, try the calculate API.</p>
+<section>
+  <input type="file" id="file" accept=".xlsx,.xls,.xlsm,.ods,.csv">
+  <button id="up">Upload</button>
+  <button id="ex">List examples</button>
+  <button id="tools">List tools</button>
+</section>
+<section><strong id="status">Idle</strong></section>
+<section id="calc"></section>
+<pre id="out"></pre>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const show = (o) => { $('#out').textContent = JSON.stringify(o, null, 2); };
+async function api(path, opts) { const r = await fetch(path, opts); const j = await r.json(); if (!r.ok) throw Object.assign(new Error(j.error || r.status), { body: j }); return j; }
+async function poll(jobId) {
+  for (;;) {
+    const j = await api(`/api/jobs/${jobId}`);
+    $('#status').textContent = `${j.status} · ${Math.round(j.progress * 100)}% · ${j.message}${j.error ? ` · ${j.error.retryHint}` : ''}`;
+    if (j.status !== 'running') return j;
+    await new Promise((r) => setTimeout(r, 700));
+  }
+}
+async function openTool(toolId, version) {
+  const run = await api(`/api/tools/${toolId}/versions/${version}`);
+  show(run);
+  const form = $('#calc'); form.innerHTML = `<h3>${run.spec.title}</h3><p>${run.statusLine}</p>`;
+  for (const i of run.spec.inputs) form.insertAdjacentHTML('beforeend', `<label>${i.label} <input name="${i.name}" value="${i.value ?? ''}"> ${i.unit || ''}</label>`);
+  const btn = document.createElement('button'); btn.textContent = 'Calculate'; form.append(btn);
+  btn.onclick = async () => {
+    const inputs = {}; form.querySelectorAll('input[name]').forEach((el) => { inputs[el.name] = el.value; });
+    try { show(await api(`/api/tools/${toolId}/calculate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ inputs }) })); } catch (e) { show(e.body || String(e)); }
+  };
+}
+$('#up').onclick = async () => {
+  const f = $('#file').files[0]; if (!f) return;
+  try {
+    const { toolId, jobId, version } = await api('/api/tools', { method: 'POST', headers: { 'x-file-name': encodeURIComponent(f.name) }, body: f });
+    const j = await poll(jobId);
+    if (j.status === 'done') await openTool(toolId, version); else show(j);
+  } catch (e) { $('#status').textContent = e.message; show(e.body || String(e)); }
+};
+$('#ex').onclick = async () => {
+  const { examples } = await api('/api/examples'); show(examples);
+  if (examples[0]) { const t = await api(`/api/examples/${examples[0].slug}/open`, { method: 'POST' }); await openTool(t.toolId, t.version); }
+};
+$('#tools').onclick = async () => show(await api('/api/tools'));
+</script>
+</body>
+</html>
