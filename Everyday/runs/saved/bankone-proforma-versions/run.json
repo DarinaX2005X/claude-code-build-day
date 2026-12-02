@@ -1104,7 +1104,7 @@
     "cases": 400
    }
   ],
-  "headline": "DCR (Bank) changed for 100% of cases (average change -0.08538).",
+  "headline": "DCR (Bank) changed for 99.9% of cases (average change -0.08538).",
   "inputsAdded": [
    "units2BR25BAType1",
    "bankRent2BRSmall",
@@ -3365,7 +3365,7 @@
       "cases": 400
      }
     ],
-    "headline": "DCR (Bank) changed for 100% of cases (average change -0.08538).",
+    "headline": "DCR (Bank) changed for 99.9% of cases (average change -0.08538).",
     "inputsAdded": [
      "units2BR25BAType1",
      "bankRent2BRSmall",

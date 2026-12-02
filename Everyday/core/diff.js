@@ -71,7 +71,14 @@ function findSegments(cases, changedFlags, inputPairs) {
   return segments.sort((x, y) => y.changedShare - x.changedShare);
 }
 
-const pct = (x) => `${x > 0 && x < 0.01 ? '<1' : Math.round(x * 100)}%`;
+// Never round 99.75% up to 100% or 0.3% down to 0%: near the ends show two decimals.
+const pct = (x) => {
+  if (!(x > 0)) return '0%';
+  if (x >= 1) return '100%';
+  if (x < 0.01) return '<1%';
+  const v = x * 100;
+  return `${v > 99 ? Number(v.toFixed(2)) : Math.round(v)}%`;
+};
 const num = (x) => (Math.abs(x) >= 1000 ? Math.round(x).toLocaleString('en-US') : String(Number(x.toPrecision(4))));
 
 function describeSegment(s) {

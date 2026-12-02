@@ -666,7 +666,7 @@
     "cases": 401
    }
   ],
-  "headline": "Total Gas Usage changed for 100% of cases (average change +2,429).",
+  "headline": "Total Gas Usage changed for 99.75% of cases (average change +2,429).",
   "inputsAdded": [],
   "inputsRemoved": [],
   "outputsAdded": [],
@@ -2094,7 +2094,7 @@
       "cases": 401
      }
     ],
-    "headline": "Total Gas Usage changed for 100% of cases (average change +2,429).",
+    "headline": "Total Gas Usage changed for 99.75% of cases (average change +2,429).",
     "inputsAdded": [],
     "inputsRemoved": [],
     "outputsAdded": [],

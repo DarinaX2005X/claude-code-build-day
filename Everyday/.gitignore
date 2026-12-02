@@ -5,3 +5,4 @@ runs/live/
 test-results/
 playwright-report/
 *.log
+runs/live-archive-broken/

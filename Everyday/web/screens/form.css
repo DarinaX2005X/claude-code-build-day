@@ -6,13 +6,13 @@
 .fm-layout { display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 900px) { .fm-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-7); } .fm-side { position: sticky; top: var(--sp-6); } }
 
-.fm-form { padding: var(--sp-5); border-radius: var(--r-panel); background: var(--surface); box-shadow: var(--edge-light), 0 0 0 1px var(--rule), var(--shadow-rest); }
+.fm-form { padding: var(--sp-5); border-radius: var(--r-panel); background: var(--grain-img), var(--tex-ruling), var(--surface); box-shadow: var(--edge-light), 0 0 0 1px var(--rule), var(--shadow-rest); }
 .fm-fields { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 600px) { .fm-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-5); } .fm-form { padding: var(--sp-6); } }
 .fm .field__label { overflow-wrap: anywhere; }
 .fm .field__hint { font-size: var(--t-small); }
 
-.fm-results { padding: var(--sp-5); border-radius: var(--r-panel); background: var(--surface); box-shadow: var(--edge-light), 0 0 0 1px var(--rule), var(--shadow-raise); display: grid; gap: var(--sp-4); transition: opacity var(--dur-layout) var(--ease); }
+.fm-results { padding: var(--sp-5); border-radius: var(--r-panel); background: var(--grain-img), var(--surface); box-shadow: var(--edge-light), 0 0 0 1px var(--rule), var(--shadow-raise); display: grid; gap: var(--sp-4); transition: opacity var(--dur-layout) var(--ease); }
 .fm-results[aria-busy="true"] .fm-out { opacity: 0.6; }
 .fm-results[data-stale] .fm-out { opacity: 0.45; }
 .fm-out { margin: 0; display: grid; gap: var(--sp-3); transition: opacity var(--dur-hover) var(--ease); }

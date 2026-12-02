@@ -41,7 +41,8 @@ export const nf = (n, d = 0) => Number(n).toLocaleString('en-US', { maximumFract
 export const money = (n) => Number(n).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 export const pct = (s) => {
   if (!(s > 0)) return '0%';
-  if (s >= 0.9995) return '100%';
+  if (s >= 1) return '100%';
+  if (s > 0.99) return Number((s * 100).toFixed(2)) + '%'; // 99.75%, never rounded up to 100%
   if (s < 0.001) return 'under 0.1%';
   return (s * 100).toFixed(s < 0.1 ? 1 : 0) + '%';
 };
@@ -260,10 +261,9 @@ export function mount(root, { params, query, navigate }) {
     head.firstChild.prepend(icon('i-back', 'icon icon--sm'));
     head.append(h('h1', null, clean(spec.title || tool.name || tool.fileName || 'Untitled sheet')));
     if (spec.summary) head.append(h('p', 't-body tr-summary', clean(spec.summary)));
-    const meta = h('p', 'tr-meta');
-    const bits = [`Version ${run.version}`, dateText(run.createdAt), run.workbookMeta?.fileName && clean(run.workbookMeta.fileName)].filter(Boolean);
-    meta.append(h('span', null, bits.join(' · ')));
-    if (run.source === 'saved') meta.append(h('span', 'chip chip--input tr-saved', 'Saved run'));
+    const meta = h('ul', 'facts tr-meta'); meta.setAttribute('role', 'list');
+    const bits = [`Version ${run.version}`, dateText(run.createdAt), run.workbookMeta?.fileName && clean(run.workbookMeta.fileName), run.source === 'saved' && 'Saved run, opens without a key'].filter(Boolean);
+    bits.forEach((b) => meta.append(h('li', null, b)));
     head.append(meta);
     if (run.version !== latest) {
       const old = h('p', 'status'); old.dataset.status = 'saved';
@@ -406,7 +406,12 @@ export function mount(root, { params, query, navigate }) {
       (rounds.length ? rounds : [{ round: 0, matched: proof.matched, total: proof.total, note: 'Final program' }]).forEach((r) => {
         const li = h('li', 'tr-round');
         li.append(h('span', 'tr-round__name', clean(r.note || (r.round ? `After repair round ${r.round}` : 'First draft'))), h('span', 'tr-round__n', `${nf(r.matched)} of ${nf(r.total)}`));
-        const bar = h('span', 'tr-round__bar'); const f = h('span'); f.style.width = `${(r.total ? r.matched / r.total : 0) * 100}%`; bar.append(f); li.append(bar);
+        // a strip of 50 cells, each two percent of the inputs: green where they matched, red ink where they differed
+        const strip = h('span', 'tr-round__cells'); strip.setAttribute('aria-hidden', 'true');
+        const share = r.total ? r.matched / r.total : 0;
+        const ok = r.matched >= r.total ? 50 : Math.min(49, Math.floor(share * 50));
+        for (let k = 0; k < 50; k++) { const c = h('i'); if (k >= ok) c.dataset.miss = ''; strip.append(c); }
+        li.append(strip);
         rl.append(li);
       });
       cols.append(rl);

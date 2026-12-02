@@ -82,10 +82,12 @@ export function setTheme(choice, origin) {
   try {
     running = document.startViewTransition(() => apply(choice));
     running.ready.then(() => {
-      const dur = 1100;
+      const dur = 1300;
       document.documentElement.animate(cellFrames(o.x, o.y), { duration: dur, easing: 'linear', pseudoElement: '::view-transition-new(root)' });
+      // each cell of the new theme also fades up as it opens, so the edge of the wave is soft light, not a hard cut
+      document.documentElement.animate([{ opacity: 0.35 }, { opacity: 1, offset: 0.7 }, { opacity: 1 }], { duration: dur, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
       // the old theme dims a little as the cells of the new one open over it, so the change reads as light, not a cut
-      document.documentElement.animate([{ opacity: 1 }, { opacity: 0.55 }], { duration: dur, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-old(root)' });
+      document.documentElement.animate([{ opacity: 1 }, { opacity: 0.6 }], { duration: dur, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-old(root)' });
     }).catch(() => {});
     running.finished.finally(() => { running = null; });
   } catch (e) { running = null; apply(choice); }

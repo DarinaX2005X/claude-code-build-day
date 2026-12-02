@@ -953,7 +953,7 @@
     "cases": 402
    }
   ],
-  "headline": "Q1 price changed for 100% of cases (average change +57.37).",
+  "headline": "Q1 price changed for 99.9% of cases (average change +57.37).",
   "inputsAdded": [
    "onPeakMwh2",
    "flatMwh2",
@@ -3011,7 +3011,7 @@
       "cases": 402
      }
     ],
-    "headline": "Q1 price changed for 100% of cases (average change +57.37).",
+    "headline": "Q1 price changed for 99.9% of cases (average change +57.37).",
     "inputsAdded": [
      "onPeakMwh2",
      "flatMwh2",

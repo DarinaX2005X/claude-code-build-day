@@ -21,14 +21,18 @@
 .vr-state { padding-block: var(--sp-5); }
 
 /* diff: the sentence, the figures, the names that changed */
-.vr-headline { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.2; max-width: 26ch; font-weight: 700; }
-.vr-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: var(--sp-4); max-width: 820px; }
-.vr-fig { display: grid; gap: 4px; padding-top: var(--sp-3); border-top: 2px solid var(--brand); align-content: start; }
-.vr-fig__n { font-size: clamp(28px, 3.6vw, 40px); font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums; font-stretch: 84%; }
-.vr-fig__l { font-size: var(--t-small); color: var(--ink-2); font-weight: 500; }
+.vr-headline { font-size: clamp(26px, 4.4vw, 44px); line-height: 1.15; max-width: 26ch; font-weight: 700; font-stretch: 86%; letter-spacing: -.02em; text-wrap: balance; }
+/* the figures read as ledger lines: what was counted, dotted leader, the amount; the last line under a double rule */
+.vr-strip { display: grid; max-width: 720px; padding: var(--sp-2) var(--sp-5); border-radius: var(--r-panel); background: var(--grain-img), var(--tex-ruling), var(--surface); box-shadow: var(--edge-light), 0 0 0 1px var(--rule), var(--shadow-rest); }
+.vr-fig { display: flex; align-items: baseline; gap: var(--sp-3); min-height: 48px; padding-block: var(--sp-2); }
+.vr-fig:last-child { border-top: 3px double var(--ink); }
+.vr-fig__l { font-size: var(--t-ui); color: var(--ink-2); font-weight: 500; }
+.vr-fig__dots { flex: 1 1 24px; min-width: 24px; align-self: center; height: 2px; background: radial-gradient(circle, var(--line) 1px, transparent 1.2px) 0 0 / 6px 2px repeat-x; opacity: .7; }
+.vr-fig__n { font-size: clamp(24px, 3vw, 32px); font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums; font-stretch: 84%; white-space: nowrap; }
+@media (max-width: 599px) { .vr-strip { padding-inline: var(--sp-4); } .vr-fig { flex-wrap: wrap; row-gap: 4px; } .vr-fig__dots { display: none; } .vr-fig__n { width: 100%; } }
 .vr-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--sp-4); }
-.vr-names__box { padding: var(--sp-4); border-radius: var(--r-control); background: var(--surface); box-shadow: 0 0 0 1px var(--rule); }
-.vr-names__t { color: var(--ink-2); margin-bottom: var(--sp-2); font-weight: 650; }
+.vr-names__box { padding: var(--sp-4); border-radius: var(--r-control); background: var(--grain-img), var(--surface); box-shadow: 0 0 0 1px var(--rule); }
+.vr-names__t { color: var(--ink); margin-bottom: var(--sp-2); font-weight: 650; font-size: var(--t-ui); }
 .vr-names__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--t-ui); overflow-wrap: anywhere; }
 .vr-issues-row { gap: var(--sp-5); }
 .vr-issue { padding: var(--sp-4); }

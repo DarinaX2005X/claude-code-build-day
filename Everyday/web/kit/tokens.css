@@ -47,6 +47,8 @@
   --font-code: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   /* role: size / line-height / weight / width(stretch) / tracking */
+  --t-hero:    clamp(40px, 6.6vw, 96px);    /* the landing headline: a full sentence set in cells */
+  --t-tag:     20px;                        /* the line under the landing headline */
   --t-display: clamp(48px, 8.4vw, 120px);   --lh-display: 1; --w-display: 700; --s-display: 82%;  --tr-display: -.035em;
   --t-h1:      clamp(34px, 4.4vw, 52px);    --lh-h1: 1.02;     --w-h1: 700;      --s-h1: 86%;       --tr-h1: -.025em;
   --t-h2:      28px;                        --lh-h2: 1.15;     --w-h2: 650;      --s-h2: 92%;       --tr-h2: -.015em;
@@ -97,7 +99,7 @@
 
   /* ledger paper: fine ruling every 28px, used on cards and panels together with the grain */
   --tex-ruling: repeating-linear-gradient(to bottom, transparent 0 27px, color-mix(in srgb, var(--rule) 60%, transparent) 27px 28px);
-  --dur-theme: 1100ms;
+  --dur-theme: 1300ms;
 
   color-scheme: light;
 }
@@ -107,7 +109,11 @@
 [data-theme="light"] {
   color-scheme: light;
   --paper:        #E9ECE0; /* canvas: ledger paper, green-tinted, never white */
-  --surface:      #F3F2E7; /* a sheet of ledger paper lying on the canvas: cards, inputs, menus */
+  --surface:      #EFF0E3; /* a sheet of ledger paper lying on the canvas: cards, inputs, menus; never white */
+  --paper-deep:   #DFE4D3; /* the ledger page under a band that holds the tie-out */
+  --sheet-edge:   #D8DECB; /* the side face of a thick sheet */
+  --eq-ink:       #0E6B4E; /* the equals sign made of cells */
+  --eq-hot:       #19B36E;
   --surface-sunk: #DDE2D3; /* inset: table head, code gutter, drop zone rest */
   --rule:         #CBD4C3; /* hairlines between rows, grid lines */
   --hot:          #19B36E; /* bright cell: cursor and wavefront in the headline */
@@ -154,6 +160,10 @@
   color-scheme: dark;
   --paper:        #0D1411; /* canvas: green-black ledger cover */
   --surface:      #16211C;
+  --paper-deep:   #0A0F0D;
+  --sheet-edge:   #0F1814;
+  --eq-ink:       #62E0A3;
+  --eq-hot:       #9BFFC9;
   --hot:          #9BFFC9;
   --grain-img:    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --surface-sunk: #0B110E;
@@ -196,7 +206,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #0D1411; --surface: #16211C; --hot: #9BFFC9;
+    --paper: #0D1411; --surface: #16211C; --hot: #9BFFC9; --paper-deep: #0A0F0D; --sheet-edge: #0F1814; --eq-ink: #62E0A3; --eq-hot: #9BFFC9;
     --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .95 0 0 0 0 .9 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --surface-sunk: #0B110E; --rule: #26352E; --line: #63766B;
     --ink: #E8EFE9; --ink-2: #A3B3A9;
     --brand: #62E0A3; --brand-hover: #79DEAE; --brand-press: #4FC18B; --on-brand: #06150E;
