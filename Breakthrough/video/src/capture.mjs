@@ -9,7 +9,13 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, '..', 'build', 'footage');
 const BASE = process.env.BASE || 'http://127.0.0.1:4361/';
-const W = 1600, H = 1800;
+const W = 1600, H = 2400;
+// where the key parts of each screen are, sampled while recording (viewport coords = footage coords)
+const RECTS = {
+  run: { header: '.rb-title', meters: '.rb-bar', fallback: '.rb-fallbacks', result: '.rb-result', b1: 'li.rb-breach:nth-of-type(1)', b2: 'li.rb-breach:nth-of-type(2)', attackers: 'h2=Attackers', lessons: 'h2=Lessons', content: '.rb-wrap' },
+  breach: { panel: '.rb-panel', leak: '.rb-panel .rb-step.is-leak' },
+  regression: { header: '.rg-head', fix: '.rg-fix', grid: '.rg-results', content: 'main' },
+};
 
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: W, height: H }, colorScheme: 'light', deviceScaleFactor: 1 });
@@ -18,7 +24,17 @@ page.on('console', (m) => { if (m.type() === 'error') console.log('[console]', m
 const cdp = await context.newCDPSession(page);
 
 const index = {};
-let seg = null, frames = [], t0 = 0, n = 0;
+let seg = null, frames = [], t0 = 0, n = 0, rects = [], sampler = null;
+const sample = (map) => page.evaluate((map) => {
+  const out = {};
+  for (const [k, sel] of Object.entries(map)) {
+    let el = null;
+    if (sel.startsWith('h2=')) { const h = [...document.querySelectorAll('h2')].find(x => x.textContent.trim().startsWith(sel.slice(3))); el = h ? (h.closest('section') || h.parentElement) : null; }
+    else { const all = [...document.querySelectorAll(sel)].filter(e => e.getBoundingClientRect().height > 4); el = all[all.length > 1 && k === 'leak' ? all.length - 1 : 0] || null; }
+    if (!el) continue; const b = el.getBoundingClientRect(); out[k] = [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)];
+  }
+  return out;
+}, map).catch(() => null);
 cdp.on('Page.screencastFrame', async ({ data, metadata, sessionId }) => {
   cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {});
   if (!seg) return;
@@ -29,12 +45,14 @@ cdp.on('Page.screencastFrame', async ({ data, metadata, sessionId }) => {
 
 async function record(name, fn) {
   mkdirSync(join(OUT, name), { recursive: true });
-  seg = name; frames = []; n = 0; t0 = Date.now() / 1000;
+  seg = name; frames = []; n = 0; rects = []; t0 = Date.now() / 1000;
+  if (RECTS[name]) { const tick = async () => { if (seg !== name) return; const r = await sample(RECTS[name]); if (r) rects.push({ t: +(Date.now() / 1000 - t0).toFixed(3), r }); sampler = setTimeout(tick, 200); }; tick(); }
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 88, maxWidth: W, maxHeight: H, everyNthFrame: 1 });
   await fn();
   await cdp.send('Page.stopScreencast');
   await page.waitForTimeout(150);
-  index[name] = { w: W, h: H, frames };
+  clearTimeout(sampler);
+  index[name] = { w: W, h: H, frames, rects };
   console.log(name, frames.length, 'frames', frames.at(-1)?.t, 's');
   seg = null;
 }
@@ -74,6 +92,8 @@ await page.screenshot({ path: join(OUT, 'regression_full.jpg'), fullPage: true, 
 // 4. compare
 await page.goto(BASE + '#/compare', { waitUntil: 'domcontentloaded' });
 await page.waitForTimeout(2500);
+RECTS.compare = { table: 'table', content: 'main' };
+await record('compare', async () => { await page.mouse.move(800, 900); await page.waitForTimeout(1500); });
 await page.screenshot({ path: join(OUT, 'compare_full.jpg'), fullPage: true, quality: 90, type: 'jpeg' });
 
 writeFileSync(join(OUT, 'index.json'), JSON.stringify(index));

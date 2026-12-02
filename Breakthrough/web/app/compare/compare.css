@@ -1,0 +1,20 @@
+/* Compare screen additions: repeated-evaluation tables. Tokens and kit only. */
+.cp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cp-section { display: grid; gap: var(--s-4); min-width: 0; }
+.cp-section > p { max-width: var(--reading-max); margin: 0; }
+.cp-table td strong { font-weight: var(--w-heavy); font-size: var(--text-h3); }
+.cp-table td, .cp-table th { font-variant-numeric: tabular-nums; }
+.cp-mname { display: block; font-weight: var(--w-strong); }
+.cp-mhow { display: block; max-width: 34ch; font-weight: var(--w-regular, 400); }
+.cp-row-swarm th, .cp-row-swarm td { background: var(--card-light); }
+.cp-holetable { min-width: 520px; }
+.cp-hit { font-weight: var(--w-heavy); }
+.cp-miss { color: var(--ink-3); }
+.cp-fa { margin: 0; color: var(--ink-2); }
+.cp-h3 { font-size: var(--text-h3); margin: 0; }
+.cp-evtargets { display: grid; gap: var(--s-6); }
+.cp-recorded-note { color: var(--ink-2); }
+.cp-evtargets, .cp-evtarget, .cp-tablewrap { min-width: 0; max-width: 100%; }
+.cp-evtargets { grid-template-columns: minmax(0, 1fr); }
+.cp-target { min-width: 0; }
+.cp-body, .cp-section { grid-template-columns: minmax(0, 1fr); }
