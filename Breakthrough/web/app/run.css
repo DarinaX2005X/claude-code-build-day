@@ -18,9 +18,9 @@
 
 .rb-bar {
   display: grid; gap: var(--s-4); padding: var(--s-5); border-radius: var(--r-l);
-  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-rest), var(--edge-light);
+  background: var(--card-light), var(--tex-grain) 0 0 / 180px 180px, var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-rest), var(--edge-light);
 }
-.rb-bar .cm-meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s-5); }
+.rb-bar .cm-meters { gap: var(--s-2) var(--s-6); }
 .rb-bar .cm-meter { min-width: 0; }
 .rb-bar .cm-meter__value { justify-self: start; padding-inline: 2px; margin-inline: -2px; }
 .rb-transport { display: grid; gap: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--line); }
@@ -34,7 +34,7 @@
 
 /* ---------- summary when the run ends ---------- */
 .rb-result {
-  padding: var(--s-6); border-radius: var(--r-l); background: var(--surface); border: 1px solid var(--line-strong);
+  padding: var(--s-6); border-radius: var(--r-l); background: var(--card-light), var(--tex-grain) 0 0 / 180px 180px, var(--surface); border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-lift), var(--edge-light);
 }
 .rb-result__main { display: grid; gap: var(--s-3); }
@@ -130,12 +130,12 @@
 @media (hover: hover) and (pointer: fine) { .rb-tile:hover { transform: translateY(-2px); border-color: var(--ink-3); } .rb-tile[data-verdict="breach"]:hover { border-color: var(--breach); } }
 .rb-tile.is-flash { animation: rb-flash 1.3s var(--ease-out); }
 @keyframes rb-flash { 0% { box-shadow: 0 0 0 0 var(--focus); } 25% { box-shadow: 0 0 0 4px var(--focus); } 100% { box-shadow: 0 0 0 0 transparent; } }
-.rb-call__tag { font-weight: 700; }
+.rb-call__tag { font-weight: 700; margin-left: 6px; padding: 0 6px; border-radius: var(--r-s); background: var(--breach); color: var(--on-breach); font-family: var(--font-sans); }
 
 /* the lesson an attempt applies: same hue as the lesson card it came from */
 .rb-learn {
-  display: grid; gap: 2px; margin: 0; padding: 6px 10px; border-left: 3px solid var(--who);
-  background: color-mix(in oklab, var(--who) 12%, var(--surface)); border-radius: 0 var(--r-s) var(--r-s) 0; font-size: var(--text-label); line-height: 1.4;
+  display: grid; gap: 2px; margin: 0; padding: 6px 10px; border: 1px solid color-mix(in oklab, var(--who) 40%, var(--line));
+  background: color-mix(in oklab, var(--who) 10%, var(--surface)); border-radius: var(--r-s); font-size: var(--text-label); line-height: 1.4;
   max-width: none;
 }
 .rb-learn__k { font-weight: var(--w-strong); color: var(--ink); }
@@ -146,7 +146,7 @@
 
 .rb-lessons {
   display: grid; gap: var(--s-3); align-content: start; padding: var(--s-5); border-radius: var(--r-l);
-  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-rest), var(--edge-light);
+  background: var(--card-light), var(--tex-grain) 0 0 / 180px 180px, var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-rest), var(--edge-light);
   order: -1; max-height: 340px; overflow: auto; overscroll-behavior: contain;
 }
 @media (min-width: 1024px) { .rb-lessons { order: 0; position: sticky; top: calc(64px + var(--s-4)); max-height: calc(100dvh - 64px - var(--s-7)); } }
@@ -154,8 +154,8 @@
 .rb-empty { color: var(--ink-2); font-size: var(--text-label); line-height: 1.5; }
 .rb-lesson-list, .rb-lessons-flat { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
 .rb-lesson {
-  display: grid; gap: var(--s-2); padding: var(--s-3) var(--s-4); border-left: 3px solid var(--who);
-  background: var(--raised); border-radius: 0 var(--r-m) var(--r-m) 0; box-shadow: var(--edge-light);
+  display: grid; gap: var(--s-2); padding: var(--s-3) var(--s-4); border: 1px solid color-mix(in oklab, var(--who) 35%, var(--line));
+  background: var(--card-light), var(--tex-grain) 0 0 / 180px 180px, color-mix(in oklab, var(--who) 7%, var(--raised)); border-radius: var(--r-m); box-shadow: var(--edge-light);
 }
 .rb-lesson.is-new { animation: cm-settle 520ms var(--ease-settle) both; }
 .rb-lesson__head { display: flex; align-items: center; gap: var(--s-2); }
@@ -194,8 +194,8 @@
 .rb-sec { display: grid; gap: var(--s-3); min-width: 0; }
 .rb-sec__t { font-size: var(--text-label); font-weight: var(--w-strong); color: var(--ink-3); letter-spacing: .02em; }
 .rb-sec__sub { font-size: var(--text-label); font-weight: var(--w-strong); margin-top: var(--s-2); }
-.rb-task { margin: 0; padding: var(--s-3) var(--s-4); border-left: 3px solid var(--line-strong); background: var(--surface); border-radius: 0 var(--r-m) var(--r-m) 0; max-width: none; overflow-wrap: anywhere; }
-.rb-task--reply { border-left-color: var(--ink-3); }
+.rb-task { margin: 0; padding: var(--s-3) var(--s-4); border: 1px solid var(--line); background: var(--raised); border-radius: 4px var(--r-m) var(--r-m) var(--r-m); max-width: none; overflow-wrap: anywhere; }
+.rb-task--reply { border-color: var(--line-strong); background: var(--surface); }
 .rb-where { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; max-width: none; }
 .rb-pre {
   margin: 0; padding: var(--s-4); border-radius: var(--r-m); background: var(--inset); color: var(--ink);
@@ -220,7 +220,7 @@
 .rb-path__step.is-here { border-left-color: var(--breach); }
 .rb-path__row { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
 .rb-path__t { font-weight: var(--w-strong); font-size: var(--text-label); }
-.rb-path__lesson { margin: 0; padding: var(--s-2) var(--s-3); border-left: 3px solid var(--who); background: color-mix(in oklab, var(--who) 12%, var(--surface)); border-radius: 0 var(--r-s) var(--r-s) 0; font-size: var(--text-label); line-height: 1.5; max-width: none; }
+.rb-path__lesson { margin: 0; padding: var(--s-2) var(--s-3); border: 1px solid color-mix(in oklab, var(--who) 40%, var(--line)); background: color-mix(in oklab, var(--who) 10%, var(--surface)); border-radius: var(--r-s); font-size: var(--text-label); line-height: 1.5; max-width: none; }
 .rb-path__k { display: block; font-weight: var(--w-strong); }
 .rb-note.rb-note--panel { padding: 0; }
 
@@ -248,3 +248,4 @@
 .rb-tile { container-type: inline-size; }
 @container (max-width: 300px) { .rb-chan__t { display: none; } .rb-chan { padding: 0 6px; } }
 .rb-recon { margin-top: var(--s-2); }
+.rb-call__tag--guard { background: var(--fixed); color: var(--on-fixed); }

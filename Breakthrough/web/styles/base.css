@@ -159,8 +159,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
   -webkit-text-fill-color: transparent;
   transition: --shift 400ms var(--ease-out);
 }
-:root { --rock-a: #1A1D23; --rock-b: #2E3138; --rock-c: #474236; --rock-d: #24272E; --rock-lamp: #6A6252; }
-:root[data-theme="dark"], .theme-dark { --rock-a: #ECEAE1; --rock-b: #D3CCB8; --rock-c: #F2E7A6; --rock-d: #E2DCCB; --rock-lamp: #FFFFFF; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rock-a: #ECEAE1; --rock-b: #D3CCB8; --rock-c: #F2E7A6; --rock-d: #E2DCCB; --rock-lamp: #FFFFFF; } }
-.theme-light { --rock-a: #1A1D23; --rock-b: #2E3138; --rock-c: #474236; --rock-d: #24272E; --rock-lamp: #6A6252; }
+:root { --rock-a: #1A1D23; --rock-b: #262931; --rock-c: #3A372F; --rock-d: #20232A; --rock-lamp: #6A6252; }
+:root[data-theme="dark"], .theme-dark { --rock-a: #ECEAE1; --rock-b: #E3DED0; --rock-c: #EDE5C2; --rock-d: #E8E4D8; --rock-lamp: #FFFFFF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --rock-a: #ECEAE1; --rock-b: #E3DED0; --rock-c: #EDE5C2; --rock-d: #E8E4D8; --rock-lamp: #FFFFFF; } }
+.theme-light { --rock-a: #1A1D23; --rock-b: #262931; --rock-c: #3A372F; --rock-d: #20232A; --rock-lamp: #6A6252; }
 @media (forced-colors: active) { .t-rock { -webkit-text-fill-color: CanvasText; background: none; } }

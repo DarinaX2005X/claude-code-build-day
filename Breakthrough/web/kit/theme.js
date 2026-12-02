@@ -44,10 +44,10 @@ function strataFrames(originX, originY) {
   const fromRight = originX > W / 2;
   const bandH = H / N;
   const near = Math.min(N - 1, Math.max(0, Math.floor(originY / bandH)));
-  const D = 0.62; // each band's own travel, as a share of the whole
-  const ease = (t) => 1 - Math.pow(1 - t, 3.2);
+  const D = 0.7; // each band's own travel, as a share of the whole
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // in-out: layers start soft and settle
   const frames = [];
-  const steps = 18;
+  const steps = 30;
   for (let k = 0; k <= steps; k++) {
     const t = k / steps;
     const pts = [];
@@ -57,13 +57,14 @@ function strataFrames(originX, originY) {
       const delay = (Math.abs(i - near) / N) * (1 - D);
       const p = ease(Math.min(1, Math.max(0, (t - delay) / D)));
       // a slight lean per band, like bedding planes that are not quite level
-      const lean = ((i * 37) % 7 - 3) * 6 * (1 - p);
+      const lean = ((i * 37) % 7 - 3) * 10 * (1 - p);
       const reach = (W + 40) * p;
       const x = fromRight ? W - reach + lean : reach - lean;
       pts.push(`${x}px ${i * bandH}px`, `${x}px ${(i + 1) * bandH}px`);
     }
     pts.push(`${edge}px ${H}px`);
-    frames.push({ clipPath: `polygon(${pts.join(',')})`, offset: t });
+    // the new light also fades up under the moving layers, so no edge is ever a hard cut
+    frames.push({ clipPath: `polygon(${pts.join(',')})`, opacity: Math.min(1, 0.35 + t * 1.1), offset: t });
   }
   return frames;
 }
@@ -84,7 +85,7 @@ function switchTo(pref, origin) {
   running = vt;
   vt.ready.then(() => {
     document.documentElement.animate(strataFrames(ox, oy), {
-      duration: 720, easing: 'linear', fill: 'both', pseudoElement: '::view-transition-new(root)',
+      duration: 1150, easing: 'linear', fill: 'both', pseudoElement: '::view-transition-new(root)',
     });
   }).catch(() => { /* skipped */ });
   vt.finished.finally(() => { if (running === vt) running = null; });

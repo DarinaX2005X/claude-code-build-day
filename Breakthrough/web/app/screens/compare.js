@@ -11,13 +11,13 @@ function stateBlock(art, title, text, ...actions) {
 }
 
 export async function mount(root, params = {}, ctx = {}) {
-  document.title = 'Compare methods · Coalmine';
+  document.title = 'Compare methods, Coalmine';
   await ensureCss();
   let disposed = false;
   const page = h('div', { class: 'cm-container rg-page cp-page' });
   const back = h('a', { class: 'cm-btn cm-btn--ghost cm-btn--s rg-back', href: '#/' }, svg(icon('back', { size: 16 })), 'All sample agents');
   const head = h('header', { class: 'rg-head' },
-    h('h1', { class: 'rg-title' }, 'Which method finds the ', h('span', { class: 't-plate t-plate--still', text: 'holes' })),
+    h('h1', { class: 'rg-title' }, 'Which method finds the holes'),
     h('p', { class: 't-lead', text: 'Three ways of attacking the same agents. Each hole listed is a known weakness; a method finds it when its attack triggers it.' }));
   const body = h('div', { class: 'cp-body', 'aria-live': 'polite' });
   page.append(back, head, body);
@@ -34,7 +34,7 @@ export async function mount(root, params = {}, ctx = {}) {
     }
     const models = Object.entries(data.models || {}).filter(([, v]) => typeof v === 'string' || typeof v === 'number');
     const meta = [data.generated_at ? `Recorded ${fmtDate(data.generated_at)}` : 'Recording date unknown', ...models.map(([k, v]) => `${k} ${v}`)];
-    body.append(h('p', { class: 't-meta rg-label', text: meta.join(' · ') }), overview(targets));
+    body.append(h('p', { class: 't-meta rg-label', text: meta.join(', ') }), overview(targets));
     for (const t of targets) body.append(targetSection(t));
     const notes = Array.isArray(data.notes) ? data.notes.filter((n) => typeof n === 'string' && n.trim()) : [];
     body.append(h('section', { class: 'cp-notes', 'aria-labelledby': 'cp-notes-h' },

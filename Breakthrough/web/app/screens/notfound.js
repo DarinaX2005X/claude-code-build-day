@@ -11,7 +11,7 @@ function state(root, { art, title, text, actions }) {
         h('h1', { class: 'cm-state__title t-h3', text: title }),
         h('p', { text }),
         h('div', { class: 'cm-row' }, ...actions))));
-  document.title = `${title} · Coalmine`;
+  document.title = `${title}, Coalmine`;
 }
 
 const homeLink = (ctx, primary = true) => {

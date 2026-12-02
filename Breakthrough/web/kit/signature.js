@@ -156,7 +156,7 @@ export function mountSeam(host, options = {}) {
     const cy = (boundaryAt(4, cx) + boundaryAt(5, cx)) / 2;
     const rx = clamp(W * 0.045, 24, 52), ry = rx * 0.6;
     const ringRx = rx * (small ? 2.1 : 2.5), ringRy = ry * (small ? 2.3 : 2.7);
-    const nA = small ? 5 : 8;
+    const nA = small ? 3 : 6;
     const breacher = Math.floor(r() * nA);
     const attackers = [];
     let latestEnd = 0;
@@ -194,7 +194,7 @@ export function mountSeam(host, options = {}) {
     // recon probes: short bores from the sides into the upper strata that stop well short of anything
     const probes = [];
     const sideRoom = textRect ? Math.max(0, Math.min(textRect.x, W - textRect.x - textRect.w)) : W * 0.2;
-    if (full && sideRoom >= 90) {
+    if (full && options.probes && sideRoom >= 90) {
       const nP = small ? 2 : 6;
       for (let i = 0; i < nP; i++) {
         const left = i % 2 === 0;
@@ -530,6 +530,12 @@ export function mountSeam(host, options = {}) {
     const lamp = ctx.createRadialGradient(W * 0.08, -H * 0.1, 0, W * 0.08, -H * 0.1, Math.max(W, H) * 0.9);
     lamp.addColorStop(0, 'rgba(255,250,235,0.22)'); lamp.addColorStop(1, 'rgba(255,250,235,0)');
     ctx.fillStyle = lamp; ctx.fillRect(0, 0, W, H);
+    // a calm veil over the upper rock, so the headline stands on quiet stone and the action happens below
+    if (coalTop) {
+      const veil = ctx.createLinearGradient(0, 0, 0, coalTop);
+      veil.addColorStop(0, rgba(col.canvas, 0.72)); veil.addColorStop(0.85, rgba(col.canvas, 0.35)); veil.addColorStop(1, rgba(col.canvas, 0));
+      ctx.fillStyle = veil; ctx.fillRect(0, 0, W, coalTop);
+    }
     if (textRect) {
       const cx = textRect.x + textRect.w / 2, cy = textRect.y + textRect.h / 2;
       const rad = Math.max(textRect.w, textRect.h) * 0.72;
