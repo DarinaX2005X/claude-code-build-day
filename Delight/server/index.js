@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import { createReadStream, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { runPipeline, slugify } from './pipeline/run.js';
 import { hasKey, ModelError, MODELS, PRICES } from './pipeline/claude.js';
@@ -41,11 +42,25 @@ function send(res, status, body, headers = {}) {
 }
 const fail = (res, status, code, message) => send(res, status, { error: { code, message } });
 
+const COMPRESSIBLE = /^(text\/|application\/(javascript|json)|image\/svg)/;
+const gzCache = new Map();
+
 async function serveFile(res, file, { cache = false } = {}) {
   try {
     const st = await fs.stat(file);
     if (!st.isFile()) throw new Error('not file');
-    res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': cache ? 'public, max-age=3600' : 'no-cache', 'Content-Security-Policy': csp(), 'X-Content-Type-Options': 'nosniff' });
+    const type = TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream';
+    const head = { 'Content-Type': type, 'Cache-Control': cache ? 'public, max-age=3600' : 'no-cache', 'Content-Security-Policy': csp(), 'X-Content-Type-Options': 'nosniff', Vary: 'Accept-Encoding' };
+    // text assets go gzipped when the browser accepts it (about 70% smaller); compressed once per file version
+    if (COMPRESSIBLE.test(type) && st.size > 1024 && /\bgzip\b/.test(res.req?.headers['accept-encoding'] || '')) {
+      const key = `${file}:${st.mtimeMs}:${st.size}`;
+      let gz = gzCache.get(key);
+      if (!gz) { gz = zlib.gzipSync(await fs.readFile(file), { level: 6 }); gzCache.set(key, gz); }
+      res.writeHead(200, { ...head, 'Content-Encoding': 'gzip', 'Content-Length': gz.length });
+      res.end(gz);
+      return true;
+    }
+    res.writeHead(200, { ...head, 'Content-Length': st.size });
     createReadStream(file).pipe(res);
     return true;
   } catch {
