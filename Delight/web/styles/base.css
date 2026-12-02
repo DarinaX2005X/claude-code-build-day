@@ -299,7 +299,7 @@ button.chip:active, a.chip:active { transform: scale(.97); }
   position: relative;
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 28px;
-  padding: 3px 10px 3px 6px;
+  padding: 2px 9px 2px 5px;
   border: 1.5px solid var(--pill-ink);
   border-radius: 3px;
   background: transparent;
