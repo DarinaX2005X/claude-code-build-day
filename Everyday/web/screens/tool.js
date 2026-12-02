@@ -373,7 +373,8 @@ export function mount(root, { params, query, navigate }) {
         s.append(stateBlock({ art: 'noFormulas', title: 'No errors found in the sheet', text: 'Tieout checked every formula for typed-over values, ranges that miss a row, broken references and links to other files.' }));
       } else {
         s.append(h('p', 't-body tr-lead', shown.length
-          ? `${nErr ? `${nf(nErr)} ${nErr === 1 ? 'is an error' : 'are errors'}` : 'None is certain'}${shown.length - nErr ? `${nErr ? ', ' : '; '}${nf(shown.length - nErr)} to check by hand` : ''}. Claude sorted them; the share of inputs each one changes was measured by running the sheet.`
+          ? shown.length === 1 && nErr === 1 ? 'One error. Claude judged it; the share of inputs it changes was measured by running the sheet.'
+          : `${nErr ? `${nf(nErr)} ${nErr === 1 ? 'is an error' : 'are errors'}` : 'None is certain'}${shown.length - nErr ? `${nErr ? ', ' : '; '}${nf(shown.length - nErr)} to check by hand` : ''}. Claude sorted them; the share of inputs each one changes was measured by running the sheet.`
           : 'Everything that looked suspicious reads as intentional.'));
         const grid = h('div', 'card-grid'); s.append(grid);
         const FIRST = 6;
@@ -456,7 +457,7 @@ export function mount(root, { params, query, navigate }) {
     {
       const s = section('map', 'Inputs and results');
       s.append(h('p', 't-body tr-lead', `Claude found ${nf((spec.inputs || []).length)} inputs and ${nf((spec.outputs || []).length)} results. Each row is a cell in the sheet.`));
-      const tw = h('div', 'table-wrap'); const tb = h('table', 'cells cells--stack');
+      const tw = h('div', 'table-wrap tr-map'); tw.tabIndex = 0; tw.setAttribute('role', 'region'); tw.setAttribute('aria-label', 'Inputs and results'); const tb = h('table', 'cells cells--stack');
       tb.innerHTML = '<thead><tr><th>Cell</th><th>Name</th><th>Unit</th><th>Range</th><th class="num">Value in the sheet</th></tr></thead>';
       const body = h('tbody');
       const group = (t) => { const tr = h('tr', 'group'); const td = h('td', null, t); td.colSpan = 5; tr.append(td); body.append(tr); };

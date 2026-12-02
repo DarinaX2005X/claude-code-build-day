@@ -88,3 +88,9 @@
 .tr-skel { display: grid; gap: var(--sp-4); }
 
 .issue__title { font-weight: 650; font-size: var(--t-ui); line-height: 1.35; overflow-wrap: anywhere; }
+
+/* a lone issue card reads as a finding, not as one tile of a missing row */
+.card-grid:has(> .tr-issue:only-child) { grid-template-columns: minmax(0, 46rem); grid-auto-rows: auto; }
+/* the cell map can run to dozens of rows: it scrolls inside its own panel under a fixed header, so the program and the API stay within reach */
+.tr-map { max-height: min(38rem, 78vh); overflow-y: auto; overscroll-behavior: auto; scrollbar-gutter: stable; }
+.tr-map:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px; }
