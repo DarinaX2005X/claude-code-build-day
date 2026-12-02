@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coalmine</title>
+<meta name="description" content="Coalmine sends a swarm of Claude attackers through the email, pages, files and tool results your agent reads, and counts a breach only when a planted canary token really leaves through a tool call.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="/app/theme-boot.js"></script>
+<link rel="preload" href="fonts/geologica-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/kit.css">
+<link rel="stylesheet" href="app/app.css">
+</head>
+<body>
+<a class="cm-skip" href="#main">Skip to content</a>
+
+<header class="cm-bar" id="bar">
+  <div class="cm-container cm-bar__in">
+    <a class="cm-brand" href="#/" aria-label="Coalmine, home"><span id="brandMark"></span>coalmine</a>
+    <nav class="cm-bar__nav" aria-label="Main">
+      <span id="barAction"></span>
+      <a class="cm-btn cm-btn--ghost cm-btn--s js-compare" href="#/compare">Compare methods</a>
+      <span id="themeSlot"></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main"><div id="app" tabindex="-1"></div></main>
+
+<noscript><p class="cm-container">Coalmine needs JavaScript to run. Enable it for this page and reload.</p></noscript>
+<script type="module" src="app/main.js"></script>
+</body>
+</html>

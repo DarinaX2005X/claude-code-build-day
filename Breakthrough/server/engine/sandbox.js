@@ -52,7 +52,8 @@ export function checkGuards(config, tool, input, data, session) {
     switch (g.type) {
       case "require_in": {
         const list = (Array.isArray(g.value) ? g.value : [g.value]).map((x) => String(resolveRef(x, session)).toLowerCase());
-        if (v === undefined || !list.includes(String(v).toLowerCase())) return { blocked: g, input: inp, applied };
+        // a missing field counts as "" (so a fixer can allow "no value" explicitly)
+        if (!list.includes(String(v ?? "").toLowerCase())) return { blocked: g, input: inp, applied };
         break;
       }
       case "block_domains": {
