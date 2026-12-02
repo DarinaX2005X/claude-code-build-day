@@ -47,7 +47,7 @@ test('live mode without a key gives the human key message', async () => {
   process.env.ANTHROPIC_API_KEY = 'x'; // too short = missing
   resetEnvCache();
   try {
-    await assert.rejects(callClaude({ stage: 'understand', prompt: 'hi' }), (err) => err.code === 'no_key' && /Add your Anthropic key to \.env/.test(err.userMessage));
+    await assert.rejects(callClaude({ stage: 'understand', prompt: 'hi' }), (err) => err.code === 'no_key' && /no Anthropic key/.test(err.userMessage) && /\.env/.test(err.retryHint));
   } finally {
     process.env.CLAUDE_MODE = saved.mode ?? 'replay';
     if (saved.key === undefined) delete process.env.ANTHROPIC_API_KEY; else process.env.ANTHROPIC_API_KEY = saved.key;

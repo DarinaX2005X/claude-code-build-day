@@ -70,7 +70,7 @@ export class ClaudeError extends Error {
     if (cause) this.cause = cause;
   }
 }
-const KEY_MESSAGE = 'Add your Anthropic key to .env, or open a saved run.';
+const KEY_MESSAGE = 'Reading a new sheet calls Claude, and this server has no Anthropic key. The saved examples open without one.';
 
 // ---------- ledger ----------
 export function createLedger() {
@@ -134,7 +134,7 @@ let client = null;
 function getClient() {
   const apiKey = env('ANTHROPIC_API_KEY', '');
   if (!apiKey || apiKey.length < 20) {
-    throw new ClaudeError('ANTHROPIC_API_KEY missing', { userMessage: KEY_MESSAGE, retryHint: 'Paste the key into .env and restart the server.', code: 'no_key' });
+    throw new ClaudeError('ANTHROPIC_API_KEY missing', { userMessage: KEY_MESSAGE, retryHint: 'To check your own file, paste a key after ANTHROPIC_API_KEY= in .env and restart the server.', code: 'no_key' });
   }
   if (!client) client = new Anthropic({ apiKey, maxRetries: 0 });
   return client;
