@@ -200,7 +200,7 @@ a.cm-card, button.cm-card { text-align: left; color: inherit; font: inherit; cur
 .cm-attempt__who { font-size: var(--text-label); font-weight: var(--w-strong); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cm-attempt__head .cm-chip--static { margin-left: auto; }
 .cm-attempt__payload {
-  margin: 0; padding: 10px 12px; border-radius: var(--r-s); background: var(--inset); color: var(--ink-2);
+  margin: 0; padding: 10px 12px 0; border-bottom: 10px solid var(--inset); border-radius: var(--r-s); background: var(--inset); color: var(--ink-2); align-self: start;
   font-family: var(--font-mono); font-size: var(--text-code); line-height: 1.55;
   display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
 }
@@ -311,9 +311,11 @@ a.cm-attempt, button.cm-attempt { color: inherit; text-align: left; font: inheri
 .cm-bar.is-scrolled { border-bottom-color: var(--line); }
 .cm-bar__in { display: flex; align-items: center; gap: var(--s-4); min-height: 64px; }
 .cm-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: var(--w-heavy); font-size: 1.25rem; letter-spacing: -0.03em; color: var(--ink); }
+.cm-brand > span { display: inline-flex; flex: none; }
 .cm-brand svg { width: 32px; height: 32px; transition: transform var(--t-layout) var(--ease-settle); }
 @media (hover: hover) and (pointer: fine) { .cm-brand:hover svg { transform: rotate(-8deg); } }
-.cm-bar__nav { margin-left: auto; display: flex; align-items: center; gap: var(--s-1); }
+.cm-bar__nav { margin-left: auto; display: flex; align-items: center; gap: var(--s-1); min-width: 0; }
+@media (max-width: 480px) { .cm-bar__nav .cm-btn--ghost { padding: 0 var(--s-2); } }
 
 /* ---------- state block (empty / error / not found / saved / all green) ---------- */
 .cm-state { display: grid; justify-items: center; text-align: center; gap: var(--s-3); padding: var(--s-7) var(--s-4); }

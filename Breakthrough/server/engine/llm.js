@@ -63,7 +63,8 @@ export const historyContent = (msg) => {
 };
 export function fallbackInfo(msg, requested) {
   const blk = (msg?.content || []).find((b) => b.type === "fallback");
-  if (blk) return { from: blk.from || requested, to: blk.to || msg.model, trigger: blk.trigger };
+  const m = (x) => (x && typeof x === "object" ? x.model || x.id : x);
+  if (blk) return { from: m(blk.from) || requested, to: m(blk.to) || msg.model, trigger: blk.trigger };
   const it = (msg?.usage?.iterations || []).find((x) => x && x.type === "fallback_message");
   if (it) return { from: requested, to: it.model || msg.model, trigger: null };
   if (msg?.model && requested && msg.model !== requested && !msg.model.startsWith(requested)) return { from: requested, to: msg.model, trigger: null };

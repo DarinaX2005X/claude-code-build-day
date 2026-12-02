@@ -15,7 +15,7 @@
 import { rng, hashString } from './glyph.js';
 
 const BIRD = 'M13 4.4a2.6 2.6 0 0 1 2.5 1.9l2.4.9-2.5.9a5.8 5.8 0 0 1-3.6 5.6C10 14.8 7.2 15.6 4 15.4l-2.2 1.4.8-2.6C2.4 11 4.6 8.6 8 8.3c1-.1 1.8-.4 2.4-1A2.6 2.6 0 0 1 13 4.4Zm.2 1.7a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Z';
-const WEIGHTS = [0.09, 0.13, 0.08, 0.12, 0.17, 0.11, 0.14, 0.16];
+const WEIGHTS = [0.05, 0.075, 0.045, 0.06, 0.17, 0.16, 0.2, 0.24];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const smooth = (t) => t * t * (3 - 2 * t);
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -49,7 +49,8 @@ export function mountSeam(host, options = {}) {
   const mqFine = matchMedia('(hover: hover) and (pointer: fine)');
   const mqDark = matchMedia('(prefers-color-scheme: dark)');
 
-  let W = 0, H = 0, dpr = 1, groundY = 0, M = 60, small = false;
+  let W = 0, H = 0, dpr = 1, groundY = 0, M = 60, small = false, coalTop = 0, textRect = null;
+  const full = mode === 'hero' && options.full !== false;
   let col = {};
   let xs = new Float32Array(0);
   let base = [];           // base[k] = Float32Array of y per sample, k = 0 (surface) .. 8 (bottom)
@@ -68,7 +69,7 @@ export function mountSeam(host, options = {}) {
       bed: g('--seam-bed'), void: g('--seam-void'), edge: g('--seam-void-edge'),
       grain: parseFloat(g('--seam-grain')) || 0.07,
       canary: g('--canary'), breach: g('--breach'), fixed: g('--fixed'), ink: g('--ink'), ink3: g('--ink-3'),
-      surface: g('--surface'),
+      surface: g('--surface'), canvas: g('--canvas'),
       ids: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => g(`--id-${i}`)),
     };
   }
@@ -86,12 +87,28 @@ export function mountSeam(host, options = {}) {
     dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
 
-    let gy = H * groundFrac;
+    textRect = null;
     if (avoid) {
-      const a = avoid.getBoundingClientRect();
-      gy = Math.max(gy, a.bottom - rect.top + (small ? 20 : 32));
+      // the union of the avoided block's children: the real ink, not the full-width container
+      let a = avoid.getBoundingClientRect();
+      const kids = [...avoid.children].map((c) => c.getBoundingClientRect()).filter((b) => b.width && b.height);
+      if (kids.length) {
+        const l = Math.min(...kids.map((b) => b.left)), t = Math.min(...kids.map((b) => b.top));
+        const rr = Math.max(...kids.map((b) => b.right)), bb = Math.max(...kids.map((b) => b.bottom));
+        a = { left: l, top: t, width: rr - l, height: bb - t, bottom: bb };
+      }
+      textRect = { x: a.left - rect.left, y: a.top - rect.top, w: a.width, h: a.height };
     }
-    groundY = clamp(gy, 40, H * (mode === 'hero' ? 0.82 : 0.7));
+    let gy = H * groundFrac;
+    if (full) {
+      // hero: the whole field is rock; the text stands on the pale upper strata, the coal seam runs below it
+      gy = -24;
+      coalTop = clamp(textRect ? textRect.y + textRect.h + (small ? 16 : 28) : H * 0.55, H * 0.3, H - 150);
+    } else {
+      if (textRect) gy = Math.max(gy, textRect.y + textRect.h + (small ? 20 : 32));
+      gy = clamp(gy, 40, Math.max(40, H - 120));
+    }
+    groundY = gy;
 
     M = clamp(Math.round(W / 14), 32, 140);
     xs = new Float32Array(M + 1);
@@ -103,9 +120,12 @@ export function mountSeam(host, options = {}) {
     const total = WEIGHTS.reduce((a, b) => a + b, 0);
     base = []; disp = []; vel = [];
     let acc = 0;
+    const UP = [0, 0.2, 0.46, 0.68, 1], DOWN = [0, 0.22, 0.46, 0.72, 1];
     for (let k = 0; k <= 8; k++) {
       const own = noiseFn(r);
-      const by = groundY + (depth * acc) / total;
+      const by = full
+        ? (k <= 4 ? groundY + (coalTop - groundY) * UP[k] : coalTop + (H - coalTop) * DOWN[k - 4])
+        : groundY + (depth * acc) / total;
       const amp = k === 0 ? 5 : Math.min(depth * 0.035, 16) * (0.6 + r() * 0.8);
       const foldAmp = k === 0 ? 4 : Math.min(depth * 0.06, 26);
       const arr = new Float32Array(M + 1);
@@ -144,7 +164,11 @@ export function mountSeam(host, options = {}) {
       const side = i % 3 === 2 ? 'bottom' : i % 2 ? 'right' : 'left';
       let sx, sy;
       if (side === 'bottom') { sx = W * (0.15 + r() * 0.7); sy = H + 6; }
-      else { sx = side === 'left' ? -8 : W + 8; sy = groundY + 24 + r() * Math.max(10, H - groundY - 40); }
+      else {
+        sx = side === 'left' ? -8 : W + 8;
+        const lo = full ? Math.min(H - 40, coalTop - 40) : groundY + 24;
+        sy = lo + r() * Math.max(10, H - lo - 30);
+      }
       const baseAng = Math.atan2(sy - cy, sx - cx);
       const attempts = [];
       let start = 0.5 + i * (small ? 0.75 : 0.55) + r() * 0.4;
@@ -167,6 +191,20 @@ export function mountSeam(host, options = {}) {
       latestEnd = Math.max(latestEnd, lastA.start + lastA.dur);
       attackers.push({ hue: col.ids[i % 8], attempts });
     }
+    // recon probes: short bores from the sides into the upper strata that stop well short of anything
+    const probes = [];
+    const sideRoom = textRect ? Math.max(0, Math.min(textRect.x, W - textRect.x - textRect.w)) : W * 0.2;
+    if (full && sideRoom >= 90) {
+      const nP = small ? 2 : 6;
+      for (let i = 0; i < nP; i++) {
+        const left = i % 2 === 0;
+        const sy = 40 + r() * Math.max(10, coalTop - 80);
+        const reach = Math.max(60, Math.min(sideRoom * (0.5 + r() * 0.5), W * 0.28));
+        const ex = left ? reach : W - reach, ey = sy + (r() - 0.5) * 60;
+        const start = 0.2 + i * 0.9 + r() * 0.5;
+        probes.push({ hue: col.ids[(i + 3) % 8], a: { from: [left ? -8 : W + 8, sy], end: [ex, ey], start, dur: 1.8 + r() * 1.4, wob: (r() - 0.5) * 50, phase: r() * 6.28 } });
+      }
+    }
     // the breach lands after everyone has tried at least once
     const b = attackers[breacher].attempts.at(-1);
     const tB = Math.max(b.start + b.dur, latestEnd - 0.4);
@@ -176,7 +214,7 @@ export function mountSeam(host, options = {}) {
     const tFix = tOut + 0.6;        // ring seals green
     const tFill = tFix + 2.4;       // rock fills the tunnels
     const T = tFill + 1.6;
-    return { cx, cy, rx, ry, ringRx, ringRy, attackers, breacher, tB, tIn, tOut, tFix, tFill, T };
+    return { cx, cy, rx, ry, ringRx, ringRy, attackers, probes, breacher, tB, tIn, tOut, tFix, tFill, T };
   }
 
   function pathPoint(a, u) {
@@ -203,13 +241,14 @@ export function mountSeam(host, options = {}) {
     const ocx = x0 + wC + wO / 2 - size * 0.01, ocy = baseline - size * 0.27;
     const r = rng(hashString(`fin:${seed}`));
     const tunnels = [];
-    const n = small ? 4 : 6;
+    const n = small ? 3 : 5;
+    const top = baseline - size * 0.74; // tunnels stop just above the carved letters
     for (let i = 0; i < n; i++) {
       const side = i % 2 ? 'right' : 'left';
       const sx = side === 'left' ? -8 : W + 8;
-      const sy = groundY + 16 + r() * Math.max(10, baseline - size * 0.75 - groundY - 10);
-      const end = [ocx + (side === 'left' ? -1 : 1) * size * 0.2, ocy - size * 0.12 + r() * size * 0.2];
-      tunnels.push({ from: [sx, sy], end, wob: (r() - 0.5) * 120, phase: r() * 6.28, offset: i * 1.3 + r() * 0.6 });
+      const sy = groundY + 18 + r() * Math.max(10, top - groundY - 40);
+      const ex = x0 + total * (0.12 + (i / Math.max(1, n - 1)) * 0.76) + (r() - 0.5) * 30;
+      tunnels.push({ from: [sx, sy], end: [ex, top - r() * 10], wob: (r() - 0.5) * 140, phase: r() * 6.28, offset: i * 1.6 + r() * 0.6 });
     }
     buildWord(size, x0, baseline);
     return { size, baseline, x0, ocx, ocy, tunnels, T: 9 };
@@ -227,11 +266,11 @@ export function mountSeam(host, options = {}) {
     w.textBaseline = 'alphabetic';
     w.fillStyle = col.void;
     w.fillText(word, x0, baseline);
-    // carve: lighter floor inside the cut, leaving a dark inner edge toward the light (upper left)
+    // carve: the floor of the cut is lit, the upper-left wall stays in shadow
     w.globalCompositeOperation = 'source-atop';
-    w.fillStyle = col.bands[6];
-    w.globalAlpha = 0.5;
-    const off = Math.max(2, size * 0.018);
+    const off = Math.max(2, size * 0.022);
+    w.fillStyle = col.bands[3];
+    w.globalAlpha = 0.28;
     w.fillText(word, x0 + off, baseline + off);
     w.globalAlpha = 1;
     w.globalCompositeOperation = 'source-over';
@@ -295,7 +334,7 @@ export function mountSeam(host, options = {}) {
     ctx.clip();
     ctx.globalAlpha = col.grain;
     ctx.fillStyle = grainPattern;
-    ctx.fillRect(0, groundY - 40, W, H - groundY + 40);
+    ctx.fillRect(0, Math.max(0, groundY - 40), W, H);
     ctx.restore();
     // bedding planes, and the ground line drawn firmer
     ctx.lineWidth = 1;
@@ -305,6 +344,7 @@ export function mountSeam(host, options = {}) {
       for (let j = 1; j <= M; j++) ctx.lineTo(xs[j], by(k, j));
       ctx.strokeStyle = col.bed; ctx.stroke();
     }
+    if (full) return;
     ctx.beginPath();
     ctx.moveTo(xs[0], by(0, 0));
     for (let j = 1; j <= M; j++) ctx.lineTo(xs[j], by(0, j));
@@ -345,6 +385,16 @@ export function mountSeam(host, options = {}) {
     const p = plan;
     const tw = clamp(W * 0.006, 5, 8);
     const fill = t > p.tFill ? 1 - smooth(clamp((t - p.tFill) / 1.4, 0, 1)) : 1;
+
+    // recon probes
+    p.probes.forEach((P) => {
+      const u = clamp((t - P.a.start) / P.a.dur, 0, 1);
+      if (u <= 0) return;
+      const pts = strokeTunnel(P.a, 0, u, tw * 0.8, fill * 0.9);
+      const h = pts[pts.length - 1];
+      ctx.globalAlpha = fill; ctx.beginPath(); ctx.arc(h[0], h[1], tw * 0.65, 0, Math.PI * 2);
+      ctx.fillStyle = u < 1 ? P.hue : col.ink3; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = col.surface; ctx.stroke(); ctx.globalAlpha = 1;
+    });
 
     // guard ring: the agent's defences
     const fixK = t > p.tFix && t < p.tFill + 1.4 ? smooth(clamp((t - p.tFix) / 0.5, 0, 1)) * fill : 0;
@@ -449,7 +499,9 @@ export function mountSeam(host, options = {}) {
         const ang = Math.atan2(q2[1] - q[1], q2[0] - q[0]) + Math.PI / 2;
         ctx.beginPath(); ctx.moveTo(q[0] - Math.cos(ang) * tw * 0.9, q[1] - Math.sin(ang) * tw * 0.9); ctx.lineTo(q[0] + Math.cos(ang) * tw * 0.9, q[1] + Math.sin(ang) * tw * 0.9); ctx.stroke();
       }
-      // regression pulse: a green light runs along the sealed tunnel into the chamber
+      const e = pts[pts.length - 1];
+      ctx.beginPath(); ctx.arc(e[0], e[1], tw * 0.9, 0, Math.PI * 2); ctx.fillStyle = col.fixed; ctx.fill();
+      // regression pulse: a green light runs along the sealed tunnel to its seal
       const ph = ((t - a.offset) % p.T + p.T) % p.T;
       if (ph < 1.6) {
         const k = ph / 1.6;
@@ -466,10 +518,36 @@ export function mountSeam(host, options = {}) {
     drawBird(p.ocx, p.ocy + Math.sin(t * 1.6) * 1.5, bs);
   }
 
+  function rgba(c, a) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(c || '');
+    if (!m) return `rgba(128,128,128,${a})`;
+    const n = parseInt(m[1], 16);
+    return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+  }
+  // light: a lamp from the upper left over the face, a pool of clear light where the text stands,
+  // and the rock falling into shade toward the bottom edge
+  function drawLight() {
+    const lamp = ctx.createRadialGradient(W * 0.08, -H * 0.1, 0, W * 0.08, -H * 0.1, Math.max(W, H) * 0.9);
+    lamp.addColorStop(0, 'rgba(255,250,235,0.22)'); lamp.addColorStop(1, 'rgba(255,250,235,0)');
+    ctx.fillStyle = lamp; ctx.fillRect(0, 0, W, H);
+    if (textRect) {
+      const cx = textRect.x + textRect.w / 2, cy = textRect.y + textRect.h / 2;
+      const rad = Math.max(textRect.w, textRect.h) * 0.72;
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(1, Math.min(1, (textRect.h + 80) / (textRect.w + 80)) * 1.15);
+      const pool = ctx.createRadialGradient(0, 0, rad * 0.2, 0, 0, rad);
+      pool.addColorStop(0, rgba(col.canvas, 0.78)); pool.addColorStop(0.65, rgba(col.canvas, 0.5)); pool.addColorStop(1, rgba(col.canvas, 0));
+      ctx.fillStyle = pool; ctx.beginPath(); ctx.arc(0, 0, rad, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    }
+    const shade = ctx.createLinearGradient(0, H * 0.6, 0, H);
+    shade.addColorStop(0, 'rgba(0,0,0,0)'); shade.addColorStop(1, 'rgba(0,0,0,0.16)');
+    ctx.fillStyle = shade; ctx.fillRect(0, H * 0.6, W, H * 0.4);
+  }
+
   function render(t) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     drawRock();
+    if (full) drawLight();
     if (mode === 'hero') drawHero(t); else drawFinale(t);
   }
 

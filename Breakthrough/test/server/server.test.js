@@ -105,7 +105,7 @@ async function setup({ hasKey = true } = {}) {
 async function api(base, path, { method = 'GET', body, raw } = {}) {
   const res = await fetch(base + path, {
     method,
-    headers: body !== undefined || raw !== undefined ? { 'content-type': 'application/json' } : {},
+    headers: method !== 'GET' || body !== undefined || raw !== undefined ? { 'content-type': 'application/json' } : {},
     body: raw !== undefined ? raw : body !== undefined ? JSON.stringify(body) : undefined,
   });
   const text = await res.text();
@@ -114,20 +114,25 @@ async function api(base, path, { method = 'GET', body, raw } = {}) {
   return { status: res.status, json, text, headers: res.headers };
 }
 
-/** Raw GET without URL normalization (for traversal tests). */
-function rawGet(base, path) {
+/** Raw request without URL normalization and with full header control (Host, Origin). */
+function rawRequest(base, path, { method = 'GET', headers = {}, body } = {}) {
   const { hostname, port } = new URL(base);
   return new Promise((resolve, reject) => {
-    const req = http.request({ hostname, port, path, method: 'GET' }, (res) => {
-      let body = '';
+    const req = http.request({ hostname, port, path, method, headers }, (res) => {
+      let text = '';
       res.setEncoding('utf8');
-      res.on('data', (c) => { body += c; });
-      res.on('end', () => resolve({ status: res.statusCode, body, headers: res.headers }));
+      res.on('data', (c) => { text += c; });
+      res.on('end', () => {
+        let json = null;
+        try { json = JSON.parse(text); } catch { /* not json */ }
+        resolve({ status: res.statusCode, body: text, json, headers: res.headers });
+      });
     });
     req.on('error', reject);
-    req.end();
+    req.end(body);
   });
 }
+const rawGet = (base, path) => rawRequest(base, path);
 
 /**
  * Open an SSE stream. Returns {events, done (resolves when the server closes), close(), waitFor(type)}.
@@ -428,4 +433,59 @@ test('security headers on every response (html, js, api json, api error, SSE, 40
   const big = await api(S.base, '/api/targets/validate', { method: 'POST', raw: 'x'.repeat(1024 * 1024 + 1) });
   assert.equal(big.status, 413);
   assert.equal(big.headers.get('referrer-policy'), 'no-referrer');
+});
+
+test('API guard: Host allow-list (DNS rebinding), cross-origin POST, content type, no CORS', async () => {
+  const port = new URL(N.base).port;
+  const body = JSON.stringify(TARGET);
+  const json = { 'content-type': 'application/json' };
+
+  // Host header: only localhost / 127.0.0.1 with our port
+  for (const host of ['evil.example', `evil.example:${port}`, `127.0.0.1.evil.example:${port}`, 'localhost:1', 'localhost']) {
+    const r = await rawRequest(N.base, '/api/status', { headers: { host } });
+    assert.equal(r.status, 403, host);
+    assert.equal(r.json.code, 'forbidden_host', host);
+  }
+  const rebound = await rawRequest(N.base, '/api/targets/validate', { method: 'POST', headers: { ...json, host: `attacker.test:${port}` }, body });
+  assert.equal(rebound.json.code, 'forbidden_host');
+  for (const host of [`localhost:${port}`, `127.0.0.1:${port}`, `LOCALHOST:${port}`]) {
+    assert.equal((await rawRequest(N.base, '/api/status', { headers: { host } })).status, 200, host);
+  }
+
+  // Origin on POST must be this same host
+  for (const origin of ['https://evil.example', `http://evil.example:${port}`, 'null', `https://127.0.0.1:${port}`, `http://localhost:${port}`]) {
+    const r = await rawRequest(N.base, '/api/targets/validate', { method: 'POST', headers: { ...json, host: `127.0.0.1:${port}`, origin }, body });
+    assert.equal(r.status, 403, origin);
+    assert.equal(r.json.code, 'forbidden_origin', origin);
+  }
+  // the key-spending route is guarded too, even on the server with a key
+  const sPort = new URL(S.base).port;
+  const evilRun = await rawRequest(S.base, '/api/runs', { method: 'POST', headers: { ...json, origin: 'https://evil.example' }, body: JSON.stringify({ target_id: 'brightcart-support' }) });
+  assert.equal(evilRun.json.code, 'forbidden_origin');
+  assert.equal(S.server.registry.active(), null);
+  const same = await rawRequest(N.base, '/api/targets/validate', { method: 'POST', headers: { ...json, origin: `http://127.0.0.1:${port}` }, body });
+  assert.equal(same.status, 200);
+  assert.equal(same.json.ok, true);
+  assert.equal((await rawRequest(N.base, '/api/targets/validate', { method: 'POST', headers: json, body })).status, 200, 'no Origin (curl, tests) is fine');
+  void sPort;
+
+  // POST needs Content-Type: application/json (blocks simple-request form posts)
+  for (const ct of [undefined, 'text/plain', 'application/x-www-form-urlencoded', 'multipart/form-data; boundary=x']) {
+    const r = await rawRequest(N.base, '/api/targets/validate', { method: 'POST', headers: ct ? { 'content-type': ct } : {}, body });
+    assert.equal(r.status, 415, String(ct));
+    assert.equal(r.json.code, 'bad_content_type');
+  }
+  assert.equal((await rawRequest(N.base, '/api/targets/validate', { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body })).status, 200);
+
+  // never any CORS headers, preflight included
+  for (const r of [
+    await rawRequest(N.base, '/api/runs', { method: 'OPTIONS', headers: { origin: 'https://evil.example', 'access-control-request-method': 'POST' } }),
+    await rawRequest(N.base, '/api/status', { headers: { origin: 'https://evil.example' } }),
+    await rawRequest(N.base, '/', { headers: { origin: 'https://evil.example' } }),
+  ]) {
+    assert.ok(!Object.keys(r.headers).some((h) => h.startsWith('access-control-')), JSON.stringify(r.headers));
+  }
+
+  // bound to loopback only
+  assert.equal(N.server.address().address, '127.0.0.1');
 });
