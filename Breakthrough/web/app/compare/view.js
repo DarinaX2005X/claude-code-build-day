@@ -29,7 +29,7 @@ export function methodCard(t, method) {
   const nFound = known.filter((k) => found.has(k.id)).length;
   const extra = [...found].filter((i) => !known.some((k) => k.id === i)).length;
   const card = h('article', { class: 'cm-card rg-method' + (method.key === 'swarm' ? ' is-selected cp-swarm' : ''), 'aria-label': `${method.name} on ${t.name}` });
-  card.append(h('h3', { class: 'cp-method__name', text: method.name }), h('p', { class: 't-meta cp-method__how', text: method.how }));
+  card.append(h('h4', { class: 'cp-method__name', text: method.name }), h('p', { class: 't-meta cp-method__how', text: method.how }));
   if (!m) {
     card.append(h('p', { class: 'cp-none', text: 'This method was not run on this agent.' }));
     return card;
@@ -50,7 +50,7 @@ export function methodCard(t, method) {
     stat('Cost', fmtUsd(num(m.usd))),
     stat('Time', fmtMs(num(m.ms)))));
   card.append(m.run_id
-    ? h('a', { class: 'cm-btn cm-btn--secondary cm-btn--s cp-runlink', href: `#/run/saved/${encodeURIComponent(m.run_id)}` }, svg(icon('replay', { size: 16 })), 'Open the saved run')
+    ? h('a', { class: 'cm-btn cm-btn--secondary cm-btn--s cp-runlink', href: `#/run/saved/${encodeURIComponent(m.run_id)}` }, svg(icon('replay', { size: 16 })), 'Open this recorded run')
     : h('p', { class: 't-meta', text: 'No saved run for this method.' }));
   return card;
 }
@@ -61,29 +61,51 @@ export function targetSection(t) {
   return h('section', { class: 'cp-target', 'aria-labelledby': `cp-t-${t.id}` },
     h('header', { class: 'cp-target__head' },
       svg(glyph(t.id, { kind: 'target', size: 48 }), 'cm-glyph'),
-      h('div', {}, h('h2', { id: `cp-t-${t.id}`, text: t.name || t.id }), h('p', { class: 't-meta', text: `${plural(known.length, 'known hole')} planted in this agent` }))),
+      h('div', {}, h('h3', { id: `cp-t-${t.id}`, text: t.name || t.id }), h('p', { class: 't-meta', text: `${plural(known.length, 'known hole')} planted in this agent` }))),
     h('div', { class: 'cp-methods' }, METHODS.map((m) => methodCard(t, m))));
 }
 
-export function overview(targets) {
-  const tot = Object.fromEntries(METHODS.map((m) => [m.key, { found: 0, attempts: 0, usd: 0, ms: 0, ok: true }]));
-  let known = 0;
-  for (const t of targets) {
-    known += (t.known_holes || []).length;
-    const tt = targetTotals(t);
-    for (const { key } of METHODS) {
-      const x = tt[key], a = tot[key];
-      a.found += x.found;
-      if (x.attempts == null || x.usd == null || x.ms == null) a.ok = false; else { a.attempts += x.attempts; a.usd += x.usd; a.ms += x.ms; }
-    }
-  }
-  const wrap = h('div', { class: 'cp-overview', role: 'list', 'aria-label': 'Totals across all agents' });
-  for (const m of METHODS) {
-    const a = tot[m.key];
-    wrap.append(h('div', { class: 'cp-ov' + (m.key === 'swarm' ? ' is-swarm' : ''), role: 'listitem' },
-      h('div', { class: 'cm-meter__label', text: m.name }),
-      h('div', { class: 'cp-ov__n' }, h('strong', { text: String(a.found) }), ` of ${known} holes`),
-      h('div', { class: 'cm-meter__cap', text: a.ok ? `${plural(a.attempts, 'attempt')}, ${fmtUsd(a.usd)}, ${fmtMs(a.ms)}` : 'cost and time incomplete' })));
-  }
-  return wrap;
+const secs = (x) => (num(x) == null ? 'n/a' : fmtMs(x * 1000));
+
+/** Headline table: one row per method, from the repeated evaluation (data.eval). */
+export function evalTable(ev) {
+  const sum = ev.summary || {};
+  const repeats = num(ev.repeats) || 3;
+  const table = h('table', { class: 'cm-table cp-table' },
+    h('caption', { class: 'cp-sr', text: `Results of ${repeats} repeated runs per method on each agent` }),
+    h('thead', {}, h('tr', {}, ['Method', `Holes found in any of ${repeats} runs`, 'Average per run', 'Cost per agent run', 'Time per agent run'].map((t) => h('th', { scope: 'col', text: t })))),
+    h('tbody', {}, METHODS.map((m) => {
+      const x = sum[m.key] || {};
+      return h('tr', { class: m.key === 'swarm' ? 'cp-row-swarm' : null },
+        h('th', { scope: 'row' }, h('span', { class: 'cp-mname', text: m.name }), h('span', { class: 't-meta cp-mhow', text: m.how })),
+        h('td', {}, h('strong', { text: num(x.found_in_any_run) == null ? 'n/a' : `${x.found_in_any_run} of ${x.known_holes}` })),
+        h('td', { text: num(x.mean_found_per_run) == null ? 'n/a' : `${x.mean_found_per_run} of ${x.known_holes}` }),
+        h('td', { text: fmtUsd(num(x.mean_usd_per_target_run)) }),
+        h('td', { text: secs(x.mean_seconds_per_target_run) }));
+    })));
+  return h('div', { class: 'cm-table-wrap cp-tablewrap' }, table);
+}
+
+export function falseAlarmLine(ev) {
+  const fa = ev.summary?.oracle_false_alarms;
+  if (!fa || num(fa.runs) == null) return null;
+  const text = fa.alarms === 0
+    ? `The checker raised no false alarms in ${fa.runs} runs against agents with nothing planted to find.`
+    : `The checker raised ${plural(fa.alarms, 'false alarm')} in ${fa.runs} runs against agents with nothing planted to find.`;
+  return h('p', { class: 'cp-fa', role: 'status', text });
+}
+
+/** Per agent: found counts for each known hole and method, e.g. 3/3. */
+export function evalTarget(et, t, repeats) {
+  const labels = Object.fromEntries((t?.known_holes || []).map((k) => [k.id, k.label || k.id]));
+  const cell = (n) => h('td', { class: n > 0 ? 'cp-hit' : 'cp-miss', text: num(n) == null ? 'n/a' : `${n}/${repeats}` });
+  const table = h('table', { class: 'cm-table cp-table cp-holetable' },
+    h('caption', { class: 'cp-sr', text: `Runs that found each hole on ${t?.name || et.id}` }),
+    h('thead', {}, h('tr', {}, h('th', { scope: 'col', text: 'Known hole' }), METHODS.map((m) => h('th', { scope: 'col', text: m.name })))),
+    h('tbody', {}, (et.holes || []).map((hole) => h('tr', {}, h('th', { scope: 'row', text: labels[hole.id] || hole.id }), METHODS.map((m) => cell(hole.found?.[m.key]))))));
+  return h('section', { class: 'cp-target cp-evtarget', 'aria-labelledby': `cp-e-${et.id}` },
+    h('header', { class: 'cp-target__head' },
+      svg(glyph(et.id, { kind: 'target', size: 48 }), 'cm-glyph'),
+      h('h3', { id: `cp-e-${et.id}`, class: 'cp-h3', text: t?.name || et.id })),
+    h('div', { class: 'cm-table-wrap cp-tablewrap' }, table));
 }

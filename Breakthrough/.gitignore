@@ -6,3 +6,11 @@ node_modules/
 .tmp/
 test-results/
 playwright-report/
+# film build outputs (re-created by video/render.cmd); the final MP4 is committed
+video/build/*.wav
+video/build/*.mp4
+video/build/parts.txt
+video/build/events.stub.json
+video/build/md5a.txt
+video/review/stills/
+video/build/footage/
