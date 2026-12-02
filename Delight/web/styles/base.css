@@ -292,7 +292,7 @@ button.chip:active, a.chip:active { transform: scale(.97); }
   font-size: var(--t-small);
   font-weight: var(--w-strong);
   line-height: 1.2;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums proportional-nums;
   max-width: 100%;
 }
 .pill svg { width: 22px; height: 16px; flex: none; }

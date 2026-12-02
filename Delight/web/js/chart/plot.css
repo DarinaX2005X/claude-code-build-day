@@ -1,0 +1,57 @@
+/* Live figure (web/js/chart/plot.js). Tokens only. Link after tokens.css and base.css. */
+.plot {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--s-2);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.plot__area { position: relative; min-height: 0; min-width: 0; }
+.plot__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot__grid path { stroke: var(--grid); stroke-width: 1; fill: none; shape-rendering: crispEdges; }
+.plot__axis, .plot__tick { stroke: var(--rule-strong); stroke-width: 1; fill: none; shape-rendering: crispEdges; }
+.plot__axis-label {
+  font-family: var(--font-sans);
+  font-size: var(--t-micro);
+  font-weight: var(--w-strong);
+  fill: var(--ink-2);
+}
+.plot__live path {
+  fill: none;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity var(--d-hover) var(--ease-out), stroke-width var(--d-hover) var(--ease-out);
+}
+.plot__ghost path {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+  stroke-linecap: round;
+  opacity: .5;
+}
+.plot__dig path { fill: none; stroke: var(--paper-ink); stroke-width: 1.5; transition: opacity var(--d-hover) var(--ease-out); }
+.plot__data path { fill: var(--paper-ink); stroke: none; opacity: .85; }
+
+/* one series in focus (legend hover, check table hover) */
+.plot[data-hl] .plot__live path:not(.is-hl),
+.plot[data-hl] .plot__ghost path:not(.is-hl),
+.plot[data-hl] .plot__dig path:not(.is-hl) { opacity: .16; }
+.plot[data-hl] .plot__live path.is-hl { stroke-width: 3; }
+
+.plot__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  margin: 0;
+  padding: 0 var(--s-1);
+  list-style: none;
+  font-size: var(--t-small);
+  line-height: var(--t-small-lh);
+  color: var(--ink-2);
+}
+.plot__legend li { display: inline-flex; align-items: center; gap: 6px; transition: color var(--d-hover) var(--ease-out); }
+.plot__legend li.is-hl { color: var(--ink); }
+.plot__legend svg { width: 22px; height: 10px; flex: none; overflow: visible; }
+.plot--compact .plot__legend { font-size: var(--t-micro); gap: 2px var(--s-3); }

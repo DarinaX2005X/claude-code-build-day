@@ -152,3 +152,4 @@ a.card:hover .card__go { color: var(--live); }
 }
 @media (min-width: 900px) { .foot__row { grid-template-columns: 1fr auto; align-items: start; } .foot__note { grid-column: 1 / -1; } }
 .foot__line { font-size: 1.0625rem; line-height: 1.5; max-width: 40rem; color: var(--ink-2); }
+@media (max-width: 640px) { .foot__word { aspect-ratio: 3.4 / 1; } .foot { padding-top: var(--s-6); } }

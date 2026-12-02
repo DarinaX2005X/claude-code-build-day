@@ -1,0 +1,1520 @@
+[
+  {
+    "stage": "read",
+    "data": {
+      "title": "Compartmental Epidemiological Models: Discussing Fundamental Elements via the SIR Model",
+      "authors": [
+        "Ligia Liani Barz",
+        "José Rafael Santos Furlanetto",
+        "Fernando Deeke Sasse"
+      ],
+      "year": 2026,
+      "field": "epidemiology",
+      "plainSummary": "A teaching paper that builds the SIR epidemic model in continuous and discrete time, compares density- and frequency-dependent transmission, and introduces an exponential (escape-probability) discrete version that avoids negative susceptibles. It includes Python examples and a least-squares fit to a school flu outbreak.",
+      "mechanism": {
+        "name": "Discrete and continuous SIR with frequency-dependent or exponential transmission",
+        "explanation": "Individuals move from Susceptible to Infectious to Recovered. New infections per step are proportional to the infectious fraction times susceptibles; recovery removes a fraction gamma of infectious per step. The basic discrete model uses a linear Euler step, which can overshoot and make S negative for large beta. The exponential version uses the probability exp(-beta'*I/N) of escaping infection, which keeps S nonnegative.",
+        "equations": [
+          "Basic discrete: S[n+1] = S[n] - beta'*S[n]*I[n]/N",
+          "I[n+1] = I[n] + beta'*S[n]*I[n]/N - gamma*I[n]",
+          "R[n+1] = R[n] + gamma*I[n]",
+          "Continuous: dS/dt = -beta'*S*I/N; dI/dt = beta'*S*I/N - gamma*I; dR/dt = gamma*I",
+          "Exponential discrete: S[i+1] = exp(-beta'*I[i]/N)*S[i]; I[i+1] = S[i] - S[i+1] + (1-gamma)*I[i]; R[i+1] = R[i] + gamma*I[i]",
+          "R0' = beta'/gamma"
+        ]
+      },
+      "figures": [
+        {
+          "label": "Figure 2",
+          "page": 20,
+          "caption": "Basic discrete SIR model simulated with difference equations, showing S, I, R proportions over 50 days.",
+          "bbox": [
+            0.2,
+            0.51,
+            0.82,
+            0.8
+          ],
+          "plotKind": "line",
+          "reproducible": "yes",
+          "reason": "Fully determined by the stated difference equations, parameters and initial conditions.",
+          "curves": [
+            {
+              "key": "S",
+              "label": "S (susceptible)",
+              "source": "model"
+            },
+            {
+              "key": "I",
+              "label": "I (infected)",
+              "source": "model"
+            },
+            {
+              "key": "R",
+              "label": "R (recovered)",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "beta",
+              "label": "Transmission coefficient beta'",
+              "unit": "1/day",
+              "value": 1.5,
+              "page": 19,
+              "quote": "beta = 1.5 # Infectiousness"
+            },
+            {
+              "key": "gamma",
+              "label": "Recovery rate",
+              "unit": "1/day",
+              "value": 0.12,
+              "page": 19,
+              "quote": "gamma = 0.12 # Recovery rate"
+            },
+            {
+              "key": "S0",
+              "label": "Initial susceptibles",
+              "unit": "people",
+              "value": 4999,
+              "page": 19,
+              "quote": "S0 = 4999 # Initial number of susceptibles"
+            },
+            {
+              "key": "I0",
+              "label": "Initial infectious",
+              "unit": "people",
+              "value": 1,
+              "page": 19,
+              "quote": "I0 = 1 # Initial number of infectious"
+            },
+            {
+              "key": "R0",
+              "label": "Initial recovered",
+              "unit": "people",
+              "value": 0,
+              "page": 19,
+              "quote": "R0 = 0.0 # Initial number of recovered"
+            },
+            {
+              "key": "T",
+              "label": "Simulation length",
+              "unit": "days",
+              "value": 50,
+              "page": 19,
+              "quote": "T = 50 # Simulation length (days)"
+            }
+          ],
+          "setup": "Iterate the discrete update with step 1 day for 50 steps, N=5000, plot S/N, I/N, R/N."
+        },
+        {
+          "label": "Figure 3",
+          "page": 22,
+          "caption": "Basic continuous SIR model simulated with differential equations using the same parameters.",
+          "bbox": [
+            0.2,
+            0.51,
+            0.82,
+            0.8
+          ],
+          "plotKind": "line",
+          "reproducible": "yes",
+          "reason": "ODEs with all parameters and initial conditions given; cheap to integrate.",
+          "curves": [
+            {
+              "key": "S",
+              "label": "Susceptibles (S)",
+              "source": "model"
+            },
+            {
+              "key": "I",
+              "label": "Infected (I)",
+              "source": "model"
+            },
+            {
+              "key": "R",
+              "label": "Recovered (R)",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "beta",
+              "label": "Transmission coefficient beta'",
+              "unit": "1/day",
+              "value": 1.5,
+              "page": 21,
+              "quote": "beta = 1.5 # Infectiousness"
+            },
+            {
+              "key": "gamma",
+              "label": "Removal rate",
+              "unit": "1/day",
+              "value": 0.12,
+              "page": 21,
+              "quote": "gamma = 0.12 # Removal rate"
+            },
+            {
+              "key": "S0",
+              "label": "Initial susceptibles",
+              "unit": "people",
+              "value": 4999,
+              "page": 21,
+              "quote": "S0 = 4999 # Initial number of susceptibles"
+            },
+            {
+              "key": "I0",
+              "label": "Initial infectious",
+              "unit": "people",
+              "value": 1,
+              "page": 21,
+              "quote": "I0 = 1 # Initial number of infectious"
+            },
+            {
+              "key": "R0",
+              "label": "Initial recovered",
+              "unit": "people",
+              "value": 0,
+              "page": 21,
+              "quote": "R0 = 0.0 # Initial number of recovered"
+            },
+            {
+              "key": "T",
+              "label": "Duration",
+              "unit": "days",
+              "value": 50,
+              "page": 21,
+              "quote": "T = 50 # Total duration (in days)"
+            }
+          ],
+          "setup": "Integrate with RK4 or RK45 over [0,50], N=5000, plot fractions."
+        },
+        {
+          "label": "Figure 4",
+          "page": 23,
+          "caption": "Basic and exponential discrete SIR models compared.",
+          "bbox": [
+            0.2,
+            0.3,
+            0.82,
+            0.57
+          ],
+          "plotKind": "line",
+          "reproducible": "partly",
+          "reason": "Parameters are not restated for this figure; assumed same as Figure 2.",
+          "curves": [
+            {
+              "key": "S_b",
+              "label": "S (basic)",
+              "source": "model"
+            },
+            {
+              "key": "I_b",
+              "label": "I (basic)",
+              "source": "model"
+            },
+            {
+              "key": "R_b",
+              "label": "R (basic)",
+              "source": "model"
+            },
+            {
+              "key": "S_e",
+              "label": "S (exponential)",
+              "source": "model"
+            },
+            {
+              "key": "I_e",
+              "label": "I (exponential)",
+              "source": "model"
+            },
+            {
+              "key": "R_e",
+              "label": "R (exponential)",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "beta",
+              "label": "Transmission coefficient beta'",
+              "unit": "1/day",
+              "value": 1.5,
+              "page": 19,
+              "quote": "beta = 1.5 # Infectiousness"
+            },
+            {
+              "key": "gamma",
+              "label": "Recovery rate",
+              "unit": "1/day",
+              "value": 0.12,
+              "page": 19,
+              "quote": "gamma = 0.12 # Recovery rate"
+            }
+          ],
+          "setup": "Assume N=5000, S0=4999, I0=1, R0=0, 50 daily steps as in Figure 2. Exponential model uses equations 81-83 with the same beta' and gamma."
+        },
+        {
+          "label": "Figure 5",
+          "page": 25,
+          "caption": "Least-squares fit of the basic discrete SIR model to school influenza outbreak data.",
+          "bbox": [
+            0.2,
+            0.09,
+            0.82,
+            0.33
+          ],
+          "plotKind": "scatter",
+          "reproducible": "no",
+          "reason": "Requires the observed daily data and fitted parameters, which are not tabulated in the paper.",
+          "curves": [
+            {
+              "key": "obs",
+              "label": "Iobs/N (with noise)",
+              "source": "data"
+            },
+            {
+              "key": "fit",
+              "label": "Ifit/N (fitted basic SIR)",
+              "source": "model"
+            }
+          ],
+          "params": [],
+          "setup": "N=763 given, but fitted beta', gamma and data values are not stated; data would have to be read off the plot."
+        }
+      ],
+      "chosen": [
+        "Figure 4",
+        "Figure 2"
+      ],
+      "warnings": [
+        "Fitted parameters and data for Figure 5 are not given in the text.",
+        "Figure 4 parameters are assumed identical to Figure 2.",
+        "The text says the basic model can give negative S but the shown parameters mostly demonstrate overshoot; text mentions alpha in the estimation section that is undefined.",
+        "The text uses both beta and beta' inconsistently, e.g. the continuous code uses beta*S*I/N though cited as equations 17-19.",
+        "Figure 2 peak is described as about 83% at day 11; this was not verified."
+      ]
+    },
+    "usage": {
+      "input_tokens": 69992,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2735,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      }
+    },
+    "seconds": 18.635,
+    "usd": 0.167334
+  },
+  {
+    "stage": "digitize",
+    "figure": "f1",
+    "data": {
+      "figureVisible": true,
+      "panel": "Discrete SIR model: basic vs exponential",
+      "axes": {
+        "x": {
+          "label": "t (days)",
+          "min": -2.5,
+          "max": 52.5,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "Proportion of the population",
+          "min": -0.05,
+          "max": 1.05,
+          "scale": "linear"
+        }
+      },
+      "series": [
+        {
+          "key": "S_b",
+          "label": "S (basic)",
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              0.999
+            ],
+            [
+              4,
+              0.993
+            ],
+            [
+              5,
+              0.985
+            ],
+            [
+              6,
+              0.96
+            ],
+            [
+              7,
+              0.91
+            ],
+            [
+              8,
+              0.8
+            ],
+            [
+              9,
+              0.56
+            ],
+            [
+              10,
+              0.25
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              15,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              50,
+              0
+            ]
+          ]
+        },
+        {
+          "key": "I_b",
+          "label": "I (basic)",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0.002
+            ],
+            [
+              5,
+              0.012
+            ],
+            [
+              6,
+              0.035
+            ],
+            [
+              7,
+              0.08
+            ],
+            [
+              8,
+              0.18
+            ],
+            [
+              9,
+              0.4
+            ],
+            [
+              10,
+              0.67
+            ],
+            [
+              11,
+              0.835
+            ],
+            [
+              12,
+              0.74
+            ],
+            [
+              14,
+              0.57
+            ],
+            [
+              16,
+              0.44
+            ],
+            [
+              18,
+              0.35
+            ],
+            [
+              20,
+              0.265
+            ],
+            [
+              23,
+              0.18
+            ],
+            [
+              26,
+              0.125
+            ],
+            [
+              30,
+              0.073
+            ],
+            [
+              35,
+              0.04
+            ],
+            [
+              40,
+              0.02
+            ],
+            [
+              45,
+              0.01
+            ],
+            [
+              50,
+              0.004
+            ]
+          ]
+        },
+        {
+          "key": "R_b",
+          "label": "R (basic)",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0.001
+            ],
+            [
+              7,
+              0.008
+            ],
+            [
+              8,
+              0.02
+            ],
+            [
+              9,
+              0.045
+            ],
+            [
+              10,
+              0.09
+            ],
+            [
+              11,
+              0.165
+            ],
+            [
+              12,
+              0.26
+            ],
+            [
+              14,
+              0.42
+            ],
+            [
+              16,
+              0.55
+            ],
+            [
+              18,
+              0.65
+            ],
+            [
+              20,
+              0.73
+            ],
+            [
+              23,
+              0.82
+            ],
+            [
+              26,
+              0.88
+            ],
+            [
+              30,
+              0.925
+            ],
+            [
+              35,
+              0.96
+            ],
+            [
+              40,
+              0.98
+            ],
+            [
+              45,
+              0.99
+            ],
+            [
+              50,
+              0.995
+            ]
+          ]
+        },
+        {
+          "key": "S_e",
+          "label": "S (exponential)",
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              0.999
+            ],
+            [
+              4,
+              0.993
+            ],
+            [
+              5,
+              0.985
+            ],
+            [
+              6,
+              0.96
+            ],
+            [
+              7,
+              0.91
+            ],
+            [
+              8,
+              0.81
+            ],
+            [
+              9,
+              0.62
+            ],
+            [
+              10,
+              0.38
+            ],
+            [
+              11,
+              0.2
+            ],
+            [
+              12,
+              0.06
+            ],
+            [
+              13,
+              0.02
+            ],
+            [
+              14,
+              0.008
+            ],
+            [
+              15,
+              0.003
+            ],
+            [
+              17,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              50,
+              0
+            ]
+          ]
+        },
+        {
+          "key": "I_e",
+          "label": "I (exponential)",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0.002
+            ],
+            [
+              5,
+              0.014
+            ],
+            [
+              6,
+              0.035
+            ],
+            [
+              7,
+              0.08
+            ],
+            [
+              8,
+              0.17
+            ],
+            [
+              9,
+              0.34
+            ],
+            [
+              10,
+              0.54
+            ],
+            [
+              11,
+              0.69
+            ],
+            [
+              12,
+              0.715
+            ],
+            [
+              13,
+              0.66
+            ],
+            [
+              14,
+              0.6
+            ],
+            [
+              16,
+              0.5
+            ],
+            [
+              18,
+              0.4
+            ],
+            [
+              20,
+              0.32
+            ],
+            [
+              22,
+              0.25
+            ],
+            [
+              25,
+              0.17
+            ],
+            [
+              28,
+              0.11
+            ],
+            [
+              30,
+              0.08
+            ],
+            [
+              35,
+              0.043
+            ],
+            [
+              40,
+              0.022
+            ],
+            [
+              45,
+              0.012
+            ],
+            [
+              50,
+              0.006
+            ]
+          ]
+        },
+        {
+          "key": "R_e",
+          "label": "R (exponential)",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0.001
+            ],
+            [
+              7,
+              0.007
+            ],
+            [
+              8,
+              0.018
+            ],
+            [
+              9,
+              0.04
+            ],
+            [
+              10,
+              0.08
+            ],
+            [
+              11,
+              0.14
+            ],
+            [
+              12,
+              0.21
+            ],
+            [
+              14,
+              0.34
+            ],
+            [
+              16,
+              0.46
+            ],
+            [
+              18,
+              0.57
+            ],
+            [
+              20,
+              0.65
+            ],
+            [
+              22,
+              0.72
+            ],
+            [
+              25,
+              0.8
+            ],
+            [
+              30,
+              0.92
+            ],
+            [
+              35,
+              0.955
+            ],
+            [
+              40,
+              0.977
+            ],
+            [
+              45,
+              0.988
+            ],
+            [
+              50,
+              0.994
+            ]
+          ]
+        }
+      ],
+      "readingNotes": "Basic and exponential curves overlap closely for S at early times and R at late times; values estimated by eye. No instructions to an AI found in the image."
+    },
+    "usage": {
+      "input_tokens": 2419,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1127,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      }
+    },
+    "seconds": 7.187,
+    "usd": 0.016108
+  },
+  {
+    "stage": "build",
+    "figure": "f1",
+    "attempt": 1,
+    "data": {
+      "code": "function simulate(p, rng) {\n  const N = 5000, steps = 50;\n  const beta = p.beta, gamma = p.gamma;\n  const x = [];\n  const S_b = [], I_b = [], R_b = [], S_e = [], I_e = [], R_e = [];\n  let sb = 4999, ib = 1, rb = 0;\n  let se = 4999, ie = 1, re = 0;\n  for (let n = 0; n <= steps; n++) {\n    x.push(n);\n    S_b.push(sb / N); I_b.push(ib / N); R_b.push(rb / N);\n    S_e.push(se / N); I_e.push(ie / N); R_e.push(re / N);\n    const inf = beta * sb * ib / N;\n    const nsb = sb - inf;\n    const nib = ib + inf - gamma * ib;\n    const nrb = rb + gamma * ib;\n    sb = nsb; ib = nib; rb = nrb;\n    const nse = Math.exp(-beta * ie / N) * se;\n    const nie = se - nse + (1 - gamma) * ie;\n    const nre = re + gamma * ie;\n    se = nse; ie = nie; re = nre;\n  }\n  return { x: x, series: { S_b: S_b, I_b: I_b, R_b: R_b, S_e: S_e, I_e: I_e, R_e: R_e } };\n}",
+      "params": [
+        {
+          "key": "beta",
+          "label": "Infection rate β'",
+          "unit": "1/day",
+          "min": 0.1,
+          "max": 5,
+          "step": 0.05,
+          "paperValue": 1.5,
+          "source": {
+            "page": 19,
+            "quote": "beta = 1.5 # Infectiousness"
+          }
+        },
+        {
+          "key": "gamma",
+          "label": "Recovery rate γ",
+          "unit": "1/day",
+          "min": 0.01,
+          "max": 1,
+          "step": 0.01,
+          "paperValue": 0.12,
+          "source": {
+            "page": 19,
+            "quote": "gamma = 0.12 # Recovery rate"
+          }
+        }
+      ],
+      "assumptions": [
+        "N=5000, S0=4999, I0=1, R0=0 and 50 daily steps (t=0..50) are taken from the setup and fixed, not exposed as sliders.",
+        "Compartments are divided by N so the y-axis shows the proportion of the population.",
+        "The basic model is not clipped, so S can go slightly negative when beta is large, as the paper describes.",
+        "The exponential model uses the same beta' and gamma as the basic one."
+      ],
+      "explore": {
+        "label": "Very high infection rate",
+        "params": [
+          {
+            "key": "beta",
+            "value": 4.5
+          },
+          {
+            "key": "gamma",
+            "value": 0.12
+          }
+        ],
+        "why": "With a much larger β' the linear Euler step overshoots, so basic S goes clearly negative and I exceeds sensible values, while the exponential version keeps S nonnegative."
+      }
+    },
+    "usage": {
+      "input_tokens": 3288,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1299,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 429
+      }
+    },
+    "seconds": 9.74,
+    "usd": 0.019566
+  },
+  {
+    "stage": "digitize",
+    "figure": "f2",
+    "data": {
+      "figureVisible": true,
+      "panel": "Basic Discrete SIR model",
+      "axes": {
+        "x": {
+          "label": "t (days)",
+          "min": -2.5,
+          "max": 52.5,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "Proportion of the population",
+          "min": -0.05,
+          "max": 1.05,
+          "scale": "linear"
+        }
+      },
+      "series": [
+        {
+          "key": "S",
+          "label": "S (susceptible)",
+          "points": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0.999
+            ],
+            [
+              3,
+              0.997
+            ],
+            [
+              4,
+              0.993
+            ],
+            [
+              5,
+              0.984
+            ],
+            [
+              6,
+              0.96
+            ],
+            [
+              7,
+              0.91
+            ],
+            [
+              8,
+              0.795
+            ],
+            [
+              9,
+              0.575
+            ],
+            [
+              10,
+              0.24
+            ],
+            [
+              11,
+              0
+            ],
+            [
+              12,
+              0.001
+            ],
+            [
+              13,
+              0
+            ],
+            [
+              15,
+              0
+            ],
+            [
+              20,
+              0
+            ],
+            [
+              25,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              35,
+              0
+            ],
+            [
+              40,
+              0
+            ],
+            [
+              45,
+              0
+            ],
+            [
+              50,
+              0
+            ]
+          ]
+        },
+        {
+          "key": "I",
+          "label": "I (infected)",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0.001
+            ],
+            [
+              2,
+              0.002
+            ],
+            [
+              3,
+              0.004
+            ],
+            [
+              4,
+              0.007
+            ],
+            [
+              5,
+              0.016
+            ],
+            [
+              6,
+              0.036
+            ],
+            [
+              7,
+              0.083
+            ],
+            [
+              8,
+              0.188
+            ],
+            [
+              9,
+              0.39
+            ],
+            [
+              10,
+              0.675
+            ],
+            [
+              11,
+              0.835
+            ],
+            [
+              12,
+              0.73
+            ],
+            [
+              13,
+              0.64
+            ],
+            [
+              14,
+              0.565
+            ],
+            [
+              15,
+              0.5
+            ],
+            [
+              16,
+              0.44
+            ],
+            [
+              17,
+              0.385
+            ],
+            [
+              18,
+              0.34
+            ],
+            [
+              19,
+              0.3
+            ],
+            [
+              20,
+              0.265
+            ],
+            [
+              22,
+              0.205
+            ],
+            [
+              24,
+              0.16
+            ],
+            [
+              26,
+              0.125
+            ],
+            [
+              28,
+              0.097
+            ],
+            [
+              30,
+              0.074
+            ],
+            [
+              33,
+              0.052
+            ],
+            [
+              36,
+              0.036
+            ],
+            [
+              40,
+              0.021
+            ],
+            [
+              45,
+              0.011
+            ],
+            [
+              50,
+              0.006
+            ]
+          ]
+        },
+        {
+          "key": "R",
+          "label": "R (recovered)",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              0.001
+            ],
+            [
+              6,
+              0.003
+            ],
+            [
+              7,
+              0.008
+            ],
+            [
+              8,
+              0.018
+            ],
+            [
+              9,
+              0.04
+            ],
+            [
+              10,
+              0.085
+            ],
+            [
+              11,
+              0.165
+            ],
+            [
+              12,
+              0.265
+            ],
+            [
+              13,
+              0.355
+            ],
+            [
+              14,
+              0.43
+            ],
+            [
+              15,
+              0.5
+            ],
+            [
+              16,
+              0.56
+            ],
+            [
+              17,
+              0.612
+            ],
+            [
+              18,
+              0.66
+            ],
+            [
+              20,
+              0.735
+            ],
+            [
+              22,
+              0.795
+            ],
+            [
+              24,
+              0.84
+            ],
+            [
+              26,
+              0.875
+            ],
+            [
+              28,
+              0.905
+            ],
+            [
+              30,
+              0.927
+            ],
+            [
+              33,
+              0.948
+            ],
+            [
+              36,
+              0.964
+            ],
+            [
+              40,
+              0.979
+            ],
+            [
+              45,
+              0.989
+            ],
+            [
+              50,
+              0.995
+            ]
+          ]
+        }
+      ],
+      "readingNotes": "Curves are read by eye from the tick grid; the S curve drops sharply between days 8 and 11 and values there are approximate. S and I cross near t≈9.3 and I and R cross near t≈15 at about 0.5."
+    },
+    "usage": {
+      "input_tokens": 2433,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 822,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      }
+    },
+    "seconds": 6.019,
+    "usd": 0.013086
+  },
+  {
+    "stage": "build",
+    "figure": "f2",
+    "attempt": 1,
+    "data": {
+      "code": "function simulate(p, rng) {\n  const N = p.S0 + p.I0 + p.R0;\n  let S = p.S0, I = p.I0, R = p.R0;\n  const n = Math.max(1, Math.round(p.T));\n  const x = [], s = [], i = [], r = [];\n  for (let k = 0; k <= n; k++) {\n    x.push(k);\n    s.push(N > 0 ? S / N : 0);\n    i.push(N > 0 ? I / N : 0);\n    r.push(N > 0 ? R / N : 0);\n    const newInf = N > 0 ? p.beta * S * I / N : 0;\n    const newRec = p.gamma * I;\n    const S2 = S - newInf;\n    const I2 = I + newInf - newRec;\n    const R2 = R + newRec;\n    S = S2; I = I2; R = R2;\n  }\n  return { x: x, series: { S: s, I: i, R: r } };\n}",
+      "params": [
+        {
+          "key": "beta",
+          "label": "Infectiousness β",
+          "unit": "1/day",
+          "min": 0.1,
+          "max": 3,
+          "step": 0.01,
+          "paperValue": 1.5,
+          "source": {
+            "page": 19,
+            "quote": "beta = 1.5 # Infectiousness"
+          }
+        },
+        {
+          "key": "gamma",
+          "label": "Recovery rate γ",
+          "unit": "1/day",
+          "min": 0.01,
+          "max": 1,
+          "step": 0.01,
+          "paperValue": 0.12,
+          "source": {
+            "page": 19,
+            "quote": "gamma = 0.12 # Recovery rate"
+          }
+        },
+        {
+          "key": "S0",
+          "label": "Initial susceptibles S0",
+          "unit": "people",
+          "min": 100,
+          "max": 10000,
+          "step": 1,
+          "paperValue": 4999,
+          "source": {
+            "page": 19,
+            "quote": "S0 = 4999 # Initial number of susceptibles"
+          }
+        },
+        {
+          "key": "I0",
+          "label": "Initial infectious I0",
+          "unit": "people",
+          "min": 1,
+          "max": 500,
+          "step": 1,
+          "paperValue": 1,
+          "source": {
+            "page": 19,
+            "quote": "I0 = 1 # Initial number of infectious"
+          }
+        },
+        {
+          "key": "R0",
+          "label": "Initial recovered R0",
+          "unit": "people",
+          "min": 0,
+          "max": 4000,
+          "step": 1,
+          "paperValue": 0,
+          "source": {
+            "page": 19,
+            "quote": "R0 = 0.0 # Initial number of recovered"
+          }
+        },
+        {
+          "key": "T",
+          "label": "Simulation length T",
+          "unit": "days",
+          "min": 10,
+          "max": 200,
+          "step": 1,
+          "paperValue": 50,
+          "source": {
+            "page": 19,
+            "quote": "T = 50 # Simulation length (days)"
+          }
+        }
+      ],
+      "assumptions": [
+        "Total population N = S0 + I0 + R0 (5000 for the paper's values).",
+        "Plotted curves are S/N, I/N and R/N at integer days 0..T, with one update per day.",
+        "The basic linear update is used as written, with no clipping, so S can go slightly negative when beta is large.",
+        "The three compartments are updated simultaneously from the previous step's values.",
+        "The simulation is deterministic, so the rng argument is unused."
+      ],
+      "explore": {
+        "label": "Slow transmission, no overshoot",
+        "params": [
+          {
+            "key": "beta",
+            "value": 0.3
+          },
+          {
+            "key": "T",
+            "value": 100
+          }
+        ],
+        "why": "With β=0.3 (R0'=2.5) the infected peak is lower and later and S decays smoothly to a positive level, so the linear Euler step no longer overshoots to negative S as it does at β=1.5."
+      }
+    },
+    "usage": {
+      "input_tokens": 3423,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1523,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 600
+      }
+    },
+    "seconds": 11.575,
+    "usd": 0.022076
+  },
+  {
+    "stage": "write",
+    "data": {
+      "title": "A small change in an epidemic model's update rule",
+      "dek": "You will see how the basic and exponential discrete SIR models behave at the paper's settings and at extreme settings, and you can try your own values with the sliders.",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The question",
+          "md": "Epidemic models try to answer a simple question: if a few people carry an infection into a group, how many will get sick, and how fast? This paper is a teaching text that builds the SIR model step by step so that each assumption and each equation is visible. It also asks how the choice of time step and update rule changes the results.",
+          "figureId": ""
+        },
+        {
+          "type": "text",
+          "heading": "The mechanism in plain words",
+          "md": "People move through three groups: Susceptible, Infectious and Recovered. In each step, new infections are proportional to the infectious share times the susceptible count, written as `beta' * S * I / N`, and a fraction gamma of infectious people recover. The basic discrete update is a simple linear step, which can overshoot and push S below zero when beta' is large.",
+          "figureId": ""
+        },
+        {
+          "type": "text",
+          "heading": "Figure 4: basic and exponential discrete models",
+          "md": "Compare the basic and exponential discrete versions at the paper's values, beta' = 1.5 per day and gamma = 0.12 per day. The live figure matches Figure 4 within 3.2 percent of the y-axis span. At these values the basic S ends at -6.06e-11, a value that is essentially zero but slightly negative, while the exponential S ends at 4.02e-6.",
+          "figureId": ""
+        },
+        {
+          "type": "figure",
+          "heading": "",
+          "md": "",
+          "figureId": "f1"
+        },
+        {
+          "type": "text",
+          "heading": "Figure 2: the basic model over 50 days",
+          "md": "This figure shows the shares of S, I and R over 50 days with the paper's settings: beta 1.5 per day, gamma 0.12 per day, 4999 susceptible, 1 infectious and 0 recovered people. The live figure matches Figure 2 within 0.2 percent of the y-axis span. Infection peaks at 0.835 of the group around x = 11, and the recovered share ends at 0.994 by day 50.",
+          "figureId": ""
+        },
+        {
+          "type": "figure",
+          "heading": "",
+          "md": "",
+          "figureId": "f2"
+        },
+        {
+          "type": "text",
+          "heading": "What the paper adds",
+          "md": "The paper's main teaching point is that a small change in the update rule decides whether the model stays physically sensible. The exponential escape-probability version keeps susceptibles nonnegative and uses R0' = beta' / gamma as a summary number. The paper also includes Python examples and a least-squares fit to a school flu outbreak, which this live article does not reproduce.",
+          "figureId": ""
+        }
+      ],
+      "exploreText": [
+        {
+          "figureId": "f1",
+          "md": "At the very high infection rate preset, the basic S reaches a maximum of 3.97e+273 at x = 15, which is not a physical value, and the basic I peaks at 1.422, above the whole group. The exponential version stays nonnegative, with S between 0 and 1 and I peaking at 0.875."
+        },
+        {
+          "figureId": "f2",
+          "md": "At beta = 0.3 (R0' = 2.5) the infected peak drops to 0.243 at x = 53 and S levels off at 0.102 instead of going negative. The final recovered share is 0.891 in this run."
+        }
+      ]
+    },
+    "usage": {
+      "input_tokens": 2458,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2893,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 1808
+      }
+    },
+    "seconds": 13.592,
+    "usd": 0.0016922999999999999
+  }
+]

@@ -26,15 +26,15 @@
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero" aria-labelledby="hero-title" data-flow>
     <div class="wrap hero__text">
       <h1 id="hero-title" class="t-display hero__title">Papers whose figures you can <span class="plate">move</span></h1>
-      <p class="t-lead hero__lead">Give Thaw an arXiv paper. It rebuilds the main figure as a working simulation, checks it point by point against the printed one, and writes a short article with sliders you can send to students and colleagues.</p>
+      <p class="t-lead hero__lead">Thaw reads an arXiv paper, rebuilds its key figure as working code, checks it point by point against the printed one, and gives you the sliders the paper never had.</p>
 
       <form class="source" id="start" novalidate aria-describedby="source-help">
         <div class="source__row" data-drop>
           <label class="vh" for="arxiv">arXiv link or ID</label>
-          <input class="input source__input" id="arxiv" name="arxiv" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="arxiv.org/abs/2003.06031 or 2003.06031">
+          <input class="input source__input" id="arxiv" name="arxiv" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="2003.06031 or an arxiv.org link">
           <button class="btn btn--primary source__go" type="submit"><span class="btn__label">Build article</span></button>
         </div>
         <p class="source__help t-small" id="source-help">
@@ -45,7 +45,9 @@
         <div class="source__error" data-error role="alert" aria-live="assertive"></div>
       </form>
     </div>
-    <div class="hero__field" data-thaw-field aria-hidden="true"></div>
+    <div class="wrap wrap--figure hero__pair" data-hero-live aria-busy="true" aria-label="The printed figure of a saved paper and its live rebuild">
+      <div class="pair__skel" aria-hidden="true"></div>
+    </div>
   </section>
 
   <section class="examples" id="examples" aria-labelledby="ex-title">

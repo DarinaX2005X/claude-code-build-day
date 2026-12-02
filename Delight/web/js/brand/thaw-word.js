@@ -96,7 +96,14 @@ export function initThawWord(host, { text = "Thaw", weight = 760 } = {}) {
   }
 
   const K = 70, C = 6, T = 900, R = coarse() ? 70 : 96;
-  function step(dt) {
+  function step(dtAll) {
+    const subs = Math.max(1, Math.ceil(dtAll / 0.008));
+    let moving = false;
+    for (let s = 0; s < subs; s++) moving = sub(dtAll / subs) || moving;
+    draw();
+    return moving || (P.inside && performance.now() - P.t < 120);
+  }
+  function sub(dt) {
     let moving = false;
     const now = performance.now();
     const fresh = P.inside && now - P.t < 120;
@@ -110,7 +117,7 @@ export function initThawWord(host, { text = "Thaw", weight = 760 } = {}) {
           if (d < R) {
             const f = (1 - d / R) ** 2;
             r.heat[k] = Math.max(r.heat[k], Math.min(1, f * 2.4));
-            r.vel[k] += ((dy === 0 ? 1 : Math.sign(dy)) * 700 * f + P.vy * 1.2 * f) * dt;
+            r.vel[k] += ((dy === 0 ? 1 : Math.sign(dy)) * 420 * f + P.vy * 0.4 * f) * dt;
           }
         }
         const lap = (k > 0 ? r.off[k - 1] : 0) + (k < n - 1 ? r.off[k + 1] : 0) - 2 * r.off[k];
@@ -120,8 +127,7 @@ export function initThawWord(host, { text = "Thaw", weight = 760 } = {}) {
         if (!moving && (Math.abs(r.off[k]) > 0.15 || Math.abs(r.vel[k]) > 0.5 || r.heat[k] > 0.004)) moving = true;
       }
     }
-    draw();
-    return moving || fresh;
+    return moving;
   }
 
   const loop = makeLoop(host, step);

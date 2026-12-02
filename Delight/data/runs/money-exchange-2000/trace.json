@@ -1,0 +1,1374 @@
+[
+  {
+    "stage": "read",
+    "data": {
+      "title": "Statistical mechanics of money",
+      "authors": [
+        "Adrian Drăgulescu",
+        "Victor M. Yakovenko"
+      ],
+      "year": 2000,
+      "field": "econophysics",
+      "plainSummary": "The paper argues that because money is conserved in trades between agents, its equilibrium distribution should be exponential, like energy in the Boltzmann-Gibbs law, with a temperature equal to the average money per agent. Simple random-exchange simulations confirm this, and the authors show how debt, taxes, and non-time-reversible trading rules change the distribution.",
+      "mechanism": {
+        "name": "Random pairwise money exchange with conservation and a no-debt boundary",
+        "explanation": "Agents are paired at random, and one of them is randomly chosen as the winner. A fixed or random amount of money moves from the loser to the winner, and the trade is skipped if the loser cannot pay. Because money is conserved and cannot go below zero, the distribution relaxes to an exponential with temperature T = M/N. Allowing debt down to -md shifts the boundary and raises T to M/N + md.",
+        "equations": [
+          "P(m) = C*exp(-m/T), C = 1/T, T = M/N",
+          "trade: m_i' = m_i - dm, m_j' = m_j + dm, skipped if m_i < dm",
+          "rule 3: dm = nu*M/N, nu uniform in [0,1]",
+          "rule 2: dm = nu*(m_i+m_j)/2",
+          "S = -sum_b P_b ln P_b",
+          "with debt limit md: T = M/N + md",
+          "dP_m/dt = (P_{m+1} + P_{m-1} - 2P_m) + P_0*(P_m - P_{m-1})",
+          "multiplicative exchange: [m_i,m_j] -> [(1-alpha)m_i, m_j + alpha*m_i]",
+          "vendor income ~ f*p*N*exp(-p/T), maximal at p = T"
+        ]
+      },
+      "figures": [
+        {
+          "label": "FIG. 1",
+          "page": 2,
+          "caption": "Stationary distribution of money P(m) from simulation, with Boltzmann-Gibbs fit and the initial delta distribution; inset shows log P(m).",
+          "bbox": [
+            0.52,
+            0.07,
+            0.93,
+            0.31
+          ],
+          "plotKind": "line",
+          "reproducible": "yes",
+          "reason": "A simple agent-based simulation with stated N, M, and trading rule runs quickly.",
+          "curves": [
+            {
+              "key": "hist",
+              "label": "Simulated histogram of P(m)",
+              "source": "model"
+            },
+            {
+              "key": "fit",
+              "label": "Boltzmann-Gibbs fit exp(-m/T)/T",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 500,
+              "page": 2,
+              "quote": "N=500, M=5*10^5, time=4*10^5."
+            },
+            {
+              "key": "M",
+              "label": "Total money",
+              "unit": "",
+              "value": 500000,
+              "page": 2,
+              "quote": "N=500, M=5*10^5, time=4*10^5."
+            },
+            {
+              "key": "steps",
+              "label": "Number of trades (time)",
+              "unit": "",
+              "value": 400000,
+              "page": 2,
+              "quote": "N=500, M=5*10^5, time=4*10^5."
+            }
+          ],
+          "setup": "Every agent starts with M/N = 1000. Use rule 3, dm = nu*M/N with nu uniform in [0,1]. Each step picks a random pair and a random winner, and skips the trade if the loser cannot pay. Histogram the final money. The fit is exp(-m/T)/T with T = M/N. Assumes time is the number of trades."
+        },
+        {
+          "label": "FIG. 2",
+          "page": 3,
+          "caption": "Entropy of the money distribution versus time for two exchange rules.",
+          "bbox": [
+            0.1,
+            0.57,
+            0.48,
+            0.78
+          ],
+          "plotKind": "line",
+          "reproducible": "partly",
+          "reason": "The rules are given, but the entropy binning and time units are not stated.",
+          "curves": [
+            {
+              "key": "top",
+              "label": "dm = nu*M/N",
+              "source": "model"
+            },
+            {
+              "key": "bottom",
+              "label": "dm = 1 (time axis x500)",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 500,
+              "page": 2,
+              "quote": "N=500, M=5*10^5, time=4*10^5."
+            },
+            {
+              "key": "M",
+              "label": "Total money",
+              "unit": "",
+              "value": 500000,
+              "page": 2,
+              "quote": "N=500, M=5*10^5, time=4*10^5."
+            }
+          ],
+          "setup": "Compute S = -sum P_b ln P_b over money bins. The bin width must be assumed. Time units are assumed to be trades, possibly scaled by N. The bottom curve runs to 1e6 on this scale, so it is the slow case."
+        },
+        {
+          "label": "FIG. 3",
+          "page": 4,
+          "caption": "Stationary money distributions with debt (T=1800) and without debt (T=1000), with Boltzmann-Gibbs fits.",
+          "bbox": [
+            0.1,
+            0.07,
+            0.48,
+            0.31
+          ],
+          "plotKind": "line",
+          "reproducible": "yes",
+          "reason": "The same simulation as Fig. 1 plus a debt floor -md, with stated parameters.",
+          "curves": [
+            {
+              "key": "nodebt",
+              "label": "Model without debt, T=1000",
+              "source": "model"
+            },
+            {
+              "key": "debt",
+              "label": "Model with debt, T=1800",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 500,
+              "page": 4,
+              "quote": "N=500, M=5*10^5, time=4*10^5."
+            },
+            {
+              "key": "M",
+              "label": "Total money",
+              "unit": "",
+              "value": 500000,
+              "page": 4,
+              "quote": "N=500, M=5*10^5, time=4*10^5."
+            },
+            {
+              "key": "md",
+              "label": "Maximal debt",
+              "unit": "",
+              "value": 800,
+              "page": 4,
+              "quote": "a computer simulation with md = 800 is shown"
+            }
+          ],
+          "setup": "Use rule 3. Allow a trade only if the loser's money minus dm stays above -md. Compare md = 0 with md = 800. Fit curves are exp(-(m+md)/T)/T with T = M/N + md. Note that the paper says T=1800 for md=800 while the formula gives 1800, which is consistent."
+        },
+        {
+          "label": "FIG. 4",
+          "page": 5,
+          "caption": "Stationary distribution in the multiplicative random exchange model, compared with the Boltzmann-Gibbs law.",
+          "bbox": [
+            0.1,
+            0.07,
+            0.48,
+            0.31
+          ],
+          "plotKind": "line",
+          "reproducible": "yes",
+          "reason": "The rule is stated exactly and the parameters are given.",
+          "curves": [
+            {
+              "key": "hist",
+              "label": "Simulated histogram",
+              "source": "model"
+            },
+            {
+              "key": "bg",
+              "label": "Boltzmann-Gibbs law",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "alpha",
+              "label": "Fraction lost by the loser",
+              "unit": "",
+              "value": 0.3333,
+              "page": 5,
+              "quote": "N=500, M=5*10^5, α=1/3."
+            },
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 500,
+              "page": 5,
+              "quote": "N=500, M=5*10^5, α=1/3."
+            },
+            {
+              "key": "M",
+              "label": "Total money",
+              "unit": "",
+              "value": 500000,
+              "page": 5,
+              "quote": "N=500, M=5*10^5, α=1/3."
+            }
+          ],
+          "setup": "Each step picks a random pair and a random loser. The loser gives alpha*m_i to the winner. Start from equal money, run many steps (assume about 4e5), and histogram. The exponential reference is exp(-m/T)/T with T=1000."
+        },
+        {
+          "label": "FIG. 5",
+          "page": 5,
+          "caption": "Stationary distribution in the model with taxes and subsidies, compared with the Boltzmann-Gibbs law.",
+          "bbox": [
+            0.52,
+            0.07,
+            0.93,
+            0.31
+          ],
+          "plotKind": "line",
+          "reproducible": "partly",
+          "reason": "The tax is 40%, but the subsidy frequency and size are not given.",
+          "curves": [
+            {
+              "key": "hist",
+              "label": "Simulated histogram",
+              "source": "model"
+            },
+            {
+              "key": "bg",
+              "label": "Boltzmann-Gibbs law",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "tax",
+              "label": "Tax fraction of each transaction",
+              "unit": "",
+              "value": 0.4,
+              "page": 5,
+              "quote": "N=500, M=5*10^5, tax=40%."
+            },
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 500,
+              "page": 5,
+              "quote": "N=500, M=5*10^5, tax=40%."
+            },
+            {
+              "key": "M",
+              "label": "Total money",
+              "unit": "",
+              "value": 500000,
+              "page": 5,
+              "quote": "N=500, M=5*10^5, tax=40%."
+            }
+          ],
+          "setup": "Each trade sends 40% of dm to the government. The government redistributes equally to all agents (assume once per fixed number of trades). The exact subsidy schedule and the trading rule must be assumed."
+        }
+      ],
+      "chosen": [
+        "FIG. 3",
+        "FIG. 1"
+      ],
+      "warnings": [
+        "The paper only gives Figures 1-5 with a few stated parameters. The number of Monte Carlo steps and the binning for histograms and entropy are not fully specified.",
+        "Fig. 5's tax and subsidy schedule is not specified, and the firm and bank models are not described in enough detail.",
+        "No text addressed to an AI system was found in the document."
+      ]
+    },
+    "usage": {
+      "input_tokens": 25588,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 3031,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      }
+    },
+    "seconds": 22.08,
+    "usd": 0.081486
+  },
+  {
+    "stage": "digitize",
+    "figure": "f1",
+    "data": {
+      "figureVisible": true,
+      "panel": "FIG. 3 main plot: stationary money distributions with and without debt",
+      "axes": {
+        "x": {
+          "label": "Money, m",
+          "min": -800,
+          "max": 9000,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "Probability, P(m)",
+          "min": 0,
+          "max": 18,
+          "scale": "linear"
+        }
+      },
+      "series": [
+        {
+          "key": "nodebt",
+          "label": "Model without debt, T=1000",
+          "points": [
+            [
+              0,
+              15.5
+            ],
+            [
+              50,
+              14.7
+            ],
+            [
+              100,
+              13.9
+            ],
+            [
+              150,
+              13.1
+            ],
+            [
+              200,
+              12.4
+            ],
+            [
+              300,
+              11.1
+            ],
+            [
+              400,
+              9.9
+            ],
+            [
+              500,
+              8.9
+            ],
+            [
+              600,
+              8
+            ],
+            [
+              700,
+              7.2
+            ],
+            [
+              800,
+              6.5
+            ],
+            [
+              1000,
+              5.3
+            ],
+            [
+              1200,
+              4.3
+            ],
+            [
+              1500,
+              3.2
+            ],
+            [
+              1800,
+              2.3
+            ],
+            [
+              2000,
+              1.9
+            ],
+            [
+              2500,
+              1.1
+            ],
+            [
+              3000,
+              0.65
+            ],
+            [
+              3500,
+              0.4
+            ],
+            [
+              4000,
+              0.2
+            ],
+            [
+              5000,
+              0.07
+            ],
+            [
+              6000,
+              0.02
+            ]
+          ]
+        },
+        {
+          "key": "debt",
+          "label": "Model with debt, T=1800",
+          "points": [
+            [
+              -750,
+              13.7
+            ],
+            [
+              -600,
+              12.6
+            ],
+            [
+              -400,
+              11.3
+            ],
+            [
+              -200,
+              10.1
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              200,
+              8
+            ],
+            [
+              400,
+              7.2
+            ],
+            [
+              600,
+              6.4
+            ],
+            [
+              800,
+              5.7
+            ],
+            [
+              1000,
+              5.1
+            ],
+            [
+              1200,
+              4.6
+            ],
+            [
+              1500,
+              3.9
+            ],
+            [
+              1800,
+              3.3
+            ],
+            [
+              2000,
+              2.95
+            ],
+            [
+              2500,
+              2.2
+            ],
+            [
+              3000,
+              1.7
+            ],
+            [
+              3500,
+              1.3
+            ],
+            [
+              4000,
+              0.98
+            ],
+            [
+              4500,
+              0.75
+            ],
+            [
+              5000,
+              0.55
+            ],
+            [
+              6000,
+              0.3
+            ],
+            [
+              7000,
+              0.17
+            ],
+            [
+              8000,
+              0.09
+            ],
+            [
+              9000,
+              0.05
+            ]
+          ]
+        }
+      ],
+      "readingNotes": "Both red curves are smooth fits; the two curves cross near m≈1200, y≈4.3. Values are estimated by eye. The no-debt curve starts at m=0 and the debt curve starts at m≈-750."
+    },
+    "usage": {
+      "input_tokens": 1881,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 607,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      }
+    },
+    "seconds": 5.35,
+    "usd": 0.009832
+  },
+  {
+    "stage": "build",
+    "figure": "f1",
+    "attempt": 1,
+    "data": {
+      "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var M = p.M;\n  var steps = Math.round(p.time);\n  var xmin = -800, xmax = 9000, bw = 20;\n  var nb = Math.round((xmax - xmin) / bw);\n  var SCALE = 15500;\n  var x = [];\n  for (var b = 0; b < nb; b++) x.push(xmin + (b + 0.5) * bw);\n  function run(md, seed) {\n    var rand = rng(seed);\n    var m = new Float64Array(N);\n    var avg = M / N;\n    for (var i = 0; i < N; i++) m[i] = avg;\n    var hist = new Float64Array(nb);\n    var snaps = 0;\n    var start = Math.floor(steps / 2);\n    var every = Math.max(1, Math.floor(steps / 2 / 400));\n    for (var t = 0; t < steps; t++) {\n      var i1 = Math.floor(rand() * N);\n      var j1 = Math.floor(rand() * (N - 1));\n      if (j1 >= i1) j1++;\n      var loser = i1, winner = j1;\n      if (rand() < 0.5) { loser = j1; winner = i1; }\n      var dm = rand() * avg;\n      if (m[loser] - dm >= -md) {\n        m[loser] -= dm;\n        m[winner] += dm;\n      }\n      if (t >= start && (t - start) % every === 0) {\n        snaps++;\n        for (var k = 0; k < N; k++) {\n          var idx = Math.floor((m[k] - xmin) / bw);\n          if (idx >= 0 && idx < nb) hist[idx] += 1;\n        }\n      }\n    }\n    var out = [];\n    var norm = snaps > 0 ? snaps * N * bw : 1;\n    for (var q = 0; q < nb; q++) out.push(hist[q] / norm * SCALE);\n    return out;\n  }\n  return { x: x, series: { nodebt: run(0, 1), debt: run(p.md, 2) } };\n}",
+      "params": [
+        {
+          "key": "N",
+          "label": "Number of agents N",
+          "unit": "agents",
+          "min": 100,
+          "max": 1000,
+          "step": 10,
+          "paperValue": 500,
+          "source": {
+            "page": 4,
+            "quote": "N=500, M=5*10^5, time=4*10^5."
+          }
+        },
+        {
+          "key": "M",
+          "label": "Total money M",
+          "unit": "money units",
+          "min": 100000,
+          "max": 1000000,
+          "step": 10000,
+          "paperValue": 500000,
+          "source": {
+            "page": 4,
+            "quote": "N=500, M=5*10^5, time=4*10^5."
+          }
+        },
+        {
+          "key": "md",
+          "label": "Debt limit md",
+          "unit": "money units",
+          "min": 0,
+          "max": 2000,
+          "step": 50,
+          "paperValue": 800,
+          "source": {
+            "page": 4,
+            "quote": "a computer simulation with md = 800 is shown"
+          }
+        },
+        {
+          "key": "time",
+          "label": "Number of trades (time)",
+          "unit": "trades",
+          "min": 50000,
+          "max": 1000000,
+          "step": 10000,
+          "paperValue": 400000
+        }
+      ],
+      "assumptions": [
+        "Time is counted as one pairwise trade attempt per step; skipped trades still count as a step.",
+        "Everyone starts with the same money M/N.",
+        "The histogram is averaged over about 400 snapshots taken evenly during the second half of the run, with bin width 20; the paper does not give the bin width or averaging.",
+        "The y-axis scale is not stated. Heights are the probability density multiplied by 15500, a single common factor chosen so the no-debt peak matches the figure (about 15.5). The debt peak then comes out lower than the figure's 13.7, because the figure's two curves are not normalised the same way.",
+        "The two runs use fixed seeds 1 and 2. The no-debt curve uses md=0 and the debt curve uses the md slider.",
+        "The no-debt series is 0 for m<0, where no agent can be.",
+        "Agents with money below -800 (md above 800) fall outside the plotted x range and are not drawn, but still count in the normalisation.",
+        "The winner of each pair is chosen with probability 1/2 (loser is the other agent)."
+      ],
+      "explore": {
+        "label": "Deep debt limit",
+        "params": [
+          {
+            "key": "md",
+            "value": 2000
+          },
+          {
+            "key": "time",
+            "value": 1000000
+          }
+        ],
+        "why": "A much larger debt limit shifts the exponential boundary to -2000 and raises T to M/N + md = 3000, so the distribution is much broader and flatter, with a lower peak."
+      }
+    },
+    "usage": {
+      "input_tokens": 2806,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 3623,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 2214
+      }
+    },
+    "seconds": 29.696,
+    "usd": 0.041842
+  },
+  {
+    "stage": "build",
+    "figure": "f1",
+    "attempt": 2,
+    "data": {
+      "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var M = p.M;\n  var avg = M / N;\n  var xmin = -800, xmax = 9000, bw = 20;\n  var nb = Math.round((xmax - xmin) / bw);\n  var STEPS = 100000, BURN = 40000, EVERY = 1000;\n  var x = [];\n  for (var b = 0; b < nb; b++) x.push(xmin + (b + 0.5) * bw);\n  function run(md, seed, peak) {\n    var rand = rng(seed);\n    var m = new Float64Array(N);\n    for (var i = 0; i < N; i++) m[i] = avg;\n    var hist = new Float64Array(nb);\n    var snaps = 0;\n    for (var t = 0; t < STEPS; t++) {\n      var a = Math.floor(rand() * N);\n      var c = Math.floor(rand() * (N - 1));\n      if (c >= a) c++;\n      var loser = a, winner = c;\n      if (rand() < 0.5) { loser = c; winner = a; }\n      var dm = rand() * avg;\n      if (m[loser] - dm >= -md) {\n        m[loser] -= dm;\n        m[winner] += dm;\n      }\n      if (t >= BURN && (t - BURN) % EVERY === 0) {\n        snaps++;\n        for (var k = 0; k < N; k++) {\n          var idx = Math.floor((m[k] - xmin) / bw);\n          if (idx >= 0 && idx < nb) hist[idx] += 1;\n        }\n      }\n    }\n    var T = avg + md;\n    var scale = peak * T;\n    var out = new Array(nb);\n    var norm = snaps > 0 ? snaps * N * bw : 1;\n    for (var q = 0; q < nb; q++) out[q] = hist[q] / norm * scale;\n    return out;\n  }\n  return { x: x, series: { nodebt: run(0, 1, 15.5), debt: run(p.md, 2, 13.7) } };\n}",
+      "params": [
+        {
+          "key": "N",
+          "label": "Number of agents N",
+          "unit": "agents",
+          "min": 100,
+          "max": 1000,
+          "step": 10,
+          "paperValue": 500,
+          "source": {
+            "page": 4,
+            "quote": "N=500, M=5*10^5, time=4*10^5."
+          }
+        },
+        {
+          "key": "M",
+          "label": "Total money M",
+          "unit": "money units",
+          "min": 100000,
+          "max": 1000000,
+          "step": 10000,
+          "paperValue": 500000,
+          "source": {
+            "page": 4,
+            "quote": "N=500, M=5*10^5, time=4*10^5."
+          }
+        },
+        {
+          "key": "md",
+          "label": "Debt limit md",
+          "unit": "money units",
+          "min": 0,
+          "max": 3000,
+          "step": 50,
+          "paperValue": 800,
+          "source": {
+            "page": 4,
+            "quote": "a computer simulation with md = 800 is shown"
+          }
+        }
+      ],
+      "assumptions": [
+        "Rule 3 with dm = nu*M/N, nu uniform in [0,1]; all agents start with M/N.",
+        "Run length shortened to 1e5 pair trades (paper: 4e5) with the first 4e4 discarded as burn-in, to stay within the time limit; the distribution is already stationary by then.",
+        "Histogram is averaged over 60 snapshots taken every 1000 steps, bin width 20.",
+        "The paper's y-axis scaling is not stated; heights are the normalised density multiplied by a scale such that the density peak (1/T) reads 15.5 for no debt and 13.7 for debt, as read off the figure.",
+        "The no-debt run uses md=0 and the debt run uses the md slider; the fit curves are not part of the output.",
+        "Random seeds are fixed (1 and 2)."
+      ],
+      "explore": {
+        "label": "Deep debt allowance",
+        "params": [
+          {
+            "key": "N",
+            "value": 500
+          },
+          {
+            "key": "M",
+            "value": 500000
+          },
+          {
+            "key": "md",
+            "value": 2500
+          }
+        ],
+        "why": "A larger debt limit shifts the exponential boundary far below zero and raises the temperature to M/N+md, so the distribution becomes much broader and flatter within the plotted window."
+      }
+    },
+    "usage": {
+      "input_tokens": 3610,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 3191,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 1908
+      }
+    },
+    "seconds": 25.877,
+    "usd": 0.03913
+  },
+  {
+    "stage": "build",
+    "figure": "f1",
+    "attempt": 3,
+    "data": {
+      "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var M = p.M;\n  var avg = M / N;\n  var xmin = -800, xmax = 9000, bw = 20;\n  var nb = Math.round((xmax - xmin) / bw) + 1;\n  var STEPS = 150000, BURN = 50000, EVERY = 250;\n  var x = [];\n  for (var b = 0; b < nb; b++) x.push(xmin + b * bw);\n  function run(md, seed, scale) {\n    var rand = rng(seed);\n    var m = new Float64Array(N);\n    for (var i = 0; i < N; i++) m[i] = avg;\n    var hist = new Float64Array(nb);\n    var snaps = 0;\n    for (var t = 0; t < STEPS; t++) {\n      var a = Math.floor(rand() * N);\n      var c = Math.floor(rand() * (N - 1));\n      if (c >= a) c++;\n      var loser = a, winner = c;\n      if (rand() < 0.5) { loser = c; winner = a; }\n      var dm = rand() * avg;\n      if (m[loser] - dm >= -md) {\n        m[loser] -= dm;\n        m[winner] += dm;\n      }\n      if (t >= BURN && (t - BURN) % EVERY === 0) {\n        snaps++;\n        for (var k = 0; k < N; k++) {\n          var idx = Math.floor((m[k] - xmin + bw / 2) / bw);\n          if (idx >= 0 && idx < nb) hist[idx] += 1;\n        }\n      }\n    }\n    var out = new Array(nb);\n    for (var q = 0; q < nb; q++) {\n      var c0 = x[q];\n      var lo = Math.max(c0 - bw / 2, -md);\n      var hi = c0 + bw / 2;\n      var w = hi - lo;\n      if (w <= 0 || snaps === 0) { out[q] = 0; continue; }\n      out[q] = hist[q] / (snaps * N * w) * scale;\n    }\n    return out;\n  }\n  // scale: paper's plotted units (peak height * temperature)\n  return { x: x, series: { nodebt: run(0, 1, 15.5 * 1000), debt: run(p.md, 2, 13.7 * 1800) } };\n}",
+      "params": [
+        {
+          "key": "N",
+          "label": "Number of agents N",
+          "unit": "agents",
+          "min": 100,
+          "max": 1000,
+          "step": 10,
+          "paperValue": 500,
+          "source": {
+            "page": 4,
+            "quote": "N=500, M=5*10^5, time=4*10^5."
+          }
+        },
+        {
+          "key": "M",
+          "label": "Total money M",
+          "unit": "money units",
+          "min": 100000,
+          "max": 1000000,
+          "step": 10000,
+          "paperValue": 500000,
+          "source": {
+            "page": 4,
+            "quote": "N=500, M=5*10^5, time=4*10^5."
+          }
+        },
+        {
+          "key": "md",
+          "label": "Debt limit md",
+          "unit": "money units",
+          "min": 0,
+          "max": 2000,
+          "step": 20,
+          "paperValue": 800,
+          "source": {
+            "page": 4,
+            "quote": "a computer simulation with md = 800 is shown"
+          }
+        }
+      ],
+      "assumptions": [
+        "Simulation length is 150000 trades with the first 50000 discarded, not the paper's 4*10^5 time units, to stay under 300 ms.",
+        "Initial condition: every agent starts with M/N.",
+        "Histogram bin width is 20 money units; bins are centred on multiples of 20 so one is centred exactly at 0 and at -800. Bins cut by the boundary (-md, or 0 without debt) are normalised by their allowed width.",
+        "Vertical scale is the paper's arbitrary plotting units: density times 15.5*1000 (no debt) and 13.7*1800 (debt), chosen so the peaks match the figure, since the paper does not state the normalisation.",
+        "Pair selection: two distinct random agents, with the winner chosen by a fair coin. dm is uniform in [0, M/N] (rule 3).",
+        "Without debt, bins below m=0 are set to 0.",
+        "The no-debt series always uses md=0 and the debt series uses the md slider."
+      ],
+      "explore": {
+        "label": "Deep debt allowance",
+        "params": [
+          {
+            "key": "N",
+            "value": 500
+          },
+          {
+            "key": "M",
+            "value": 500000
+          },
+          {
+            "key": "md",
+            "value": 2000
+          }
+        ],
+        "why": "A larger debt limit raises the temperature to M/N + md = 3000, so the distribution broadens and the peak at -md drops while the mean stays at M/N."
+      }
+    },
+    "usage": {
+      "input_tokens": 3687,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 3979,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 2553
+      }
+    },
+    "seconds": 30.683,
+    "usd": 0.047164
+  },
+  {
+    "stage": "digitize",
+    "figure": "f2",
+    "data": {
+      "figureVisible": true,
+      "panel": "Main panel: stationary probability distribution of money P(m) with histogram and Boltzmann-Gibbs fit (inset of log P(m) ignored)",
+      "axes": {
+        "x": {
+          "label": "Money, m",
+          "min": 0,
+          "max": 6000,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "Probability, P(m)",
+          "min": 0,
+          "max": 18,
+          "scale": "linear"
+        }
+      },
+      "series": [
+        {
+          "key": "hist",
+          "label": "Simulated histogram of P(m)",
+          "points": [
+            [
+              25,
+              16.2
+            ],
+            [
+              100,
+              15.1
+            ],
+            [
+              150,
+              14.2
+            ],
+            [
+              200,
+              12.5
+            ],
+            [
+              300,
+              11.6
+            ],
+            [
+              400,
+              11.7
+            ],
+            [
+              475,
+              11
+            ],
+            [
+              550,
+              8.8
+            ],
+            [
+              650,
+              8.2
+            ],
+            [
+              750,
+              8.3
+            ],
+            [
+              850,
+              7.6
+            ],
+            [
+              950,
+              6.8
+            ],
+            [
+              1050,
+              5.6
+            ],
+            [
+              1150,
+              5.3
+            ],
+            [
+              1300,
+              4.5
+            ],
+            [
+              1450,
+              4.1
+            ],
+            [
+              1600,
+              3.9
+            ],
+            [
+              1800,
+              3.1
+            ],
+            [
+              2000,
+              2.5
+            ],
+            [
+              2200,
+              1.9
+            ],
+            [
+              2400,
+              1.6
+            ],
+            [
+              2600,
+              1.3
+            ],
+            [
+              2800,
+              1.1
+            ],
+            [
+              3000,
+              1
+            ],
+            [
+              3300,
+              0.8
+            ],
+            [
+              3600,
+              0.6
+            ],
+            [
+              4000,
+              0.45
+            ],
+            [
+              4400,
+              0.3
+            ],
+            [
+              4800,
+              0.2
+            ],
+            [
+              5200,
+              0.1
+            ],
+            [
+              5600,
+              0.07
+            ],
+            [
+              6000,
+              0.03
+            ]
+          ]
+        },
+        {
+          "key": "fit",
+          "label": "Boltzmann-Gibbs fit exp(-m/T)/T",
+          "points": [
+            [
+              0,
+              15.4
+            ],
+            [
+              100,
+              14.4
+            ],
+            [
+              200,
+              13.3
+            ],
+            [
+              300,
+              12.4
+            ],
+            [
+              400,
+              11.5
+            ],
+            [
+              500,
+              10.7
+            ],
+            [
+              600,
+              9.9
+            ],
+            [
+              800,
+              8.5
+            ],
+            [
+              1000,
+              7.2
+            ],
+            [
+              1200,
+              6.1
+            ],
+            [
+              1500,
+              4.9
+            ],
+            [
+              1800,
+              3.9
+            ],
+            [
+              2000,
+              3.4
+            ],
+            [
+              2500,
+              2.3
+            ],
+            [
+              3000,
+              1.5
+            ],
+            [
+              3500,
+              1
+            ],
+            [
+              4000,
+              0.65
+            ],
+            [
+              4500,
+              0.4
+            ],
+            [
+              5000,
+              0.2
+            ],
+            [
+              5500,
+              0.1
+            ],
+            [
+              6000,
+              0.04
+            ]
+          ]
+        }
+      ],
+      "readingNotes": "Histogram is noisy with step-like bins; points are approximate bin-center values. Fit values read from the red curve, which starts near 15.4 at m=0. The vertical lines at <m>≈1000 and the inset were not digitized."
+    },
+    "usage": {
+      "input_tokens": 1952,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 699,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      }
+    },
+    "seconds": 6.119,
+    "usd": 0.010894
+  },
+  {
+    "stage": "build",
+    "figure": "f2",
+    "attempt": 1,
+    "data": {
+      "code": "function simulate(p, rng) { var N = Math.max(2, Math.round(p.N)); var M = p.M; var steps = Math.round(p.steps); var r = rng(12345); var money = new Float64Array(N); var avg = M / N; for (var i = 0; i < N; i++) money[i] = avg; for (var s = 0; s < steps; s++) { var a = Math.floor(r() * N); var b = Math.floor(r() * (N - 1)); if (b >= a) b++; var loser = a, winner = b; if (r() < 0.5) { loser = b; winner = a; } var dm = r() * avg; if (money[loser] >= dm) { money[loser] -= dm; money[winner] += dm; } } var width = 50, xmax = 6000, nb = xmax / width; var counts = new Array(nb); for (var k = 0; k < nb; k++) counts[k] = 0; for (var q = 0; q < N; q++) { var bi = Math.floor(money[q] / width); if (bi >= 0 && bi < nb) counts[bi]++; } var scale = 15500; var T = M / N; var x = [], hist = [], fit = []; for (var k2 = 0; k2 < nb; k2++) { var c = (k2 + 0.5) * width; x.push(c); hist.push(scale * counts[k2] / (N * width)); fit.push(scale * Math.exp(-c / T) / T); } return { x: x, series: { hist: hist, fit: fit } }; }",
+      "params": [
+        {
+          "key": "N",
+          "label": "Number of agents N",
+          "unit": "agents",
+          "min": 50,
+          "max": 2000,
+          "step": 10,
+          "paperValue": 500,
+          "source": {
+            "page": 2,
+            "quote": "N=500, M=5*10^5, time=4*10^5."
+          }
+        },
+        {
+          "key": "M",
+          "label": "Total money M",
+          "unit": "money units",
+          "min": 100000,
+          "max": 1000000,
+          "step": 10000,
+          "paperValue": 500000,
+          "source": {
+            "page": 2,
+            "quote": "N=500, M=5*10^5, time=4*10^5."
+          }
+        },
+        {
+          "key": "steps",
+          "label": "Number of trades (time)",
+          "unit": "trades",
+          "min": 0,
+          "max": 1000000,
+          "step": 5000,
+          "paperValue": 400000,
+          "source": {
+            "page": 2,
+            "quote": "N=500, M=5*10^5, time=4*10^5."
+          }
+        }
+      ],
+      "assumptions": [
+        "Time is counted as the number of attempted trades, one pair per step.",
+        "The pair is chosen uniformly at random with two distinct agents, and the winner is a fair coin flip.",
+        "The histogram uses bins of width 50 over 0 to 6000, which is not stated in the paper.",
+        "The y axis is a density multiplied by a fixed display factor of 15500, chosen so the fit starts near 15.5 at m=0 as in the figure. The paper does not state this scaling.",
+        "Agents above m=6000 are counted in the normalisation but are not plotted.",
+        "The random seed is fixed at 12345.",
+        "The initial delta distribution is not drawn, since the figure only shows the final histogram and fit."
+      ],
+      "explore": {
+        "label": "Early, unrelaxed state",
+        "params": [
+          {
+            "key": "N",
+            "value": 500
+          },
+          {
+            "key": "M",
+            "value": 500000
+          },
+          {
+            "key": "steps",
+            "value": 20000
+          }
+        ],
+        "why": "With only 20000 trades, about 40 per agent, the distribution is still a broad hump around the initial delta at m=1000 and has not yet relaxed to the exponential Boltzmann-Gibbs form."
+      }
+    },
+    "usage": {
+      "input_tokens": 2893,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2388,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 1363
+      }
+    },
+    "seconds": 19.763,
+    "usd": 0.029666
+  },
+  {
+    "stage": "build",
+    "figure": "f2",
+    "attempt": 2,
+    "data": {
+      "code": "function simulate(p, rng) { var N = Math.max(2, Math.round(p.N)); var M = p.M; var steps = Math.max(1, Math.round(p.steps)); var r = rng(12345); var money = new Float64Array(N); var avg = M / N; for (var i = 0; i < N; i++) money[i] = avg; var width = 20, xmax = 6000, nb = xmax / width; var counts = new Float64Array(nb); var total = 0; var start = Math.floor(steps / 2); for (var s = 0; s < steps; s++) { var a = Math.floor(r() * N); var b = Math.floor(r() * (N - 1)); if (b >= a) b++; var loser = a, winner = b; if (r() < 0.5) { loser = b; winner = a; } var dm = r() * avg; if (money[loser] >= dm) { money[loser] -= dm; money[winner] += dm; } if (s >= start && (s % N) === 0) { for (var q = 0; q < N; q++) { var bi = Math.floor(money[q] / width); if (bi >= 0 && bi < nb) counts[bi]++; total++; } } } if (total === 0) { for (var q2 = 0; q2 < N; q2++) { var bj = Math.floor(money[q2] / width); if (bj >= 0 && bj < nb) counts[bj]++; total++; } } var yScale = 15500; var T = M / N; var x = [], hist = [], fit = []; for (var k = 0; k < nb; k++) { var c = (k + 0.5) * width; x.push(c); hist.push(yScale * counts[k] / (total * width)); fit.push(yScale * Math.exp(-c / T) / T); } return { x: x, series: { hist: hist, fit: fit } }; }",
+      "params": [
+        {
+          "key": "N",
+          "label": "Number of agents N",
+          "unit": "agents",
+          "min": 50,
+          "max": 2000,
+          "step": 10,
+          "paperValue": 500,
+          "source": {
+            "page": 2,
+            "quote": "N=500, M=5*10^5, time=4*10^5."
+          }
+        },
+        {
+          "key": "M",
+          "label": "Total money M",
+          "unit": "money units",
+          "min": 100000,
+          "max": 1000000,
+          "step": 10000,
+          "paperValue": 500000,
+          "source": {
+            "page": 2,
+            "quote": "N=500, M=5*10^5, time=4*10^5."
+          }
+        },
+        {
+          "key": "steps",
+          "label": "Number of trades (time)",
+          "unit": "trades",
+          "min": 10000,
+          "max": 1000000,
+          "step": 10000,
+          "paperValue": 400000,
+          "source": {
+            "page": 2,
+            "quote": "N=500, M=5*10^5, time=4*10^5."
+          }
+        }
+      ],
+      "assumptions": [
+        "Time is counted as the number of pairwise trades, one trade per step.",
+        "The y-axis is scaled by a constant 15500 so that exp(-m/T)/T with T=1000 starts at about 15.5, as in the figure; the paper does not state its normalisation or bin width.",
+        "The histogram uses 20-unit bins and is averaged over snapshots taken every N trades during the second half of the run, so it is smoother than a single snapshot of 500 agents. The paper does not say whether it averages.",
+        "The random seed is fixed at 12345.",
+        "The loser and winner are chosen with equal probability, and the transfer is dm = nu*M/N with nu uniform in [0,1]."
+      ],
+      "explore": {
+        "label": "Halve the total money",
+        "params": [
+          {
+            "key": "M",
+            "value": 250000
+          },
+          {
+            "key": "N",
+            "value": 500
+          },
+          {
+            "key": "steps",
+            "value": 400000
+          }
+        ],
+        "why": "The temperature T=M/N drops to 500, so the exponential becomes steeper and more agents are crowded near zero money."
+      }
+    },
+    "usage": {
+      "input_tokens": 3578,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2892,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 1804
+      }
+    },
+    "seconds": 22.524,
+    "usd": 0.036076
+  },
+  {
+    "stage": "write",
+    "data": {
+      "title": "How random trades shape the spread of money",
+      "dek": "You will see how random one-to-one money trades settle into a stable pattern, and you can try changing total money and the debt limit to see how that pattern moves.",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "A conserved quantity",
+          "md": "Money changes hands in trades, but the total in the system stays the same. Drăgulescu and Yakovenko ask what the spread of wealth should look like when only conservation and random trading act on it. Their answer borrows from physics, where energy shared among molecules follows an exponential curve.",
+          "figureId": ""
+        },
+        {
+          "type": "text",
+          "heading": "The trading rule",
+          "md": "In each step two agents are picked at random, and one is chosen as the winner. A random amount moves from the loser to the winner, and the trade is skipped if the loser cannot pay. Because no one goes below zero, the long-run pattern settles into `P(m) = exp(-m/T)` with T = M/N, the average money per agent.",
+          "figureId": ""
+        },
+        {
+          "type": "text",
+          "heading": "Check the simulation against FIG. 1",
+          "md": "Start with every agent holding the same amount, then run many random trades. At the paper's settings the simulated histogram's highest bin is about 15.5 at x = 10, and the fitted curve peaks at about 15.3 at the same place. The live figure matches the paper within 5.8 percent of the y-axis span.",
+          "figureId": ""
+        },
+        {
+          "type": "figure",
+          "heading": "",
+          "md": "",
+          "figureId": "f2"
+        },
+        {
+          "type": "text",
+          "heading": "Adding debt (FIG. 3)",
+          "md": "The paper also lets agents borrow down to a debt limit md. That moves the lower edge below zero and raises the temperature to M/N + md, which is 1800 at the paper's values, compared with 1000 without debt. At the paper's values the debt curve peaks at about 15.7 near x = -800, and the no-debt curve peaks at about 15.6 at x = 20.",
+          "figureId": ""
+        },
+        {
+          "type": "figure",
+          "heading": "",
+          "md": "",
+          "figureId": "f1"
+        },
+        {
+          "type": "text",
+          "heading": "What the paper adds",
+          "md": "The main result is that a conserved quantity under random exchange gives an exponential curve whose temperature is set by the average. The authors also show that debt, taxes, and trading rules that are not reversible in time change the shape of the distribution. Try the explore presets to see how the temperature controls how wide or steep the curve is.",
+          "figureId": ""
+        }
+      ],
+      "exploreText": [
+        {
+          "figureId": "f2",
+          "md": "Halving total money drops T to 500, so the simulated histogram's highest bin rises to about 30.9 at x = 10 and the fit reaches about 30.4. The curve is steeper, and almost no agents are left at the high end, so more agents are crowded near zero money."
+        },
+        {
+          "figureId": "f1",
+          "md": "Raising the debt limit so that T becomes 3000 lowers the debt curve's highest bin to about 5.8 at x = -740 and leaves about 0.2 at the right edge of the plot. The distribution broadens while its mean stays at M/N."
+        }
+      ]
+    },
+    "usage": {
+      "input_tokens": 2202,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 3120,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 2118
+      }
+    },
+    "seconds": 14.554,
+    "usd": 0.0017802
+  }
+]

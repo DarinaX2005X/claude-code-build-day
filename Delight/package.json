@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node --env-file-if-exists=.env server/index.js",
-    "test": "node --test \"test/**/*.test.js\"",
+    "test": "node --test \"test/*.test.js\"",
     "test:e2e": "playwright test",
     "eval": "node --env-file-if-exists=.env scripts/eval.js"
   },
@@ -18,5 +18,8 @@
     "@anthropic-ai/sdk": "^1.16.0",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
   }
 }
