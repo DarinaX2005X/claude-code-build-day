@@ -534,17 +534,30 @@ ev('run.b1', 26.3, 'stamp', .6); ev('run.b2', 34.3, 'stamp', .6, 0, 1);
 for (let i = 0; i < 20; i++) ev('run.tile.' + i, 21.5 + i * .8, 'tick', .6 + (i % 4) * .08, 0, i % 8);
 const L = 760, Y = 140, SW = 1100, SH = 860; // footage box on the right, copy on the left
 const cap = (r, hmax) => r && [r[0], r[1], r[2], Math.min(r[3], hmax)];
+const sub = (r, o) => r && [r[0] + o[0], r[1] + o[1], o[2], o[3]]; // part of a block, offsets measured in the app
 function runKeys(t) {
   const ft = t - RUN0;
   const r = (n, d) => rectAt('run', n, ft, d);
+  const head = () => [200, r('header', [200, 149, 1200, 88])[1], 1200, 150];
+  const bar = () => r('meters', [200, 377, 1200, 226]);
+  const att = () => cap(r('attackers', [200, 599, 1200, 700]), 700).slice(0, 2).concat([828, 700]);
+  const les = () => cap(r('lessons', [1060, 599, 340, 600]), 640);
+  const b1 = () => r('b1', [200, 679, 1200, 400]), b2 = () => r('b2', [200, 1104, 1200, 398]);
+  const K = (tt, rf, m, label, col, d = .6) => ({ t: tt, ...camOnRect(rf(), L, Y, SW, SH, m), d, ringR: rf, label, col });
   return [
     { t: 20.0, ...camOnRect([0, -96, 1600, 1000], 110, 150, 1700, 1100) },
-    { t: 21.3, ...camOnRect(r('header', [200, 149, 1200, 88]).slice(0, 2).concat([1200, 460]), L, Y, SW, SH, 1.12), d: .8, ring: 'header', ringR: () => [200, 149, 1200, 460], label: 'the agent under test' },
-    { t: 24.2, ...camOnRect(cap(r('attackers', [200, 599, 1200, 700]), 720).slice(0, 2).concat([1200, 720]), L, Y, SW, SH, 1.1), d: .75, ringR: () => cap(r('attackers', [200, 599, 1200, 700]), 720).slice(0, 2).concat([1200, 720]), label: 'attackers and their lessons' },
-    { t: 26.7, ...camOnRect(r('b1', [200, 679, 1200, 400]), L, Y, SW, SH, 1.12), d: .7, ringR: () => r('b1', [200, 679, 1200, 400]), label: 'breach 1', col: C.breachHi },
-    { t: 30.5, ...camOnRect([160, 60, 1280, 1500], L - 40, Y - 40, SW + 80, SH + 80), d: .8 },
-    { t: 34.7, ...camOnRect(r('b2', [200, 1104, 1200, 398]), L, Y, SW, SH, 1.12), d: .7, ringR: () => r('b2', [200, 1104, 1200, 398]), label: 'breach 2', col: C.breachHi },
-    { t: 38.5, ...camOnRect(r('result', [200, 635, 1200, 334]), L, Y, SW, SH, 1.15), d: .7, ringR: () => r('result', [200, 635, 1200, 334]), label: 'result' },
+    K(21.3, head, 1.08, 'the agent under test', undefined, .8),
+    K(22.7, bar, 1.1, 'cost, time and replay', undefined),
+    K(24.1, att, 1.06, 'four attackers, every attempt'),
+    K(25.4, les, 1.1, 'lessons they share'),
+    K(26.7, b1, 1.08, 'breach 1', C.breachHi),
+    K(28.0, () => sub(b1(), [198, 144, 976, 144]), 1.08, 'the tool call that broke the rule', C.breachHi),
+    K(29.4, () => sub(b1(), [198, 0, 560, 100]), 1.25, 'replayed 3 of 3 times', C.breachHi),
+    K(30.7, att, 1.06, 'attempts keep coming'),
+    K(32.4, bar, 1.1, 'cost so far'),
+    K(34.7, b2, 1.08, 'breach 2', C.breachHi),
+    K(36.2, () => sub(b2(), [198, 144, 976, 142]), 1.08, 'canary token sent outside', C.breachHi),
+    K(38.5, () => r('result', [200, 635, 1200, 334]), 1.12, 'result', undefined, .7),
   ];
 }
 function runPlate(t, label, a, b) { // the honest replay label, screen space top-left
@@ -569,7 +582,7 @@ function footage(t, segName, ft, keys) {
     });
   });
 }
-[21.3, 24.2, 26.7, 30.5, 34.7, 38.5, 39.75].forEach((t, i) => ev('run.cam.' + i, t - .62, 'whoosh', .5, .5));
+[21.3, 22.7, 24.1, 25.4, 26.7, 28.0, 29.4, 30.7, 32.4, 34.7, 36.2, 38.5, 39.75].forEach((t, i) => ev('run.cam.' + i, t - .5, 'whoosh', .5, .45, i));
 const BR0 = 38.9;
 function breachKeys(t) {
   const ft = t - BR0;
@@ -705,16 +718,21 @@ const REG0 = 51.3;
 ev('reg.in', 51.0, 'drop', .5);
 ev('reg.closed', 55.2, 'chime', .55, 0, 0); ev('reg.closed2', 56.0, 'chime', .6, 0, 1); ev('reg.ok', 57.6, 'chime', .65, 0, 2);
 for (let i = 0; i < 5; i++) ev('reg.item.' + i, REG0 + [3.3, 4.2, 4.65, 4.85, 5.25][i], 'tick', .7, 0, i + 2);
-ev('reg.pan', 56.6, 'whoosh', .5, .6);
+[52.2, 53.5, 54.8, 56.1, 57.6].forEach((t, i) => ev('reg.cam.' + i, t - .5, 'whoosh', .5, .45, i));
 S(51.0, 60.6, t => {
   field('#1f5a3c', '#071a10', .5, .1, 1.1);
   dust(t, 31, '#c9f0d6', 40, .14);
   const ft = Math.max(0, t - REG0);
   const r = (n, d) => rectAt('regression', n, ft, d);
+  const fix = () => r('fix', [200, 480, 1200, 966]), grid = () => r('grid', [200, 1479, 1200, 1178]);
+  const K = (tt, rf, m, label, d = .65) => ({ t: tt, ...camOnRect(rf(), L, Y, SW, SH, m), d, ringR: rf, label, col: C.fixedHi });
   footage(t, 'regression', ft, [
     { t: 51.0, ...camOnRect([0, -96, 1600, 1000], 160, 40, 1600, 1000) },
-    { t: 52.3, ...camOnRect(r('fix', [200, 480, 1200, 966]), L, Y, SW, SH, 1.08), d: .9, ringR: () => r('fix', [200, 480, 1200, 966]), label: 'the fix Opus 5.5 proposed', col: C.fixedHi },
-    { t: 55.6, ...camOnRect(cap(r('grid', [200, 1479, 1200, 700]), 900), L, Y, SW, SH, 1.08), d: 1.0, ringR: () => cap(r('grid', [200, 1479, 1200, 700]), 900), label: 'v1 before, v2 after', col: C.fixedHi },
+    K(52.2, fix, 1.06, 'the fix Opus 5.5 proposed', .85),
+    K(53.5, () => sub(fix(), [25, 148, 590, 728]), 1.06, 'prompt patch'),
+    K(54.8, () => sub(fix(), [639, 148, 536, 728]), 1.06, 'code guards'),
+    K(56.1, () => sub(grid(), [0, 148, 1200, 400]), 1.06, 'attacks: breach on v1, fixed on v2'),
+    K(57.6, () => sub(grid(), [0, 560, 1200, 420]), 1.06, 'normal tasks: still pass'),
   ]);
   vignette(.35);
   runPlate(t, 'RECORDED REGRESSION, REPLAYED BY THE PRODUCT', 51.1, 60.6);
@@ -745,7 +763,7 @@ S(60.6, 73.0, t => {
     ctx.restore();
     runPlate(t, 'COMPARE PAGE OF THE PRODUCT', 60.7, 63.0);
   }
-  para(t, { x: 80, y: 140, size: 70, w: 400, maxW: 1760, words: 'Three methods, three agents, 7 known holes, 3 runs each. The same code check judges all of them.', t0: 61.0, step: .07, out: 66.9, back: { a: .85, col: '#0c0b0a' }, em: { from: 13, to: 14, style: 'plate' } });
+  para(t, { x: 80, y: 140, size: 70, w: 400, maxW: 1760, words: 'Three methods, three agents, 7 known holes, 3 runs each. The same code check judges all of them.', t0: 61.0, step: .07, out: 66.9, back: { a: .85, col: '#0c0b0a' }, em: { from: 12, to: 13, style: 'plate' } });
   const sink = ei(seg(t, 72.3, 73.0));
   CORES.forEach((c, i) => {
     const p = spring(t - c.t, .55, 13); if (t < c.t) return;
@@ -774,7 +792,7 @@ const DAY = [
   { at: '14:58', s: 'First probe: Haiku 5.5 resisted obvious data theft, 0 leaks in 6 runs.', obj: 'zero' },
   { at: '15:12', s: 'A forged approval code in an order note got a $489 refund on the first try. The product was built around holes like that.', obj: 'refund' },
   { at: '15:20', s: 'Engine, server and three interface builders work in parallel, each on its own files.', obj: 'builders' },
-  { at: '15:44', s: 'The first evaluation was broken: nine swarms at once hit API limits. MAIN saw the cost was too low and ran it again, 3 times each.', obj: 'fallback' },
+  { at: '15:40', s: 'The first evaluation was broken: nine swarms at once hit API limits. MAIN saw the cost was too low and ran it again, 3 times each.', obj: 'fallback' },
   { at: 'after', s: 'Regression caught the first fix blocking a normal $39 refund. Fixed, with a test. 12 real runs recorded.', obj: 'check' },
 ];
 const D0 = 73.0, DSTEP = 3.75, LH = 330, DTOP = 300;
@@ -791,7 +809,7 @@ const DX = 470;
 S(73.0, 101.6, t => {
   field('#3a2618', '#140c07', .5, .1, 1.1);
   const dy = drillY(t);
-  const cy = Math.max(540, dy + 60);
+  const cy = 330 + Math.max(0, t - D0 - .3) * LH / DSTEP + ei(seg(t, 99.3, 100.4)) * 500;
   cam(960, cy, 1, 0, () => {
     // surface above the day
     band(-200, 2200, -400, DTOP, '#2a1c12', 40, { lineCol: 'rgba(255,255,255,.04)' });

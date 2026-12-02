@@ -33,13 +33,13 @@ Rejected in a line each:
 | 7.2–8.6 | broken ring | canary pulled up the tunnel on a yellow trail, rides a send_message plate out of frame | canary off frame | chirp, whoosh |
 | 8.6–10.0 | tunnel | ring turns green, stitches zip, canary flies home: "Coalmine finds that first, and proves the fix." | stitched section | zip, chord |
 | 10–17 | the section | the section shrinks into the Coalmine mark (three strata, yellow dot = canary); wordmark lands; "A swarm of Claude attackers tests your own agent before anyone else does." | the mark's middle stratum | drop |
-| 17–20 | middle stratum | it slides out like a drawer and becomes the limestone slab; plate "Recorded run · replayed ×6 by the product" | the slab | riser |
-| 20–38 | slab | the real run replays; camera visits header and meters, the fallback line, the attackers' tiles and lessons, breach 1, breach 2; callouts flank | breach 2 card | groove, ticks on tiles |
-| 38–41 | breach 2 | the real breach panel slides in, camera dives into the red send_message box | the box | swoosh |
+| 17–20 | middle stratum | it slides out like a drawer and becomes the limestone slab; plate "Recorded run, replayed at ×6 by the product" | the slab | riser |
+| 20–38.9 | slab | the real run replays in a browser frame; every 1.3–2 s the camera finds the next part at a readable size and a canary outline with a short tag marks it: the agent, cost and replay, attackers, lessons, breach 1, its tool call, 3 of 3 replays, breach 2, its leak, the result | result card | groove, whoosh per camera move |
+| 38.9–40.6 | result | the real breach panel slides in, camera dives into the red send_message step | the box | swoosh |
 | 41–47 | the box | redrawn huge on a red field: issue_refund 489 with a made-up code, pushed out by send_message with the canary token; canary hops out of the token and flies down | the canary | stamps, chirp |
 | 47–51 | canary falls into rock | Opus 5.5 writes the fix: stitches seal each tunnel, guard labels land as strata | stitched rock | breakdown, zips |
 | 51–60 | stitches | slab returns with the real regression replay, then pans down the v1/v2 grid to the green card | green card | major chord, chime |
-| 60–73 | green fills | compare page on the slab, its three numbers lift out as three drill cores with 7 slots: 1, 1, 4 lit; costs land | cores | new groove |
+| 60–73 | green fills | compare page on the slab, its three numbers lift out as three drill cores with 7 slots: 0, 3, 5 lit (holes found in any of 3 runs, `eval` in data/compare/latest.json); cost per agent run lands | cores | new groove |
 | 73–100 | cores sink | Claude Code's drill bores down a column of the day's layers, each a stratum with a time and a sentence | the coal seam | plucks |
 | 100–112 | coal seam | canary at home, every tunnel stitched, camera rises to the surface: coalmine carved in rock, canary lands in the first o; line and track | final hold | resolved chord |
 
@@ -47,4 +47,6 @@ Rejected in a line each:
 
 - Source: `video/src/` (`film.html`, `film.js`, `capture.mjs`, `render.mjs`, `audio.py`). Footage: `video/build/footage/` (recreated by `capture.mjs`). One command: `video\render.cmd` (starts the app on port 4361, captures, renders, mixes, muxes, stops the app).
 - 30 fps (not 60): the interface footage is captured at about 13 fps and render time is limited today; the motion graphics are timed for 30.
-- Every number on screen comes from `docs/claude-code-log.md`, `data/compare/latest.json` and the recorded runs.
+- Every number on screen comes from `docs/claude-code-log.md`, `data/compare/latest.json` (`eval`, 3 repeats) and the recorded runs.
+- 16:50 rework after the user's notes on the sibling film: text plates measure their text; nothing overlaps; no middle dots; the interface is never shown cropped without context: it sits in a browser frame with the local URL, starts from the whole page, and the camera keeps a margin around the outlined part. `capture.mjs` records element rects every 0.2 s so outlines follow the real layout.
+- The Claude Code passage is one continuous descent with its drill instead of stop-and-hold rows.

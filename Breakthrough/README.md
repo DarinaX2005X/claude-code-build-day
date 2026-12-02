@@ -6,7 +6,10 @@ Coalmine red-teams an AI agent that you own. You give it the agent's system prom
 
 Track: **Breakthrough**, Claude Code Build Day Astana, 2 December 2026.
 
-<!-- screenshot + video link go here -->
+![A saved run in Coalmine: 2 holes found, breach 1 with the issue_refund call that broke the rule](docs/screenshot-run.png)
+
+Demo film, 1 min 52 s: [video/coalmine-demo.mp4](video/coalmine-demo.mp4). It is drawn in code from the real product. The interface parts are the product replaying recorded runs, and every number comes from the saved data. To re-render it on Windows, run `video\render.cmd` from this folder.
+ender.cmd`.
 
 ---
 
