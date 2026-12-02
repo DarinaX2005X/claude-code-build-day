@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Helvetica, Arial, sans-serif">
+  <title>How Thaw was built with Claude Code</title>
+  <desc>Main session starts three track sessions. In the Delight session, research, paper scout and design lead run in parallel, then the main path is probed and scaffolded, builders make the screens, a live eval and baseline measure accuracy, checks and fixes follow, then README and video.</desc>
+  <rect x="2" y="2" width="956" height="556" rx="22" fill="#fdfbf6" stroke="#18202c" stroke-width="4"/>
+  <style>
+    .t{font-size:15px;font-weight:700;fill:#18202c}
+    .s{font-size:12.5px;fill:#454e5c}
+    .box{fill:#f6f2ea;stroke:#18202c;stroke-width:1.5}
+    .live{fill:#d7ebeb;stroke:#0b6e80;stroke-width:1.5}
+    .me{fill:#fff;stroke:#b4501c;stroke-width:1.5;stroke-dasharray:5 4}
+    .a{stroke:#18202c;stroke-width:1.5;fill:none;marker-end:url(#ar)}
+    .h{font-size:13px;font-weight:700;fill:#0b6e80;letter-spacing:.06em}
+  </style>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#18202c"/></marker></defs>
+
+  <text x="32" y="42" class="h">1 · START</text>
+  <rect x="32" y="54" width="260" height="70" rx="12" class="box"/>
+  <text x="46" y="80" class="t">Main session</text>
+  <text x="46" y="100" class="s">starts Breakthrough, Everyday and</text>
+  <text x="46" y="116" class="s">Delight sessions with my prompt</text>
+  <rect x="320" y="54" width="300" height="70" rx="12" class="me"/>
+  <text x="334" y="80" class="t">Me</text>
+  <text x="334" y="100" class="s">track, idea, taste rules, deadline;</text>
+  <text x="334" y="116" class="s">later: "save limits", "better hero"</text>
+  <path d="M292 89H318" class="a"/>
+
+  <text x="32" y="162" class="h">2 · THINK IN PARALLEL (first 30 min)</text>
+  <rect x="32" y="174" width="200" height="88" rx="12" class="box"/>
+  <text x="46" y="200" class="t">Research agent</text>
+  <text x="46" y="220" class="s">opens sources, verbatim</text>
+  <text x="46" y="236" class="s">quotes, corrects my dates,</text>
+  <text x="46" y="252" class="s">finds a competitor</text>
+  <rect x="248" y="174" width="200" height="88" rx="12" class="box"/>
+  <text x="262" y="200" class="t">Paper scout</text>
+  <text x="262" y="220" class="s">7 real arXiv papers, license,</text>
+  <text x="262" y="236" class="s">params with quotes, own</text>
+  <text x="262" y="252" class="s">check numbers</text>
+  <rect x="464" y="174" width="200" height="88" rx="12" class="box"/>
+  <text x="478" y="200" class="t">Design lead</text>
+  <text x="478" y="220" class="s">brand, tokens, fonts, kit,</text>
+  <text x="478" y="236" class="s">landing, signature</text>
+  <text x="478" y="252" class="s">"thaw field"</text>
+  <rect x="680" y="174" width="248" height="88" rx="12" class="live"/>
+  <text x="694" y="200" class="t">Delight lead (Claude Code)</text>
+  <text x="694" y="220" class="s">plan + JSON contract, riskiest</text>
+  <text x="694" y="236" class="s">probe: render a PDF figure;</text>
+  <text x="694" y="252" class="s">pipeline, sandbox, checker</text>
+
+  <text x="32" y="300" class="h">3 · BUILD ON THE CONTRACT</text>
+  <rect x="32" y="312" width="200" height="72" rx="12" class="box"/>
+  <text x="46" y="338" class="t">Reader builder</text>
+  <text x="46" y="358" class="s">article page, chart,</text>
+  <text x="46" y="374" class="s">Web Worker simulator</text>
+  <rect x="248" y="312" width="200" height="72" rx="12" class="box"/>
+  <text x="262" y="338" class="t">Build-view builder</text>
+  <text x="262" y="358" class="s">live build from server</text>
+  <text x="262" y="374" class="s">events, replay mode</text>
+  <rect x="464" y="312" width="200" height="72" rx="12" class="box"/>
+  <text x="478" y="338" class="t">Hero builder (Sonnet)</text>
+  <text x="478" y="358" class="s">live hero, animated</text>
+  <text x="478" y="374" class="s">flow-field background</text>
+  <rect x="680" y="312" width="248" height="72" rx="12" class="live"/>
+  <text x="694" y="338" class="t">Live eval + baseline</text>
+  <text x="694" y="358" class="s">8 papers through the real API;</text>
+  <text x="694" y="374" class="s">one-prompt baseline, same checker</text>
+
+  <text x="32" y="422" class="h">4 · CHECK, FIX, DELIVER</text>
+  <rect x="32" y="434" width="300" height="88" rx="12" class="box"/>
+  <text x="46" y="460" class="t">Checks</text>
+  <text x="46" y="480" class="s">unit tests, replays of recorded model</text>
+  <text x="46" y="496" class="s">answers, browser tests at 375 / 1280,</text>
+  <text x="46" y="512" class="s">crooked inputs, clean-clone run</text>
+  <rect x="348" y="434" width="276" height="88" rx="12" class="box"/>
+  <text x="362" y="460" class="t">Fixes</text>
+  <text x="362" y="480" class="s">every bug found goes to the agent</text>
+  <text x="362" y="496" class="s">that owns the file; logged in</text>
+  <text x="362" y="512" class="s">docs/claude-code-log.md</text>
+  <rect x="640" y="434" width="288" height="88" rx="12" class="box"/>
+  <text x="654" y="460" class="t">README + film agent</text>
+  <text x="654" y="480" class="s">text from the log and eval files;</text>
+  <text x="654" y="496" class="s">film made in code, real product</text>
+  <text x="654" y="512" class="s">footage, I review drafts</text>
+
+  <path d="M162 124V172" class="a"/><path d="M470 124V172" class="a"/>
+  <path d="M804 262V310" class="a"/><path d="M564 262V310" class="a"/><path d="M348 262V310" class="a"/>
+  <path d="M182 384V432" class="a"/><path d="M804 384V432" class="a"/>
+  <text x="694" y="546" class="s">dashed = my decisions · teal = the Delight lead</text>
+</svg>

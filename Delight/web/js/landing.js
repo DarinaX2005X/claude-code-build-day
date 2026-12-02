@@ -1,8 +1,9 @@
-// Landing: theme, the thaw field, examples, the source input (arXiv link / PDF), the
+// Landing: theme, the flow-field background, the live hero pair, examples, the source input (arXiv link / PDF), the
 // check scene, the footer word. Every part returns a cleanup; pagehide releases them.
 import { initTheme } from "./brand/theme.js";
 import { markSVG, statusGlyph } from "./brand/marks.js";
-import { initThawField } from "./brand/thaw-field.js";
+import { initFlowField } from "./brand/flow-field.js";
+import { initHeroLive } from "./brand/hero-live.js";
 import { initThawWord } from "./brand/thaw-word.js";
 import { initCover } from "./brand/cover.js";
 import { stateHTML } from "./brand/states.js";
@@ -15,8 +16,10 @@ document.querySelectorAll("[data-mark]").forEach((el) => { el.outerHTML = markSV
 document.querySelectorAll("[data-glyph]").forEach((el) => el.insertAdjacentHTML("afterbegin", statusGlyph(el.dataset.glyph)));
 cleanups.push(initTheme());
 
-const field = $("[data-thaw-field]");
-if (field) cleanups.push(initThawField(field));
+const flow = $("[data-flow]");
+if (flow) cleanups.push(initFlowField(flow));
+const live = $("[data-hero-live]");
+if (live) cleanups.push(initHeroLive(live));
 const word = $("[data-thaw-word]");
 if (word) cleanups.push(initThawWord(word, { text: "Thaw" }));
 

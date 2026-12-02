@@ -1,37 +1,28 @@
-# Новый проект
+# Project
 
-Summary: Идёт поиск идеи.
+## Product
 
-<!-- Файл читают агенты: решения и картина продукта, коротко. Не отчёт и не пересказ для человека. -->
+Thaw: arXiv paper (link or PDF) → living article. Claude reads the paper with its figures, picks the figure that shows the core mechanism, digitizes it, writes `simulate(p)`, a checker compares the simulation at the paper's parameters with the digitized points (NRMSE vs y-span: <6% reproduced, <15% partial, else failed; up to 2 repairs), Haiku writes the plain-language text. The article has the original figure next to its live version, sliders with the paper's value marked, an "explore" preset the paper doesn't show, and a second layer "How this was checked".
 
-## Кому это нужно и откуда это известно
+## Users and evidence (docs/research.md)
 
-Конкретные люди в конкретной ситуации. Что они делают сейчас и сколько это им стоит деньгами или временем. Две-три цитаты или факта со ссылками. Что из этого слова пользователя и найденные факты, а что пока предположение.
+- Researchers who want their paper understood; lecturers showing a mechanism; curious readers. Distill paused in 2021: "the primary bottleneck is the amount of effort it takes to produce these articles" (distill.pub/2021/distill-hiatus). ~48 Distill articles in ~4–5 years.
+- Competitor "Now I Get It" (Show HN Feb 2026) makes interactive pages from papers; users reported hallucinated charts and said they would pay only if output is proven correct → Thaw's centre is verification against the paper's own figure.
+- arXiv: 284,486 submissions in 2025.
 
-## Что делает продукт и главный момент
+## Main moment
 
-Что человек приносит, что делает и какой результат получает вместо нынешнего способа. Главный момент: что меняется на экране за первую минуту на его собственном материале. Путь нового человека за две минуты: вход, первое действие, видимый результат. Что даёт обычный ИИ-чат на том же материале и чем продукт сильнее.
+Original figure | live figure, paper points sit on the live curve, pill «Matches Figure 3 within 2.8%»; slider moves → live curve leaves the printed one (ghost stays) → explore preset shows what the paper didn't.
 
-## Решения, которые держат весь продукт
+## Main path
 
-Пять-десять строк: то, что касается всех частей и чего один строитель сам не решит. Что никогда не зашивается в код, во что превращается пустой или враждебный ввод, что человек должен понять на каждом экране, какие условия брифа проваливают сдачу молча и что из них следует.
+Landing → click a saved example (no key) → article with live figure. Or paste arXiv id → /build/<job> live spectacle (stages, digitized points landing, attempt 1 fails → repair → reproduced, cost/time) → article → share link / edit.
 
-## Как результат проверят
+## Scope
 
-Что именно смотрит жюри или автоматическая проверка и какой командой команда проверяет это сама.
+- In: arXiv id/URL, PDF drop, up to 2 figures per paper, line/scatter/histogram plots, saved runs for 8 papers with eval table, author edits, honest failure.
+- Out: heatmaps/3D, papers needing datasets or training runs, hosting/sharing beyond local link.
 
-## Самое слабое допущение
+## Data
 
-Что ещё не доказано и как это проверяется.
-
-## Отброшенные идеи
-
-Две-три строки: идея и тест, который она не прошла.
-
-## Состав продукта
-
-Возможности, которые входят в утверждённый продукт. Исходные требования не сокращаются молча, необязательное из брифа входит в состав.
-
-## Роли, доступ и данные
-
-Только то, что нужно строителям: кто приходит и зачем, что хранится и чьё оно, вход и права, демо для жюри. Сущности и связи.
+- `data/papers/` inputs (CC BY PDFs committed; others fetched from arXiv). `data/runs/<slug>/` saved runs (article.json, trace.json = recorded model responses for tests, f1.png crops for CC papers). `data/eval.json` eval summary. `data/articles/` user builds (gitignored).

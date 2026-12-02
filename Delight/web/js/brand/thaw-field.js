@@ -137,7 +137,14 @@ export function initThawField(host, { r0s = [1.5, 1.9, 2.4, 3.0, 3.8], days = 18
   }
 
   const K = 60, C = 5.2, T = 1400, R = coarse() ? 90 : 120, REFREEZE = 1.4;
-  function step(dt) {
+  function step(dtAll) {
+    const subs = Math.max(1, Math.ceil(dtAll / 0.008));
+    let moving = false;
+    for (let s = 0; s < subs; s++) moving = sub(dtAll / subs, s === 0) || moving;
+    draw();
+    return moving || (P.inside && performance.now() - P.t < 120);
+  }
+  function sub(dt, first) {
     let moving = false;
     const now = performance.now();
     const fresh = P.inside && now - P.t < 120;
@@ -152,7 +159,7 @@ export function initThawField(host, { r0s = [1.5, 1.9, 2.4, 3.0, 3.8], days = 18
             const f = (1 - d / R) ** 2;
             c.heat[i] = Math.max(c.heat[i], Math.min(1, f * 2.2));
             const away = dy === 0 ? 1 : Math.sign(dy);
-            c.vel[i] += (away * 1100 * f + P.vy * 1.6 * f) * dt;
+            c.vel[i] += (away * 520 * f + P.vy * 0.5 * f) * dt;
           }
         }
         const lap = (i > 0 ? c.off[i - 1] : 0) + (i < n - 1 ? c.off[i + 1] : 0) - 2 * c.off[i];
@@ -163,8 +170,7 @@ export function initThawField(host, { r0s = [1.5, 1.9, 2.4, 3.0, 3.8], days = 18
         if (!moving && (Math.abs(c.off[i]) > 0.15 || Math.abs(c.vel[i]) > 0.5 || c.heat[i] > 0.004)) moving = true;
       }
     }
-    draw();
-    return moving || fresh;
+    return moving;
   }
 
   const loop = makeLoop(host, step);

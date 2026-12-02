@@ -1,0 +1,1126 @@
+{
+  "slug": "logistic-chaos-2024",
+  "saved": false,
+  "createdAt": "2026-12-02T10:11:19.177Z",
+  "source": {
+    "arxivId": "2407.07919",
+    "title": "Describing Chaotic Systems",
+    "authors": [
+      "Brandon Le",
+      "Ira S. Moskowitz"
+    ],
+    "year": 2024,
+    "field": "dynamical systems",
+    "absUrl": "https://arxiv.org/abs/2407.07919",
+    "pdfUrl": "https://arxiv.org/pdf/2407.07919",
+    "license": "CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "fileName": null,
+    "pages": 18
+  },
+  "summary": "The report explains the Lyapunov exponent as a measure of how fast two nearby trajectories separate, which is used to define chaos. It computes this exponent for the logistic map as the parameter r varies and compares it with the bifurcation diagram. It then extends the idea to multi-dimensional systems and computes the Lyapunov spectrum of the Hénon map with two numerical methods.",
+  "mechanism": {
+    "name": "Lyapunov exponent of the logistic map",
+    "explanation": "The logistic map x_{n+1} = r x_n (1 - x_n) is iterated. The Lyapunov exponent is the long-run average of ln|f'(x_i)|, the log of the local stretching rate. A positive exponent means nearby trajectories separate exponentially, which indicates chaos. A negative exponent means they converge to a stable point or cycle. The exponent is plotted against r next to the bifurcation diagram of the long-run states.",
+    "equations": [
+      "x_{n+1} = r*x_n*(1 - x_n)",
+      "lambda = lim_{n->inf} (1/n) * sum_{i=0}^{n-1} ln|f'(x_i)|",
+      "f'(x) = r*(1 - 2x)",
+      "Henon map: x' = 1 + y - a*x^2, y' = b*x",
+      "lambda_1 + lambda_2 = ln b"
+    ]
+  },
+  "warnings": [
+    "The paper's R code reuses the name 'a' for both the Hénon parameter and a vector list in the renormalization code.",
+    "The Lyapunov code for the r sweep uses the vector r instead of r[j] in the initial term, a minor bug.",
+    "Figure 7 and Figure 8 grid steps are not stated.",
+    "Reported values (0.0895, -1.2935) do not satisfy lambda1+lambda2 = ln 0.3 exactly because of the approximations, which is a minor point.",
+    "The text contains no instructions addressed to an AI."
+  ],
+  "otherFigures": [
+    {
+      "label": "Figure 1",
+      "page": 4,
+      "reproducible": "yes",
+      "reason": "It is a simple iteration of the logistic map with stated r and x0."
+    },
+    {
+      "label": "Figure 2",
+      "page": 4,
+      "reproducible": "yes",
+      "reason": "It is a simple iteration of the logistic map with stated r and x0."
+    },
+    {
+      "label": "Figure 3",
+      "page": 6,
+      "reproducible": "yes",
+      "reason": "It is a simple iteration with stated r and x0."
+    },
+    {
+      "label": "Figure 4",
+      "page": 6,
+      "reproducible": "yes",
+      "reason": "It is a simple iteration with stated r and x0."
+    },
+    {
+      "label": "Figure 7",
+      "page": 8,
+      "reproducible": "yes",
+      "reason": "Same computation as Figure 5 on a narrower r range."
+    },
+    {
+      "label": "Figure 8",
+      "page": 8,
+      "reproducible": "yes",
+      "reason": "Iterate after discarding transients."
+    },
+    {
+      "label": "Figure 9",
+      "page": 12,
+      "reproducible": "yes",
+      "reason": "The Hénon map is iterated with stated a, b and initial point."
+    }
+  ],
+  "article": {
+    "title": "Measuring chaos with the Lyapunov exponent in two simple maps",
+    "dek": "You will see how a single number tracks whether nearby trajectories separate, and you can try the logistic map's exponent and bifurcation diagram yourself.",
+    "blocks": [
+      {
+        "type": "text",
+        "heading": "The question",
+        "md": "Some systems look random even though they follow a fixed rule. The Lyapunov exponent is one number that says how fast two almost identical starting points drift apart, and the paper uses it to define chaos. The paper applies this idea to the logistic map and then to the two-dimensional Hénon map."
+      },
+      {
+        "type": "text",
+        "heading": "How the number is built",
+        "md": "Each step of the logistic map, `x_{n+1} = r x_n (1 - x_n)`, stretches a tiny gap between two trajectories by a factor set by the local slope. The exponent is the long-run average of the log of that stretching factor, written as `lambda = lim (1/n) sum ln|f'(x_i)|`. A positive value means nearby trajectories separate exponentially, which the paper takes as a sign of chaos, while a negative value means they settle onto a stable point or cycle."
+      },
+      {
+        "type": "text",
+        "heading": "Figure 5: the exponent against r",
+        "md": "Look for the places where the curve crosses zero, since those mark the change from settling to chaotic behavior. The live figure plots the exponent for r from 0 to 4 and has sliders for step size, iterations per r, starting value and the finite-difference step. At the paper's settings it reproduces Figure 5 within 4.0% of the vertical span, with a largest value of 0.695 at r = 4."
+      },
+      {
+        "type": "figure",
+        "figureId": "f1"
+      },
+      {
+        "type": "text",
+        "heading": "Figure 6: the bifurcation diagram",
+        "md": "The bifurcation diagram shows where the long-run values of x settle as r changes, and it should line up with the sign changes in Figure 5. **This live version does not match the paper.** Thaw could not reproduce Figure 6, and its closest attempt is 27% off. The sliders still run the model as written, so the picture is useful for exploration but should not be read as a faithful copy."
+      },
+      {
+        "type": "figure",
+        "figureId": "f2"
+      },
+      {
+        "type": "text",
+        "heading": "What the paper adds",
+        "md": "The paper extends the idea to systems with several dimensions and computes the Lyapunov spectrum of the Hénon map, `x' = 1 + y - a x^2`, `y' = b x`, using two numerical methods. It notes that the two exponents of this map sum to ln b, which gives a useful check on the numerical results. The live figures here cover only the one-dimensional logistic map."
+      }
+    ]
+  },
+  "figures": [
+    {
+      "id": "f1",
+      "paperLabel": "Figure 5",
+      "page": 7,
+      "caption": "Lyapunov exponent of the logistic map versus r for 0 ≤ r ≤ 4.",
+      "image": "f1.png",
+      "crop": {
+        "bbox": [
+          0.19,
+          0.14,
+          0.79,
+          0.43
+        ],
+        "pad": 0.02,
+        "scale": 3
+      },
+      "axes": {
+        "x": {
+          "label": "r",
+          "min": -0.2,
+          "max": 4.1,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "Lyapunov exponent",
+          "min": -5.3,
+          "max": 1.2,
+          "scale": "linear"
+        }
+      },
+      "params": [
+        {
+          "key": "step",
+          "label": "r step size",
+          "unit": "",
+          "min": 0.0008,
+          "max": 0.02,
+          "step": 0.0001,
+          "paperValue": 0.001,
+          "source": {
+            "page": 4,
+            "quote": "step <- 0.001"
+          }
+        },
+        {
+          "key": "n",
+          "label": "Iterations per r (n)",
+          "unit": "",
+          "min": 50,
+          "max": 10000,
+          "step": 50,
+          "paperValue": 10000,
+          "source": {
+            "page": 5,
+            "quote": "n <- 10000"
+          }
+        },
+        {
+          "key": "x0",
+          "label": "Initial value x₀",
+          "unit": "",
+          "min": 0.01,
+          "max": 0.99,
+          "step": 0.01,
+          "paperValue": 0.1,
+          "source": {
+            "page": 5,
+            "quote": "x_0 <- 0.1"
+          }
+        },
+        {
+          "key": "eps",
+          "label": "Finite-difference step ε",
+          "unit": "",
+          "min": 1e-10,
+          "max": 0.01,
+          "step": 1e-10,
+          "paperValue": 1e-8,
+          "source": {
+            "page": 5,
+            "quote": "epsilon <- 1e-8"
+          }
+        }
+      ],
+      "series": [
+        {
+          "key": "lam",
+          "label": "Lyapunov exponent",
+          "source": "model"
+        }
+      ],
+      "code": "function simulate(p, rng) {\n  var step = Math.max(p.step, 4 / 5000), n = Math.max(1, Math.round(p.n)), x0 = p.x0, eps = p.eps;\n  var points = Math.floor(4 / step + 1e-9);\n  var nEff = Math.max(50, Math.min(n, Math.floor(1.2e6 / points)));\n  var xs = [], lam = [];\n  for (var k = 1; k <= points; k++) {\n    var r = k * step;\n    if (r > 4) r = 4;\n    var x = x0, prod = 1, s = 0;\n    for (var i = 0; i < nEff; i++) {\n      var fx = r * x * (1 - x);\n      var xe = x + eps;\n      var d = Math.abs((r * xe * (1 - xe) - fx) / eps);\n      if (d < 1e-12) d = 1e-12;\n      prod *= d;\n      if (prod < 1e-150 || prod > 1e150) { s += Math.log(prod); prod = 1; }\n      x = fx;\n    }\n    s += Math.log(prod);\n    var v = s / nEff;\n    if (v < -6) v = -6;\n    xs.push(r);\n    lam.push(v);\n  }\n  return { x: xs, series: { lam: lam } };\n}",
+      "digitized": {
+        "lam": [
+          [
+            0.01,
+            -5.1
+          ],
+          [
+            0.03,
+            -3.5
+          ],
+          [
+            0.1,
+            -2.3
+          ],
+          [
+            0.2,
+            -1.6
+          ],
+          [
+            0.3,
+            -1.2
+          ],
+          [
+            0.5,
+            -0.7
+          ],
+          [
+            0.7,
+            -0.35
+          ],
+          [
+            0.85,
+            -0.12
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1.2,
+            -0.2
+          ],
+          [
+            1.5,
+            -0.7
+          ],
+          [
+            1.8,
+            -1.7
+          ],
+          [
+            1.95,
+            -3
+          ],
+          [
+            2,
+            -5.1
+          ],
+          [
+            2.05,
+            -3
+          ],
+          [
+            2.2,
+            -1.5
+          ],
+          [
+            2.5,
+            -0.7
+          ],
+          [
+            2.8,
+            -0.2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3.1,
+            -0.4
+          ],
+          [
+            3.2,
+            -1.3
+          ],
+          [
+            3.24,
+            -2.7
+          ],
+          [
+            3.3,
+            -1
+          ],
+          [
+            3.4,
+            -0.15
+          ],
+          [
+            3.45,
+            0
+          ],
+          [
+            3.5,
+            -0.55
+          ],
+          [
+            3.55,
+            -0.15
+          ],
+          [
+            3.6,
+            0.1
+          ],
+          [
+            3.7,
+            0.3
+          ],
+          [
+            3.8,
+            0.35
+          ],
+          [
+            3.9,
+            0.5
+          ],
+          [
+            4,
+            0.7
+          ]
+        ]
+      },
+      "dataSeries": [],
+      "assumptions": [
+        "r starts at one step (r=0 gives -infinity) and runs to 4 in steps of the step size.",
+        "To stay within the browser time budget the number of iterations per r is capped at about 1.2e6 divided by the number of r points (about 300 for step 0.001) instead of the full n=10000; no transient is discarded.",
+        "Step is limited to at least 0.0008 so the grid never exceeds 5000 points.",
+        "The derivative is a forward finite difference with step eps; |derivative| is floored at 1e-12 before taking the log.",
+        "Values below -6 are clipped (the plot axis is what clips to [-5,1])."
+      ],
+      "verification": {
+        "status": "reproduced",
+        "worstNrmse": 0.04003878488339428,
+        "nrmse": {
+          "lam": 0.04003878488339428
+        },
+        "thresholds": {
+          "reproduced": 0.06,
+          "partial": 0.15
+        },
+        "attempts": [
+          {
+            "n": 1,
+            "status": "failed",
+            "note": "simulate() failed: Script execution timed out after 2000ms"
+          },
+          {
+            "n": 2,
+            "status": "reproduced",
+            "worstNrmse": 0.04003878488339428,
+            "coverage": 1,
+            "ms": 414,
+            "nrmse": {
+              "lam": 0.04003878488339428
+            },
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nlam: error 4.0% of the y-axis span. Largest gap at x=2: paper -5.1, yours -6."
+          }
+        ],
+        "firstAttemptStatus": "failed",
+        "note": "At the paper's parameters the live figure matches Figure 5 within 4.0% of the y-axis span.",
+        "readingNotes": "Points are read by eye from the dense dotted curve. Sparse low outlier dots at high r (chaotic windows) are omitted. No instructions to the AI were present in the image, so there are no warnings."
+      },
+      "explore": {
+        "label": "Critical start x₀=0.5, short run",
+        "params": {
+          "x0": 0.5,
+          "n": 100
+        },
+        "why": "Starting at the critical point x=0.5 makes the first derivative vanish, and with a short run that one huge negative log term drags the whole curve down, showing the estimate depends on finite n and the starting point.",
+        "measured": "lam: max 1.203 at x=4, final 1.203",
+        "md": "At the explore preset, starting at x₀ = 0.5 with a short run, the peak reads 1.203 at r = 4, compared with 0.695 at the paper's settings. The estimate therefore depends on the starting point and run length, not only on r."
+      },
+      "measured": "lam: max 0.695 at x=4, final 0.695"
+    },
+    {
+      "id": "f2",
+      "paperLabel": "Figure 6",
+      "page": 7,
+      "caption": "Bifurcation diagram of the logistic map for 0 ≤ r ≤ 4.",
+      "image": "f2.png",
+      "crop": {
+        "bbox": [
+          0.19,
+          0.49,
+          0.79,
+          0.76
+        ],
+        "pad": 0.02,
+        "scale": 3
+      },
+      "axes": {
+        "x": {
+          "label": "r",
+          "min": -0.1,
+          "max": 4.1,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "x",
+          "min": -0.03,
+          "max": 1.04,
+          "scale": "linear"
+        }
+      },
+      "params": [
+        {
+          "key": "x0",
+          "label": "Initial value x₀",
+          "unit": "",
+          "min": 0.01,
+          "max": 0.99,
+          "step": 0.01,
+          "paperValue": 0.1,
+          "source": {
+            "page": 6,
+            "quote": "x_0 <- 0.1"
+          }
+        },
+        {
+          "key": "trans",
+          "label": "Transient steps discarded",
+          "unit": "steps",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "paperValue": 100,
+          "source": {
+            "page": 6,
+            "quote": "num_transient <- 100"
+          }
+        },
+        {
+          "key": "iters",
+          "label": "Plotted points per r",
+          "unit": "points",
+          "min": 1,
+          "max": 200,
+          "step": 1,
+          "paperValue": 100,
+          "source": {
+            "page": 6,
+            "quote": "num_iterations <- 100"
+          }
+        },
+        {
+          "key": "step",
+          "label": "Spacing of r values",
+          "unit": "",
+          "min": 0.001,
+          "max": 0.02,
+          "step": 0.001,
+          "paperValue": 0.001,
+          "source": {
+            "page": 6,
+            "quote": "r_values <- seq(0, 4, by = 0.001)"
+          }
+        }
+      ],
+      "series": [
+        {
+          "key": "attr",
+          "label": "attractor points",
+          "source": "model"
+        }
+      ],
+      "code": "function simulate(p, rng) {\n  var h = Number(p.step);\n  if (!isFinite(h) || h < 0.001) h = 0.001;\n  var n = Math.floor(4 / h + 1e-9) + 1;\n  var iters = Math.round(Number(p.iters));\n  if (!isFinite(iters) || iters < 1) iters = 1;\n  if (iters > 200) iters = 200;\n  var trans = Math.round(Number(p.trans));\n  if (!isFinite(trans) || trans < 0) trans = 0;\n  if (trans > 2000) trans = 2000;\n  var x0 = Number(p.x0);\n  if (!isFinite(x0)) x0 = 0.1;\n  var total = n * iters;\n  var xs = new Array(total);\n  var ys = new Array(total);\n  var idx = 0;\n  for (var i = 0; i < n; i++) {\n    var r = i * h;\n    var x = x0;\n    for (var t = 0; t < trans; t++) {\n      x = r * x * (1 - x);\n    }\n    for (var k = 0; k < iters; k++) {\n      x = r * x * (1 - x);\n      xs[idx] = r + (0.9 * h * k) / iters;\n      ys[idx] = x;\n      idx++;\n    }\n  }\n  return { x: xs, series: { attr: ys } };\n}",
+      "digitized": {
+        "attr": [
+          [
+            0,
+            0
+          ],
+          [
+            0.5,
+            0
+          ],
+          [
+            0.95,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1.1,
+            0.09
+          ],
+          [
+            1.3,
+            0.23
+          ],
+          [
+            1.5,
+            0.333
+          ],
+          [
+            1.75,
+            0.43
+          ],
+          [
+            2,
+            0.5
+          ],
+          [
+            2.25,
+            0.556
+          ],
+          [
+            2.5,
+            0.6
+          ],
+          [
+            2.75,
+            0.636
+          ],
+          [
+            2.98,
+            0.664
+          ],
+          [
+            3.1,
+            0.76
+          ],
+          [
+            3.1,
+            0.558
+          ],
+          [
+            3.2,
+            0.799
+          ],
+          [
+            3.2,
+            0.513
+          ],
+          [
+            3.3,
+            0.824
+          ],
+          [
+            3.3,
+            0.479
+          ],
+          [
+            3.449,
+            0.85
+          ],
+          [
+            3.449,
+            0.44
+          ],
+          [
+            3.5,
+            0.875
+          ],
+          [
+            3.5,
+            0.5
+          ],
+          [
+            3.55,
+            0.887
+          ],
+          [
+            3.55,
+            0.35
+          ],
+          [
+            3.6,
+            0.9
+          ],
+          [
+            3.6,
+            0.33
+          ],
+          [
+            3.7,
+            0.92
+          ],
+          [
+            3.7,
+            0.25
+          ],
+          [
+            3.8,
+            0.95
+          ],
+          [
+            3.8,
+            0.2
+          ],
+          [
+            3.9,
+            0.97
+          ],
+          [
+            3.9,
+            0.1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "dataSeries": [],
+      "assumptions": [
+        "Each r's plotted points are shifted by a tiny offset (under 0.9 of the r spacing) so x stays strictly increasing; the true r is the base value.",
+        "Plotted points are the iterates after the transient steps, starting from x0 at every r.",
+        "Number of r values is 4/step + 1, giving 4001 at the paper's step.",
+        "Iteration counts are capped (plotted points 200, transient 2000) to keep runtime under the limit."
+      ],
+      "verification": {
+        "status": "failed",
+        "worstNrmse": 0.27402475107601265,
+        "nrmse": {
+          "attr": 0.27402475107601265
+        },
+        "thresholds": {
+          "reproduced": 0.06,
+          "partial": 0.15
+        },
+        "attempts": [
+          {
+            "n": 1,
+            "status": "failed",
+            "note": "simulate() failed: The simulation crashed."
+          },
+          {
+            "n": 2,
+            "status": "failed",
+            "note": "simulate() failed: The simulation crashed."
+          },
+          {
+            "n": 3,
+            "status": "failed",
+            "worstNrmse": 0.27402475107601265,
+            "coverage": 1,
+            "ms": 390,
+            "nrmse": {
+              "attr": 0.27402475107601265
+            },
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nattr: error 27.4% of the y-axis span. Largest gap at x=4: paper 0, yours 0.935."
+          }
+        ],
+        "firstAttemptStatus": "failed",
+        "note": "Thaw could not reproduce Figure 6 (closest attempt is 27% off). The sliders still run the model as written, but it does not match the paper.",
+        "readingNotes": "Dense chaotic bands for r>3.57 are represented only by upper and lower envelope points; periodic windows (e.g. r≈3.83) are not individually resolved. Axis limits estimated from frame edges, since R plots extend slightly beyond 0–4 and 0–1."
+      },
+      "explore": {
+        "label": "No transient discarded",
+        "params": {
+          "trans": 0,
+          "iters": 30,
+          "x0": 0.1
+        },
+        "why": "Without discarding the transient, the early approach from x0 is plotted, so the diagram smears below the attractor, most visibly where convergence is slow near r=1 and r=3.",
+        "measured": "attr: max 1 at x=4, final 0.32",
+        "md": "Without discarding the transient, the maximum stays at 1, but the final reading is 0.32 compared with 0.087 at the paper's settings. Early points from the approach to the attractor smear the plot below the settled values."
+      },
+      "measured": "attr: max 1 at x=4.001, final 0.087"
+    }
+  ],
+  "run": {
+    "models": {
+      "read": "claude-sonnet-5-5",
+      "digitize": "claude-sonnet-5-5",
+      "build": "claude-sonnet-5-5",
+      "write": "claude-haiku-5-5"
+    },
+    "stages": [
+      {
+        "stage": "read",
+        "model": "claude-sonnet-5-5",
+        "seconds": "23.724",
+        "inputTokens": 45605,
+        "outputTokens": 3785,
+        "usd": 0.12906
+      },
+      {
+        "stage": "digitize",
+        "model": "claude-sonnet-5-5",
+        "seconds": "5.029",
+        "inputTokens": 2354,
+        "outputTokens": 553,
+        "usd": 0.01024
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "28.599",
+        "inputTokens": 3143,
+        "outputTokens": 3020,
+        "usd": 0.03649
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "18.91",
+        "inputTokens": 3642,
+        "outputTokens": 2283,
+        "usd": 0.03011
+      },
+      {
+        "stage": "digitize",
+        "model": "claude-sonnet-5-5",
+        "seconds": "4.672",
+        "inputTokens": 2304,
+        "outputTokens": 546,
+        "usd": 0.01007
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "12.864",
+        "inputTokens": 3031,
+        "outputTokens": 1547,
+        "usd": 0.02153
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "12.859",
+        "inputTokens": 3431,
+        "outputTokens": 1571,
+        "usd": 0.02257
+      },
+      {
+        "stage": "build",
+        "model": "claude-sonnet-5-5",
+        "seconds": "15.838",
+        "inputTokens": 3550,
+        "outputTokens": 1864,
+        "usd": 0.02574
+      },
+      {
+        "stage": "write",
+        "model": "claude-haiku-5-5",
+        "seconds": "14.473",
+        "inputTokens": 2031,
+        "outputTokens": 3224,
+        "usd": 0.00182
+      }
+    ],
+    "totalUsd": 0.2876,
+    "totalSeconds": "146.528"
+  },
+  "log": [
+    {
+      "t": 0.117,
+      "stage": "open",
+      "kind": "found",
+      "text": "18 pages, 2.2 MB"
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "found",
+      "text": "“Describing Chaotic Systems” — Brandon Le, Ira S. Moskowitz, 2024"
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "found",
+      "text": "Mechanism: Lyapunov exponent of the logistic map"
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "equation",
+      "text": "x_{n+1} = r*x_n*(1 - x_n)"
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "equation",
+      "text": "lambda = lim_{n->inf} (1/n) * sum_{i=0}^{n-1} ln|f'(x_i)|"
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "equation",
+      "text": "f'(x) = r*(1 - 2x)"
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "equation",
+      "text": "Henon map: x' = 1 + y - a*x^2, y' = b*x"
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 1 [p. 4]: It is a simple iteration of the logistic map with stated r and x0."
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 2 [p. 4]: It is a simple iteration of the logistic map with stated r and x0."
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 3 [p. 6]: It is a simple iteration with stated r and x0."
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 4 [p. 6]: It is a simple iteration with stated r and x0."
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 5 [p. 7]: It is computed by the stated formula on an r grid with stated n and x0."
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 6 [p. 7]: Iterate after discarding transients, using stated settings."
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 7 [p. 8]: Same computation as Figure 5 on a narrower r range."
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 8 [p. 8]: Iterate after discarding transients."
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "found",
+      "text": "Figure 9 [p. 12]: The Hénon map is iterated with stated a, b and initial point."
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "warn",
+      "text": "The paper's R code reuses the name 'a' for both the Hénon parameter and a vector list in the renormalization code."
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "warn",
+      "text": "The Lyapunov code for the r sweep uses the vector r instead of r[j] in the initial term, a minor bug."
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "warn",
+      "text": "Figure 7 and Figure 8 grid steps are not stated."
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "warn",
+      "text": "Reported values (0.0895, -1.2935) do not satisfy lambda1+lambda2 = ln 0.3 exactly because of the approximations, which is a minor point."
+    },
+    {
+      "t": 23.842,
+      "stage": "read",
+      "kind": "warn",
+      "text": "The text contains no instructions addressed to an AI."
+    },
+    {
+      "t": 29.48,
+      "stage": "digitize",
+      "kind": "found",
+      "text": "Figure 5: 1 curves, 32 points; x -0.2–4.1, y -5.3–1.2",
+      "figure": "f1",
+      "image": "f1.png"
+    },
+    {
+      "t": 29.48,
+      "stage": "digitize",
+      "kind": "note",
+      "text": "Points are read by eye from the dense dotted curve. Sparse low outlier dots at high r (chaotic windows) are omitted. No instructions to the AI were present in the image, so there are no warnings.",
+      "figure": "f1"
+    },
+    {
+      "t": 58.08,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 25 lines, 3 sliders",
+      "figure": "f1",
+      "attempt": 1
+    },
+    {
+      "t": 58.08,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The analytic derivative r(1-2x) is used instead of the finite difference, so eps = 1e-8 is not a slider.",
+      "figure": "f1"
+    },
+    {
+      "t": 58.08,
+      "stage": "build",
+      "kind": "assume",
+      "text": "To stay under 300 ms the number of averaged iterations is capped so that (number of r values × iterations) is at most 8 million; at the paper's step this is about 2000 iterations per r instead of 10000.",
+      "figure": "f1"
+    },
+    {
+      "t": 58.08,
+      "stage": "build",
+      "kind": "assume",
+      "text": "No transient is discarded; the average starts at x0.",
+      "figure": "f1"
+    },
+    {
+      "t": 60.421,
+      "stage": "verify",
+      "kind": "fail",
+      "text": "Attempt 1: failed — simulate() failed: Script execution timed out after 2000ms",
+      "figure": "f1",
+      "attempt": 1
+    },
+    {
+      "t": 79.331,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 26 lines, 4 sliders",
+      "figure": "f1",
+      "attempt": 2
+    },
+    {
+      "t": 79.331,
+      "stage": "build",
+      "kind": "assume",
+      "text": "r starts at one step (r=0 gives -infinity) and runs to 4 in steps of the step size.",
+      "figure": "f1"
+    },
+    {
+      "t": 79.331,
+      "stage": "build",
+      "kind": "assume",
+      "text": "To stay within the browser time budget the number of iterations per r is capped at about 1.2e6 divided by the number of r points (about 300 for step 0.001) instead of the full n=10000; no transient is discarded.",
+      "figure": "f1"
+    },
+    {
+      "t": 79.331,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Step is limited to at least 0.0008 so the grid never exceeds 5000 points.",
+      "figure": "f1"
+    },
+    {
+      "t": 80.068,
+      "stage": "verify",
+      "kind": "check",
+      "text": "Attempt 2: reproduced — 4.0% off",
+      "figure": "f1",
+      "attempt": 2
+    },
+    {
+      "t": 85.184,
+      "stage": "digitize",
+      "kind": "found",
+      "text": "Figure 6: 1 curves, 35 points; x -0.1–4.1, y -0.03–1.04",
+      "figure": "f2",
+      "image": "f2.png"
+    },
+    {
+      "t": 85.184,
+      "stage": "digitize",
+      "kind": "note",
+      "text": "Dense chaotic bands for r>3.57 are represented only by upper and lower envelope points; periodic windows (e.g. r≈3.83) are not individually resolved. Axis limits estimated from frame edges, since R plots extend slightly beyond 0–4 and 0–1.",
+      "figure": "f2"
+    },
+    {
+      "t": 98.048,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 24 lines, 4 sliders",
+      "figure": "f2",
+      "attempt": 1
+    },
+    {
+      "t": 98.048,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The paper's r values are 0 to 4 in steps of 0.001, giving 4001 values.",
+      "figure": "f2"
+    },
+    {
+      "t": 98.048,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The x output must be strictly increasing, so the k-th plotted point at each r is shifted right by k*step/iters. The shift is under one r-step and is not visible at plot scale.",
+      "figure": "f2"
+    },
+    {
+      "t": 98.048,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The plotted points are the iterates after the transient, so the first plotted point is iterate number trans+1.",
+      "figure": "f2"
+    },
+    {
+      "t": 99.761,
+      "stage": "verify",
+      "kind": "fail",
+      "text": "Attempt 1: failed — simulate() failed: The simulation crashed.",
+      "figure": "f2",
+      "attempt": 1
+    },
+    {
+      "t": 112.621,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 28 lines, 4 sliders",
+      "figure": "f2",
+      "attempt": 2
+    },
+    {
+      "t": 112.621,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Each of the 100 plotted points per r is drawn at a tiny horizontal offset (less than one r step) so x stays strictly increasing; visually they sit at the same r.",
+      "figure": "f2"
+    },
+    {
+      "t": 112.621,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Slider ranges are clamped (step at least 0.001, at most 4001 r values) to keep the run fast.",
+      "figure": "f2"
+    },
+    {
+      "t": 112.621,
+      "stage": "build",
+      "kind": "assume",
+      "text": "The first plotted point is the iterate after the transient steps (x is updated before it is recorded).",
+      "figure": "f2"
+    },
+    {
+      "t": 114.825,
+      "stage": "verify",
+      "kind": "fail",
+      "text": "Attempt 2: failed — simulate() failed: The simulation crashed.",
+      "figure": "f2",
+      "attempt": 2
+    },
+    {
+      "t": 130.664,
+      "stage": "build",
+      "kind": "found",
+      "text": "simulate() — 31 lines, 4 sliders",
+      "figure": "f2",
+      "attempt": 3
+    },
+    {
+      "t": 130.664,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Each r's plotted points are shifted by a tiny offset (under 0.9 of the r spacing) so x stays strictly increasing; the true r is the base value.",
+      "figure": "f2"
+    },
+    {
+      "t": 130.664,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Plotted points are the iterates after the transient steps, starting from x0 at every r.",
+      "figure": "f2"
+    },
+    {
+      "t": 130.664,
+      "stage": "build",
+      "kind": "assume",
+      "text": "Number of r values is 4/step + 1, giving 4001 at the paper's step.",
+      "figure": "f2"
+    },
+    {
+      "t": 131.94,
+      "stage": "verify",
+      "kind": "fail",
+      "text": "Attempt 3: failed — 27.4% off",
+      "figure": "f2",
+      "attempt": 3
+    },
+    {
+      "t": 146.528,
+      "stage": "write",
+      "kind": "done",
+      "text": "5 text blocks, 2 live figures"
+    }
+  ]
+}

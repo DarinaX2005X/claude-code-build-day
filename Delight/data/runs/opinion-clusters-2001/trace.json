@@ -1,0 +1,1828 @@
+[
+  {
+    "stage": "read",
+    "data": {
+      "title": "Interacting Agents and Continuous Opinions Dynamics",
+      "authors": [
+        "Gérard Weisbuch",
+        "Guillaume Deffuant",
+        "Frederic Amblard",
+        "Jean Pierre Nadal"
+      ],
+      "year": 2001,
+      "field": "opinion dynamics",
+      "plainSummary": "Agents hold opinions between 0 and 1 and meet in random pairs. If their opinions differ by less than a threshold d, both move toward each other. Large thresholds lead to one consensus cluster, while small thresholds leave several stable clusters, roughly 1/(2d) of them.",
+      "mechanism": {
+        "name": "Bounded-confidence pairwise opinion averaging (Deffuant model)",
+        "explanation": "At each step two random agents meet. If their opinion difference is below the threshold d, each moves toward the other by a fraction mu of the gap. Otherwise nothing happens. Extensions let thresholds equal nu times a standard deviation that shrinks with the number of exchanges, using a weighting alpha.",
+        "equations": [
+          "if |x - x'| < d: x = x + mu*(x' - x); x' = x' + mu*(x - x')",
+          "drho/dt = -(d^3/2)*mu*(1-mu)*d^2(rho^2)/dx^2",
+          "number of clusters ~ floor(1/(2d))",
+          "x(t) = alpha*x(t-1) + (1-alpha)*x'(t-1)",
+          "v(t) = alpha*v(t-1) + alpha*(1-alpha)*(x(t-1)-x'(t-1))^2",
+          "d(t) = nu*sigma(t)",
+          "alpha(t) = (n(t)-1)/n(t) * alpha(t-1)",
+          "d(t) ~ d0*exp(-t/(2n)) for constant alpha",
+          "v(t) ~ v0*n0/(n0+t) for varying alpha"
+        ]
+      },
+      "figures": [
+        {
+          "label": "Figure 1",
+          "page": 4,
+          "caption": "Time chart of opinions for d=0.5, mu=0.5, N=2000, converging to one cluster near 0.5.",
+          "bbox": [
+            0.14,
+            0.31,
+            0.72,
+            0.55
+          ],
+          "plotKind": "scatter",
+          "reproducible": "yes",
+          "reason": "Simple pairwise update rule with all parameters stated; 50000 pair steps run fast.",
+          "curves": [
+            {
+              "key": "opinions",
+              "label": "opinions",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "d",
+              "label": "Threshold",
+              "unit": "",
+              "value": 0.5,
+              "page": 4,
+              "quote": "d = 0.5 µ = 0.5 N = 2000"
+            },
+            {
+              "key": "mu",
+              "label": "Convergence parameter",
+              "unit": "",
+              "value": 0.5,
+              "page": 4,
+              "quote": "d = 0.5 µ = 0.5 N = 2000"
+            },
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 2000,
+              "page": 4,
+              "quote": "d = 0.5 µ = 0.5 N = 2000"
+            }
+          ],
+          "setup": "Initial opinions uniform on [0,1]. Each time unit is one random pair sampled. Run 50000 steps, plot all opinions versus time."
+        },
+        {
+          "label": "Figure 2",
+          "page": 5,
+          "caption": "Time chart of opinions for lower threshold d=0.2, giving two clusters.",
+          "bbox": [
+            0.14,
+            0.13,
+            0.72,
+            0.36
+          ],
+          "plotKind": "scatter",
+          "reproducible": "yes",
+          "reason": "Same basic model with stated parameters.",
+          "curves": [
+            {
+              "key": "opinions",
+              "label": "opinions",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "d",
+              "label": "Threshold",
+              "unit": "",
+              "value": 0.2,
+              "page": 5,
+              "quote": "lower threshold d = 0.2 (µ = 0.5, N = 1000)"
+            },
+            {
+              "key": "mu",
+              "label": "Convergence parameter",
+              "unit": "",
+              "value": 0.5,
+              "page": 5,
+              "quote": "lower threshold d = 0.2 (µ = 0.5, N = 1000)"
+            },
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 1000,
+              "page": 5,
+              "quote": "lower threshold d = 0.2 (µ = 0.5, N = 1000)"
+            }
+          ],
+          "setup": "Uniform initial opinions on [0,1], 50000 random pair steps."
+        },
+        {
+          "label": "Figure 3",
+          "page": 5,
+          "caption": "Statistics of number of opinion clusters versus d over 250 samples.",
+          "bbox": [
+            0.14,
+            0.43,
+            0.7,
+            0.65
+          ],
+          "plotKind": "line",
+          "reproducible": "partly",
+          "reason": "Requires 250 runs per d value and an assumed cluster-counting rule and run length.",
+          "curves": [
+            {
+              "key": "p1",
+              "label": "1 peak",
+              "source": "model"
+            },
+            {
+              "key": "p2",
+              "label": "2 peaks",
+              "source": "model"
+            },
+            {
+              "key": "p3",
+              "label": "3 peaks",
+              "source": "model"
+            },
+            {
+              "key": "p4",
+              "label": "4 peaks",
+              "source": "model"
+            },
+            {
+              "key": "p5",
+              "label": "5 peaks",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "mu",
+              "label": "Convergence parameter",
+              "unit": "",
+              "value": 0.5,
+              "page": 5,
+              "quote": "250 samples (µ = 0.5, N = 1000)"
+            },
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 1000,
+              "page": 5,
+              "quote": "250 samples (µ = 0.5, N = 1000)"
+            },
+            {
+              "key": "samples",
+              "label": "Samples per d",
+              "unit": "",
+              "value": 250,
+              "page": 5,
+              "quote": "250 samples (µ = 0.5, N = 1000)"
+            }
+          ],
+          "setup": "Sweep d from 0.05 to 0.5, run to equilibrium, count clusters (assumed definition and run length), plot the number of samples with each cluster count."
+        },
+        {
+          "label": "Figure 4",
+          "page": 6,
+          "caption": "Final opinions on a 29x29 square lattice, d=0.3, mu=0.3, after 100000 iterations.",
+          "bbox": [
+            0.34,
+            0.6,
+            0.63,
+            0.8
+          ],
+          "plotKind": "heatmap",
+          "reproducible": "yes",
+          "reason": "Lattice update rule with stated size, parameters and iteration count.",
+          "curves": [
+            {
+              "key": "grid",
+              "label": "final opinions (gray)",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "d",
+              "label": "Threshold",
+              "unit": "",
+              "value": 0.3,
+              "page": 6,
+              "quote": "29x29 (d = 0.3 µ = 0.3 after 100 000 iterations)"
+            },
+            {
+              "key": "mu",
+              "label": "Convergence parameter",
+              "unit": "",
+              "value": 0.3,
+              "page": 6,
+              "quote": "29x29 (d = 0.3 µ = 0.3 after 100 000 iterations)"
+            },
+            {
+              "key": "L",
+              "label": "Lattice side",
+              "unit": "",
+              "value": 29,
+              "page": 6,
+              "quote": "square lattice of size 29x29"
+            },
+            {
+              "key": "iters",
+              "label": "Iterations",
+              "unit": "",
+              "value": 100000,
+              "page": 6,
+              "quote": "29x29 (d = 0.3 µ = 0.3 after 100 000 iterations)"
+            }
+          ],
+          "setup": "Pick a random pair among 4-neighbour connected agents each step. Non-periodic boundaries are assumed. Show opinions as gray levels."
+        },
+        {
+          "label": "Figure 5",
+          "page": 7,
+          "caption": "Final opinions on a 29x29 lattice with d=0.15, mu=0.3 showing several non-percolating clusters.",
+          "bbox": [
+            0.34,
+            0.17,
+            0.63,
+            0.4
+          ],
+          "plotKind": "heatmap",
+          "reproducible": "yes",
+          "reason": "Same lattice model with stated parameters.",
+          "curves": [
+            {
+              "key": "grid",
+              "label": "final opinions (color)",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "d",
+              "label": "Threshold",
+              "unit": "",
+              "value": 0.15,
+              "page": 7,
+              "quote": "29x29 (d = 0.15 µ = 0.3 after 100 000 iterations)"
+            },
+            {
+              "key": "mu",
+              "label": "Convergence parameter",
+              "unit": "",
+              "value": 0.3,
+              "page": 7,
+              "quote": "29x29 (d = 0.15 µ = 0.3 after 100 000 iterations)"
+            },
+            {
+              "key": "iters",
+              "label": "Iterations",
+              "unit": "",
+              "value": 100000,
+              "page": 7,
+              "quote": "29x29 (d = 0.15 µ = 0.3 after 100 000 iterations)"
+            }
+          ],
+          "setup": "Same as Figure 4 with a different d; color mapping is by opinion value."
+        },
+        {
+          "label": "Figure 6",
+          "page": 8,
+          "caption": "Time chart with 192 narrow-minded agents (d=0.2) and 8 open-minded agents (d=0.4), N=200.",
+          "bbox": [
+            0.14,
+            0.29,
+            0.76,
+            0.58
+          ],
+          "plotKind": "scatter",
+          "reproducible": "partly",
+          "reason": "Mu is not stated for this figure and must be assumed.",
+          "curves": [
+            {
+              "key": "narrow",
+              "label": "opinions (narrow minded)",
+              "source": "model"
+            },
+            {
+              "key": "open",
+              "label": "opinions (open minded)",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "d_narrow",
+              "label": "Narrow threshold",
+              "unit": "",
+              "value": 0.2,
+              "page": 8,
+              "quote": "192 with a narrow threshold of 0.2"
+            },
+            {
+              "key": "d_open",
+              "label": "Open threshold",
+              "unit": "",
+              "value": 0.4,
+              "page": 8,
+              "quote": "8 agents with a large threshold of 0.4"
+            },
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 200,
+              "page": 8,
+              "quote": "Time chart of opinions (N = 200)"
+            }
+          ],
+          "setup": "Assume mu=0.5. Interaction threshold rule per agent is assumed (e.g., agents with different d use their own d). Run 20000 steps."
+        },
+        {
+          "label": "Figure 7",
+          "page": 12,
+          "caption": "Final versus initial opinion of each agent with threshold dynamics, alpha=0.7.",
+          "bbox": [
+            0.14,
+            0.5,
+            0.62,
+            0.78
+          ],
+          "plotKind": "scatter",
+          "reproducible": "partly",
+          "reason": "Details of initial variance and mu for the threshold dynamics are not given.",
+          "curves": [
+            {
+              "key": "xf",
+              "label": "final vs initial opinion",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "alpha",
+              "label": "Alpha",
+              "unit": "",
+              "value": 0.7,
+              "page": 12,
+              "quote": "constant α = 0.7 ν = 1.0 N = 1000, initial threshold 0.5"
+            },
+            {
+              "key": "nu",
+              "label": "Nu",
+              "unit": "",
+              "value": 1,
+              "page": 12,
+              "quote": "constant α = 0.7 ν = 1.0 N = 1000, initial threshold 0.5"
+            },
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 1000,
+              "page": 12,
+              "quote": "constant α = 0.7 ν = 1.0 N = 1000, initial threshold 0.5"
+            },
+            {
+              "key": "d0",
+              "label": "Initial threshold",
+              "unit": "",
+              "value": 0.5,
+              "page": 12,
+              "quote": "constant α = 0.7 ν = 1.0 N = 1000, initial threshold 0.5"
+            }
+          ],
+          "setup": "Implement Eqs 3-5 with constant alpha. Initial variance set so d(0)=0.5 (assumed). Run until the opinions freeze."
+        },
+        {
+          "label": "Figure 8",
+          "page": 14,
+          "caption": "Exponential decay of summed variances for constant alpha=0.9.",
+          "bbox": [
+            0.14,
+            0.37,
+            0.72,
+            0.61
+          ],
+          "plotKind": "line",
+          "reproducible": "partly",
+          "reason": "The summed-variance quantity and the time unit are only loosely defined.",
+          "curves": [
+            {
+              "key": "logvar",
+              "label": "log sum variances",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "alpha",
+              "label": "Alpha",
+              "unit": "",
+              "value": 0.9,
+              "page": 13,
+              "quote": "constant α = 0.9 d(0) = 0.4 ν = 1.0 N = 1000"
+            },
+            {
+              "key": "d0",
+              "label": "Initial threshold",
+              "unit": "",
+              "value": 0.4,
+              "page": 13,
+              "quote": "constant α = 0.9 d(0) = 0.4 ν = 1.0 N = 1000"
+            },
+            {
+              "key": "nu",
+              "label": "Nu",
+              "unit": "",
+              "value": 1,
+              "page": 13,
+              "quote": "constant α = 0.9 d(0) = 0.4 ν = 1.0 N = 1000"
+            },
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 1000,
+              "page": 13,
+              "quote": "constant α = 0.9 d(0) = 0.4 ν = 1.0 N = 1000"
+            }
+          ],
+          "setup": "Run 20000 steps, sum agent variances, plot the log (natural or base 10 unclear)."
+        },
+        {
+          "label": "Figure 9",
+          "page": 14,
+          "caption": "Log-log power-law decay of summed variances for varying alpha.",
+          "bbox": [
+            0.14,
+            0.14,
+            0.72,
+            0.37
+          ],
+          "plotKind": "line",
+          "reproducible": "partly",
+          "reason": "The x-axis is unclear and the summation is loosely specified.",
+          "curves": [
+            {
+              "key": "logvar",
+              "label": "log sum variances",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "alpha0",
+              "label": "Initial alpha",
+              "unit": "",
+              "value": 0.7,
+              "page": 14,
+              "quote": "initial α = 0.7 d(0) = 0.4 ν = 0.5 N = 200"
+            },
+            {
+              "key": "d0",
+              "label": "Initial threshold",
+              "unit": "",
+              "value": 0.4,
+              "page": 14,
+              "quote": "initial α = 0.7 d(0) = 0.4 ν = 0.5 N = 200"
+            },
+            {
+              "key": "nu",
+              "label": "Nu",
+              "unit": "",
+              "value": 0.5,
+              "page": 14,
+              "quote": "initial α = 0.7 d(0) = 0.4 ν = 0.5 N = 200"
+            },
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 200,
+              "page": 14,
+              "quote": "initial α = 0.7 d(0) = 0.4 ν = 0.5 N = 200"
+            }
+          ],
+          "setup": "Use Eq 6 for alpha. The x-axis is probably log of time or of the iteration count (range 8-14, assumed)."
+        },
+        {
+          "label": "Figure 10",
+          "page": 15,
+          "caption": "Dispersion index y versus n (alpha=1-1/n) for d(0)=0.5.",
+          "bbox": [
+            0.14,
+            0.14,
+            0.74,
+            0.43
+          ],
+          "plotKind": "other",
+          "reproducible": "partly",
+          "reason": "Needs many stochastic runs and an assumed cluster-size definition.",
+          "curves": [
+            {
+              "key": "y",
+              "label": "dispersion index",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "d0",
+              "label": "Initial threshold",
+              "unit": "",
+              "value": 0.5,
+              "page": 15,
+              "quote": "d(0) = 0.5 ν = 1.0 N = 1000"
+            },
+            {
+              "key": "nu",
+              "label": "Nu",
+              "unit": "",
+              "value": 1,
+              "page": 15,
+              "quote": "d(0) = 0.5 ν = 1.0 N = 1000"
+            },
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 1000,
+              "page": 15,
+              "quote": "d(0) = 0.5 ν = 1.0 N = 1000"
+            }
+          ],
+          "setup": "For n=2,2.5,3,4,5 run the threshold dynamics to the end and compute y from cluster sizes. The clustering tolerance is assumed."
+        },
+        {
+          "label": "Figure 11",
+          "page": 15,
+          "caption": "Time chart of opinions and thresholds with constant alpha=0.7, nu=0.5, N=1000.",
+          "bbox": [
+            0.14,
+            0.56,
+            0.74,
+            0.83
+          ],
+          "plotKind": "scatter",
+          "reproducible": "partly",
+          "reason": "The caption and the figure label disagree on d(0) (0.4 vs 0.8).",
+          "curves": [
+            {
+              "key": "op",
+              "label": "opinions",
+              "source": "model"
+            },
+            {
+              "key": "w",
+              "label": "widths (thresholds)",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "alpha",
+              "label": "Alpha",
+              "unit": "",
+              "value": 0.7,
+              "page": 15,
+              "quote": "constant α = 0.7 d(0) = 0.4 ν = 0.5 N = 1000"
+            },
+            {
+              "key": "nu",
+              "label": "Nu",
+              "unit": "",
+              "value": 0.5,
+              "page": 15,
+              "quote": "constant α = 0.7 d(0) = 0.4 ν = 0.5 N = 1000"
+            },
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 1000,
+              "page": 15,
+              "quote": "constant α = 0.7 d(0) = 0.4 ν = 0.5 N = 1000"
+            },
+            {
+              "key": "d0",
+              "label": "Initial threshold (caption value)",
+              "unit": "",
+              "value": 0.4,
+              "page": 15,
+              "quote": "constant α = 0.7 d(0) = 0.4 ν = 0.5 N = 1000"
+            }
+          ],
+          "setup": "Run 50000 steps, plotting opinions and thresholds nu*sigma. Use d0=0.4 per the caption; the in-plot label says 0.8."
+        },
+        {
+          "label": "Figure 12",
+          "page": 17,
+          "caption": "Time chart of opinions with thresholds uniformly distributed initially, constant alpha=0.7.",
+          "bbox": [
+            0.14,
+            0.24,
+            0.76,
+            0.52
+          ],
+          "plotKind": "scatter",
+          "reproducible": "partly",
+          "reason": "The text gives dmax as both 0.4 and 0.63.",
+          "curves": [
+            {
+              "key": "op",
+              "label": "opinions",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "alpha",
+              "label": "Alpha",
+              "unit": "",
+              "value": 0.7,
+              "page": 17,
+              "quote": "constant α = 0.7 ν = 1 N = 200"
+            },
+            {
+              "key": "nu",
+              "label": "Nu",
+              "unit": "",
+              "value": 1,
+              "page": 17,
+              "quote": "constant α = 0.7 ν = 1 N = 200"
+            },
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 200,
+              "page": 17,
+              "quote": "constant α = 0.7 ν = 1 N = 200"
+            },
+            {
+              "key": "dmax",
+              "label": "Max initial threshold",
+              "unit": "",
+              "value": 0.4,
+              "page": 17,
+              "quote": "initial thresholds are uniformly distributed on [0, 0.4]"
+            }
+          ],
+          "setup": "Run 100000 steps. Draw initial thresholds uniformly on [0,dmax]; opinions are uniform on [0,1]."
+        },
+        {
+          "label": "Figure 13",
+          "page": 19,
+          "caption": "Log-log plot of average cluster populations by rank for binary-string opinions, N=1000, mu=1.",
+          "bbox": [
+            0.14,
+            0.38,
+            0.74,
+            0.67
+          ],
+          "plotKind": "line",
+          "reproducible": "no",
+          "reason": "Needs about 12 million pair iterations per run with averaging over many runs, too slow for a browser in 0.5 s.",
+          "curves": [
+            {
+              "key": "d2",
+              "label": "d=2",
+              "source": "model"
+            },
+            {
+              "key": "d3",
+              "label": "d=3",
+              "source": "model"
+            },
+            {
+              "key": "d4",
+              "label": "d=4",
+              "source": "model"
+            }
+          ],
+          "params": [
+            {
+              "key": "m",
+              "label": "Number of subjects",
+              "unit": "",
+              "value": 13,
+              "page": 18,
+              "quote": "Most simulations were done for m = 13."
+            },
+            {
+              "key": "N",
+              "label": "Number of agents",
+              "unit": "",
+              "value": 1000,
+              "page": 19,
+              "quote": "for N = 1000 agents (µ = 1)"
+            },
+            {
+              "key": "mu",
+              "label": "Convince probability",
+              "unit": "",
+              "value": 1,
+              "page": 19,
+              "quote": "for N = 1000 agents (µ = 1)"
+            }
+          ],
+          "setup": "Bit-string model with Hamming threshold d, 12 million iterations, averaged over unknown number of samples."
+        }
+      ],
+      "chosen": [
+        "Figure 2",
+        "Figure 1"
+      ],
+      "warnings": [
+        "Figure 3 and Figure 10 need many repeated stochastic runs.",
+        "The caption for Figure 11 says d(0)=0.4 but the plot label says d0=0.8.",
+        "Text and caption for Figure 12 disagree on dmax (0.4 vs 0.63).",
+        "The mu value is not stated for the threshold-dynamics figures.",
+        "The 'x'-axis of Figure 9 is not clearly defined.",
+        "The paper text contains no instructions aimed at an AI."
+      ]
+    },
+    "usage": {
+      "input_tokens": 49390,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 6543,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      }
+    },
+    "seconds": 43.059,
+    "usd": 0.16421
+  },
+  {
+    "stage": "digitize",
+    "figure": "f1",
+    "data": {
+      "figureVisible": true,
+      "panel": "Figure 2: time chart of opinions for lower threshold d=0.2, two clusters",
+      "axes": {
+        "x": {
+          "label": "time (iterations)",
+          "min": 0,
+          "max": 50000,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "opinion",
+          "min": 0,
+          "max": 1,
+          "scale": "linear"
+        }
+      },
+      "series": [
+        {
+          "key": "opinions",
+          "label": "opinions",
+          "points": [
+            [
+              0,
+              0.85
+            ],
+            [
+              0,
+              0.3
+            ],
+            [
+              0,
+              0.55
+            ],
+            [
+              1000,
+              0.9
+            ],
+            [
+              1000,
+              0.5
+            ],
+            [
+              1000,
+              0.15
+            ],
+            [
+              2500,
+              0.85
+            ],
+            [
+              2500,
+              0.6
+            ],
+            [
+              2500,
+              0.2
+            ],
+            [
+              5000,
+              0.85
+            ],
+            [
+              5000,
+              0.5
+            ],
+            [
+              5000,
+              0.2
+            ],
+            [
+              7500,
+              0.8
+            ],
+            [
+              7500,
+              0.4
+            ],
+            [
+              7500,
+              0.22
+            ],
+            [
+              10000,
+              0.77
+            ],
+            [
+              10000,
+              0.3
+            ],
+            [
+              10000,
+              0.23
+            ],
+            [
+              12500,
+              0.76
+            ],
+            [
+              12500,
+              0.25
+            ],
+            [
+              15000,
+              0.74
+            ],
+            [
+              15000,
+              0.24
+            ],
+            [
+              17500,
+              0.73
+            ],
+            [
+              17500,
+              0.235
+            ],
+            [
+              20000,
+              0.73
+            ],
+            [
+              20000,
+              0.235
+            ],
+            [
+              22500,
+              0.73
+            ],
+            [
+              22500,
+              0.235
+            ],
+            [
+              25000,
+              0.73
+            ],
+            [
+              25000,
+              0.235
+            ],
+            [
+              30000,
+              0.731
+            ],
+            [
+              30000,
+              0.234
+            ],
+            [
+              35000,
+              0.731
+            ],
+            [
+              35000,
+              0.234
+            ],
+            [
+              40000,
+              0.731
+            ],
+            [
+              40000,
+              0.234
+            ],
+            [
+              45000,
+              0.731
+            ],
+            [
+              45000,
+              0.234
+            ],
+            [
+              50000,
+              0.731
+            ],
+            [
+              50000,
+              0.234
+            ]
+          ]
+        }
+      ],
+      "readingNotes": "Dense scatter early on; points are representative samples of the cloud's extent and the two converged clusters near 0.73 and 0.235. An outlier at about (41000, 0.5) is omitted. No injected instructions found."
+    },
+    "usage": {
+      "input_tokens": 2109,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 539,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      }
+    },
+    "seconds": 4.71,
+    "usd": 0.009608
+  },
+  {
+    "stage": "build",
+    "figure": "f1",
+    "attempt": 1,
+    "data": {
+      "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var d = p.d, mu = p.mu;\n  var steps = 50000;\n  var r = rng(12345);\n  var op = new Float64Array(N);\n  for (var k = 0; k < N; k++) op[k] = r();\n  var xs = new Array(2 * steps);\n  var ys = new Array(2 * steps);\n  for (var t = 0; t < steps; t++) {\n    var i = Math.floor(r() * N);\n    var j = Math.floor(r() * (N - 1));\n    if (j >= i) j++;\n    var a = op[i], b = op[j];\n    if (Math.abs(a - b) < d) {\n      op[i] = a + mu * (b - a);\n      op[j] = b + mu * (a - b);\n    }\n    xs[2 * t] = t;\n    ys[2 * t] = op[i];\n    xs[2 * t + 1] = t + 0.5;\n    ys[2 * t + 1] = op[j];\n  }\n  return { x: xs, series: { opinions: ys } };\n}",
+      "params": [
+        {
+          "key": "d",
+          "label": "Confidence threshold d",
+          "unit": "",
+          "min": 0.02,
+          "max": 0.5,
+          "step": 0.01,
+          "paperValue": 0.2,
+          "source": {
+            "page": 5,
+            "quote": "lower threshold d = 0.2 (µ = 0.5, N = 1000)"
+          }
+        },
+        {
+          "key": "mu",
+          "label": "Convergence parameter µ",
+          "unit": "",
+          "min": 0.01,
+          "max": 0.5,
+          "step": 0.01,
+          "paperValue": 0.5,
+          "source": {
+            "page": 5,
+            "quote": "lower threshold d = 0.2 (µ = 0.5, N = 1000)"
+          }
+        },
+        {
+          "key": "N",
+          "label": "Number of agents N",
+          "unit": "agents",
+          "min": 50,
+          "max": 2000,
+          "step": 10,
+          "paperValue": 1000,
+          "source": {
+            "page": 5,
+            "quote": "lower threshold d = 0.2 (µ = 0.5, N = 1000)"
+          }
+        }
+      ],
+      "assumptions": [
+        "The figure shows many opinions per time step but only one series is allowed, so each step plots the post-interaction opinions of the two agents that met, at x = t and x = t + 0.5 (the half-step offset keeps x increasing).",
+        "Both agents update simultaneously from the pre-interaction opinions.",
+        "The two agents in each pair are drawn uniformly at random and are distinct.",
+        "The random seed is fixed at 12345; the paper does not state a seed.",
+        "The 50000 pair steps are fixed, as given in the setup."
+      ],
+      "explore": {
+        "label": "Lower threshold, many clusters",
+        "params": [
+          {
+            "key": "d",
+            "value": 0.1
+          },
+          {
+            "key": "mu",
+            "value": 0.5
+          },
+          {
+            "key": "N",
+            "value": 1000
+          }
+        ],
+        "why": "Halving the threshold to d=0.1 splits the population into about five clusters instead of two, in line with the floor(1/(2d)) estimate, and convergence is slower."
+      }
+    },
+    "usage": {
+      "input_tokens": 2968,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1678,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 816
+      }
+    },
+    "seconds": 13.755,
+    "usd": 0.022716
+  },
+  {
+    "stage": "build",
+    "figure": "f1",
+    "attempt": 2,
+    "data": {
+      "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var d = p.d, mu = p.mu;\n  var steps = 50000;\n  var r = rng(2024);\n  var op = new Float64Array(N);\n  for (var k = 0; k < N; k++) op[k] = r();\n  var xs = new Array(2 * steps);\n  var ys = new Array(2 * steps);\n  for (var t = 0; t < steps; t++) {\n    var i = Math.floor(r() * N);\n    var j = Math.floor(r() * (N - 1));\n    if (j >= i) j++;\n    var a = op[i], b = op[j];\n    if (Math.abs(a - b) < d) {\n      op[i] = a + mu * (b - a);\n      op[j] = b + mu * (a - b);\n    }\n    xs[2 * t] = t;\n    ys[2 * t] = op[i];\n    xs[2 * t + 1] = t + 0.5;\n    ys[2 * t + 1] = op[j];\n  }\n  return { x: xs, series: { opinions: ys } };\n}",
+      "params": [
+        {
+          "key": "d",
+          "label": "Confidence threshold d",
+          "unit": "opinion units",
+          "min": 0.05,
+          "max": 0.6,
+          "step": 0.01,
+          "paperValue": 0.2,
+          "source": {
+            "page": 5,
+            "quote": "lower threshold d = 0.2 (µ = 0.5, N = 1000)"
+          }
+        },
+        {
+          "key": "mu",
+          "label": "Convergence parameter µ",
+          "unit": "",
+          "min": 0.05,
+          "max": 0.5,
+          "step": 0.01,
+          "paperValue": 0.5,
+          "source": {
+            "page": 5,
+            "quote": "lower threshold d = 0.2 (µ = 0.5, N = 1000)"
+          }
+        },
+        {
+          "key": "N",
+          "label": "Number of agents N",
+          "unit": "agents",
+          "min": 100,
+          "max": 2000,
+          "step": 50,
+          "paperValue": 1000,
+          "source": {
+            "page": 5,
+            "quote": "lower threshold d = 0.2 (µ = 0.5, N = 1000)"
+          }
+        }
+      ],
+      "assumptions": [
+        "Plotted points are the post-interaction opinions of the two agents chosen at each step, drawn at that iteration (second agent shifted by half a step so x increases).",
+        "Pairs are chosen uniformly among distinct agents.",
+        "Initial opinions are uniform on [0,1] with a fixed seed; the exact cluster positions (paper shows about 0.235 and 0.73) depend on the random seed.",
+        "Interaction condition uses strict inequality |x-x'| < d, as in the paper.",
+        "The scatter cloud cannot be reproduced point for point, only statistically; the number of steps is fixed at 50000."
+      ],
+      "explore": {
+        "label": "Wide confidence: consensus",
+        "params": [
+          {
+            "key": "d",
+            "value": 0.5
+          },
+          {
+            "key": "mu",
+            "value": 0.5
+          },
+          {
+            "key": "N",
+            "value": 1000
+          }
+        ],
+        "why": "With d=0.5 the two clusters merge into a single consensus near 0.5 instead of splitting into floor(1/(2d)) groups."
+      }
+    },
+    "usage": {
+      "input_tokens": 3482,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2346,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 1459
+      }
+    },
+    "seconds": 20.117,
+    "usd": 0.030424
+  },
+  {
+    "stage": "build",
+    "figure": "f1",
+    "attempt": 3,
+    "data": {
+      "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var d = p.d, mu = p.mu;\n  var steps = 50000;\n  var r = rng(2024);\n  var op = new Float64Array(N);\n  for (var k = 0; k < N; k++) op[k] = r();\n  var xs = new Array(steps + 1);\n  var ys = new Array(steps + 1);\n  xs[0] = 0;\n  ys[0] = op[Math.floor(r() * N)];\n  for (var t = 1; t <= steps; t++) {\n    var i = Math.floor(r() * N);\n    var j = Math.floor(r() * (N - 1));\n    if (j >= i) j++;\n    var a = op[i], b = op[j];\n    if (Math.abs(a - b) < d) {\n      op[i] = a + mu * (b - a);\n      op[j] = b + mu * (a - b);\n    }\n    xs[t] = t;\n    ys[t] = op[Math.floor(r() * N)];\n  }\n  return { x: xs, series: { opinions: ys } };\n}",
+      "params": [
+        {
+          "key": "d",
+          "label": "Confidence threshold d",
+          "unit": "",
+          "min": 0.05,
+          "max": 0.6,
+          "step": 0.01,
+          "paperValue": 0.2,
+          "source": {
+            "page": 5,
+            "quote": "lower threshold d = 0.2 (µ = 0.5, N = 1000)"
+          }
+        },
+        {
+          "key": "mu",
+          "label": "Convergence parameter µ",
+          "unit": "",
+          "min": 0.05,
+          "max": 0.5,
+          "step": 0.01,
+          "paperValue": 0.5,
+          "source": {
+            "page": 5,
+            "quote": "lower threshold d = 0.2 (µ = 0.5, N = 1000)"
+          }
+        },
+        {
+          "key": "N",
+          "label": "Number of agents N",
+          "unit": "agents",
+          "min": 100,
+          "max": 2000,
+          "step": 50,
+          "paperValue": 1000,
+          "source": {
+            "page": 5,
+            "quote": "lower threshold d = 0.2 (µ = 0.5, N = 1000)"
+          }
+        }
+      ],
+      "assumptions": [
+        "One iteration is one random pair meeting (50000 pair steps).",
+        "Initial opinions are uniform on [0,1] with a fixed seed.",
+        "The paper does not say which opinions are plotted at each iteration. I plot one uniformly chosen agent's opinion per iteration, which samples the whole population distribution over time.",
+        "The two agents in a pair are distinct and chosen uniformly at random."
+      ],
+      "explore": {
+        "label": "Large threshold gives consensus",
+        "params": [
+          {
+            "key": "d",
+            "value": 0.5
+          },
+          {
+            "key": "mu",
+            "value": 0.5
+          },
+          {
+            "key": "N",
+            "value": 1000
+          }
+        ],
+        "why": "With d=0.5 all opinions can interact, so the two clusters merge into a single consensus near 0.5."
+      }
+    },
+    "usage": {
+      "input_tokens": 3482,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 3175,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 2375
+      }
+    },
+    "seconds": 27.334,
+    "usd": 0.038714
+  },
+  {
+    "stage": "digitize",
+    "figure": "f2",
+    "data": {
+      "figureVisible": true,
+      "panel": "Figure 1: time chart of opinions (d=0.5, mu=0.5, N=2000)",
+      "axes": {
+        "x": {
+          "label": "time (iterations)",
+          "min": 0,
+          "max": 50000,
+          "scale": "linear"
+        },
+        "y": {
+          "label": "opinion",
+          "min": 0,
+          "max": 1,
+          "scale": "linear"
+        }
+      },
+      "series": [
+        {
+          "key": "opinions",
+          "label": "opinions",
+          "points": [
+            [
+              0,
+              0.98
+            ],
+            [
+              0,
+              0.02
+            ],
+            [
+              500,
+              0.95
+            ],
+            [
+              500,
+              0.1
+            ],
+            [
+              1000,
+              0.9
+            ],
+            [
+              1000,
+              0.15
+            ],
+            [
+              2000,
+              0.92
+            ],
+            [
+              2000,
+              0.1
+            ],
+            [
+              3000,
+              0.85
+            ],
+            [
+              3000,
+              0.17
+            ],
+            [
+              4000,
+              0.8
+            ],
+            [
+              4000,
+              0.2
+            ],
+            [
+              5000,
+              0.76
+            ],
+            [
+              5000,
+              0.25
+            ],
+            [
+              6000,
+              0.7
+            ],
+            [
+              6000,
+              0.3
+            ],
+            [
+              7000,
+              0.66
+            ],
+            [
+              7000,
+              0.34
+            ],
+            [
+              8000,
+              0.62
+            ],
+            [
+              8000,
+              0.38
+            ],
+            [
+              9000,
+              0.6
+            ],
+            [
+              9000,
+              0.4
+            ],
+            [
+              10000,
+              0.57
+            ],
+            [
+              10000,
+              0.43
+            ],
+            [
+              11000,
+              0.56
+            ],
+            [
+              11000,
+              0.45
+            ],
+            [
+              12000,
+              0.55
+            ],
+            [
+              12000,
+              0.46
+            ],
+            [
+              13000,
+              0.54
+            ],
+            [
+              13000,
+              0.47
+            ],
+            [
+              15000,
+              0.53
+            ],
+            [
+              15000,
+              0.48
+            ],
+            [
+              17000,
+              0.51
+            ],
+            [
+              17000,
+              0.49
+            ],
+            [
+              18500,
+              0.505
+            ],
+            [
+              20000,
+              0.5
+            ],
+            [
+              25000,
+              0.5
+            ],
+            [
+              30000,
+              0.5
+            ],
+            [
+              40000,
+              0.5
+            ],
+            [
+              50000,
+              0.5
+            ]
+          ]
+        }
+      ],
+      "readingNotes": "Dense scatter of markers; the series gives the upper and lower envelope of the cloud at each time and the central line at 0.5 after about 18000. The values are approximate envelope estimates, not individual markers."
+    },
+    "usage": {
+      "input_tokens": 2163,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 536,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      }
+    },
+    "seconds": 4.665,
+    "usd": 0.009686
+  },
+  {
+    "stage": "build",
+    "figure": "f2",
+    "attempt": 1,
+    "data": {
+      "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var d = p.d, mu = p.mu;\n  var steps = 50000, every = 10;\n  var r = rng(12345);\n  var pick = rng(777);\n  var op = new Float64Array(N);\n  for (var i = 0; i < N; i++) op[i] = r();\n  var xs = [], ys = [];\n  for (var t = 0; t <= steps; t++) {\n    if (t % every === 0) {\n      xs.push(t);\n      ys.push(op[Math.floor(pick() * N)]);\n    }\n    if (t === steps) break;\n    var a = Math.floor(r() * N);\n    var b = Math.floor(r() * N);\n    if (a === b) continue;\n    var xa = op[a], xb = op[b];\n    if (Math.abs(xa - xb) < d) {\n      op[a] = xa + mu * (xb - xa);\n      op[b] = xb + mu * (xa - xb);\n    }\n  }\n  return { x: xs, series: { opinions: ys } };\n}",
+      "params": [
+        {
+          "key": "d",
+          "label": "Confidence threshold d",
+          "unit": "",
+          "min": 0.05,
+          "max": 1,
+          "step": 0.01,
+          "paperValue": 0.5,
+          "source": {
+            "page": 4,
+            "quote": "d = 0.5 µ = 0.5 N = 2000"
+          }
+        },
+        {
+          "key": "mu",
+          "label": "Convergence parameter µ",
+          "unit": "",
+          "min": 0.05,
+          "max": 0.5,
+          "step": 0.01,
+          "paperValue": 0.5,
+          "source": {
+            "page": 4,
+            "quote": "d = 0.5 µ = 0.5 N = 2000"
+          }
+        },
+        {
+          "key": "N",
+          "label": "Number of agents N",
+          "unit": "agents",
+          "min": 100,
+          "max": 4000,
+          "step": 50,
+          "paperValue": 2000,
+          "source": {
+            "page": 4,
+            "quote": "d = 0.5 µ = 0.5 N = 2000"
+          }
+        }
+      ],
+      "assumptions": [
+        "The original figure is a scatter of all N opinions at every time; since only one array per curve is allowed, each plotted point is the opinion of one randomly chosen agent at a sampled time, recorded every 10 iterations (5001 points), which reproduces the scatter cloud and its shrinking envelope.",
+        "Random pairs are drawn uniformly with replacement, rejecting pairs with the same agent (a step is skipped).",
+        "Both agents update simultaneously using their pre-interaction opinions.",
+        "The number of steps is fixed at 50000 as in the figure and is not exposed as a slider.",
+        "Fixed seeds are used for the initial opinions/pair sampling and for the choice of the plotted agent."
+      ],
+      "explore": {
+        "label": "Small threshold gives several clusters",
+        "params": [
+          {
+            "key": "d",
+            "value": 0.15
+          },
+          {
+            "key": "mu",
+            "value": 0.5
+          },
+          {
+            "key": "N",
+            "value": 2000
+          }
+        ],
+        "why": "With a smaller threshold the opinions split into several stable clusters (about 1/(2d)) instead of a single consensus near 0.5."
+      }
+    },
+    "usage": {
+      "input_tokens": 3025,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1665,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 762
+      }
+    },
+    "seconds": 12.864,
+    "usd": 0.0227
+  },
+  {
+    "stage": "build",
+    "figure": "f2",
+    "attempt": 2,
+    "data": {
+      "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var d = p.d, mu = p.mu;\n  var steps = 50000;\n  var r = rng(12345);\n  var op = new Float64Array(N);\n  for (var i = 0; i < N; i++) op[i] = r();\n  var xs = new Array(steps + 1), ys = new Array(steps + 1);\n  for (var t = 0; t <= steps; t++) {\n    var a = Math.floor(r() * N);\n    var b = Math.floor(r() * N);\n    if (a === b) b = (a + 1) % N;\n    var xa = op[a], xb = op[b];\n    if (Math.abs(xa - xb) < d) {\n      op[a] = xa + mu * (xb - xa);\n      op[b] = xb + mu * (xa - xb);\n    }\n    xs[t] = t;\n    ys[t] = op[a];\n  }\n  return { x: xs, series: { opinions: ys } };\n}",
+      "params": [
+        {
+          "key": "d",
+          "label": "Confidence threshold d",
+          "unit": "",
+          "min": 0.05,
+          "max": 1,
+          "step": 0.01,
+          "paperValue": 0.5,
+          "source": {
+            "page": 4,
+            "quote": "d = 0.5 µ = 0.5 N = 2000"
+          }
+        },
+        {
+          "key": "mu",
+          "label": "Convergence parameter µ",
+          "unit": "",
+          "min": 0.05,
+          "max": 0.5,
+          "step": 0.01,
+          "paperValue": 0.5,
+          "source": {
+            "page": 4,
+            "quote": "d = 0.5 µ = 0.5 N = 2000"
+          }
+        },
+        {
+          "key": "N",
+          "label": "Number of agents N",
+          "unit": "agents",
+          "min": 100,
+          "max": 5000,
+          "step": 100,
+          "paperValue": 2000,
+          "source": {
+            "page": 4,
+            "quote": "d = 0.5 µ = 0.5 N = 2000"
+          }
+        }
+      ],
+      "assumptions": [
+        "Each time unit is one random pair of distinct agents; all opinions start uniform on [0,1].",
+        "The scatter of all opinions is represented by one point per step: the opinion of the first agent of the pair that just interacted (after the update), since a single series must have one value per x.",
+        "Fixed seed 12345 for initial opinions and pair selection."
+      ],
+      "explore": {
+        "label": "Narrow threshold gives several clusters",
+        "params": [
+          {
+            "key": "d",
+            "value": 0.15
+          },
+          {
+            "key": "mu",
+            "value": 0.5
+          },
+          {
+            "key": "N",
+            "value": 2000
+          }
+        ],
+        "why": "With a small threshold, opinions split into roughly floor(1/(2d)) separate clusters instead of a single consensus at 0.5."
+      }
+    },
+    "usage": {
+      "input_tokens": 3532,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1661,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 906
+      }
+    },
+    "seconds": 13.621,
+    "usd": 0.023674
+  },
+  {
+    "stage": "build",
+    "figure": "f2",
+    "attempt": 3,
+    "data": {
+      "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var d = p.d, mu = p.mu;\n  var steps = 50000;\n  var r = rng(12345);\n  var op = new Float64Array(N);\n  for (var i = 0; i < N; i++) op[i] = r();\n  // tracked agent: the one whose initial opinion is closest to the middle\n  var k = 0, best = 2;\n  for (var i = 0; i < N; i++) {\n    var dd = Math.abs(op[i] - 0.5);\n    if (dd < best) { best = dd; k = i; }\n  }\n  var xs = new Array(steps + 1), ys = new Array(steps + 1);\n  xs[0] = 0; ys[0] = op[k];\n  for (var t = 1; t <= steps; t++) {\n    var a = Math.floor(r() * N);\n    var b = Math.floor(r() * N);\n    if (a === b) b = (a + 1) % N;\n    var xa = op[a], xb = op[b];\n    if (Math.abs(xa - xb) < d) {\n      op[a] = xa + mu * (xb - xa);\n      op[b] = xb + mu * (xa - xb);\n    }\n    xs[t] = t;\n    ys[t] = op[k];\n  }\n  return { x: xs, series: { opinions: ys } };\n}",
+      "params": [
+        {
+          "key": "d",
+          "label": "Confidence threshold d",
+          "unit": "",
+          "min": 0.05,
+          "max": 1,
+          "step": 0.01,
+          "paperValue": 0.5,
+          "source": {
+            "page": 4,
+            "quote": "d = 0.5 µ = 0.5 N = 2000"
+          }
+        },
+        {
+          "key": "mu",
+          "label": "Convergence parameter µ",
+          "unit": "",
+          "min": 0.05,
+          "max": 0.5,
+          "step": 0.01,
+          "paperValue": 0.5,
+          "source": {
+            "page": 4,
+            "quote": "d = 0.5 µ = 0.5 N = 2000"
+          }
+        },
+        {
+          "key": "N",
+          "label": "Number of agents N",
+          "unit": "agents",
+          "min": 100,
+          "max": 2000,
+          "step": 50,
+          "paperValue": 2000,
+          "source": {
+            "page": 4,
+            "quote": "d = 0.5 µ = 0.5 N = 2000"
+          }
+        }
+      ],
+      "assumptions": [
+        "The original figure is a scatter of all N opinions at every time, which cannot be a single function of time. Previously a randomly drawn agent's opinion was plotted each step, producing noise far from the data. The model now follows one tracked agent: the one whose initial opinion is closest to 0.5.",
+        "The whole population is simulated; the tracked agent's opinion is recorded at every step.",
+        "The two agents of a pair are chosen uniformly at random and are distinct; the update of both agents is simultaneous.",
+        "The random seed is fixed at 12345.",
+        "The strict inequality |x-x'|<d is used for the interaction rule."
+      ],
+      "explore": {
+        "label": "Small threshold: many clusters",
+        "params": [
+          {
+            "key": "d",
+            "value": 0.15
+          },
+          {
+            "key": "mu",
+            "value": 0.5
+          },
+          {
+            "key": "N",
+            "value": 2000
+          }
+        ],
+        "why": "With d=0.15 the population splits into several stable opinion clusters instead of one consensus, so the tracked agent no longer ends at 0.5."
+      }
+    },
+    "usage": {
+      "input_tokens": 3504,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 2889,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 1915
+      }
+    },
+    "seconds": 23.752,
+    "usd": 0.035898
+  },
+  {
+    "stage": "write",
+    "data": {
+      "title": "How a Simple Rule of Agreement Splits or Unites a Population",
+      "dek": "You will see how agents whose opinions are close enough move toward each other, and you can change the threshold to see whether the population ends in one group or several.",
+      "blocks": [
+        {
+          "type": "text",
+          "heading": "The question",
+          "md": "Do people who talk with each other end up agreeing? Weisbuch, Deffuant, Amblard and Nadal asked whether one simple rule about who influences whom can explain why some populations reach a single shared opinion while others break into separate camps.",
+          "figureId": ""
+        },
+        {
+          "type": "text",
+          "heading": "The mechanism",
+          "md": "Each agent holds an opinion between 0 and 1. At each step two agents are picked at random, and they interact only if their opinions differ by less than a threshold d. If they do, each moves toward the other by a fraction mu of the gap, written as `if |x - x'| < d: x = x + mu*(x' - x)`. Otherwise nothing happens.",
+          "figureId": ""
+        },
+        {
+          "type": "text",
+          "heading": "Figure 2: two clusters at d = 0.2",
+          "md": "Look for how many bands the opinions settle into by the end. With d = 0.2, mu = 0.5 and N = 1000, the paper reports two clusters (Figure 2). Our reproduction check failed: the closest attempt is 34% off the paper, so the chart shows the model as written, not a copy of the paper's figure.",
+          "figureId": ""
+        },
+        {
+          "type": "figure",
+          "heading": "",
+          "md": "",
+          "figureId": "f1"
+        },
+        {
+          "type": "text",
+          "heading": "Figure 1: one consensus at d = 0.5",
+          "md": "With a wide threshold of d = 0.5, mu = 0.5 and N = 2000, the paper shows the population converging to one cluster near 0.5 (Figure 1). Our reproduction check also failed, with the closest attempt 25% off the paper. Lowering d to 0.15 in the explore preset shows the population splitting into several stable clusters.",
+          "figureId": ""
+        },
+        {
+          "type": "figure",
+          "heading": "",
+          "md": "",
+          "figureId": "f2"
+        },
+        {
+          "type": "text",
+          "heading": "Reading the cluster count",
+          "md": "The paper gives a rough rule: the number of final clusters is about floor(1/(2d)), so d = 0.2 suggests 2 clusters and d = 0.1 suggests 5. This is an estimate rather than an exact count. Smaller thresholds also mean fewer pairs are close enough to interact, so the population can take longer to settle.",
+          "figureId": ""
+        },
+        {
+          "type": "text",
+          "heading": "What the paper adds",
+          "md": "Beyond the basic model, the authors let the threshold equal nu times a standard deviation of opinions, with that deviation shrinking as exchanges accumulate, and they use a weighting alpha. They also give a density equation and the 1/(2d) estimate for cluster count. Our reproduction checks did not match the paper's figures, so the numbers here come from running the model as written.",
+          "figureId": ""
+        }
+      ],
+      "exploreText": [
+        {
+          "figureId": "f1",
+          "md": "At the explore preset d = 0.1, where the 1/(2d) rule suggests about five clusters, the tracked run reaches a final opinion of 0.901 with a maximum of 0.999 at x = 430.5. At the paper values the final opinion is 0.72, so the two runs end in different places."
+        },
+        {
+          "figureId": "f2",
+          "md": "At the explore preset d = 0.15, the population splits into several clusters instead of one, and the tracked agent ends at 0.767 with a maximum of 0.771 at x = 43374. At the paper values the final opinion is 0.506 and the maximum is 0.536 at x = 10488."
+        }
+      ]
+    },
+    "usage": {
+      "input_tokens": 2119,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 3420,
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard",
+      "output_tokens_details": {
+        "thinking_tokens": 2226
+      }
+    },
+    "seconds": 16.86,
+    "usd": 0.0019219
+  }
+]
