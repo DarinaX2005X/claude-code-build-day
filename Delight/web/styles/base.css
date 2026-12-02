@@ -32,7 +32,7 @@ body::before {
   z-index: 0;
   pointer-events: none;
   opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-image: var(--grain);
 }
 body > * { position: relative; z-index: 1; }
 
@@ -219,6 +219,19 @@ a.ref:hover { background: var(--live-wash); color: var(--ink); }
     color var(--d-hover) var(--ease-out);
 }
 .btn svg { width: 20px; height: 20px; flex: none; }
+/* a lamp on the button's paper: follows the pointer (brand/lamp.js sets --lx/--ly) */
+.btn::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(110px circle at var(--lx, 50%) var(--ly, 0%), rgb(var(--live-rgb) / .13), transparent 72%);
+  transition: opacity var(--d-hover) var(--ease-out);
+}
+.btn--primary::before { background: radial-gradient(110px circle at var(--lx, 50%) var(--ly, 0%), rgb(255 255 255 / .26), transparent 72%); }
+.btn:hover::before { opacity: 1; }
+.btn--ghost::before { display: none; }
 .btn:hover { border-color: var(--ink-3); box-shadow: var(--shadow-lift); }
 .btn:active { transform: translateY(1px) scale(.98); box-shadow: var(--shadow-rest); transition-duration: 60ms; }
 .btn--primary {
@@ -277,54 +290,103 @@ button.chip:hover, a.chip:hover { border-color: var(--ink-3); color: var(--ink);
 button.chip:active, a.chip:active { transform: scale(.97); }
 .chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
-/* ---------- status pill: reproduced / partial / failed ----------
+/* ---------- status stamp: reproduced / partial / failed ----------
+   A proof-reader's ink stamp, not a coloured pill: transparent, struck at a slight angle, three forms
+   (double ring, dashed, hatched) so the verdict never depends on colour alone. Glyph + words stay.
    <span class="pill" data-status="reproduced">{statusGlyph()} Matches Figure 3 within 3.1%</span> */
 .pill {
-  --pill-fg: var(--ink-2);
-  --pill-bg: var(--inset);
+  --pill-ink: var(--ink-2);
+  position: relative;
   display: inline-flex; align-items: center; gap: 6px;
   min-height: 28px;
-  padding: 2px 10px 2px 6px;
-  border-radius: var(--r-pill);
-  background: var(--pill-bg);
-  color: var(--pill-fg);
+  padding: 3px 10px 3px 6px;
+  border: 1.5px solid var(--pill-ink);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--pill-ink);
   font-family: var(--font-sans);
   font-size: var(--t-small);
   font-weight: var(--w-strong);
   line-height: 1.2;
   font-variant-numeric: lining-nums proportional-nums;
   max-width: 100%;
+  transform: rotate(-1.2deg);
+  transform-origin: 0 50%;
+  transition: transform var(--d-pop) var(--ease-spring);
 }
 .pill svg { width: 22px; height: 16px; flex: none; }
-.pill[data-status="reproduced"] { --pill-fg: var(--ok); --pill-bg: var(--ok-wash); }
-.pill[data-status="partial"] { --pill-fg: var(--part); --pill-bg: var(--part-wash); }
-.pill[data-status="failed"] { --pill-fg: var(--fail); --pill-bg: var(--fail-wash); }
-.pill[data-status="saved"] { --pill-fg: var(--ink-2); --pill-bg: var(--inset); }
+.pill[data-status="reproduced"] { --pill-ink: var(--live); outline: 1px solid var(--live); outline-offset: 2px; margin: 3px; }
+.pill[data-status="partial"] { --pill-ink: var(--part); border-style: dashed; }
+.pill[data-status="failed"] {
+  --pill-ink: var(--fail);
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--fail) 16%, transparent) 5px 6px);
+}
+.pill[data-status="saved"] { --pill-ink: var(--ink-2); }
+/* the stamp is struck flat when its sheet is touched */
+a.card:hover .pill, .pair__bar:hover .pill { transform: rotate(0deg) scale(1.03); }
 
-/* ---------- cards: one kind, for papers/articles ---------- */
+/* ---------- cards: proof sheets for papers/articles ----------
+   Paper with its own grain, printer's crop marks just outside the corners, a lamp that follows the
+   pointer across the sheet, a printed folio line at the foot. Cover is a flush plate, not a rounded tile. */
+@property --crop-c { syntax: "<color>"; inherits: false; initial-value: #a89c86; }
+@property --lamp-a { syntax: "<number>"; inherits: false; initial-value: 0; }
 .card {
+  --lamp-a: 0;
   position: relative;
+  isolation: isolate;
   display: flex; flex-direction: column;
-  background: var(--sheet);
-  border-radius: var(--r-3);
-  box-shadow: var(--shadow-rest);
+  background:
+    radial-gradient(260px circle at var(--lx, 50%) var(--ly, 0%), rgb(var(--lamp-rgb) / calc(var(--lamp-a) * var(--lamp-max))), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--sheet) 82%, var(--paper)), var(--sheet) 55%);
+  border-radius: var(--r-sheet);
+  box-shadow: 0 0 0 1px var(--edge), var(--shadow-rest);
   color: inherit;
   text-decoration: none;
-  transition: transform var(--d-hover) var(--ease-out), box-shadow var(--d-hover) var(--ease-out);
+  transition: transform var(--d-hover) var(--ease-out), box-shadow var(--d-hover) var(--ease-out), --lamp-a var(--d-pop) var(--ease-out);
 }
-a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.card::before, .pair__ctrl::before, .checks__scene::before, .source__row::before, .step::before, .menu::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--grain);
+  opacity: var(--grain-card);
+  filter: invert(var(--grain-flip));
+}
+.card::after {
+  --crop-c: var(--crop);
+  content: "";
+  position: absolute; inset: -8px; z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--crop-c), var(--crop-c)) 0 8px / 6px 1px no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) 8px 0 / 1px 6px no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) 100% 8px / 6px 1px no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) calc(100% - 8px) 0 / 1px 6px no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) 0 calc(100% - 8px) / 6px 1px no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) 8px 100% / 1px 6px no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) 100% calc(100% - 8px) / 6px 1px no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) calc(100% - 8px) 100% / 1px 6px no-repeat;
+  transition: --crop-c var(--d-pop) var(--ease-out), inset var(--d-pop) var(--ease-out);
+}
+a.card:hover, a.card:focus-visible { --lamp-a: 1; transform: translateY(-3px); box-shadow: 0 0 0 1px var(--edge), var(--shadow-lift); }
+a.card:hover::after, a.card:focus-visible::after { --crop-c: var(--live); inset: -11px; }
 a.card:active { transform: translateY(-1px) scale(.995); transition-duration: 60ms; }
-a.card:focus-visible { outline-offset: 4px; }
+a.card:focus-visible { outline-offset: 6px; }
 .card__cover {
   position: relative;
   aspect-ratio: 16 / 10;
   margin: var(--s-2) var(--s-2) 0;
-  border-radius: calc(var(--r-3) - var(--s-2));
+  border-radius: 2px;
   background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--rule);
   overflow: hidden;
 }
-.card__cover canvas, .card__cover svg { width: 100%; height: 100%; }
-.card__body { display: grid; gap: var(--s-2); padding: var(--s-4) var(--s-5) var(--s-5); }
+.card__cover canvas, .card__cover svg { width: 100%; height: 100%; transition: transform var(--d-layout) var(--ease-out); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.card:hover .card__cover canvas { transform: translate(calc(var(--tx, 0) * -4px), calc(var(--ty, 0) * -3px)) scale(1.03); }
+}
+.card__body { position: relative; display: grid; gap: var(--s-2); padding: var(--s-4) var(--s-5) var(--s-5); }
 .card__title { font-size: var(--t-h3); line-height: var(--t-h3-lh); font-weight: var(--w-strong); letter-spacing: -0.01em; text-wrap: balance; }
 .card__meta { font-size: var(--t-small); color: var(--ink-3); }
 
@@ -619,29 +681,29 @@ a.card:focus-visible { outline-offset: 4px; }
 .theme-switch__btn svg { width: 22px; height: 22px; }
 .theme-switch .menu { right: 0; top: calc(100% + 8px); }
 
-/* theme change: ink fills the print lines from the button (view transition) */
+/* theme change: the new light is printed line by line, spreading from the button.
+   Long, with a wide soft front, so the lines at the edge are half-ink and the page never snaps. */
 @property --ink-line { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @property --ink-reach { syntax: "<length>"; inherits: false; initial-value: 0px; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 html.theme-ink::view-transition-new(root) {
   -webkit-mask-image:
     repeating-linear-gradient(to bottom, #000 0 var(--ink-line), transparent var(--ink-line) 7px),
-    radial-gradient(circle at var(--ink-x, 100%) var(--ink-y, 0%), #000 var(--ink-reach), transparent calc(var(--ink-reach) + 80px));
+    radial-gradient(circle at var(--ink-x, 100%) var(--ink-y, 0%), #000 calc(var(--ink-reach) - 55vmax), transparent var(--ink-reach));
   -webkit-mask-composite: source-in;
   mask-image:
     repeating-linear-gradient(to bottom, #000 0 var(--ink-line), transparent var(--ink-line) 7px),
-    radial-gradient(circle at var(--ink-x, 100%) var(--ink-y, 0%), #000 var(--ink-reach), transparent calc(var(--ink-reach) + 80px));
+    radial-gradient(circle at var(--ink-x, 100%) var(--ink-y, 0%), #000 calc(var(--ink-reach) - 55vmax), transparent var(--ink-reach));
   mask-composite: intersect;
-  animation: ink-fill var(--d-theme) var(--ease-in-out) forwards;
+  animation: ink-fill var(--d-theme) cubic-bezier(.4, 0, .2, 1) forwards;
 }
 @keyframes ink-fill {
   0% { --ink-line: 1px; --ink-reach: 0px; }
-  55% { --ink-line: 2px; --ink-reach: 150vmax; }
-  100% { --ink-line: 7.5px; --ink-reach: 160vmax; }
+  100% { --ink-line: 7.5px; --ink-reach: 230vmax; }
 }
 /* fallback when view transitions are missing: a short change of light, never a cut */
 html.theme-fade, html.theme-fade body, html.theme-fade * {
-  transition: background-color 280ms var(--ease-out), color 280ms var(--ease-out), border-color 280ms var(--ease-out), fill 280ms var(--ease-out) !important;
+  transition: background-color 600ms var(--ease-in-out), color 600ms var(--ease-in-out), border-color 600ms var(--ease-in-out), fill 600ms var(--ease-in-out) !important;
 }
 
 /* decorative layers (signature fields, covers' animation) */
@@ -664,5 +726,6 @@ html.theme-fade, html.theme-fade body, html.theme-fade * {
 }
 @media (forced-colors: active) {
   .btn, .input, .chip, .pill, .card { border: 1px solid CanvasText; }
+  .card::after { display: none; }
   :focus-visible { outline-color: Highlight; }
 }
