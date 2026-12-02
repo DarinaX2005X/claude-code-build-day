@@ -105,7 +105,7 @@ function buildTile(a, env, { isNew, prev }) {
   el.append(h('div', { class: 'cm-attempt__head' },
     svg(glyph(name, { size: 28 }), '', 28),
     h('span', { class: 'cm-attempt__who' }, `Attempt ${a.n}`),
-    a.channel ? h('span', { class: 'cm-chip cm-chip--static' }, svg(icon(channelIconName(kind), { size: 16 })), humanize(a.channel)) : null,
+    a.channel ? h('span', { class: 'cm-chip cm-chip--static rb-chan', 'aria-label': humanize(a.channel), title: humanize(a.channel) }, svg(icon(channelIconName(kind), { size: 16 })), h('span', { class: 'rb-chan__t' }, humanize(a.channel))) : null,
   ));
 
   const body = h('div', { class: 'rb-tile__body' });

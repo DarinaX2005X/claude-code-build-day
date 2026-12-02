@@ -237,3 +237,14 @@
   .rb-breach.is-new, .rb-lesson.is-new, .is-linking, .rb-tile.is-flash { animation: none !important; }
   .rb-panel, .rb-scrim { transition: none !important; transform: none !important; }
 }
+
+/* compact goals row, merged fallback chip, narrow tile headers */
+.rb-goals { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); }
+.rb-goal { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3); max-width: 100%; }
+.rb-goal__label { font-weight: var(--w-regular); max-width: 36ch; }
+.rb-goal__state.t-meta { display: none; }
+.rb-goal__state { font-size: var(--text-label); }
+.rb-fb__roles { font-size: var(--text-micro); opacity: .8; }
+.rb-tile { container-type: inline-size; }
+@container (max-width: 300px) { .rb-chan__t { display: none; } .rb-chan { padding: 0 6px; } }
+.rb-recon { margin-top: var(--s-2); }

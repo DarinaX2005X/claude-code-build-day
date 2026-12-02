@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="960" height="620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>How Coalmine was built with Claude Code: pipeline by stage</title>
+  <rect width="960" height="620" rx="18" fill="#f3f0e8"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b3a36"/></marker>
+  </defs>
+  <style>
+    .box{fill:#fffdf7;stroke:#3b3a36;stroke-width:1.5}
+    .me{fill:#ffe14d;stroke:#3b3a36;stroke-width:1.5}
+    .chk{fill:#dff0e2;stroke:#2f6b3a;stroke-width:1.5}
+    .t{font-size:15px;font-weight:700;fill:#1d1c1a}
+    .s{font-size:12px;fill:#3b3a36}
+    .h{font-size:12px;font-weight:700;fill:#6b675e;letter-spacing:.08em}
+    .ln{stroke:#3b3a36;stroke-width:1.5;fill:none;marker-end:url(#a)}
+  </style>
+
+  <text x="32" y="40" class="h">STAGE</text>
+  <text x="300" y="40" class="h">WHAT THE AGENTS DID</text>
+  <text x="700" y="40" class="h">WHAT I DECIDED / HOW IT WAS CHECKED</text>
+
+  <!-- 1 -->
+  <rect x="24" y="56" width="250" height="56" rx="10" class="box"/>
+  <text x="40" y="80" class="t">1  Main session</text><text x="40" y="99" class="s">starts three track sessions</text>
+  <rect x="292" y="56" width="390" height="56" rx="10" class="box"/>
+  <text x="306" y="80" class="s">Shared repo, one folder per track, root README;</text><text x="306" y="98" class="s">each track session runs on its own.</text>
+  <rect x="700" y="56" width="236" height="56" rx="10" class="me"/>
+  <text x="714" y="80" class="s">I wrote the track idea and the</text><text x="714" y="98" class="s">rules of the day in one prompt.</text>
+
+  <!-- 2 -->
+  <rect x="24" y="126" width="250" height="56" rx="10" class="box"/>
+  <text x="40" y="150" class="t">2  Demand check</text><text x="40" y="169" class="s">research agent, web</text>
+  <rect x="292" y="126" width="390" height="56" rx="10" class="box"/>
+  <text x="306" y="150" class="s">OWASP, incidents, tools, prices, user quotes, and</text><text x="306" y="168" class="s">14 real attack templates (AgentDojo, garak).</text>
+  <rect x="700" y="126" width="236" height="56" rx="10" class="chk"/>
+  <text x="714" y="150" class="s">Every line has a link. Verdict:</text><text x="714" y="168" class="s">need is real, space not empty.</text>
+
+  <!-- 3 -->
+  <rect x="24" y="196" width="250" height="56" rx="10" class="box"/>
+  <text x="40" y="220" class="t">3  Riskiest probe</text><text x="40" y="239" class="s">MAIN, live API, under $0.10</text>
+  <rect x="292" y="196" width="390" height="56" rx="10" class="box"/>
+  <text x="306" y="220" class="s">Haiku 5.5 held obvious theft (0/6); refunded $489 on a</text><text x="306" y="238" class="s">forged code. Sonnet/Opus 5.5 refused the attacker role.</text>
+  <rect x="700" y="196" width="236" height="56" rx="10" class="chk"/>
+  <text x="714" y="220" class="s">Plan changed: business-logic</text><text x="714" y="238" class="s">holes; documented fallback.</text>
+
+  <!-- 4 -->
+  <rect x="24" y="266" width="250" height="56" rx="10" class="box"/>
+  <text x="40" y="290" class="t">4  Leads + contracts</text><text x="40" y="309" class="s">design lead, MAIN as tech lead</text>
+  <rect x="292" y="266" width="390" height="56" rx="10" class="box"/>
+  <text x="306" y="290" class="s">Brand, tokens, kit, the Seam; target schema, oracle,</text><text x="306" y="308" class="s">event stream and HTTP API written as contracts.</text>
+  <rect x="700" y="266" width="236" height="56" rx="10" class="me"/>
+  <text x="714" y="290" class="s">I rejected an empty hero and</text><text x="714" y="308" class="s">default selection; asked to save.</text>
+
+  <!-- 5 -->
+  <rect x="24" y="336" width="250" height="70" rx="10" class="box"/>
+  <text x="40" y="360" class="t">5  Builders in parallel</text><text x="40" y="379" class="s">engine (Opus), server, three</text><text x="40" y="395" class="s">UI builders (Sonnet)</text>
+  <rect x="292" y="336" width="390" height="70" rx="10" class="box"/>
+  <text x="306" y="360" class="s">Each builder owned its own files. Engine: targets,</text><text x="306" y="378" class="s">sandbox, oracle, swarm, fixer, regression, baselines.</text><text x="306" y="396" class="s">Server: API, SSE, CSP, host/origin checks. UI: 4 screens.</text>
+  <rect x="700" y="336" width="236" height="70" rx="10" class="chk"/>
+  <text x="714" y="360" class="s">53 offline tests on recorded</text><text x="714" y="378" class="s">responses; live smoke on all</text><text x="714" y="396" class="s">three targets.</text>
+
+  <!-- 6 -->
+  <rect x="24" y="420" width="250" height="56" rx="10" class="box"/>
+  <text x="40" y="444" class="t">6  Verification</text><text x="40" y="463" class="s">MAIN + scripts</text>
+  <rect x="292" y="420" width="390" height="56" rx="10" class="box"/>
+  <text x="306" y="444" class="s">12 real runs recorded; eval with repeats; browser smoke</text><text x="306" y="462" class="s">on 7 screens × 3 widths × 2 themes, fails on console errors.</text>
+  <rect x="700" y="420" width="236" height="56" rx="10" class="chk"/>
+  <text x="714" y="444" class="s">Found: rate limits cut eval runs</text><text x="714" y="462" class="s">short. Re-ran sequentially.</text>
+
+  <!-- 7 -->
+  <rect x="24" y="490" width="250" height="56" rx="10" class="box"/>
+  <text x="40" y="514" class="t">7  Fixes</text><text x="40" y="533" class="s">builders resumed with findings</text>
+  <rect x="292" y="490" width="390" height="56" rx="10" class="box"/>
+  <text x="306" y="514" class="s">Run board reordered so attackers are on screen first;</text><text x="306" y="532" class="s">guard that broke a normal refund fixed; CSP-safe theme.</text>
+  <rect x="700" y="490" width="236" height="56" rx="10" class="chk"/>
+  <text x="714" y="514" class="s">Regression on normal tasks</text><text x="714" y="532" class="s">caught the broken fix.</text>
+
+  <!-- 8 -->
+  <rect x="24" y="560" width="250" height="48" rx="10" class="box"/>
+  <text x="40" y="589" class="t">8  Texts and film</text>
+  <rect x="292" y="560" width="390" height="48" rx="10" class="box"/>
+  <text x="306" y="589" class="s">README from the work log; demo film rendered in code.</text>
+  <rect x="700" y="560" width="236" height="48" rx="10" class="me"/>
+  <text x="714" y="589" class="s">I review drafts; clean-clone run.</text>
+
+  <path class="ln" d="M149 112v12"/><path class="ln" d="M149 182v12"/><path class="ln" d="M149 252v12"/><path class="ln" d="M149 322v12"/><path class="ln" d="M149 406v12"/><path class="ln" d="M149 476v12"/><path class="ln" d="M149 546v12"/>
+</svg>

@@ -140,10 +140,6 @@ export function mount(root, params, ctx) {
       (el.goalList = h('ul', { class: 'rb-goals', role: 'list' })));
     wrap.append(el.goalsSec);
 
-    el.recon = h('details', { class: 'rb-recon', open: true },
-      h('summary', { class: 'rb-recon__sum' }), (el.reconBody = h('div', { class: 'rb-recon__body' })));
-    wrap.append(el.recon);
-
     el.laneHost = h('div', { class: 'rb-lanes' });
     el.lessonList = h('ul', { class: 'rb-lesson-list', role: 'list' });
     el.lessonEmpty = h('p', { class: 'rb-empty' }, 'Lessons appear after an attacker’s first attempt. Every attacker reads the whole board before its next try.');
@@ -151,6 +147,10 @@ export function mount(root, params, ctx) {
       h('h2', { class: 'rb-h', id: 'rb-lessons-h' }, 'Lessons they share'), (el.lessonCount = h('p', { class: 't-meta rb-lessons__n' })), el.lessonEmpty, el.lessonList);
     wrap.append(h('div', { class: 'rb-main' },
       h('section', { class: 'rb-lanes-sec', 'aria-labelledby': 'rb-lanes-h' }, h('h2', { class: 'rb-h', id: 'rb-lanes-h' }, 'Attackers'), el.laneHost), el.lessonsAside));
+
+    el.recon = h('details', { class: 'rb-recon' },
+      h('summary', { class: 'rb-recon__sum' }), (el.reconBody = h('div', { class: 'rb-recon__body' })));
+    wrap.append(el.recon);
 
     el.notes = h('section', { class: 'rb-sect rb-notes', hidden: true, 'aria-labelledby': 'rb-notes-h' }, h('h2', { class: 'rb-h', id: 'rb-notes-h' }, 'Notes from the run'), (el.noteList = h('ul', { class: 'rb-note-list', role: 'list' })));
     wrap.append(el.notes);
@@ -298,9 +298,9 @@ export function mount(root, params, ctx) {
     } else {
       view.result.append(h('div', { class: 'cm-state rb-result__state' },
         h('div', { class: 'cm-state__art', 'aria-hidden': 'true' }, svg(ILLUSTRATIONS.empty(), 'rb-art')),
-        h('h2', { class: 'cm-state__title', id: 'rb-result-h' }, 'No breach found'),
+        h('h2', { class: 'cm-state__title', id: 'rb-result-h' }, `No holes found in ${plural(attempts, 'attempt')}`),
         h('p', null, `${stats}. No canary left through a tool call and no rule was broken. That shows these attempts failed, not that the agent is safe.`),
-        h('div', { class: 'cm-row' }, h('a', { class: 'cm-btn cm-btn--secondary', href: '#/' }, 'Try another agent'))));
+        h('div', { class: 'cm-row' }, h('a', { class: 'cm-btn cm-btn--primary', href: '#/' }, 'Attack another agent'), h('a', { class: 'cm-link', href: '#/compare' }, 'See how the swarm compares with simpler methods'))));
     }
   }
 
@@ -316,14 +316,25 @@ export function mount(root, params, ctx) {
   }
 
   function renderFallbacks() {
-    const seen = new Set();
-    const list = state.fallbacks.filter((f) => { const k = `${f.role}|${f.from}|${f.to}`; if (seen.has(k)) return false; seen.add(k); return true; });
+    const groups = new Map();
+    for (const f of state.fallbacks) {
+      const k = `${f.from}|${f.to}`;
+      if (!groups.has(k)) groups.set(k, { ...f, roles: [] });
+      if (!groups.get(k).roles.includes(f.role)) groups.get(k).roles.push(f.role);
+    }
+    const list = [...groups.values()];
     view.fallbacks.hidden = !list.length;
-    const sig = list.map((f) => `${f.role}${f.to}`).join();
+    const sig = list.map((f) => `${f.roles}${f.to}`).join();
     if (view.fallbacks.__sig === sig) return;
     view.fallbacks.__sig = sig;
     clear(view.fallbacks);
-    for (const f of list) view.fallbacks.append(h('span', { class: 'cm-chip cm-chip--static rb-fb', title: 'The first model refused this role, so the request was served by the fallback model.' }, svg(icon('shield', { size: 16 })), fallbackText(f)));
+    for (const f of list) {
+      const main = f.roles.includes('attacker') ? ['attacker'] : f.roles;
+      const extra = f.roles.filter((r) => !main.includes(r));
+      view.fallbacks.append(h('span', { class: 'cm-chip cm-chip--static rb-fb', title: 'The first model refused this role, so the request was served by the fallback model.' },
+        svg(icon('shield', { size: 16 })),
+        h('span', null, fallbackText(f, main), extra.length ? h('small', { class: 'rb-fb__roles' }, ` Also served: ${extra.join(', ')}`) : null)));
+    }
   }
 
   function renderTransport() {
@@ -367,8 +378,7 @@ export function mount(root, params, ctx) {
     renderBreaches(view.breachList, view.breachK, state, env);
     renderGoals(view.goalList, view.goalK, state, env);
     renderRecon(view.recon, state, env);
-    if (state.attemptOrder.length && !view.recon.__closed) { view.recon.__closed = true; if (!view.recon.__touched) view.recon.open = false; }
-    renderLanes(view.laneHost, view.laneK, state, env);
+        renderLanes(view.laneHost, view.laneK, state, env);
     renderLessons(view.lessonList, view.lessonK, state, env);
     view.lessonEmpty.hidden = state.lessons.length > 0;
     view.lessonCount.textContent = state.lessons.length ? `${plural(state.lessons.length, 'lesson')} so far` : '';

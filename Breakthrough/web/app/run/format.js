@@ -9,10 +9,10 @@ export function prettyModel(id) {
   return `${cap(m[1])} ${m[2]}${m[3] ? `.${m[3]}` : ''}`;
 }
 
-export function fallbackText(fb) {
+export function fallbackText(fb, roles) {
   const why = !fb.category || /cyber|refus/i.test(fb.category) ? 'cyber safeguard' : String(fb.category).replace(/_/g, ' ');
-  const role = fb.role === 'attacker' ? '' : `${fb.role}: `;
-  return `${role}${prettyModel(fb.from)} declined (${why}) → ${prettyModel(fb.to)}`;
+  const r = roles && roles.length ? roles : [fb.role];
+  return `${prettyModel(fb.from)} declined the ${r.join(' and ')} role (${why}) → served by ${prettyModel(fb.to)}`;
 }
 
 export const money = (usd) => {
