@@ -348,3 +348,9 @@
 .fig__plot.is-drawing .plot__live { animation: bv-draw 950ms var(--ease-in-out); }
 @keyframes bv-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .fig__plot .plot__legend li[data-key] { cursor: default; }
+.attempt__why { flex-basis: 100%; font-family: var(--font-serif); font-size: var(--t-small); color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* tabular figures only where numbers are compared or tick; costs read better proportional */
+.bv-meter [data-cost], .attempt__by, .proof__cost, .bv-outcome__count { font-variant-numeric: proportional-nums lining-nums; }
+.fig__check { container-type: inline-size; }
+@container (max-width: 459px) { .ruler__zone span { display: none; } }

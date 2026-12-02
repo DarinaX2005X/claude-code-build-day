@@ -34,11 +34,51 @@ The main path, end to end, with no hidden manual steps:
 
 ### Accuracy on real papers
 
-EVAL_TABLE
+<!-- eval -->
+I ran the whole pipeline live on 8 real arXiv papers from different fields (2026-12-02, Sonnet 5.5 for reading, digitizing and building, Haiku 5.5 for writing). The pipeline chose the figures itself. Error is the RMSE between the simulation at the paper's parameters and the points read off the printed figure, as a share of the y-axis span.
+
+| Paper | Field | Figure | Result | Error | Attempts |
+| --- | --- | --- | --- | --- | --- |
+| [2609.21904](https://arxiv.org/abs/2609.21904) | epidemiology | Figure 4 | reproduced | 3.2% | 1 |
+| [2609.21904](https://arxiv.org/abs/2609.21904) | epidemiology | Figure 2 | reproduced | 0.2% | 1 |
+| [2102.02916](https://arxiv.org/abs/2102.02916) | nonlinear dynamics | Figure 4(a) | reproduced | 1.0% | 2 |
+| [2102.02916](https://arxiv.org/abs/2102.02916) | nonlinear dynamics | Figure 2(b) | reproduced | 4.9% | 1 |
+| [2511.08202](https://arxiv.org/abs/2511.08202) | econophysics | none | no plotted figure, said so | – | – |
+| [cond-mat/0001432](https://arxiv.org/abs/cond-mat/0001432) | econophysics | FIG. 3 | reproduced | 2.5% | 3 |
+| [cond-mat/0001432](https://arxiv.org/abs/cond-mat/0001432) | econophysics | FIG. 1 | reproduced | 5.8% | 2 |
+| [cond-mat/0111494](https://arxiv.org/abs/cond-mat/0111494) | opinion dynamics | Figure 2 | failed | 34.5% | 3 |
+| [cond-mat/0111494](https://arxiv.org/abs/cond-mat/0111494) | opinion dynamics | Figure 1 | failed | 25.4% | 3 |
+| [2407.07919](https://arxiv.org/abs/2407.07919) | dynamical systems | Figure 5 | reproduced | 4.0% | 2 |
+| [2407.07919](https://arxiv.org/abs/2407.07919) | dynamical systems | Figure 6 | failed | 27.4% | 3 |
+| [2411.17925](https://arxiv.org/abs/2411.17925) | nonlinear dynamics | Figure 4 | failed | 15.8% | 3 |
+| [2411.17925](https://arxiv.org/abs/2411.17925) | nonlinear dynamics | Figure 5 | partial | 10.9% | 3 |
+| [2003.06031](https://arxiv.org/abs/2003.06031) | epidemiology | FIG. 4 (top) | reproduced | 2.9% | 2 |
+| [2003.06031](https://arxiv.org/abs/2003.06031) | epidemiology | FIG. 2 (top, Italy) | partial | 8.6% | 3 |
+
+**8 of 14 figures reproduced, 2 partial, 4 failed.** On the first attempt only 3 were reproduced; the rest came from the repair loop. The whole set cost $2.463; the median paper took 189 s. The failures are honest: the opinion-dynamics paper shows single random runs that another seed cannot match point by point, and the Kuramoto stability paper does not state its frequency distribution or seed. The results are in [data/eval.json](data/eval.json), and every attempt is in each saved run.
+
+The reference points are themselves read off the figure by Claude, so a misreading could let a wrong figure pass. I checked the saved simulations against numbers that the papers state in their text, with no model involved:
+
+| Paper | Stated in the paper | The saved simulation gives |
+| --- | --- | --- |
+| 2407.07919, logistic map | λ(0.9) = −0.1055, λ(4) = 0.6932 | −0.110, 0.695 |
+| 2609.21904, SIR | discrete model peak about 83% on day 11 | 0.835 on day 11 |
+| 2102.02916, Kuramoto | analytic order parameter √(1−2/K) | 0.894 at K = 10 (√0.8 = 0.894) |
+| cond-mat/0001432, money | histogram height ≈ 15.5 at m ≈ 0 | 15.5 |
+<!-- /eval -->
 
 ### Compared with one prompt to a chat model
 
-BASELINE_TABLE
+<!-- baseline -->
+Could a single prompt do the same? For each of the same 14 figures I gave Claude Sonnet 5.5 the whole PDF and one request: "Build an interactive JavaScript simulation that reproduces Figure N of this paper, with the paper's parameters as defaults", with the same code contract. Its code ran in the same sandbox and was compared with the same points ([scripts/baseline.js](scripts/baseline.js), [data/baseline.json](data/baseline.json)).
+
+| | Reproduced | Partial | Failed |
+| --- | --- | --- | --- |
+| One prompt | 4 | 0 | 10 |
+| Thaw | 8 | 2 | 4 |
+
+The bigger difference is what the reader learns. A single prompt gives 14 confident interactive figures, and nothing tells you that 10 of them do not match the paper. Thaw marks every figure as reproduced, partial or failed, with the number.
+<!-- /baseline -->
 
 ## Run it locally
 

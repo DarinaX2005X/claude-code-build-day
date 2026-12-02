@@ -9,6 +9,13 @@
 //    overtaken by newer params resolves with null (callers simply skip null)
 //  - errors reject with an Error whose message is plain language
 
+// The sandbox page is loaded once and given to each frame as srcdoc (some browsers block
+// opaque-origin frames that load a URL). It carries its own CSP meta with connect-src 'none'.
+let sandboxHTML = null;
+const loadSandbox = () => (sandboxHTML ??= fetch("/sandbox.html", { credentials: "same-origin" })
+  .then((r) => { if (!r.ok) throw new Error(`sandbox ${r.status}`); return r.text(); })
+  .catch((e) => { sandboxHTML = null; throw e; }));
+
 const PARENT_TIMEOUT_MS = 4000; // the sandbox itself answers within 1.5 s; this catches a dead frame
 
 export function createSimulator(code) {
@@ -18,6 +25,7 @@ export function createSimulator(code) {
   let inflight = null; // { id, resolve, reject, timer }
   let pending = null;  // { params, resolve, reject }
   let dead = false;
+  let loadFailed = false;
 
   function makeFrame() {
     ready = false;
@@ -27,8 +35,16 @@ export function createSimulator(code) {
     frame.setAttribute("tabindex", "-1");
     frame.title = "Simulation sandbox";
     frame.hidden = true;
-    frame.src = "/sandbox.html";
-    document.body.appendChild(frame);
+    const mine = frame;
+    loadSandbox().then((html) => {
+      if (dead || frame !== mine) return;
+      mine.srcdoc = html;
+      document.body.appendChild(mine);
+    }, () => {
+      if (dead || frame !== mine) return;
+      loadFailed = true;
+      if (pending) { pending.reject(new Error("The simulation sandbox could not be loaded. Reload the page to try again.")); pending = null; }
+    });
   }
 
   function onMessage(ev) {
@@ -80,6 +96,7 @@ export function createSimulator(code) {
   return {
     run(params) {
       if (dead) return Promise.resolve(null);
+      if (loadFailed) return Promise.reject(new Error("The simulation sandbox could not be loaded. Reload the page to try again."));
       return new Promise((resolve, reject) => {
         if (pending) pending.resolve(null); // overtaken by newer params
         pending = { params, resolve, reject };

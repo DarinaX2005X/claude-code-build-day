@@ -84,7 +84,7 @@ export async function runPipeline(options) {
     const nPts = dig.series.reduce((a, s) => a + s.points.length, 0);
     say('digitize', 'found', `${fig.label}: ${dig.series.length} curves, ${nPts} points; x ${dig.axes.x.min}–${dig.axes.x.max}${dig.axes.x.scale === 'log' ? ' (log)' : ''}, y ${dig.axes.y.min}–${dig.axes.y.max}${dig.axes.y.scale === 'log' ? ' (log)' : ''}`, { figure: id, image: `${id}.png` });
     if (dig.readingNotes) say('digitize', 'note', dig.readingNotes, { figure: id });
-    emit({ type: 'digitized', figure: id, label: fig.label, axes: dig.axes, series: dig.series, image: `${id}.png` });
+    emit({ type: 'digitized', figure: id, label: fig.label, axes: dig.axes, series: dig.series.map((s) => ({ ...s, source: fig.curves.find((c) => c.key === s.key)?.source ?? 'model' })), image: `${id}.png` });
 
     // ---- 3. Build + 4. Verify, with repairs ----
     const attempts = [];

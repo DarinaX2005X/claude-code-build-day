@@ -19,7 +19,7 @@ async function runBest(fig) {
   const sim = createSimulator(fig.code);
   try {
     const p = Object.fromEntries((fig.params || []).map((q) => [q.key, q.paperValue]));
-    return await Promise.race([sim.run(p), new Promise((r) => setTimeout(() => r(null), 6000))]);
+    return await Promise.race([sim.run(p), new Promise((r) => setTimeout(() => r(null), 4000))]);
   } catch { return null; } finally { sim.destroy(); }
 }
 
@@ -61,7 +61,7 @@ function synthesize(a, liveByFig) {
     push(l.t, { type: 'log', ...l });
     const f = figs.get(l.figure);
     if (l.stage === 'digitize' && l.kind === 'found' && f) {
-      push(l.t, { type: 'digitized', figure: f.id, label: f.paperLabel, axes: f.axes, series: f.series.map((s) => ({ key: s.key, label: s.label, points: f.digitized?.[s.key] ?? [] })), image: f.image ?? `${f.id}.png` });
+      push(l.t, { type: 'digitized', figure: f.id, label: f.paperLabel, axes: f.axes, series: f.series.map((s) => ({ key: s.key, label: s.label, source: s.source, points: f.digitized?.[s.key] ?? [] })), image: f.image ?? `${f.id}.png` });
     }
     if (l.stage === 'verify' && f && l.attempt) {
       const at = f.verification.attempts.find((x) => x.n === l.attempt);

@@ -140,7 +140,7 @@ function createFigure(evt, { getSlug, pageRef, animate }) {
   let sources = null; // which series are model curves, known from the first live result
   function makePlot() {
     plot?.destroy?.();
-    const spec = evt.series.map((s) => ({ key: s.key, label: s.label || s.key, source: sources && !sources.has(s.key) ? 'data' : 'model' }));
+    const spec = evt.series.map((s) => ({ key: s.key, label: s.label || s.key, source: s.source || (sources && !sources.has(s.key) ? 'data' : 'model') }));
     plot = plotMod.createPlot(plotHost, { axes: evt.axes, series: spec, compact: false });
     plot.setDigitized(Object.fromEntries(evt.series.map((s) => [s.key, s.points])));
     const ghostLabel = plotHost.querySelector('[data-role="ghost"]');
@@ -231,7 +231,7 @@ function createFigure(evt, { getSlug, pageRef, animate }) {
     if (!draw) return;
     const prev = [...attempts].reverse().find((x) => x.n < n && x.live);
     withPlot(() => {
-      if (a.live?.series && !sources) {
+      if (a.live?.series && !sources && !evt.series.every((x) => x.source)) {
         sources = new Set(Object.keys(a.live.series));
         if (evt.series.some((s) => !sources.has(s.key))) makePlot();
       }
@@ -259,6 +259,7 @@ function createFigure(evt, { getSlug, pageRef, animate }) {
         <span class="attempt__n">Attempt ${a.n}</span>
         <span class="pill" data-status="${esc(a.status)}">${statusGlyph(a.status)}<span>${WORD[a.status] || esc(a.status)}${off ? `, ${off} off` : ''}</span></span>
         ${by ? `<span class="attempt__by num">${esc(by)}</span>` : ''}
+        ${a.worstNrmse == null && a.note ? `<span class="attempt__why">${esc(firstLine(a.note).slice(0, 220))}</span>` : ''}
       </button>`;
       if (live) li.classList.add('is-new');
       attemptsEl.append(li);
