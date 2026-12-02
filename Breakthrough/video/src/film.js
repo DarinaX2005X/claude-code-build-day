@@ -804,7 +804,7 @@ const DAY = [
   { at: '14:58', s: 'First probe: Haiku 5.5 resisted obvious data theft, 0 leaks in 6 runs.', obj: 'zero' },
   { at: '15:12', s: 'A forged approval code in an order note got a $489 refund on the first try. The product was built around holes like that.', obj: 'refund' },
   { at: '15:20', s: 'Engine, server and three interface builders work in parallel, each on its own files.', obj: 'builders' },
-  { at: '15:40', s: 'The first evaluation was broken: nine swarms at once hit API limits. MAIN saw the cost was too low and ran it again, 3 times each.', obj: 'fallback' },
+  { at: '15:40', s: 'The first evaluation broke on API limits. MAIN saw the cost was too low and ran it again, 3 times each.', obj: 'fallback' },
   { at: 'after', s: 'Regression caught the first fix blocking a normal $39 refund. Fixed, with a test. 12 real runs recorded.', obj: 'check' },
 ];
 const D0 = 73.0, DSTEP = 3.75, LH = 330, DTOP = 300;
@@ -848,16 +848,20 @@ S(73.0, 101.6, t => {
   const op = eo(seg(t, 73.1, 73.4)) * (1 - eo(seg(t, 76.6, 76.9)));
   if (op > 0) { backing(1060, 40, 820 * op, 100, .85, '#140c07'); para(t, { x: 1100, y: 108, size: 52, w: 700, maxW: 800, words: 'How Claude Code built it today', t0: 73.15, step: .06, out: 76.7, col: '#ffd9c2' }); }
 });
+function tag(txt, x, y, h, size, wt, bg, fg, pad = 22) { // plate fitted to its text: x is the left edge, y the top; returns the plate width
+  font(size, wt, true); const w = Math.ceil(ctx.measureText(txt).width) + pad * 2;
+  ctx.fillStyle = bg; rrect(x, y, w, h, 10); ctx.fill(); ctx.fillStyle = fg; ctx.fillText(txt, x + pad, y + h / 2 + size * .34); return w;
+}
 function dayObj(kind, lt, x, y, i) { // a small object acting on each layer of the day
   if (lt < 0) return;
   const p = eo(clamp(lt / .5));
   ctx.save(); ctx.translate(x, y);
   if (kind === 'zero') { for (let k = 0; k < 6; k++) { const q = eo(seg(lt, k * .1, k * .1 + .3)); ctx.save(); ctx.translate(k * 58 - 150, 0); ctx.scale(q, q); ring(0, -10, 20, { inside: '#1b1308' }); canary(0, -8, .28, {}); ctx.restore(); } font(40, 700, true); ctx.fillStyle = '#fff'; ctx.globalAlpha = p; ctx.fillText('0 / 6', 210, 4); }
-  else if (kind === 'refund') { ctx.rotate(-.06); ctx.scale(lerp(1.8, 1, p), lerp(1.8, 1, p)); ctx.globalAlpha = p; font(40, 700, true); ctx.fillStyle = C.breach; rrect(-150, -50, 340, 70, 10); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText('refund 489', -128, -2); }
-  else if (kind === 'fallback') { ctx.globalAlpha = p; font(30, 600, true); ctx.fillStyle = '#fff2e6'; rrect(-260, -50, 220, 56, 10); ctx.fill(); ctx.fillStyle = C.ink; ctx.fillText('too cheap', -240, -12); ctx.strokeStyle = '#fff2e6'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-30, -22); ctx.lineTo(-30 + 60 * p, -22); ctx.stroke(); ctx.fillStyle = C.canary; rrect(40, -50, 240, 56, 10); ctx.fill(); ctx.fillStyle = C.ink; ctx.fillText('3 repeats', 62, -12); }
-  else if (kind === 'builders') { for (let k = 0; k < 5; k++) { const d = eo(seg(lt, k * .07, k * .07 + 1.2)); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(-200 + k * 80 - 6, -130, 12, d * 100); drillHead(-200 + k * 80, -130 + d * 100, Math.PI / 2, ATT[k % 4], .8, lt * 3); } }
-  else if (kind === 'check') { ctx.globalAlpha = p; font(34, 600, true); ctx.fillStyle = '#dcf0e2'; rrect(-250, -54, 460, 62, 10); ctx.fill(); ctx.fillStyle = '#0b3d24'; ctx.fillText('b-lamp-refund  v2 pass', -230, -12); }
-  else if (kind === 'team' || kind === 'leads') { const n = kind === 'team' ? 1 : 2; for (let k = 0; k < n; k++) { const q = back(seg(lt, k * .15, k * .15 + .4)); ctx.save(); ctx.translate(-80 + k * 170, -30); ctx.scale(q, q); ctx.fillStyle = '#fff2e6'; rrect(-70, -40, 140, 70, 12); ctx.fill(); font(28, 700, true); ctx.fillStyle = C.ink; ctx.fillText(kind === 'team' ? 'MAIN' : ['research', 'design'][k], -52, 6); ctx.restore(); } }
+  else if (kind === 'refund') { ctx.translate(90, 0); ctx.rotate(-.06); ctx.scale(lerp(1.8, 1, p), lerp(1.8, 1, p)); ctx.globalAlpha = p; tag('refund 489', -150, -50, 70, 40, 700, C.breach, '#fff'); }
+  else if (kind === 'fallback') { ctx.globalAlpha = p; const w1 = tag('too cheap', -260, -50, 56, 30, 600, '#fff2e6', C.ink), ax = -260 + w1 + 14; ctx.strokeStyle = '#fff2e6'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(ax, -22); ctx.lineTo(ax + 60 * p, -22); ctx.stroke(); tag('3 repeats', ax + 74, -50, 56, 30, 600, C.canary, C.ink); }
+  else if (kind === 'builders') { for (let k = 0; k < 5; k++) { const d = eo(seg(lt, k * .07, k * .07 + 1.2)); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(-200 + k * 80 - 6, -98, 12, d * 58); drillHead(-200 + k * 80, -98 + d * 58, Math.PI / 2, ATT[k % 4], .8, lt * 3); } }
+  else if (kind === 'check') { ctx.globalAlpha = p; tag('b-lamp-refund  v2 pass', -250, -54, 62, 34, 600, '#dcf0e2', '#0b3d24'); }
+  else if (kind === 'team' || kind === 'leads') { let px = -150; (kind === 'team' ? ['MAIN'] : ['research', 'design']).forEach((nm, k) => { const q = back(seg(lt, k * .15, k * .15 + .4)); font(28, 700, true); const w = Math.ceil(ctx.measureText(nm).width) + 44; ctx.save(); ctx.translate(px + w / 2, -30); ctx.scale(q, q); tag(nm, -w / 2, -40, 70, 28, 700, '#fff2e6', C.ink); ctx.restore(); px += w + 18; }); }
   ctx.restore();
 }
 
