@@ -25,7 +25,7 @@ I upload the spreadsheet that money depends on, such as a price quote, a cost es
 **How it is done today.**
 - **Keep running the sheet.** Tools like SpreadsheetWeb ($30 to $120 a month) run the workbook on their own clone of Excel. The logic stays as opaque as before, and nobody checks it.
 - **Rebuild by hand.** Power Apps ($20 per user a month), Glide, or a freelancer who rewrites the calculator, which people pay for on Fiverr. A developer on Hacker News described the catch: developers "are less likely to have time to fully understand the business logic in order to translate them accurately into code" ([HN](https://news.ycombinator.com/item?id=34364393)). Another wrote that a spreadsheet tool usually outlives "the one person that understood what the original was doing" ([HN](https://news.ycombinator.com/item?id=7804885)).
-- **Ask a chatbot.** A single prompt like "convert this Excel to Python" gives plausible code in seconds, but nothing checks it against the sheet. I measured this twice. Inside the product, Claude's first draft is exactly what one prompt gives, and it matched the sheet completely on 34 of the 50 workbooks. Outside the product, I gave the same model the whole sheet in one plain request and no repair step (`eval/baseline.js`, 10 workbooks): it matched fully on 9 of 10, and on the tenth it silently differed from the sheet on 333 of 10,000 inputs. The code looked fine and nobody would have known. The model translates well most of the time. What was missing is a way to know which time.
+- **Ask a chatbot.** A single prompt like "convert this Excel to Python" gives plausible code in seconds, but nothing checks it against the sheet. I measured this twice. Inside the product, Claude's first draft is exactly what one prompt gives, and it matched the sheet completely on 34 of the 50 workbooks. Outside the product, I gave the same model the whole sheet in one plain request and no repair step (`eval/baseline.js`, 52 workbooks): it matched fully on 39 of 52, and on the other 13 it silently gave different answers, on 10 of them for nearly every input. The code looked fine and nobody would have known. The model translates well most of the time. What was missing is a way to know which time.
 
 None of the tools I found proves that the result equals the spreadsheet, reports the spreadsheet's own errors by cell, or shows how behaviour changed between versions. Sources and prices are in [docs/research.md](docs/research.md).
 
@@ -81,17 +81,15 @@ To run it again: `node eval/run.js` (options `--limit N`, `--only name`, `--conc
 
 ### One prompt in a chat against Tieout
 
-[eval/baseline-results.json](eval/baseline-results.json) covers 10 workbooks. The one-prompt side gets the whole sheet dump and a plain request, with no dependency hints, no Excel helper functions and no repair. Its answer is then checked with the same 10,000 input proof.
+[eval/baseline-results.json](eval/baseline-results.json) covers all 52 workbooks with a saved Tieout run (the 50 Enron workbooks plus the version files). The one-prompt side gets the whole sheet dump and a plain request, with no dependency hints, no Excel helper functions and no repair. Its answer is then checked with the same 10,000 input proof.
 
 | | One prompt | Tieout |
 |---|---|---|
-| Workbooks fully matching the sheet | 9 of 10 | 10 of 10 |
-| Average share of inputs that match | 99.67% | 100% |
+| Workbooks fully matching the sheet | 39 of 52 | 52 of 52 |
+| Average share of inputs that match | 80.8% | 100% |
 | Knows which sheets are wrong | No | Yes, the proof says so |
 
-The miss was the FP&L operating margin sheet: 333 of 10,000 inputs differ, with no warning anywhere. Re-run: `node eval/baseline.js` (about $0.40 for these 10, API key needed).
-
-<!-- Main session: the 49 sheet baseline was still running when this was written. If eval/baseline-results.json now has more workbooks, update this table and the numbers in sections 1 and the top block. -->
+Every one-prompt program ran without an error, so nothing looked wrong. On 13 workbooks it silently gave different answers: on 10 of them for nearly every input, on the FP&L operating margin sheet for 383 of 10,000 inputs, on two others for 2 of 10,000. Re-run: `node eval/baseline.js` (about $1.90 for all 52, API key needed).
 
 ### Checking the checker
 
