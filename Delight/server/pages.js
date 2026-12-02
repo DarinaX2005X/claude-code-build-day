@@ -130,7 +130,7 @@ export function landingPage(template, examples, origin) {
 <link rel="alternate" type="application/json" href="/api/examples" title="The articles as JSON">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thaw: papers whose figures you can move">
-<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 <meta name="color-scheme"`;
   return template.replace('<meta name="color-scheme"', () => head).replace(/(<ul class="ex-grid"[\s\S]*?<\/ul>)/, (m) => `${m}\n      <noscript><ul>\n        ${links}\n      </ul></noscript>`);
 }
