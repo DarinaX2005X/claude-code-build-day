@@ -83,8 +83,8 @@
   /* ---------- light: limestone ---------- */
   color-scheme: light;
   --canvas: #EEEDE6;
-  --surface: #F8F7F2;
-  --raised: #FDFCF8;
+  --surface: #F4F2EA;
+  --raised: #F8F6EF;
   --inset: #E4E2D9;
   --line: #D6D3C8;
   --line-strong: #8C877A;
@@ -120,6 +120,15 @@
 
   --blocked-ink: #464B55;
   --blocked-tint: #E4E2D9;
+
+
+  /* material: the same rock grain as the Seam, laid on the page and on every card */
+  --tex-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .38  0 0 0 .75 -.32'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tex-grain-o: .55;
+  --lamp: rgba(255, 248, 225, .7);       /* the light a pointer carries over a surface */
+  --lamp-edge: rgba(26, 29, 35, .55);    /* card edge under the lamp */
+  --accent-ink: var(--ink);              /* links and key figures; canary in the dark */
+  --card-light: radial-gradient(130% 90% at 0% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 55%);
 
   /* shadows: one light, from above-left */
   --shadow-rest: 0 1px 0 rgba(26, 29, 35, .05), 0 1px 2px rgba(26, 29, 35, .06), 0 10px 24px -14px rgba(60, 52, 30, .22);
@@ -167,7 +176,7 @@
     --seam-0: #232830; --seam-1: #2A3039; --seam-2: #20252C; --seam-3: #2E343E;
     --seam-4: #08090B; --seam-5: #272D36; --seam-6: #1F242B; --seam-7: #333A46;
     --seam-bed: rgba(255, 255, 255, .06); --seam-void: #050607; --seam-void-edge: rgba(255, 255, 255, .22);
-    --seam-grain: .10;
+    --seam-grain: .10; --tex-grain-o: .9; --lamp: rgba(255, 225, 58, .10); --lamp-edge: rgba(255, 225, 58, .8); --accent-ink: var(--canary); --card-light: radial-gradient(130% 90% at 0% 0%, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 55%);
     --id-1: #7EA6E6; --id-2: #5CC2C0; --id-3: #C08AD6; --id-4: #EE9468;
     --id-5: #A9BF5A; --id-6: #8C98E8; --id-7: #DE8AAA; --id-8: #9DB2BE;
   }
@@ -190,13 +199,13 @@
   --seam-0: #232830; --seam-1: #2A3039; --seam-2: #20252C; --seam-3: #2E343E;
   --seam-4: #08090B; --seam-5: #272D36; --seam-6: #1F242B; --seam-7: #333A46;
   --seam-bed: rgba(255, 255, 255, .06); --seam-void: #050607; --seam-void-edge: rgba(255, 255, 255, .22);
-  --seam-grain: .10;
+  --seam-grain: .10; --tex-grain-o: .9; --lamp: rgba(255, 225, 58, .10); --lamp-edge: rgba(255, 225, 58, .8); --accent-ink: var(--canary); --card-light: radial-gradient(130% 90% at 0% 0%, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 55%);
   --id-1: #7EA6E6; --id-2: #5CC2C0; --id-3: #C08AD6; --id-4: #EE9468;
   --id-5: #A9BF5A; --id-6: #8C98E8; --id-7: #DE8AAA; --id-8: #9DB2BE;
 }
 .theme-light {
   color-scheme: light;
-  --canvas: #EEEDE6; --surface: #F8F7F2; --raised: #FDFCF8; --inset: #E4E2D9;
+  --canvas: #EEEDE6; --surface: #F4F2EA; --raised: #F8F6EF; --inset: #E4E2D9;
   --line: #D6D3C8; --line-strong: #8C877A;
   --ink: #1A1D23; --ink-2: #464B55; --ink-3: #5E626B;
   --canary: #FFE433; --canary-ledge: #CDB219; --mark-tile: #1A1D23; --mark-rock: #EEEDE6; --on-canary: #1A1D23;
@@ -212,7 +221,7 @@
   --seam-0: #E3DFD1; --seam-1: #D6CFBB; --seam-2: #E6E1D2; --seam-3: #CBC2AA;
   --seam-4: #2A2D33; --seam-5: #C2B9A0; --seam-6: #D2CAB4; --seam-7: #B5AC93;
   --seam-bed: rgba(70, 60, 40, .16); --seam-void: #6F6757; --seam-void-edge: rgba(255, 255, 255, .55);
-  --seam-grain: .07;
+  --seam-grain: .07; --tex-grain-o: .55; --lamp: rgba(255, 248, 225, .7); --lamp-edge: rgba(26, 29, 35, .55); --accent-ink: var(--ink); --card-light: radial-gradient(130% 90% at 0% 0%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 55%);
   --id-1: #3E6FB0; --id-2: #2B8C8C; --id-3: #8A4F9E; --id-4: #B5603A;
   --id-5: #6B7F2A; --id-6: #4C5BA8; --id-7: #9C5070; --id-8: #5F7480;
 }

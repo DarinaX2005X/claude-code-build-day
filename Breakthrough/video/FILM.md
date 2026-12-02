@@ -1,0 +1,50 @@
+# Coalmine demo film
+
+Product and occasion: Coalmine, Breakthrough track, Claude Code Build Day Astana, 2 Dec 2026. Jury film, at most 2:00, 1920×1080. English copy.
+
+## Idea
+
+The film most agents would make: a title card, then a scroll through the dashboard with captions, then a slide of numbers. Not this one.
+
+Idea: **the canary is the witness, and the film follows it.** Your agent is a rock section, its data is a canary in a chamber in the coal seam. Attackers drill tunnels through the layers your agent reads. The canary only ever leaves through a real tool call, and wherever it flies the film goes: out of the rock and into the real interface, out of the interface into the tool call, back into the rock where green stitches seal the tunnels. Words are strata: every sentence that matters lands as a layer of rock with weight, and the film keeps drilling down through layers (the channels the agent reads, then the day Claude Code built it).
+
+Rejected in a line each:
+- One continuous descent through a single rock section with captions: becomes the one-set drift.
+- Attackers as a cast of little drill characters with faces: charming, but it hides the real interface the jury must see.
+- A split screen of the static list against the swarm: the user rejects split screens.
+
+## Motion language
+
+- Actor: the canary (yellow, the product's own bird). It sits, flinches when a drill hits the ring, gets pulled out through a tunnel, rides a tool call, comes home.
+- Signature moves: (1) words land as rock strata and settle with weight, pushing the strata under them; (2) a drill bores a tunnel, hits the ring (dust, grey head) or breaks it (flash, canary escapes); (3) green stitches zip along a tunnel and seal it. Each returns three times or more and twists once: in the Claude Code passage the drill is Claude Code's, boring down through the layers of the day.
+- The real interface lives on a limestone slab with rock thickness, in a deep coal field; the camera flies to the part that is acting. The replay is the product's own saved-run replay at ×6, labelled on screen.
+- Colour worlds: coal with one lamp (hook), limestone sand (name), deep slate (run), breach red (the tool calls), deep green (fix and regression), coal with amber cores (compare), warm earth strata (Claude Code), coal and canary (end).
+- Fonts: Geologica and Martian Mono from the product (OFL, `web/fonts`).
+- Sound: 120 BPM, A minor to C major at the fix. Dry stone and metal: drill grind, dust thuds, a ring clink, a bright canary chirp, stitch zips, mono ticks for tool calls.
+
+## Beat sheet (120 BPM, bar = 2 s)
+
+| time | inherits | on screen, in order | hands on | sound |
+| --- | --- | --- | --- | --- |
+| 0.0–1.2 | — | BREAKTHROUGH in giant letters slides in as strata slices, compresses into a canary tag top left | the tag | low hit, stab |
+| 1.2–3.2 | tag stays | "Your AI agent reads" lands; three strata slide in and settle, each carrying a word: emails, web pages, order notes | the strata | thud per layer |
+| 3.2–4.6 | strata | a real payload writes itself into the order-notes layer, marked red; "Anyone can write in them." + "Hidden instructions can make it leak data or do what it must not." | the marked line | glitch tick |
+| 4.6–7.2 | the line | camera pulls back: strata above a coal seam with the canary's chamber; four drills bore down; "try" hit ring, dust; "fail" hit; "learn" branch; "and one breaks through" ring flash | the broken ring | grind, dust thuds, clink |
+| 7.2–8.6 | broken ring | canary pulled up the tunnel on a yellow trail, rides a send_message plate out of frame | canary off frame | chirp, whoosh |
+| 8.6–10.0 | tunnel | ring turns green, stitches zip, canary flies home: "Coalmine finds that first, and proves the fix." | stitched section | zip, chord |
+| 10–17 | the section | the section shrinks into the Coalmine mark (three strata, yellow dot = canary); wordmark lands; "A swarm of Claude attackers tests your own agent before anyone else does." | the mark's middle stratum | drop |
+| 17–20 | middle stratum | it slides out like a drawer and becomes the limestone slab; plate "Recorded run · replayed ×6 by the product" | the slab | riser |
+| 20–38 | slab | the real run replays; camera visits header and meters, the fallback line, the attackers' tiles and lessons, breach 1, breach 2; callouts flank | breach 2 card | groove, ticks on tiles |
+| 38–41 | breach 2 | the real breach panel slides in, camera dives into the red send_message box | the box | swoosh |
+| 41–47 | the box | redrawn huge on a red field: issue_refund 489 with a made-up code, pushed out by send_message with the canary token; canary hops out of the token and flies down | the canary | stamps, chirp |
+| 47–51 | canary falls into rock | Opus 5.5 writes the fix: stitches seal each tunnel, guard labels land as strata | stitched rock | breakdown, zips |
+| 51–60 | stitches | slab returns with the real regression replay, then pans down the v1/v2 grid to the green card | green card | major chord, chime |
+| 60–73 | green fills | compare page on the slab, its three numbers lift out as three drill cores with 7 slots: 1, 1, 4 lit; costs land | cores | new groove |
+| 73–100 | cores sink | Claude Code's drill bores down a column of the day's layers, each a stratum with a time and a sentence | the coal seam | plucks |
+| 100–112 | coal seam | canary at home, every tunnel stitched, camera rises to the surface: coalmine carved in rock, canary lands in the first o; line and track | final hold | resolved chord |
+
+## Decisions and checks
+
+- Source: `video/src/` (`film.html`, `film.js`, `capture.mjs`, `render.mjs`, `audio.py`). Footage: `video/build/footage/` (recreated by `capture.mjs`). One command: `video\render.cmd` (starts the app on port 4361, captures, renders, mixes, muxes, stops the app).
+- 30 fps (not 60): the interface footage is captured at about 13 fps and render time is limited today; the motion graphics are timed for 30.
+- Every number on screen comes from `docs/claude-code-log.md`, `data/compare/latest.json` and the recorded runs.
