@@ -27,6 +27,8 @@ test('an example article shows the original figure and a live figure that moves'
   const live = page.locator('svg path').filter({ hasNot: page.locator('xx') });
   const slider = page.locator('input[type="range"]').first();
   await expect(slider).toBeVisible();
+  // figures start their simulator only when they come near the screen
+  await slider.scrollIntoViewIfNeeded();
   // wait for the sandboxed simulator to draw
   await page.waitForFunction(() => [...document.querySelectorAll('svg path')].some((p) => (p.getAttribute('d') || '').length > 200));
   const before = await page.evaluate(() => [...document.querySelectorAll('svg path')].map((p) => p.getAttribute('d')).join('|'));
