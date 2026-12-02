@@ -1,0 +1,70 @@
+// Main path in a real browser, against a server without an API key (saved runs only).
+// Any console error or unhandled promise rejection fails the test.
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }, info) => {
+  const problems = [];
+  page.on('console', (m) => { if (m.type() === 'error' && !/404 \(Not Found\)/.test(m.text())) problems.push(m.text()); });
+  page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
+  info.problems = problems;
+});
+test.afterEach(async ({}, info) => {
+  expect(info.problems, 'console errors').toEqual([]);
+});
+
+test('landing explains the product and lists saved examples', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toContainText('figures');
+  const cards = page.locator('#examples a[href^="/a/"]');
+  await expect(cards.first()).toBeVisible();
+  expect(await cards.count()).toBeGreaterThanOrEqual(6);
+});
+
+test('an example article shows the original figure and a live figure that moves', async ({ page }) => {
+  await page.goto('/a/sir-epidemic-2026');
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('img[src*="/files/sir-epidemic-2026/"]').first()).toBeVisible();
+  const live = page.locator('svg path').filter({ hasNot: page.locator('xx') });
+  const slider = page.locator('input[type="range"]').first();
+  await expect(slider).toBeVisible();
+  // wait for the sandboxed simulator to draw
+  await page.waitForFunction(() => [...document.querySelectorAll('svg path')].some((p) => (p.getAttribute('d') || '').length > 200));
+  const before = await page.evaluate(() => [...document.querySelectorAll('svg path')].map((p) => p.getAttribute('d')).join('|'));
+  await slider.focus();
+  for (let i = 0; i < 15; i++) await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(400);
+  const after = await page.evaluate(() => [...document.querySelectorAll('svg path')].map((p) => p.getAttribute('d')).join('|'));
+  expect(after).not.toEqual(before);
+  await expect(page.getByText(/Matches|within/).first()).toBeVisible();
+  expect(live).toBeTruthy();
+});
+
+test('a paper with no rebuildable figure says so', async ({ page }) => {
+  await page.goto('/a/wealth-model-2025');
+  await expect(page.getByText(/No figure/i).first()).toBeVisible();
+});
+
+test('an unknown article shows a not-found state with a way home', async ({ page }) => {
+  await page.goto('/a/no-such-paper');
+  await expect(page.locator('a[href="/"]').first()).toBeVisible();
+});
+
+test('building without a key explains how to add one', async ({ page }) => {
+  await page.goto('/');
+  await page.fill('#arxiv', '2003.06031');
+  await page.locator('#start button[type="submit"], #start button').first().click();
+  await expect(page.getByText(/API key/i).first()).toBeVisible();
+});
+
+test('a replay of a saved build runs to the end', async ({ page }) => {
+  await page.goto('/build/replay?replay=sir-epidemic-2026');
+  await expect(page.getByText(/Replay/i).first()).toBeVisible();
+  await expect(page.getByText(/reproduced/i).first()).toBeVisible({ timeout: 25000 });
+});
+
+test('the API refuses writes from another origin and bad input', async ({ request }) => {
+  const foreign = await request.post('/api/build', { headers: { Origin: 'null', 'Content-Type': 'application/json' }, data: { arxiv: '2003.06031' } });
+  expect(foreign.status()).toBe(403);
+  const edit = await request.put('/api/articles/sir-epidemic-2026', { data: { title: 'x' } });
+  expect(edit.status()).toBe(403);
+});

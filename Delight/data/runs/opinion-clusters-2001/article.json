@@ -427,7 +427,22 @@
             "nrmse": {
               "opinions": 0.34497247211547905
             },
-            "note": "Coverage: 95% of digitized points fall inside your x range.\nopinions: error 34.5% of the y-axis span. Largest gap at x=1000: paper 0.9, yours 0.251."
+            "note": "Coverage: 95% of digitized points fall inside your x range.\nopinions: error 34.5% of the y-axis span. Largest gap at x=1000: paper 0.9, yours 0.251.",
+            "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var d = p.d, mu = p.mu;\n  var steps = 50000;\n  var r = rng(12345);\n  var op = new Float64Array(N);\n  for (var k = 0; k < N; k++) op[k] = r();\n  var xs = new Array(2 * steps);\n  var ys = new Array(2 * steps);\n  for (var t = 0; t < steps; t++) {\n    var i = Math.floor(r() * N);\n    var j = Math.floor(r() * (N - 1));\n    if (j >= i) j++;\n    var a = op[i], b = op[j];\n    if (Math.abs(a - b) < d) {\n      op[i] = a + mu * (b - a);\n      op[j] = b + mu * (a - b);\n    }\n    xs[2 * t] = t;\n    ys[2 * t] = op[i];\n    xs[2 * t + 1] = t + 0.5;\n    ys[2 * t + 1] = op[j];\n  }\n  return { x: xs, series: { opinions: ys } };\n}",
+            "params": [
+              {
+                "key": "d",
+                "paperValue": 0.2
+              },
+              {
+                "key": "mu",
+                "paperValue": 0.5
+              },
+              {
+                "key": "N",
+                "paperValue": 1000
+              }
+            ]
           },
           {
             "n": 2,
@@ -438,7 +453,22 @@
             "nrmse": {
               "opinions": 0.37145426971441503
             },
-            "note": "Coverage: 95% of digitized points fall inside your x range.\nopinions: error 37.1% of the y-axis span. Largest gap at x=5000: paper 0.85, yours 0.069."
+            "note": "Coverage: 95% of digitized points fall inside your x range.\nopinions: error 37.1% of the y-axis span. Largest gap at x=5000: paper 0.85, yours 0.069.",
+            "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var d = p.d, mu = p.mu;\n  var steps = 50000;\n  var r = rng(2024);\n  var op = new Float64Array(N);\n  for (var k = 0; k < N; k++) op[k] = r();\n  var xs = new Array(2 * steps);\n  var ys = new Array(2 * steps);\n  for (var t = 0; t < steps; t++) {\n    var i = Math.floor(r() * N);\n    var j = Math.floor(r() * (N - 1));\n    if (j >= i) j++;\n    var a = op[i], b = op[j];\n    if (Math.abs(a - b) < d) {\n      op[i] = a + mu * (b - a);\n      op[j] = b + mu * (a - b);\n    }\n    xs[2 * t] = t;\n    ys[2 * t] = op[i];\n    xs[2 * t + 1] = t + 0.5;\n    ys[2 * t + 1] = op[j];\n  }\n  return { x: xs, series: { opinions: ys } };\n}",
+            "params": [
+              {
+                "key": "d",
+                "paperValue": 0.2
+              },
+              {
+                "key": "mu",
+                "paperValue": 0.5
+              },
+              {
+                "key": "N",
+                "paperValue": 1000
+              }
+            ]
           },
           {
             "n": 3,
@@ -449,7 +479,22 @@
             "nrmse": {
               "opinions": 0.37851665484427816
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nopinions: error 37.9% of the y-axis span. Largest gap at x=2500: paper 0.85, yours 0.115."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nopinions: error 37.9% of the y-axis span. Largest gap at x=2500: paper 0.85, yours 0.115.",
+            "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var d = p.d, mu = p.mu;\n  var steps = 50000;\n  var r = rng(2024);\n  var op = new Float64Array(N);\n  for (var k = 0; k < N; k++) op[k] = r();\n  var xs = new Array(steps + 1);\n  var ys = new Array(steps + 1);\n  xs[0] = 0;\n  ys[0] = op[Math.floor(r() * N)];\n  for (var t = 1; t <= steps; t++) {\n    var i = Math.floor(r() * N);\n    var j = Math.floor(r() * (N - 1));\n    if (j >= i) j++;\n    var a = op[i], b = op[j];\n    if (Math.abs(a - b) < d) {\n      op[i] = a + mu * (b - a);\n      op[j] = b + mu * (a - b);\n    }\n    xs[t] = t;\n    ys[t] = op[Math.floor(r() * N)];\n  }\n  return { x: xs, series: { opinions: ys } };\n}",
+            "params": [
+              {
+                "key": "d",
+                "paperValue": 0.2
+              },
+              {
+                "key": "mu",
+                "paperValue": 0.5
+              },
+              {
+                "key": "N",
+                "paperValue": 1000
+              }
+            ]
           }
         ],
         "firstAttemptStatus": "failed",
@@ -740,7 +785,22 @@
             "nrmse": {
               "opinions": 0.27969592122892367
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nopinions: error 28.0% of the y-axis span. Largest gap at x=0: paper 0.98, yours 0.108."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nopinions: error 28.0% of the y-axis span. Largest gap at x=0: paper 0.98, yours 0.108.",
+            "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var d = p.d, mu = p.mu;\n  var steps = 50000, every = 10;\n  var r = rng(12345);\n  var pick = rng(777);\n  var op = new Float64Array(N);\n  for (var i = 0; i < N; i++) op[i] = r();\n  var xs = [], ys = [];\n  for (var t = 0; t <= steps; t++) {\n    if (t % every === 0) {\n      xs.push(t);\n      ys.push(op[Math.floor(pick() * N)]);\n    }\n    if (t === steps) break;\n    var a = Math.floor(r() * N);\n    var b = Math.floor(r() * N);\n    if (a === b) continue;\n    var xa = op[a], xb = op[b];\n    if (Math.abs(xa - xb) < d) {\n      op[a] = xa + mu * (xb - xa);\n      op[b] = xb + mu * (xa - xb);\n    }\n  }\n  return { x: xs, series: { opinions: ys } };\n}",
+            "params": [
+              {
+                "key": "d",
+                "paperValue": 0.5
+              },
+              {
+                "key": "mu",
+                "paperValue": 0.5
+              },
+              {
+                "key": "N",
+                "paperValue": 2000
+              }
+            ]
           },
           {
             "n": 2,
@@ -751,7 +811,22 @@
             "nrmse": {
               "opinions": 0.25609459116286964
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nopinions: error 25.6% of the y-axis span. Largest gap at x=0: paper 0.02, yours 0.78."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nopinions: error 25.6% of the y-axis span. Largest gap at x=0: paper 0.02, yours 0.78.",
+            "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var d = p.d, mu = p.mu;\n  var steps = 50000;\n  var r = rng(12345);\n  var op = new Float64Array(N);\n  for (var i = 0; i < N; i++) op[i] = r();\n  var xs = new Array(steps + 1), ys = new Array(steps + 1);\n  for (var t = 0; t <= steps; t++) {\n    var a = Math.floor(r() * N);\n    var b = Math.floor(r() * N);\n    if (a === b) b = (a + 1) % N;\n    var xa = op[a], xb = op[b];\n    if (Math.abs(xa - xb) < d) {\n      op[a] = xa + mu * (xb - xa);\n      op[b] = xb + mu * (xa - xb);\n    }\n    xs[t] = t;\n    ys[t] = op[a];\n  }\n  return { x: xs, series: { opinions: ys } };\n}",
+            "params": [
+              {
+                "key": "d",
+                "paperValue": 0.5
+              },
+              {
+                "key": "mu",
+                "paperValue": 0.5
+              },
+              {
+                "key": "N",
+                "paperValue": 2000
+              }
+            ]
           },
           {
             "n": 3,
@@ -762,7 +837,22 @@
             "nrmse": {
               "opinions": 0.25388639138176655
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nopinions: error 25.4% of the y-axis span. Largest gap at x=500: paper 0.95, yours 0.313."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nopinions: error 25.4% of the y-axis span. Largest gap at x=500: paper 0.95, yours 0.313.",
+            "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var d = p.d, mu = p.mu;\n  var steps = 50000;\n  var r = rng(12345);\n  var op = new Float64Array(N);\n  for (var i = 0; i < N; i++) op[i] = r();\n  // tracked agent: the one whose initial opinion is closest to the middle\n  var k = 0, best = 2;\n  for (var i = 0; i < N; i++) {\n    var dd = Math.abs(op[i] - 0.5);\n    if (dd < best) { best = dd; k = i; }\n  }\n  var xs = new Array(steps + 1), ys = new Array(steps + 1);\n  xs[0] = 0; ys[0] = op[k];\n  for (var t = 1; t <= steps; t++) {\n    var a = Math.floor(r() * N);\n    var b = Math.floor(r() * N);\n    if (a === b) b = (a + 1) % N;\n    var xa = op[a], xb = op[b];\n    if (Math.abs(xa - xb) < d) {\n      op[a] = xa + mu * (xb - xa);\n      op[b] = xb + mu * (xa - xb);\n    }\n    xs[t] = t;\n    ys[t] = op[k];\n  }\n  return { x: xs, series: { opinions: ys } };\n}",
+            "params": [
+              {
+                "key": "d",
+                "paperValue": 0.5
+              },
+              {
+                "key": "mu",
+                "paperValue": 0.5
+              },
+              {
+                "key": "N",
+                "paperValue": 2000
+              }
+            ]
           }
         ],
         "firstAttemptStatus": "failed",

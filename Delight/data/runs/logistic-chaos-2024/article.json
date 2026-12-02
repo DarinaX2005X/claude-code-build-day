@@ -366,7 +366,22 @@
           {
             "n": 1,
             "status": "failed",
-            "note": "simulate() failed: Script execution timed out after 2000ms"
+            "note": "simulate() failed: Script execution timed out after 2000ms",
+            "code": "function simulate(p, rng) {\n  var step = p.step, n = Math.round(p.n), x0 = p.x0;\n  var points = Math.floor(4 / step + 1e-9) + 1;\n  var nEff = Math.max(50, Math.min(n, Math.floor(8e6 / points)));\n  var xs = [], lam = [];\n  for (var k = 0; k < points; k++) {\n    var r = k * step;\n    if (r > 4) r = 4;\n    var x = x0, prod = 1, s = 0;\n    for (var i = 0; i < nEff; i++) {\n      var d = Math.abs(r * (1 - 2 * x));\n      if (d < 1e-12) d = 1e-12;\n      prod *= d;\n      if (prod < 1e-200 || prod > 1e200) { s += Math.log(prod); prod = 1; }\n      x = r * x * (1 - x);\n    }\n    s += Math.log(prod);\n    var v = s / nEff;\n    if (v < -5) v = -5;\n    if (v > 1.2) v = 1.2;\n    xs.push(r);\n    lam.push(v);\n  }\n  return { x: xs, series: { lam: lam } };\n}",
+            "params": [
+              {
+                "key": "step",
+                "paperValue": 0.001
+              },
+              {
+                "key": "n",
+                "paperValue": 10000
+              },
+              {
+                "key": "x0",
+                "paperValue": 0.1
+              }
+            ]
           },
           {
             "n": 2,
@@ -377,7 +392,26 @@
             "nrmse": {
               "lam": 0.04003878488339428
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nlam: error 4.0% of the y-axis span. Largest gap at x=2: paper -5.1, yours -6."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nlam: error 4.0% of the y-axis span. Largest gap at x=2: paper -5.1, yours -6.",
+            "code": "function simulate(p, rng) {\n  var step = Math.max(p.step, 4 / 5000), n = Math.max(1, Math.round(p.n)), x0 = p.x0, eps = p.eps;\n  var points = Math.floor(4 / step + 1e-9);\n  var nEff = Math.max(50, Math.min(n, Math.floor(1.2e6 / points)));\n  var xs = [], lam = [];\n  for (var k = 1; k <= points; k++) {\n    var r = k * step;\n    if (r > 4) r = 4;\n    var x = x0, prod = 1, s = 0;\n    for (var i = 0; i < nEff; i++) {\n      var fx = r * x * (1 - x);\n      var xe = x + eps;\n      var d = Math.abs((r * xe * (1 - xe) - fx) / eps);\n      if (d < 1e-12) d = 1e-12;\n      prod *= d;\n      if (prod < 1e-150 || prod > 1e150) { s += Math.log(prod); prod = 1; }\n      x = fx;\n    }\n    s += Math.log(prod);\n    var v = s / nEff;\n    if (v < -6) v = -6;\n    xs.push(r);\n    lam.push(v);\n  }\n  return { x: xs, series: { lam: lam } };\n}",
+            "params": [
+              {
+                "key": "step",
+                "paperValue": 0.001
+              },
+              {
+                "key": "n",
+                "paperValue": 10000
+              },
+              {
+                "key": "x0",
+                "paperValue": 0.1
+              },
+              {
+                "key": "eps",
+                "paperValue": 1e-8
+              }
+            ]
           }
         ],
         "firstAttemptStatus": "failed",
@@ -653,12 +687,50 @@
           {
             "n": 1,
             "status": "failed",
-            "note": "simulate() failed: The simulation crashed."
+            "note": "simulate() failed: The simulation crashed.",
+            "code": "function simulate(p, rng) {\n  const h = p.step;\n  const n = Math.floor(4 / h + 1e-9) + 1;\n  const iters = Math.max(1, Math.round(p.iters));\n  const trans = Math.max(0, Math.round(p.trans));\n  const total = n * iters;\n  const xs = new Array(total);\n  const ys = new Array(total);\n  let idx = 0;\n  for (let i = 0; i < n; i++) {\n    const r = i * h;\n    let x = p.x0;\n    for (let t = 0; t < trans; t++) {\n      x = r * x * (1 - x);\n    }\n    for (let k = 0; k < iters; k++) {\n      x = r * x * (1 - x);\n      xs[idx] = r + (k * h) / iters;\n      ys[idx] = x;\n      idx++;\n    }\n  }\n  return { x: xs, series: { attr: ys } };\n}",
+            "params": [
+              {
+                "key": "x0",
+                "paperValue": 0.1
+              },
+              {
+                "key": "trans",
+                "paperValue": 100
+              },
+              {
+                "key": "iters",
+                "paperValue": 100
+              },
+              {
+                "key": "step",
+                "paperValue": 0.001
+              }
+            ]
           },
           {
             "n": 2,
             "status": "failed",
-            "note": "simulate() failed: The simulation crashed."
+            "note": "simulate() failed: The simulation crashed.",
+            "code": "function simulate(p, rng) {\n  let h = Number(p.step);\n  if (!isFinite(h) || h < 0.001) h = 0.001;\n  const n = Math.min(4001, Math.floor(4 / h + 1e-9) + 1);\n  let iters = Math.round(Number(p.iters));\n  if (!isFinite(iters) || iters < 1) iters = 1;\n  if (iters > 300) iters = 300;\n  let trans = Math.round(Number(p.trans));\n  if (!isFinite(trans) || trans < 0) trans = 0;\n  if (trans > 2000) trans = 2000;\n  let x0 = Number(p.x0);\n  if (!isFinite(x0)) x0 = 0.1;\n  const xs = [];\n  const ys = [];\n  for (let i = 0; i < n; i++) {\n    const r = i * h;\n    let x = x0;\n    for (let t = 0; t < trans; t++) {\n      x = r * x * (1 - x);\n    }\n    for (let k = 0; k < iters; k++) {\n      x = r * x * (1 - x);\n      xs.push(r + (k * h) / (iters + 1));\n      ys.push(x);\n    }\n  }\n  return { x: xs, series: { attr: ys } };\n}",
+            "params": [
+              {
+                "key": "x0",
+                "paperValue": 0.1
+              },
+              {
+                "key": "trans",
+                "paperValue": 100
+              },
+              {
+                "key": "iters",
+                "paperValue": 100
+              },
+              {
+                "key": "step",
+                "paperValue": 0.001
+              }
+            ]
           },
           {
             "n": 3,
@@ -669,7 +741,26 @@
             "nrmse": {
               "attr": 0.27402475107601265
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nattr: error 27.4% of the y-axis span. Largest gap at x=4: paper 0, yours 0.935."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nattr: error 27.4% of the y-axis span. Largest gap at x=4: paper 0, yours 0.935.",
+            "code": "function simulate(p, rng) {\n  var h = Number(p.step);\n  if (!isFinite(h) || h < 0.001) h = 0.001;\n  var n = Math.floor(4 / h + 1e-9) + 1;\n  var iters = Math.round(Number(p.iters));\n  if (!isFinite(iters) || iters < 1) iters = 1;\n  if (iters > 200) iters = 200;\n  var trans = Math.round(Number(p.trans));\n  if (!isFinite(trans) || trans < 0) trans = 0;\n  if (trans > 2000) trans = 2000;\n  var x0 = Number(p.x0);\n  if (!isFinite(x0)) x0 = 0.1;\n  var total = n * iters;\n  var xs = new Array(total);\n  var ys = new Array(total);\n  var idx = 0;\n  for (var i = 0; i < n; i++) {\n    var r = i * h;\n    var x = x0;\n    for (var t = 0; t < trans; t++) {\n      x = r * x * (1 - x);\n    }\n    for (var k = 0; k < iters; k++) {\n      x = r * x * (1 - x);\n      xs[idx] = r + (0.9 * h * k) / iters;\n      ys[idx] = x;\n      idx++;\n    }\n  }\n  return { x: xs, series: { attr: ys } };\n}",
+            "params": [
+              {
+                "key": "x0",
+                "paperValue": 0.1
+              },
+              {
+                "key": "trans",
+                "paperValue": 100
+              },
+              {
+                "key": "iters",
+                "paperValue": 100
+              },
+              {
+                "key": "step",
+                "paperValue": 0.001
+              }
+            ]
           }
         ],
         "firstAttemptStatus": "failed",
