@@ -99,3 +99,5 @@ Short, real entries in the order things happened. Times are Astana (UTC+5), 2 De
   - The 0.25-second camera jerk at 7.25 s was removed, and the remaining moves were slowed.
 
   The music is laid out on fixed seconds, so the hook could not be lengthened without rebuilding the score. Deeper camera work, 2.5D and new transitions did not fit before 19:30.
+
+- 19:05 The user spotted labels leaving their plates in the film's build passage (`research`, `b-lamp-refund  v2 pass`). Cause: fixed plate widths. Fix: one `tag()` helper that measures the text; checked on stills of all seven rows, which also showed two text overlaps (15:20 drills, 15:40 plates), both fixed. Film re-rendered.
