@@ -301,7 +301,7 @@ ev(3.85, 'thaw_swell', 800); ev(4.1, 'hit', 300); ev(4.35, 'word', 900); ev(5.35
 ev(6.3, 'slide_grow', 960); ev(7.2, 'word', 300); ev(7.38, 'grab', 1000); ev(7.5, 'drag', 800, { dur: 1.2 }); ev(7.95, 'word', 400); ev(8.45, 'word', 900); ev(8.8, 'release', 700); ev(9.2, 'dive', 960, { dur: 1.0 });
 
 // ---------- B. PROBLEM 10 - 22.2 (inside the dot: rust world) ----------
-scene(10.2, 22.4, (t) => {
+scene(10.2, 22.0, (t) => {
   const lt = t - 10.2;
   field('#a8461f', C.rust2, .35, .3, .95);
   // the dot's ring still expanding past the frame at entry
@@ -371,7 +371,7 @@ scene(10.2, 22.4, (t) => {
   const q2 = [['“if it passes', 19.0], ['that', 19.35], ['test', 19.6], ['it’s a product', 20.0], ['I’d totally pay for.”', 20.4]];
   const f2 = F(420, 112, 'SI');
   let y2 = 360, x2 = 140; const pos = [[140, 360], [140, 520], [420, 520], [140, 680], [140, 840]];
-  const fill = expoIn(seg(t, 21.2, 22.2));
+  const fill = expoIn(seg(t, 21.1, 22.0));
   q2.forEach(([w, t0], i) => {
     const [px, py] = pos[i]; const isT = w === 'test';
     if (isT) {
@@ -387,10 +387,10 @@ scene(10.2, 22.4, (t) => {
 ev(10.2, 'whoosh_in', 960, { dur: .5 }); ev(10.45, 'word_low', 300); ev(10.8, 'word', 400); ev(11.25, 'stamp_big', 1180); ev(12.0, 'whoosh', 200, { dur: .4 });
 [12.35, 12.55, 12.8, 13.15, 13.3, 13.5, 13.75, 13.9, 14.35, 14.5, 14.7, 14.85, 15.1, 15.3].forEach((x, i) => ev(x, i === 7 ? 'plate' : 'tick_soft', 400 + i * 60));
 ev(15.6, 'paper_slide', 1600); ev(15.85, 'word', 400); ev(16.0, 'scribble', 1240, { dur: .9 }); ev(16.6, 'word', 300); ev(17.0, 'glitch', 1400); ev(17.2, 'word', 300); ev(18.6, 'whoosh', 1200, { dur: .4 });
-ev(19.0, 'word', 300); ev(19.35, 'word', 300); ev(19.6, 'word', 500); ev(19.8, 'plate', 500); ev(20.0, 'word', 300); ev(20.4, 'word', 400); ev(21.2, 'riser', 960, { dur: 1.0 });
+ev(19.0, 'word', 300); ev(19.35, 'word', 300); ev(19.6, 'word', 500); ev(19.8, 'plate', 500); ev(20.0, 'word', 300); ev(20.4, 'word', 400); ev(21.0, 'riser', 960, { dur: 1.0 });
 
 // ---------- C1. THESIS 22.2 - 25.6 (teal field from the plate) ----------
-scene(22.2, 25.8, (t) => {
+scene(22.0, 25.8, (t) => {
   field('#0f7f92', '#063540', .5, .45, .9);
   land('So Thaw checks', 140, 300, F(850, 150), C.paper, t, 22.3, { out: 25.0 });
   land('every live figure', 140, 470, F(420, 150, 'SI'), C.paper, t, 22.8, { out: 25.0 });
@@ -404,7 +404,7 @@ scene(22.2, 25.8, (t) => {
   if (thr > 0) path(pts.slice(Math.floor(run * 80), Math.max(2, Math.floor(thr * 80))), C.paper, 10);
   grain(t, .05);
 });
-ev(22.2, 'drop', 960); ev(22.3, 'word', 400); ev(22.8, 'word', 400); ev(23.35, 'word', 600); ev(23.5, 'pops', 900, { n: 9, dur: .45 }); ev(23.9, 'refreeze_ticks', 960, { n: 9, dur: .8 }); ev(24.9, 'whoosh', 1700, { dur: .6 });
+ev(22.0, 'drop', 960); ev(22.3, 'word', 400); ev(22.8, 'word', 400); ev(23.35, 'word', 600); ev(23.5, 'pops', 900, { n: 9, dur: .45 }); ev(23.9, 'refreeze_ticks', 960, { n: 9, dur: .8 }); ev(24.9, 'whoosh', 1700, { dur: .6 });
 
 // ---------- footage helper: a real screen as a lit sheet ----------
 function footSheet(name, ft, o) {

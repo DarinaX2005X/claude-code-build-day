@@ -142,6 +142,8 @@ export async function runPipeline(options) {
           }
         }
       }
+      attempt.code = b.code;
+      attempt.params = b.params.map((p) => ({ key: p.key, paperValue: p.paperValue }));
       attempts.push(attempt);
       previousCode = b.code;
       if (!best && n === 1 + MAX_REPAIRS) best = { cmp: null, build: b, atPaper: null, atExplore: null, n };

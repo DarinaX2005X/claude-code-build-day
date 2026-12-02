@@ -363,7 +363,14 @@
           {
             "n": 1,
             "status": "failed",
-            "note": "series.quad contains NaN or Infinity."
+            "note": "series.quad contains NaN or Infinity.",
+            "code": "function simulate(p, rng) {\n  const w0 = p.w0;\n  const N = 120, nth = 80;\n  const xmax = 6 / Math.min(w0, 1) + 0.5;\n  const xs = [], ps = [], qs = [];\n  const dth = (Math.PI / 2) / nth;\n  for (let i = 0; i <= N; i++) {\n    const x = 0.02 + (xmax - 0.02) * Math.pow(i / N, 1.6);\n    let F = 0;\n    for (let j = 0; j < nth; j++) {\n      const th = (j + 0.5) * dth;\n      const s = Math.sin(th), co = Math.cos(th);\n      const g = function (c) {\n        const b = -s * x * c * c / (co * co + x * x * c * c);\n        const a = -co * b / (x * c);\n        return s * b + 0.5 * x * (1 + a * a + b * b + c * c) - x * c * c;\n      };\n      let hi = 1, ghi = g(1), root = 0;\n      const M = 200;\n      for (let k = 1; k <= M; k++) {\n        const c = 1 - (k / M) * (1 - 1e-4);\n        const gc = g(c);\n        if (ghi * gc <= 0) {\n          let lo = c, glo = gc, h = hi;\n          for (let it = 0; it < 40; it++) {\n            const mid = 0.5 * (lo + h);\n            const gm = g(mid);\n            if (glo * gm <= 0) { h = mid; } else { lo = mid; glo = gm; }\n          }\n          root = 0.5 * (lo + h);\n          break;\n        }\n        hi = c; ghi = gc;\n      }\n      F += root * s * dth;\n    }\n    const K = w0 * x / F;\n    xs.push(K);\n    ps.push(F);\n    qs.push(K <= 2.05 ? 0.5 + K * K / (32 * w0 * w0) : NaN);\n  }\n  return { x: xs, series: { ansatz: ps, quad: qs } };\n}",
+            "params": [
+              {
+                "key": "w0",
+                "paperValue": 1
+              }
+            ]
           },
           {
             "n": 2,
@@ -375,7 +382,14 @@
               "ansatz": 0.010196198199360603,
               "quad": 0.0002457016853459102
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nansatz: error 1.0% of the y-axis span. Largest gap at x=1.45: paper 0.66, yours 0.625.\nquad: error 0.0% of the y-axis span. Largest gap at x=0.1: paper 0.5, yours 0.5."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nansatz: error 1.0% of the y-axis span. Largest gap at x=1.45: paper 0.66, yours 0.625.\nquad: error 0.0% of the y-axis span. Largest gap at x=0.1: paper 0.5, yours 0.5.",
+            "code": "function simulate(p, rng) {\n  const w0 = p.w0;\n  const N = 140, nth = 60;\n  const xmax = 6 / w0 + 0.5;\n  const dth = (Math.PI / 2) / nth;\n  const Ks = [], Fs = [];\n  for (let i = 0; i <= N; i++) {\n    const x = 0.01 + (xmax - 0.01) * Math.pow(i / N, 2);\n    let F = 0;\n    for (let j = 0; j < nth; j++) {\n      const th = (j + 0.5) * dth;\n      const s = Math.sin(th), co = Math.cos(th);\n      const g = function (c) {\n        const b = -s * x * c * c / (co * co + x * x * c * c);\n        const a = -co * b / (x * c);\n        return s * b + 0.5 * x * (1 + a * a + b * b + c * c) - x * c * c;\n      };\n      let hi = 1, ghi = g(1), root = 0;\n      const M = 150;\n      for (let k = 1; k <= M; k++) {\n        const c = 1 - (k / M) * (1 - 1e-4);\n        const gc = g(c);\n        if (ghi * gc <= 0) {\n          let lo = c, glo = gc, h = hi;\n          for (let it = 0; it < 30; it++) {\n            const mid = 0.5 * (lo + h);\n            const gm = g(mid);\n            if (glo * gm <= 0) { h = mid; } else { lo = mid; glo = gm; }\n          }\n          root = 0.5 * (lo + h);\n          break;\n        }\n        hi = c; ghi = gc;\n      }\n      F += root * s * dth;\n    }\n    if (!(F > 1e-6)) F = 1e-6;\n    let K = w0 * x / F;\n    if (Ks.length && K < Ks[Ks.length - 1]) K = Ks[Ks.length - 1] + 1e-9;\n    Ks.push(K);\n    Fs.push(F);\n  }\n  const xs = [], ps = [], qs = [];\n  const n = 101;\n  let idx = 0;\n  for (let m = 0; m < n; m++) {\n    const K = 5 * m / (n - 1);\n    const quad = 0.5 + K * K / (32 * w0 * w0);\n    let val;\n    if (K <= Ks[0]) {\n      val = quad;\n    } else if (K >= Ks[Ks.length - 1]) {\n      val = Fs[Fs.length - 1];\n    } else {\n      while (idx < Ks.length - 2 && Ks[idx + 1] < K) idx++;\n      const t = (K - Ks[idx]) / (Ks[idx + 1] - Ks[idx]);\n      val = Fs[idx] + t * (Fs[idx + 1] - Fs[idx]);\n    }\n    xs.push(K);\n    ps.push(val);\n    qs.push(quad);\n  }\n  return { x: xs, series: { ansatz: ps, quad: qs } };\n}",
+            "params": [
+              {
+                "key": "w0",
+                "paperValue": 1
+              }
+            ]
           }
         ],
         "firstAttemptStatus": "failed",
@@ -598,7 +612,14 @@
             "nrmse": {
               "analytic": 0.049345294880389315
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nanalytic: error 4.9% of the y-axis span. Largest gap at x=2.2: paper 0.42, yours 0.302."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nanalytic: error 4.9% of the y-axis span. Largest gap at x=2.2: paper 0.42, yours 0.302.",
+            "code": "function simulate(p, rng) {\n  var g = p.gamma;\n  var x = [];\n  var y = [];\n  var n = 400;\n  for (var i = 0; i <= n; i++) {\n    var K = 10 * i / n;\n    x.push(K);\n    var kc = 2 * g;\n    if (K <= kc) {\n      y.push(0);\n    } else {\n      y.push(Math.sqrt(1 - kc / K));\n    }\n  }\n  return { x: x, series: { analytic: y } };\n}",
+            "params": [
+              {
+                "key": "gamma",
+                "paperValue": 1
+              }
+            ]
           }
         ],
         "firstAttemptStatus": "reproduced",

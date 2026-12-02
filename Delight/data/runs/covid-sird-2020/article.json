@@ -796,7 +796,38 @@
               "D05": 0.07130351676404766,
               "D01": 0.05937186495304738
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nI1: error 17.8% of the y-axis span. Largest gap at x=0.568: paper 6400, yours 12811.613.\nI05: error 15.8% of the y-axis span. Largest gap at x=0.55: paper 3500, yours 9621.056.\nI01: error 14.4% of the y-axis span. Largest gap at x=0.55: paper 3000, yours 8996.761.\nD1: error 7.3% of the y-axis span. Largest gap at x=0.686: paper 4600, yours 7348.967.\nD05: error 7.1% of the y-axis span. Largest gap at x=0.686: paper 4400, yours 7051.35.\nD01: error 5.9% of the y-axis span. Largest gap at x=0.686: paper 3600, yours 5790.951."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nI1: error 17.8% of the y-axis span. Largest gap at x=0.568: paper 6400, yours 12811.613.\nI05: error 15.8% of the y-axis span. Largest gap at x=0.55: paper 3500, yours 9621.056.\nI01: error 14.4% of the y-axis span. Largest gap at x=0.55: paper 3000, yours 8996.761.\nD1: error 7.3% of the y-axis span. Largest gap at x=0.686: paper 4600, yours 7348.967.\nD05: error 7.1% of the y-axis span. Largest gap at x=0.686: paper 4400, yours 7051.35.\nD01: error 5.9% of the y-axis span. Largest gap at x=0.686: paper 3600, yours 5790.951.",
+            "code": "function simulate(p, rng) {\n  const alphas = [1, 0.5, 0.1];\n  const kI = ['I1', 'I05', 'I01'];\n  const kD = ['D1', 'D05', 'D01'];\n  const t0 = 20, tEnd = 272, h = 0.05;\n  const n = Math.round((tEnd - t0) / h);\n  const ax = [0, 0.3933, 0.624, 0.907, 1];\n  const at = [20, 31, 59, 219, 272];\n  function tOf(x) {\n    for (let i = 1; i < ax.length; i++) {\n      if (x <= ax[i] || i === ax.length - 1) {\n        return at[i - 1] + (x - ax[i - 1]) / (ax[i] - ax[i - 1]) * (at[i] - at[i - 1]);\n      }\n    }\n    return tEnd;\n  }\n  const N = 400;\n  const xs = [];\n  const idxs = [];\n  for (let k = 0; k < N; k++) {\n    const x = k / (N - 1);\n    xs.push(x);\n    let i = Math.round((tOf(x) - t0) / h);\n    if (i < 0) i = 0;\n    if (i > n) i = n;\n    idxs.push(i);\n  }\n  const series = {};\n  for (let ai = 0; ai < 3; ai++) {\n    const al = alphas[ai];\n    const rate = (t) => (t <= p.tstar ? p.r0 : p.r0 * (1 - al) * Math.exp(-(t - p.tstar) / p.dt) + al * p.r0);\n    const f = (t, y) => {\n      const r = rate(t);\n      const inf = r * y[0] * y[1];\n      return [-inf, inf - (p.a + p.d) * y[1], p.d * y[1]];\n    };\n    let y = [p.S0, p.I0, 0];\n    const Is = new Array(n + 1);\n    const Ds = new Array(n + 1);\n    Is[0] = y[1];\n    Ds[0] = y[2];\n    for (let s = 0; s < n; s++) {\n      const t = t0 + s * h;\n      const k1 = f(t, y);\n      const k2 = f(t + h / 2, y.map((v, j) => v + h / 2 * k1[j]));\n      const k3 = f(t + h / 2, y.map((v, j) => v + h / 2 * k2[j]));\n      const k4 = f(t + h, y.map((v, j) => v + h * k3[j]));\n      y = y.map((v, j) => v + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]));\n      Is[s + 1] = y[1];\n      Ds[s + 1] = y[2];\n    }\n    series[kI[ai]] = idxs.map((i) => Is[i]);\n    series[kD[ai]] = idxs.map((i) => Ds[i]);\n  }\n  return { x: xs, series: series };\n}",
+            "params": [
+              {
+                "key": "r0",
+                "paperValue": 0.0000146
+              },
+              {
+                "key": "a",
+                "paperValue": 0.0213
+              },
+              {
+                "key": "d",
+                "paperValue": 0.0145
+              },
+              {
+                "key": "S0",
+                "paperValue": 23030
+              },
+              {
+                "key": "I0",
+                "paperValue": 3
+              },
+              {
+                "key": "dt",
+                "paperValue": 7
+              },
+              {
+                "key": "tstar",
+                "paperValue": 46
+              }
+            ]
           },
           {
             "n": 2,
@@ -812,7 +843,38 @@
               "D05": 0.027210283428471153,
               "D01": 0.022558751177104073
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nI1: error 1.5% of the y-axis span. Largest gap at x=0.723: paper 5500, yours 6134.471.\nI05: error 1.9% of the y-axis span. Largest gap at x=0.8: paper 2500, yours 1736.066.\nI01: error 2.2% of the y-axis span. Largest gap at x=0.58: paper 7000, yours 8009.228.\nD1: error 2.9% of the y-axis span. Largest gap at x=0.735: paper 6200, yours 7242.45.\nD05: error 2.7% of the y-axis span. Largest gap at x=0.78: paper 7200, yours 8190.085.\nD01: error 2.3% of the y-axis span. Largest gap at x=0.78: paper 5900, yours 6763.989."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nI1: error 1.5% of the y-axis span. Largest gap at x=0.723: paper 5500, yours 6134.471.\nI05: error 1.9% of the y-axis span. Largest gap at x=0.8: paper 2500, yours 1736.066.\nI01: error 2.2% of the y-axis span. Largest gap at x=0.58: paper 7000, yours 8009.228.\nD1: error 2.9% of the y-axis span. Largest gap at x=0.735: paper 6200, yours 7242.45.\nD05: error 2.7% of the y-axis span. Largest gap at x=0.78: paper 7200, yours 8190.085.\nD01: error 2.3% of the y-axis span. Largest gap at x=0.78: paper 5900, yours 6763.989.",
+            "code": "function simulate(p, rng) {\n  const alphas = [1, 0.5, 0.1];\n  const kI = ['I1', 'I05', 'I01'];\n  const kD = ['D1', 'D05', 'D01'];\n  const t0 = 20, h = 0.05;\n  const A = 0.171, C = 19;\n  const tOf = (x) => C + Math.exp(x / A);\n  const tEnd = tOf(1);\n  const n = Math.ceil((tEnd - t0) / h);\n  const N = 400;\n  const xs = [];\n  const idxs = [];\n  for (let k = 0; k < N; k++) {\n    const x = k / (N - 1);\n    xs.push(x);\n    let i = Math.round((tOf(x) - t0) / h);\n    if (i < 0) i = 0;\n    if (i > n) i = n;\n    idxs.push(i);\n  }\n  const series = {};\n  for (let ai = 0; ai < 3; ai++) {\n    const al = alphas[ai];\n    const rate = (t) => (t <= p.tstar ? p.r0 : p.r0 * (1 - al) * Math.exp(-(t - p.tstar) / p.dt) + al * p.r0);\n    const k = p.a + p.d;\n    let S = p.S0, I = p.I0, D = 0;\n    const Is = new Array(n + 1);\n    const Ds = new Array(n + 1);\n    Is[0] = I;\n    Ds[0] = D;\n    for (let s = 0; s < n; s++) {\n      const t = t0 + s * h;\n      const rA = rate(t), rM = rate(t + h / 2), rB = rate(t + h);\n      const s1 = -rA * S * I;\n      const i1 = rA * S * I - k * I;\n      const S2 = S + h / 2 * s1, I2 = I + h / 2 * i1;\n      const s2 = -rM * S2 * I2;\n      const i2 = rM * S2 * I2 - k * I2;\n      const S3 = S + h / 2 * s2, I3 = I + h / 2 * i2;\n      const s3 = -rM * S3 * I3;\n      const i3 = rM * S3 * I3 - k * I3;\n      const S4 = S + h * s3, I4 = I + h * i3;\n      const s4 = -rB * S4 * I4;\n      const i4 = rB * S4 * I4 - k * I4;\n      const Inew = I + h / 6 * (i1 + 2 * i2 + 2 * i3 + i4);\n      D += p.d * h / 6 * (I + 2 * I2 + 2 * I3 + I4);\n      S += h / 6 * (s1 + 2 * s2 + 2 * s3 + s4);\n      I = Inew;\n      Is[s + 1] = I;\n      Ds[s + 1] = D;\n    }\n    series[kI[ai]] = idxs.map((i) => Is[i]);\n    series[kD[ai]] = idxs.map((i) => Ds[i]);\n  }\n  return { x: xs, series: series };\n}",
+            "params": [
+              {
+                "key": "r0",
+                "paperValue": 0.0000146
+              },
+              {
+                "key": "a",
+                "paperValue": 0.0213
+              },
+              {
+                "key": "d",
+                "paperValue": 0.0145
+              },
+              {
+                "key": "S0",
+                "paperValue": 23030
+              },
+              {
+                "key": "I0",
+                "paperValue": 3
+              },
+              {
+                "key": "dt",
+                "paperValue": 7
+              },
+              {
+                "key": "tstar",
+                "paperValue": 46
+              }
+            ]
           }
         ],
         "firstAttemptStatus": "failed",
@@ -1425,7 +1487,38 @@
               "R": 0.1346336124706564,
               "D": 0.09003773516390676
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nS: error 44.2% of the y-axis span. Largest gap at x=40: paper 22300, yours 1415.264.\nI: error 26.9% of the y-axis span. Largest gap at x=38: paper 600, yours 15073.583.\nR: error 13.5% of the y-axis span. Largest gap at x=52: paper 1100, yours 7331.596.\nD: error 9.0% of the y-axis span. Largest gap at x=52: paper 800, yours 4990.992."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nS: error 44.2% of the y-axis span. Largest gap at x=40: paper 22300, yours 1415.264.\nI: error 26.9% of the y-axis span. Largest gap at x=38: paper 600, yours 15073.583.\nR: error 13.5% of the y-axis span. Largest gap at x=52: paper 1100, yours 7331.596.\nD: error 9.0% of the y-axis span. Largest gap at x=52: paper 800, yours 4990.992.",
+            "code": "function simulate(p, rng) {\n  var r = p.r, a = p.a, d = p.d;\n  var S = p.S0, I = p.I0, R = p.R0, D = p.D0;\n  var h = 0.05;\n  var out = 0.5;\n  var perOut = Math.round(out / h);\n  var nOut = 200;\n  var x = [], Ss = [], Is = [], Rs = [], Ds = [];\n  function f(s, i) {\n    var inf = r * s * i;\n    return [-inf, inf - (a + d) * i, a * i, d * i];\n  }\n  x.push(0); Ss.push(S); Is.push(I); Rs.push(R); Ds.push(D);\n  for (var k = 1; k <= nOut; k++) {\n    for (var m = 0; m < perOut; m++) {\n      var k1 = f(S, I);\n      var k2 = f(S + 0.5 * h * k1[0], I + 0.5 * h * k1[1]);\n      var k3 = f(S + 0.5 * h * k2[0], I + 0.5 * h * k2[1]);\n      var k4 = f(S + h * k3[0], I + h * k3[1]);\n      S += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);\n      I += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);\n      R += h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);\n      D += h / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);\n    }\n    x.push(k * out); Ss.push(S); Is.push(I); Rs.push(R); Ds.push(D);\n  }\n  return { x: x, series: { S: Ss, I: Is, R: Rs, D: Ds } };\n}",
+            "params": [
+              {
+                "key": "r",
+                "paperValue": 0.0000146
+              },
+              {
+                "key": "a",
+                "paperValue": 0.0213
+              },
+              {
+                "key": "d",
+                "paperValue": 0.0145
+              },
+              {
+                "key": "S0",
+                "paperValue": 23030
+              },
+              {
+                "key": "I0",
+                "paperValue": 3
+              },
+              {
+                "key": "R0",
+                "paperValue": 0
+              },
+              {
+                "key": "D0",
+                "paperValue": 0
+              }
+            ]
           },
           {
             "n": 2,
@@ -1439,7 +1532,38 @@
               "R": 0.04885058563082606,
               "D": 0.035876887111306946
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nS: error 31.1% of the y-axis span. Largest gap at x=55: paper 2800, yours 19413.052.\nI: error 22.6% of the y-axis span. Largest gap at x=54: paper 15000, yours 2230.996.\nR: error 4.9% of the y-axis span. Largest gap at x=60: paper 4500, yours 1668.064.\nD: error 3.6% of the y-axis span. Largest gap at x=60: paper 3300, yours 1135.537."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nS: error 31.1% of the y-axis span. Largest gap at x=55: paper 2800, yours 19413.052.\nI: error 22.6% of the y-axis span. Largest gap at x=54: paper 15000, yours 2230.996.\nR: error 4.9% of the y-axis span. Largest gap at x=60: paper 4500, yours 1668.064.\nD: error 3.6% of the y-axis span. Largest gap at x=60: paper 3300, yours 1135.537.",
+            "code": "function simulate(p, rng) {\n  var r = p.r, a = p.a, d = p.d;\n  var S = p.S0, I = p.I0, R = p.R0, D = p.D0;\n  var K = 17.12; // axis scale: x = K*ln(1+t), t in days since 11 Feb\n  var hMax = 0.05;\n  var nPts = 400;\n  var x = [], Ss = [], Is = [], Rs = [], Ds = [];\n  function f(s, i) {\n    var inf = r * s * i;\n    return [-inf, inf - (a + d) * i, a * i, d * i];\n  }\n  var tPrev = 0;\n  for (var k = 0; k <= nPts; k++) {\n    var xv = k * 0.25;\n    var t = Math.exp(xv / K) - 1;\n    var dt = t - tPrev;\n    if (dt > 0) {\n      var n = Math.max(1, Math.ceil(dt / hMax));\n      var h = dt / n;\n      for (var m = 0; m < n; m++) {\n        var k1 = f(S, I);\n        var k2 = f(S + 0.5 * h * k1[0], I + 0.5 * h * k1[1]);\n        var k3 = f(S + 0.5 * h * k2[0], I + 0.5 * h * k2[1]);\n        var k4 = f(S + h * k3[0], I + h * k3[1]);\n        S += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);\n        I += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);\n        R += h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);\n        D += h / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);\n      }\n    }\n    tPrev = t;\n    x.push(xv); Ss.push(S); Is.push(I); Rs.push(R); Ds.push(D);\n  }\n  return { x: x, series: { S: Ss, I: Is, R: Rs, D: Ds } };\n}",
+            "params": [
+              {
+                "key": "r",
+                "paperValue": 0.0000146
+              },
+              {
+                "key": "a",
+                "paperValue": 0.0213
+              },
+              {
+                "key": "d",
+                "paperValue": 0.0145
+              },
+              {
+                "key": "S0",
+                "paperValue": 23030
+              },
+              {
+                "key": "I0",
+                "paperValue": 3
+              },
+              {
+                "key": "R0",
+                "paperValue": 0
+              },
+              {
+                "key": "D0",
+                "paperValue": 0
+              }
+            ]
           },
           {
             "n": 3,
@@ -1453,7 +1577,38 @@
               "R": 0.08420393698651671,
               "D": 0.05510964573055241
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nS: error 8.6% of the y-axis span. Largest gap at x=51: paper 13500, yours 8335.768.\nI: error 5.9% of the y-axis span. Largest gap at x=64: paper 7000, yours 4208.227.\nR: error 8.4% of the y-axis span. Largest gap at x=60: paper 4500, yours 8774.306.\nD: error 5.5% of the y-axis span. Largest gap at x=64: paper 4800, yours 7620.218."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nS: error 8.6% of the y-axis span. Largest gap at x=51: paper 13500, yours 8335.768.\nI: error 5.9% of the y-axis span. Largest gap at x=64: paper 7000, yours 4208.227.\nR: error 8.4% of the y-axis span. Largest gap at x=60: paper 4500, yours 8774.306.\nD: error 5.5% of the y-axis span. Largest gap at x=64: paper 4800, yours 7620.218.",
+            "code": "function simulate(p, rng) {\n  var r = p.r, a = p.a, d = p.d;\n  var S = p.S0, I = p.I0, R = p.R0, D = p.D0;\n  var K = 14.64; // axis scale: x = K*ln(1+t), t in days since 11 Feb (t0)\n  var hMax = 0.1;\n  var nPts = 400;\n  var x = [], Ss = [], Is = [], Rs = [], Ds = [];\n  function f(s, i) {\n    var inf = r * s * i;\n    return [-inf, inf - (a + d) * i, a * i, d * i];\n  }\n  var tPrev = 0;\n  for (var k = 0; k <= nPts; k++) {\n    var xv = k * 0.25;\n    var t = Math.exp(xv / K) - 1;\n    var dt = t - tPrev;\n    if (dt > 0) {\n      var n = Math.max(1, Math.ceil(dt / hMax));\n      var h = dt / n;\n      for (var m = 0; m < n; m++) {\n        var k1 = f(S, I);\n        var k2 = f(S + 0.5 * h * k1[0], I + 0.5 * h * k1[1]);\n        var k3 = f(S + 0.5 * h * k2[0], I + 0.5 * h * k2[1]);\n        var k4 = f(S + h * k3[0], I + h * k3[1]);\n        S += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);\n        I += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);\n        R += h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);\n        D += h / 6 * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);\n      }\n    }\n    tPrev = t;\n    x.push(xv); Ss.push(S); Is.push(I); Rs.push(R); Ds.push(D);\n  }\n  return { x: x, series: { S: Ss, I: Is, R: Rs, D: Ds } };\n}",
+            "params": [
+              {
+                "key": "r",
+                "paperValue": 0.0000146
+              },
+              {
+                "key": "a",
+                "paperValue": 0.0213
+              },
+              {
+                "key": "d",
+                "paperValue": 0.0145
+              },
+              {
+                "key": "S0",
+                "paperValue": 23030
+              },
+              {
+                "key": "I0",
+                "paperValue": 3
+              },
+              {
+                "key": "R0",
+                "paperValue": 0
+              },
+              {
+                "key": "D0",
+                "paperValue": 0
+              }
+            ]
           }
         ],
         "firstAttemptStatus": "failed",

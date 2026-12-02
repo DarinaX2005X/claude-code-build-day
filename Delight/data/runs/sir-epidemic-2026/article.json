@@ -698,7 +698,18 @@
               "I_e": 0.013655272818924077,
               "R_e": 0.03164446792967163
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nS_b: error 0.4% of the y-axis span. Largest gap at x=9: paper 0.56, yours 0.574.\nI_b: error 0.4% of the y-axis span. Largest gap at x=9: paper 0.4, yours 0.386.\nR_b: error 0.5% of the y-axis span. Largest gap at x=14: paper 0.42, yours 0.432.\nS_e: error 0.8% of the y-axis span. Largest gap at x=11: paper 0.2, yours 0.164.\nI_e: error 1.4% of the y-axis span. Largest gap at x=20: paper 0.32, yours 0.283.\nR_e: error 3.2% of the y-axis span. Largest gap at x=16: paper 0.46, yours 0.529."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nS_b: error 0.4% of the y-axis span. Largest gap at x=9: paper 0.56, yours 0.574.\nI_b: error 0.4% of the y-axis span. Largest gap at x=9: paper 0.4, yours 0.386.\nR_b: error 0.5% of the y-axis span. Largest gap at x=14: paper 0.42, yours 0.432.\nS_e: error 0.8% of the y-axis span. Largest gap at x=11: paper 0.2, yours 0.164.\nI_e: error 1.4% of the y-axis span. Largest gap at x=20: paper 0.32, yours 0.283.\nR_e: error 3.2% of the y-axis span. Largest gap at x=16: paper 0.46, yours 0.529.",
+            "code": "function simulate(p, rng) {\n  const N = 5000, steps = 50;\n  const beta = p.beta, gamma = p.gamma;\n  const x = [];\n  const S_b = [], I_b = [], R_b = [], S_e = [], I_e = [], R_e = [];\n  let sb = 4999, ib = 1, rb = 0;\n  let se = 4999, ie = 1, re = 0;\n  for (let n = 0; n <= steps; n++) {\n    x.push(n);\n    S_b.push(sb / N); I_b.push(ib / N); R_b.push(rb / N);\n    S_e.push(se / N); I_e.push(ie / N); R_e.push(re / N);\n    const inf = beta * sb * ib / N;\n    const nsb = sb - inf;\n    const nib = ib + inf - gamma * ib;\n    const nrb = rb + gamma * ib;\n    sb = nsb; ib = nib; rb = nrb;\n    const nse = Math.exp(-beta * ie / N) * se;\n    const nie = se - nse + (1 - gamma) * ie;\n    const nre = re + gamma * ie;\n    se = nse; ie = nie; re = nre;\n  }\n  return { x: x, series: { S_b: S_b, I_b: I_b, R_b: R_b, S_e: S_e, I_e: I_e, R_e: R_e } };\n}",
+            "params": [
+              {
+                "key": "beta",
+                "paperValue": 1.5
+              },
+              {
+                "key": "gamma",
+                "paperValue": 0.12
+              }
+            ]
           }
         ],
         "firstAttemptStatus": "reproduced",
@@ -1205,7 +1216,34 @@
               "I": 0.0016451312339584871,
               "R": 0.0010589815044458964
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nS: error 0.1% of the y-axis span. Largest gap at x=11: paper 0, yours -0.002.\nI: error 0.2% of the y-axis span. Largest gap at x=13: paper 0.64, yours 0.645.\nR: error 0.1% of the y-axis span. Largest gap at x=26: paper 0.875, yours 0.878."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nS: error 0.1% of the y-axis span. Largest gap at x=11: paper 0, yours -0.002.\nI: error 0.2% of the y-axis span. Largest gap at x=13: paper 0.64, yours 0.645.\nR: error 0.1% of the y-axis span. Largest gap at x=26: paper 0.875, yours 0.878.",
+            "code": "function simulate(p, rng) {\n  const N = p.S0 + p.I0 + p.R0;\n  let S = p.S0, I = p.I0, R = p.R0;\n  const n = Math.max(1, Math.round(p.T));\n  const x = [], s = [], i = [], r = [];\n  for (let k = 0; k <= n; k++) {\n    x.push(k);\n    s.push(N > 0 ? S / N : 0);\n    i.push(N > 0 ? I / N : 0);\n    r.push(N > 0 ? R / N : 0);\n    const newInf = N > 0 ? p.beta * S * I / N : 0;\n    const newRec = p.gamma * I;\n    const S2 = S - newInf;\n    const I2 = I + newInf - newRec;\n    const R2 = R + newRec;\n    S = S2; I = I2; R = R2;\n  }\n  return { x: x, series: { S: s, I: i, R: r } };\n}",
+            "params": [
+              {
+                "key": "beta",
+                "paperValue": 1.5
+              },
+              {
+                "key": "gamma",
+                "paperValue": 0.12
+              },
+              {
+                "key": "S0",
+                "paperValue": 4999
+              },
+              {
+                "key": "I0",
+                "paperValue": 1
+              },
+              {
+                "key": "R0",
+                "paperValue": 0
+              },
+              {
+                "key": "T",
+                "paperValue": 50
+              }
+            ]
           }
         ],
         "firstAttemptStatus": "reproduced",

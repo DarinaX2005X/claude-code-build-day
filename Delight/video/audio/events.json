@@ -1,0 +1,583 @@
+{
+ "dur": 100,
+ "events": [
+  {
+   "t": 0,
+   "kind": "hit_big",
+   "pan": 0
+  },
+  {
+   "t": 0.95,
+   "kind": "smear",
+   "pan": 0
+  },
+  {
+   "t": 1,
+   "kind": "paper_slam",
+   "pan": 0
+  },
+  {
+   "t": 1.75,
+   "kind": "print_run",
+   "pan": -0.375
+  },
+  {
+   "t": 1.95,
+   "kind": "word",
+   "pan": -0.688
+  },
+  {
+   "t": 2.35,
+   "kind": "word",
+   "pan": -0.688
+  },
+  {
+   "t": 2.6,
+   "kind": "stamp",
+   "pan": -0.375
+  },
+  {
+   "t": 3.05,
+   "kind": "word",
+   "pan": 0.25
+  },
+  {
+   "t": 3.85,
+   "kind": "thaw_swell",
+   "pan": -0.167
+  },
+  {
+   "t": 4.1,
+   "kind": "hit",
+   "pan": -0.688
+  },
+  {
+   "t": 4.35,
+   "kind": "word",
+   "pan": -0.063
+  },
+  {
+   "t": 5.35,
+   "kind": "refreeze_ticks",
+   "pan": -0.063,
+   "n": 12,
+   "dur": 0.55
+  },
+  {
+   "t": 5.55,
+   "kind": "word",
+   "pan": -0.583
+  },
+  {
+   "t": 5.95,
+   "kind": "chime_ok",
+   "pan": 0.354
+  },
+  {
+   "t": 6.3,
+   "kind": "slide_grow",
+   "pan": 0
+  },
+  {
+   "t": 7.2,
+   "kind": "word",
+   "pan": -0.688
+  },
+  {
+   "t": 7.38,
+   "kind": "grab",
+   "pan": 0.042
+  },
+  {
+   "t": 7.5,
+   "kind": "drag",
+   "pan": -0.167,
+   "dur": 1.2
+  },
+  {
+   "t": 7.95,
+   "kind": "word",
+   "pan": -0.583
+  },
+  {
+   "t": 8.45,
+   "kind": "word",
+   "pan": -0.063
+  },
+  {
+   "t": 8.8,
+   "kind": "release",
+   "pan": -0.271
+  },
+  {
+   "t": 9.2,
+   "kind": "dive",
+   "pan": 0,
+   "dur": 1
+  },
+  {
+   "t": 10.2,
+   "kind": "whoosh_in",
+   "pan": 0,
+   "dur": 0.5
+  },
+  {
+   "t": 10.45,
+   "kind": "word_low",
+   "pan": -0.688
+  },
+  {
+   "t": 10.8,
+   "kind": "word",
+   "pan": -0.583
+  },
+  {
+   "t": 11.25,
+   "kind": "stamp_big",
+   "pan": 0.229
+  },
+  {
+   "t": 12,
+   "kind": "whoosh",
+   "pan": -0.792,
+   "dur": 0.4
+  },
+  {
+   "t": 12.35,
+   "kind": "tick_soft",
+   "pan": -0.583
+  },
+  {
+   "t": 12.55,
+   "kind": "tick_soft",
+   "pan": -0.521
+  },
+  {
+   "t": 12.8,
+   "kind": "tick_soft",
+   "pan": -0.458
+  },
+  {
+   "t": 13.15,
+   "kind": "tick_soft",
+   "pan": -0.396
+  },
+  {
+   "t": 13.3,
+   "kind": "tick_soft",
+   "pan": -0.333
+  },
+  {
+   "t": 13.5,
+   "kind": "tick_soft",
+   "pan": -0.271
+  },
+  {
+   "t": 13.75,
+   "kind": "tick_soft",
+   "pan": -0.208
+  },
+  {
+   "t": 13.9,
+   "kind": "plate",
+   "pan": -0.146
+  },
+  {
+   "t": 14.35,
+   "kind": "tick_soft",
+   "pan": -0.083
+  },
+  {
+   "t": 14.5,
+   "kind": "tick_soft",
+   "pan": -0.021
+  },
+  {
+   "t": 14.7,
+   "kind": "tick_soft",
+   "pan": 0.042
+  },
+  {
+   "t": 14.85,
+   "kind": "tick_soft",
+   "pan": 0.104
+  },
+  {
+   "t": 15.1,
+   "kind": "tick_soft",
+   "pan": 0.167
+  },
+  {
+   "t": 15.3,
+   "kind": "tick_soft",
+   "pan": 0.229
+  },
+  {
+   "t": 15.6,
+   "kind": "paper_slide",
+   "pan": 0.667
+  },
+  {
+   "t": 15.85,
+   "kind": "word",
+   "pan": -0.583
+  },
+  {
+   "t": 16,
+   "kind": "scribble",
+   "pan": 0.292,
+   "dur": 0.9
+  },
+  {
+   "t": 16.6,
+   "kind": "word",
+   "pan": -0.688
+  },
+  {
+   "t": 17,
+   "kind": "glitch",
+   "pan": 0.458
+  },
+  {
+   "t": 17.2,
+   "kind": "word",
+   "pan": -0.688
+  },
+  {
+   "t": 18.6,
+   "kind": "whoosh",
+   "pan": 0.25,
+   "dur": 0.4
+  },
+  {
+   "t": 19,
+   "kind": "word",
+   "pan": -0.688
+  },
+  {
+   "t": 19.35,
+   "kind": "word",
+   "pan": -0.688
+  },
+  {
+   "t": 19.6,
+   "kind": "word",
+   "pan": -0.479
+  },
+  {
+   "t": 19.8,
+   "kind": "plate",
+   "pan": -0.479
+  },
+  {
+   "t": 20,
+   "kind": "word",
+   "pan": -0.688
+  },
+  {
+   "t": 20.4,
+   "kind": "word",
+   "pan": -0.583
+  },
+  {
+   "t": 21,
+   "kind": "riser",
+   "pan": 0,
+   "dur": 1
+  },
+  {
+   "t": 22,
+   "kind": "drop",
+   "pan": 0
+  },
+  {
+   "t": 22.3,
+   "kind": "word",
+   "pan": -0.583
+  },
+  {
+   "t": 22.8,
+   "kind": "word",
+   "pan": -0.583
+  },
+  {
+   "t": 23.35,
+   "kind": "word",
+   "pan": -0.375
+  },
+  {
+   "t": 23.5,
+   "kind": "pops",
+   "pan": -0.063,
+   "n": 9,
+   "dur": 0.45
+  },
+  {
+   "t": 23.9,
+   "kind": "refreeze_ticks",
+   "pan": 0,
+   "n": 9,
+   "dur": 0.8
+  },
+  {
+   "t": 24.9,
+   "kind": "whoosh",
+   "pan": 0.771,
+   "dur": 0.6
+  },
+  {
+   "t": 25.6,
+   "kind": "paper_slide",
+   "pan": 0.563
+  },
+  {
+   "t": 26.2,
+   "kind": "word",
+   "pan": -0.688
+  },
+  {
+   "t": 30.3,
+   "kind": "stage",
+   "pan": -0.688
+  },
+  {
+   "t": 30.45,
+   "kind": "chip",
+   "pan": -0.792
+  },
+  {
+   "t": 30.65,
+   "kind": "type_run",
+   "pan": -0.688,
+   "n": 10,
+   "dur": 0.8
+  },
+  {
+   "t": 33.6,
+   "kind": "stage",
+   "pan": -0.688
+  },
+  {
+   "t": 33.75,
+   "kind": "chip",
+   "pan": -0.792
+  },
+  {
+   "t": 33.95,
+   "kind": "type_run",
+   "pan": -0.688,
+   "n": 10,
+   "dur": 0.8
+  },
+  {
+   "t": 37,
+   "kind": "stage",
+   "pan": -0.688
+  },
+  {
+   "t": 37.15,
+   "kind": "chip",
+   "pan": -0.792
+  },
+  {
+   "t": 37.35,
+   "kind": "type_run",
+   "pan": -0.688,
+   "n": 10,
+   "dur": 0.8
+  },
+  {
+   "t": 41,
+   "kind": "paper_slam",
+   "pan": 0.354
+  },
+  {
+   "t": 41.3,
+   "kind": "stage",
+   "pan": -0.688
+  },
+  {
+   "t": 41.45,
+   "kind": "chip",
+   "pan": -0.792
+  },
+  {
+   "t": 41.4,
+   "kind": "pops",
+   "pan": 0.354,
+   "n": 23,
+   "dur": 0.6
+  },
+  {
+   "t": 42.6,
+   "kind": "draw",
+   "pan": 0.25,
+   "dur": 0.6
+  },
+  {
+   "t": 43.25,
+   "kind": "shatter",
+   "pan": 0.354
+  },
+  {
+   "t": 43.6,
+   "kind": "stamp_fail",
+   "pan": 0.354
+  },
+  {
+   "t": 44.55,
+   "kind": "stage_low",
+   "pan": -0.688
+  },
+  {
+   "t": 44.6,
+   "kind": "whoosh",
+   "pan": -0.167,
+   "dur": 1
+  },
+  {
+   "t": 45.3,
+   "kind": "chip",
+   "pan": -0.688
+  },
+  {
+   "t": 45.6,
+   "kind": "type_run",
+   "pan": -0.688,
+   "n": 12,
+   "dur": 1
+  },
+  {
+   "t": 47.35,
+   "kind": "stage",
+   "pan": -0.688
+  },
+  {
+   "t": 47.4,
+   "kind": "draw",
+   "pan": 0.25,
+   "dur": 0.9
+  },
+  {
+   "t": 47.4,
+   "kind": "refreeze_ticks",
+   "pan": 0.354,
+   "n": 14,
+   "dur": 0.9
+  },
+  {
+   "t": 48.3,
+   "kind": "needle",
+   "pan": 0.354,
+   "dur": 0.8
+  },
+  {
+   "t": 49.1,
+   "kind": "chime_ok",
+   "pan": 0.563
+  },
+  {
+   "t": 49.3,
+   "kind": "word",
+   "pan": -0.688
+  },
+  {
+   "t": 51.4,
+   "kind": "paper_slide",
+   "pan": 0.354
+  },
+  {
+   "t": 51.6,
+   "kind": "stage",
+   "pan": -0.688
+  },
+  {
+   "t": 51.75,
+   "kind": "chip",
+   "pan": -0.792
+  },
+  {
+   "t": 52,
+   "kind": "type_run",
+   "pan": -0.688,
+   "n": 8,
+   "dur": 0.6
+  },
+  {
+   "t": 55.4,
+   "kind": "paper_slam",
+   "pan": 0
+  },
+  {
+   "t": 68,
+   "kind": "whoosh_in",
+   "pan": 0.563,
+   "dur": 0.5
+  },
+  {
+   "t": 68.4,
+   "kind": "word",
+   "pan": -0.688
+  },
+  {
+   "t": 68.9,
+   "kind": "word_low",
+   "pan": -0.688
+  },
+  {
+   "t": 69.8,
+   "kind": "stamp_fail",
+   "pan": -0.063
+  },
+  {
+   "t": 75,
+   "kind": "whoosh_in",
+   "pan": 0,
+   "dur": 0.4
+  },
+  {
+   "t": 75.3,
+   "kind": "word",
+   "pan": -0.688
+  },
+  {
+   "t": 75.8,
+   "kind": "counter",
+   "pan": -0.167,
+   "dur": 1.2
+  },
+  {
+   "t": 77.2,
+   "kind": "pops",
+   "pan": -0.063,
+   "n": 6,
+   "dur": 0.9
+  },
+  {
+   "t": 79,
+   "kind": "word",
+   "pan": -0.583
+  },
+  {
+   "t": 84.2,
+   "kind": "riser",
+   "pan": 0,
+   "dur": 1.8
+  },
+  {
+   "t": 86,
+   "kind": "logo_hit",
+   "pan": 0
+  },
+  {
+   "t": 87.3,
+   "kind": "word_low",
+   "pan": 0
+  },
+  {
+   "t": 88,
+   "kind": "tick_soft",
+   "pan": 0
+  }
+ ]
+}

@@ -14,13 +14,24 @@ const TEXT = {
 };
 const MODEL_STAGES = new Set(['read', 'digitize', 'build', 'write']);
 
-async function runBest(fig) {
-  if (!fig.code) return null;
-  const sim = createSimulator(fig.code);
+async function runCode(code, params) {
+  if (!code) return null;
+  const sim = createSimulator(code);
   try {
-    const p = Object.fromEntries((fig.params || []).map((q) => [q.key, q.paperValue]));
+    const p = Object.fromEntries((params || []).map((q) => [q.key, q.paperValue]));
     return await Promise.race([sim.run(p), new Promise((r) => setTimeout(() => r(null), 4000))]);
   } catch { return null; } finally { sim.destroy(); }
+}
+
+// Live curve of every attempt whose code was saved (older runs keep only the best attempt's code).
+async function runAttempts(fig) {
+  const out = new Map();
+  const best = fig.verification?.attempts?.reduce((b, at) => (at.worstNrmse != null && (!b || at.worstNrmse < b.worstNrmse) ? at : b), null);
+  for (const at of fig.verification?.attempts ?? []) {
+    const code = at.code ?? (best && best.n === at.n ? fig.code : null);
+    out.set(at.n, { code, result: await runCode(code, at.params ?? fig.params) });
+  }
+  return out;
 }
 
 function synthesize(a, liveByFig) {
@@ -66,8 +77,8 @@ function synthesize(a, liveByFig) {
     if (l.stage === 'verify' && f && l.attempt) {
       const at = f.verification.attempts.find((x) => x.n === l.attempt);
       if (at) {
-        const best = bestN.get(f.id) === at.n;
-        push(l.t, { type: 'attempt', figure: f.id, attempt: at, code: best ? f.code : null, params: f.params, live: best ? liveByFig.get(f.id) ?? null : null });
+        const run = liveByFig.get(f.id)?.get(at.n);
+        push(l.t, { type: 'attempt', figure: f.id, attempt: at, code: run?.code ?? null, params: f.params, live: run?.result ?? null });
         done(l.t);
         if (at.n === f.verification.attempts.length) push(l.t, { type: 'figure', figure: f.id, status: f.verification.status, note: f.verification.note });
       }
@@ -91,7 +102,7 @@ export async function loadReplay(slug) {
     return { article, events: list.map((e) => ({ t: ((e.at ?? t0) - t0) / 1000, e })) };
   }
   const live = new Map();
-  await Promise.all((article.figures ?? []).map(async (f) => live.set(f.id, await runBest(f))));
+  await Promise.all((article.figures ?? []).map(async (f) => live.set(f.id, await runAttempts(f))));
   return { article, events: synthesize(article, live) };
 }
 

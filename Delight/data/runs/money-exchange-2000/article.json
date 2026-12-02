@@ -397,7 +397,26 @@
           {
             "n": 1,
             "status": "failed",
-            "note": "simulate() failed: Script execution timed out after 2000ms"
+            "note": "simulate() failed: Script execution timed out after 2000ms",
+            "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var M = p.M;\n  var steps = Math.round(p.time);\n  var xmin = -800, xmax = 9000, bw = 20;\n  var nb = Math.round((xmax - xmin) / bw);\n  var SCALE = 15500;\n  var x = [];\n  for (var b = 0; b < nb; b++) x.push(xmin + (b + 0.5) * bw);\n  function run(md, seed) {\n    var rand = rng(seed);\n    var m = new Float64Array(N);\n    var avg = M / N;\n    for (var i = 0; i < N; i++) m[i] = avg;\n    var hist = new Float64Array(nb);\n    var snaps = 0;\n    var start = Math.floor(steps / 2);\n    var every = Math.max(1, Math.floor(steps / 2 / 400));\n    for (var t = 0; t < steps; t++) {\n      var i1 = Math.floor(rand() * N);\n      var j1 = Math.floor(rand() * (N - 1));\n      if (j1 >= i1) j1++;\n      var loser = i1, winner = j1;\n      if (rand() < 0.5) { loser = j1; winner = i1; }\n      var dm = rand() * avg;\n      if (m[loser] - dm >= -md) {\n        m[loser] -= dm;\n        m[winner] += dm;\n      }\n      if (t >= start && (t - start) % every === 0) {\n        snaps++;\n        for (var k = 0; k < N; k++) {\n          var idx = Math.floor((m[k] - xmin) / bw);\n          if (idx >= 0 && idx < nb) hist[idx] += 1;\n        }\n      }\n    }\n    var out = [];\n    var norm = snaps > 0 ? snaps * N * bw : 1;\n    for (var q = 0; q < nb; q++) out.push(hist[q] / norm * SCALE);\n    return out;\n  }\n  return { x: x, series: { nodebt: run(0, 1), debt: run(p.md, 2) } };\n}",
+            "params": [
+              {
+                "key": "N",
+                "paperValue": 500
+              },
+              {
+                "key": "M",
+                "paperValue": 500000
+              },
+              {
+                "key": "md",
+                "paperValue": 800
+              },
+              {
+                "key": "time",
+                "paperValue": 400000
+              }
+            ]
           },
           {
             "n": 2,
@@ -409,7 +428,22 @@
               "nodebt": 0.09379017265505211,
               "debt": 0.022218587723617775
             },
-            "note": "Coverage: 98% of digitized points fall inside your x range.\nnodebt: error 9.4% of the y-axis span. Largest gap at x=0: paper 15.5, yours 7.815.\ndebt: error 2.2% of the y-axis span. Largest gap at x=0: paper 9, yours 7.973."
+            "note": "Coverage: 98% of digitized points fall inside your x range.\nnodebt: error 9.4% of the y-axis span. Largest gap at x=0: paper 15.5, yours 7.815.\ndebt: error 2.2% of the y-axis span. Largest gap at x=0: paper 9, yours 7.973.",
+            "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var M = p.M;\n  var avg = M / N;\n  var xmin = -800, xmax = 9000, bw = 20;\n  var nb = Math.round((xmax - xmin) / bw);\n  var STEPS = 100000, BURN = 40000, EVERY = 1000;\n  var x = [];\n  for (var b = 0; b < nb; b++) x.push(xmin + (b + 0.5) * bw);\n  function run(md, seed, peak) {\n    var rand = rng(seed);\n    var m = new Float64Array(N);\n    for (var i = 0; i < N; i++) m[i] = avg;\n    var hist = new Float64Array(nb);\n    var snaps = 0;\n    for (var t = 0; t < STEPS; t++) {\n      var a = Math.floor(rand() * N);\n      var c = Math.floor(rand() * (N - 1));\n      if (c >= a) c++;\n      var loser = a, winner = c;\n      if (rand() < 0.5) { loser = c; winner = a; }\n      var dm = rand() * avg;\n      if (m[loser] - dm >= -md) {\n        m[loser] -= dm;\n        m[winner] += dm;\n      }\n      if (t >= BURN && (t - BURN) % EVERY === 0) {\n        snaps++;\n        for (var k = 0; k < N; k++) {\n          var idx = Math.floor((m[k] - xmin) / bw);\n          if (idx >= 0 && idx < nb) hist[idx] += 1;\n        }\n      }\n    }\n    var T = avg + md;\n    var scale = peak * T;\n    var out = new Array(nb);\n    var norm = snaps > 0 ? snaps * N * bw : 1;\n    for (var q = 0; q < nb; q++) out[q] = hist[q] / norm * scale;\n    return out;\n  }\n  return { x: x, series: { nodebt: run(0, 1, 15.5), debt: run(p.md, 2, 13.7) } };\n}",
+            "params": [
+              {
+                "key": "N",
+                "paperValue": 500
+              },
+              {
+                "key": "M",
+                "paperValue": 500000
+              },
+              {
+                "key": "md",
+                "paperValue": 800
+              }
+            ]
           },
           {
             "n": 3,
@@ -421,7 +455,22 @@
               "nodebt": 0.025364067301977752,
               "debt": 0.017541503747667248
             },
-            "note": "Coverage: 100% of digitized points fall inside your x range.\nnodebt: error 2.5% of the y-axis span. Largest gap at x=200: paper 12.4, yours 13.512.\ndebt: error 1.8% of the y-axis span. Largest gap at x=-200: paper 10.1, yours 9.377."
+            "note": "Coverage: 100% of digitized points fall inside your x range.\nnodebt: error 2.5% of the y-axis span. Largest gap at x=200: paper 12.4, yours 13.512.\ndebt: error 1.8% of the y-axis span. Largest gap at x=-200: paper 10.1, yours 9.377.",
+            "code": "function simulate(p, rng) {\n  var N = Math.max(2, Math.round(p.N));\n  var M = p.M;\n  var avg = M / N;\n  var xmin = -800, xmax = 9000, bw = 20;\n  var nb = Math.round((xmax - xmin) / bw) + 1;\n  var STEPS = 150000, BURN = 50000, EVERY = 250;\n  var x = [];\n  for (var b = 0; b < nb; b++) x.push(xmin + b * bw);\n  function run(md, seed, scale) {\n    var rand = rng(seed);\n    var m = new Float64Array(N);\n    for (var i = 0; i < N; i++) m[i] = avg;\n    var hist = new Float64Array(nb);\n    var snaps = 0;\n    for (var t = 0; t < STEPS; t++) {\n      var a = Math.floor(rand() * N);\n      var c = Math.floor(rand() * (N - 1));\n      if (c >= a) c++;\n      var loser = a, winner = c;\n      if (rand() < 0.5) { loser = c; winner = a; }\n      var dm = rand() * avg;\n      if (m[loser] - dm >= -md) {\n        m[loser] -= dm;\n        m[winner] += dm;\n      }\n      if (t >= BURN && (t - BURN) % EVERY === 0) {\n        snaps++;\n        for (var k = 0; k < N; k++) {\n          var idx = Math.floor((m[k] - xmin + bw / 2) / bw);\n          if (idx >= 0 && idx < nb) hist[idx] += 1;\n        }\n      }\n    }\n    var out = new Array(nb);\n    for (var q = 0; q < nb; q++) {\n      var c0 = x[q];\n      var lo = Math.max(c0 - bw / 2, -md);\n      var hi = c0 + bw / 2;\n      var w = hi - lo;\n      if (w <= 0 || snaps === 0) { out[q] = 0; continue; }\n      out[q] = hist[q] / (snaps * N * w) * scale;\n    }\n    return out;\n  }\n  // scale: paper's plotted units (peak height * temperature)\n  return { x: x, series: { nodebt: run(0, 1, 15.5 * 1000), debt: run(p.md, 2, 13.7 * 1800) } };\n}",
+            "params": [
+              {
+                "key": "N",
+                "paperValue": 500
+              },
+              {
+                "key": "M",
+                "paperValue": 500000
+              },
+              {
+                "key": "md",
+                "paperValue": 800
+              }
+            ]
           }
         ],
         "firstAttemptStatus": "failed",
@@ -773,7 +822,22 @@
               "hist": 0.07039492906051746,
               "fit": 0.05761234195676695
             },
-            "note": "Coverage: 94% of digitized points fall inside your x range.\nhist: error 7.0% of the y-axis span. Largest gap at x=850: paper 7.6, yours 3.72.\nfit: error 5.8% of the y-axis span. Largest gap at x=800: paper 8.5, yours 6.967."
+            "note": "Coverage: 94% of digitized points fall inside your x range.\nhist: error 7.0% of the y-axis span. Largest gap at x=850: paper 7.6, yours 3.72.\nfit: error 5.8% of the y-axis span. Largest gap at x=800: paper 8.5, yours 6.967.",
+            "code": "function simulate(p, rng) { var N = Math.max(2, Math.round(p.N)); var M = p.M; var steps = Math.round(p.steps); var r = rng(12345); var money = new Float64Array(N); var avg = M / N; for (var i = 0; i < N; i++) money[i] = avg; for (var s = 0; s < steps; s++) { var a = Math.floor(r() * N); var b = Math.floor(r() * (N - 1)); if (b >= a) b++; var loser = a, winner = b; if (r() < 0.5) { loser = b; winner = a; } var dm = r() * avg; if (money[loser] >= dm) { money[loser] -= dm; money[winner] += dm; } } var width = 50, xmax = 6000, nb = xmax / width; var counts = new Array(nb); for (var k = 0; k < nb; k++) counts[k] = 0; for (var q = 0; q < N; q++) { var bi = Math.floor(money[q] / width); if (bi >= 0 && bi < nb) counts[bi]++; } var scale = 15500; var T = M / N; var x = [], hist = [], fit = []; for (var k2 = 0; k2 < nb; k2++) { var c = (k2 + 0.5) * width; x.push(c); hist.push(scale * counts[k2] / (N * width)); fit.push(scale * Math.exp(-c / T) / T); } return { x: x, series: { hist: hist, fit: fit } }; }",
+            "params": [
+              {
+                "key": "N",
+                "paperValue": 500
+              },
+              {
+                "key": "M",
+                "paperValue": 500000
+              },
+              {
+                "key": "steps",
+                "paperValue": 400000
+              }
+            ]
           },
           {
             "n": 2,
@@ -785,7 +849,22 @@
               "hist": 0.03149031845439,
               "fit": 0.05768505806678649
             },
-            "note": "Coverage: 94% of digitized points fall inside your x range.\nhist: error 3.1% of the y-axis span. Largest gap at x=400: paper 11.7, yours 10.404.\nfit: error 5.8% of the y-axis span. Largest gap at x=800: paper 8.5, yours 6.965."
+            "note": "Coverage: 94% of digitized points fall inside your x range.\nhist: error 3.1% of the y-axis span. Largest gap at x=400: paper 11.7, yours 10.404.\nfit: error 5.8% of the y-axis span. Largest gap at x=800: paper 8.5, yours 6.965.",
+            "code": "function simulate(p, rng) { var N = Math.max(2, Math.round(p.N)); var M = p.M; var steps = Math.max(1, Math.round(p.steps)); var r = rng(12345); var money = new Float64Array(N); var avg = M / N; for (var i = 0; i < N; i++) money[i] = avg; var width = 20, xmax = 6000, nb = xmax / width; var counts = new Float64Array(nb); var total = 0; var start = Math.floor(steps / 2); for (var s = 0; s < steps; s++) { var a = Math.floor(r() * N); var b = Math.floor(r() * (N - 1)); if (b >= a) b++; var loser = a, winner = b; if (r() < 0.5) { loser = b; winner = a; } var dm = r() * avg; if (money[loser] >= dm) { money[loser] -= dm; money[winner] += dm; } if (s >= start && (s % N) === 0) { for (var q = 0; q < N; q++) { var bi = Math.floor(money[q] / width); if (bi >= 0 && bi < nb) counts[bi]++; total++; } } } if (total === 0) { for (var q2 = 0; q2 < N; q2++) { var bj = Math.floor(money[q2] / width); if (bj >= 0 && bj < nb) counts[bj]++; total++; } } var yScale = 15500; var T = M / N; var x = [], hist = [], fit = []; for (var k = 0; k < nb; k++) { var c = (k + 0.5) * width; x.push(c); hist.push(yScale * counts[k] / (total * width)); fit.push(yScale * Math.exp(-c / T) / T); } return { x: x, series: { hist: hist, fit: fit } }; }",
+            "params": [
+              {
+                "key": "N",
+                "paperValue": 500
+              },
+              {
+                "key": "M",
+                "paperValue": 500000
+              },
+              {
+                "key": "steps",
+                "paperValue": 400000
+              }
+            ]
           }
         ],
         "firstAttemptStatus": "partial",
