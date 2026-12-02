@@ -12,3 +12,11 @@ playwright-report/
 data/runs/money-exchange-2000/*.png
 data/runs/opinion-clusters-2001/*.png
 data/runs/covid-sird-2020/*.png
+
+# Film working files stay local; only the final film and its source are committed
+video/footage/
+video/review/
+video/audio/*.wav
+video/out/*
+!video/out/thaw-demo.mp4
+video/node_modules/

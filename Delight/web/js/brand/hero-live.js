@@ -58,7 +58,7 @@ export function initHeroLive(host, { slug = "sir-epidemic-2026" } = {}) {
     sim = createSimulator(fig.code);
 
     let paperRes = null;
-    const atPaperNote = `At the paper's own value the open circles sit on the curves. Drag the slider.`;
+    const atPaperNote = `Open circles are points read off the printed figure; the lines are the rebuilt model at the paper's values.`;
     note.textContent = atPaperNote;
     try {
       paperRes = await sim.run(paperParams);

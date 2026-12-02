@@ -4,6 +4,15 @@ Thaw turns an arXiv paper into a living article. Claude reads the PDF with its f
 
 Built in one day at Claude Code Build Day Astana, Delight track, with Claude Code.
 
+<p align="center"><img src="docs/readme/article.png" width="830" alt="Thaw article page for arXiv:2102.02916: Figure 4(a) as printed in the PDF on the left, the live rebuild on the right with the paper's points as open circles sitting on the live curve, and the pill 'Matches Figure 4(a) within 1.0%'."></p>
+
+<p align="center">
+<img src="docs/readme/landing.png" width="32%" alt="Landing page: headline 'Papers whose figures you can move', an arXiv input, and a printed SIR figure next to its live version.">
+<img src="docs/readme/build.png" width="32%" alt="Build view in dark theme replaying a saved run: the agents' log on the left with page references and equations, the printed figure and the rebuilt curves on the right.">
+<img src="docs/readme/phone.png" width="16%" alt="The article on a 375 px phone in dark theme: the live figure first, then the printed one.">
+</p>
+<p align="center"><sub>Captured from the running app: the landing page, a replay of a build, and an article on a phone.</sub></p>
+
 [What it is for](#who-it-is-for-and-the-problem) · [What works and how accurate it is](#what-is-implemented-and-how-accurate-it-is) · [Run it](#run-it-locally) · [How I used Claude Code](#how-i-used-claude-code) · [Licenses](#technology-components-and-data)
 
 ## Who it is for and the problem
@@ -107,7 +116,7 @@ What to click for the main scenario:
 
 1. On the landing page, open any example under "Open a finished article", for example the SIR epidemic. Move the infection-rate slider: the live curve leaves the paper's points, and the faint curve stays where the paper is. Press "Explore" to see the preset the paper does not show. Open "How this was checked" for the numbers.
 2. With a key: paste `2609.21904` (or any arXiv link) and press "Build article". The build page shows each step as it happens, including failed attempts and repairs, with cost and time. It takes 1–4 minutes and costs about $0.25–0.45 per paper.
-3. To see a build without a key, open `/build/replay?replay=kuramoto-3d-2021`. It replays a saved run and says so on screen.
+3. To see a build without a key, open http://127.0.0.1:5317/build/replay?replay=kuramoto-3d-2021. It replays a saved run and says so on screen.
 
 Checks:
 
