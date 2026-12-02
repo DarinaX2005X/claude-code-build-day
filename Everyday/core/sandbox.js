@@ -1,7 +1,9 @@
 // Run model-written calculation programs safely, with Excel-compatible helpers.
 import vm from 'node:vm';
 
-const CALL_TIMEOUT_MS = 50;
+const CALL_TIMEOUT_MS = 250;        // per case, when retried alone
+const BATCH_TIMEOUT_MIN_MS = 1000;
+const BATCH_TIMEOUT_CAP_MS = 15000;
 
 const BANNED = [
   [/\brequire\b/, 'require'],
@@ -63,9 +65,12 @@ function defineXl() {
   // Like Excel: values typed directly are coerced; text/booleans inside ranges are ignored.
   const nums = (args) => flat(args).filter(({ v, top }) => typeof v === 'number' || (top && v !== null && v !== undefined && v !== '')).map(({ v, top }) => (top ? num(v) : v));
   const scale = (d) => 10 ** Math.abs(Math.trunc(d));
+  // toPrecision is slow, so only clean values that sit next to a rounding boundary.
+  const nearBoundary = (v) => { const fr = v - Math.floor(v); return fr < 1e-6 || fr > 1 - 1e-6 || Math.abs(fr - 0.5) < 1e-6; };
   const applyDigits = (x, d, fn) => {
     const s = scale(d);
-    const v = d >= 0 ? fix(Math.abs(x) * s) : fix(Math.abs(x) / s);
+    const raw = d >= 0 ? Math.abs(x) * s : Math.abs(x) / s;
+    const v = nearBoundary(raw) ? fix(raw) : raw;
     const r = fn(v);
     return Math.sign(x) * (d >= 0 ? r / s : r * s);
   };
@@ -217,12 +222,49 @@ export const xlHelpersDoc = [
   'xl.text(x), xl.isNumber(x), xl.isBlank(x); xl.error("#N/A") throws an Excel error',
 ].join('\n');
 
+/** Blank out string literals and comments with a small scanner (regexes get escapes wrong). */
+export function stripStringsAndComments(src) {
+  let out = '';
+  let i = 0;
+  while (i < src.length) {
+    const ch = src[i];
+    const next = src[i + 1];
+    if (ch === '/' && next === '/') {
+      while (i < src.length && src[i] !== '\n') i++;
+      out += ' ';
+    } else if (ch === '/' && next === '*') {
+      const end = src.indexOf('*/', i + 2);
+      i = end < 0 ? src.length : end + 2;
+      out += ' ';
+    } else if (ch === '"' || ch === "'" || ch === '`') {
+      i++;
+      while (i < src.length && src[i] !== ch) {
+        if (src[i] === '\\') i++;
+        else if (ch === '`' && src[i] === '$' && src[i + 1] === '{') {
+          // Template expressions are code: keep them visible to the checks.
+          const end = src.indexOf('}', i);
+          out += ' ' + src.slice(i + 2, end < 0 ? src.length : end) + ' ';
+          i = end < 0 ? src.length : end;
+        }
+        i++;
+      }
+      i++;
+      out += '""';
+    } else {
+      out += ch;
+      i++;
+    }
+  }
+  return out;
+}
+
 /** Static checks on the source. Throws ProgramError with a readable reason. */
 export function checkSource(source) {
   if (typeof source !== 'string' || !source.trim()) throw new ProgramError('empty program', 'The generated program is empty.');
   if (source.length > 200000) throw new ProgramError('program too long', 'The generated program is too long.');
-  // Comments may say "process the order"; only code is checked.
-  const code = source.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:"'`\\])\/\/.*$/gm, '$1');
+  // Labels and comments may say "import fee" or "process the order"; only code is checked.
+  // Hiding words in strings ('constr' + 'uctor') gains nothing: code generation is off in the realm.
+  const code = stripStringsAndComments(source);
   for (const [re, what] of BANNED) {
     if (re.test(code)) throw new ProgramError(`program uses forbidden construct: ${what}`, `The generated program uses "${what}", which is not allowed in a calculation.`);
   }
@@ -231,27 +273,38 @@ export function checkSource(source) {
   }
 }
 
-// Runs inside the sandbox: inputs/outputs cross the boundary as JSON strings only,
-// so the program never touches a host object.
-const RUNNER = `
-(function () {
+// Runs inside the sandbox. Inputs/outputs cross the boundary as JSON strings only, so the
+// program never touches a host object. The program is wrapped in a function and gets xl/Math/...
+// as locals: global lookups in a vm context go through a slow interceptor.
+const RUNNER = (source) => `
+var __run = (function (xl, Math, Number, Array, Object, JSON, String, Boolean, isFinite, isNaN, parseFloat, parseInt) {
+  const calculate = (function () {
+${source}
+;
+    return typeof calculate === 'function' ? calculate : null;
+  })();
+  if (!calculate) return null;
   const wrap = (v) => {
     if (typeof v === 'number' && !Number.isFinite(v)) return { __nonFinite: String(v) };
     if (v instanceof Error) return { __error: v.xlError || v.message };
     return v;
   };
-  return function run(json) {
+  const one = (input) => {
     try {
-      const out = calculate(JSON.parse(json));
-      if (out === null || typeof out !== 'object') return JSON.stringify({ __thrown: 'calculate() must return an object' });
+      const out = calculate(input);
+      if (out === null || typeof out !== 'object') return { __thrown: 'calculate() must return an object' };
       const safe = {};
       for (const k of Object.keys(out)) safe[k] = wrap(out[k]);
-      return JSON.stringify(safe);
+      return safe;
     } catch (e) {
-      return JSON.stringify({ __thrown: (e && (e.xlError || e.message)) || String(e), __xl: !!(e && e.xlError) });
+      return { __thrown: (e && (e.xlError || e.message)) || String(e), __xl: !!(e && e.xlError) };
     }
   };
-})()`;
+  return function run(json) {
+    return JSON.stringify(JSON.parse(json).map(one));
+  };
+})(__xl, Math, Number, Array, Object, JSON, String, Boolean, isFinite, isNaN, parseFloat, parseInt);
+typeof __run === 'function'`;
 
 export function compileProgram(source) {
   checkSource(source);
@@ -260,39 +313,64 @@ export function compileProgram(source) {
     codeGeneration: { strings: false, wasm: false },
     microtaskMode: 'afterEvaluate',
   });
-  vm.runInContext(`const xl = (${defineXl.toString()})(); Object.freeze(Object); Object.freeze(Array); Object.freeze(Math); Object.freeze(Number);`, context);
+  // Builtins passed as parameters so the helpers resolve them as locals, not slow context globals.
+  vm.runInContext(`var __xl = (function (Math, Number, Array, Object, String, Error, Boolean) {
+    return (${defineXl.toString()})();
+  })(Math, Number, Array, Object, String, Error, Boolean);
+  Object.freeze(Object); Object.freeze(Array); Object.freeze(Math); Object.freeze(Number);`, context);
+  let ok;
   try {
-    new vm.Script(source, { filename: 'program.js' }).runInContext(context, { timeout: 500 });
+    ok = new vm.Script(RUNNER(source), { filename: 'program.js' }).runInContext(context, { timeout: 500 });
   } catch (err) {
     throw new ProgramError(`program failed to load: ${err.message}`, `The generated program has an error: ${err.message}`);
   }
-  if (vm.runInContext('typeof calculate', context) !== 'function') {
-    throw new ProgramError('calculate is not a function', 'The generated program does not define calculate(input).');
-  }
-  const runner = vm.runInContext(RUNNER, context);
+  if (!ok) throw new ProgramError('calculate is not a function', 'The generated program does not define calculate(input).');
   const call = new vm.Script('__run(__in)');
-  context.__run = runner;
+
+  // One VM entry per batch: the timeout watchdog costs more than a typical calculation.
+  const execute = (inputs, timeout) => {
+    context.__in = JSON.stringify(inputs.map((x) => x ?? {}));
+    return JSON.parse(call.runInContext(context, { timeout }));
+  };
+  const isTimeout = (err) => /timed out/i.test(err && err.message);
+  const runBatch = (inputs) => {
+    try {
+      // Budget is for the whole batch, so one slow GC pause does not fail a correct program.
+      return execute(inputs, Math.min(BATCH_TIMEOUT_CAP_MS, Math.max(BATCH_TIMEOUT_MIN_MS, CALL_TIMEOUT_MS * inputs.length)));
+    } catch (err) {
+      if (!isTimeout(err)) throw new CalcError(err.message, false);
+      // Something was slow: retry one by one so only a genuinely slow case fails.
+      return inputs.map((x) => {
+        try { return execute([x], CALL_TIMEOUT_MS)[0]; } catch (e1) {
+          if (!isTimeout(e1)) return { __thrown: e1.message };
+          try { return execute([x], CALL_TIMEOUT_MS * 4)[0]; } catch { return { __thrown: 'timeout' }; }
+        }
+      });
+    }
+  };
 
   return {
-    /** Returns { [outputName]: value }. Throws CalcError on thrown errors/timeouts. */
+    /** Returns { [outputName]: value }. Throws CalcError when the program throws or times out. */
     run(input) {
-      context.__in = JSON.stringify(input ?? {});
-      let raw;
-      try {
-        raw = call.runInContext(context, { timeout: CALL_TIMEOUT_MS });
-      } catch (err) {
-        throw new CalcError(/timed out/i.test(err.message) ? 'timeout' : err.message, false);
-      }
-      const out = JSON.parse(raw);
-      if (out.__thrown) throw new CalcError(out.__thrown, out.__xl);
-      for (const k of Object.keys(out)) {
-        const v = out[k];
-        if (v && typeof v === 'object' && v.__nonFinite) out[k] = Number(v.__nonFinite);
-        else if (v && typeof v === 'object' && v.__error) out[k] = { error: v.__error };
-      }
-      return out;
+      return unwrap(runBatch([input])[0]);
+    },
+    /** Many inputs in one go; each result is { outputs } or { error: CalcError }. */
+    runMany(inputs) {
+      return runBatch(inputs).map((raw) => {
+        try { return { outputs: unwrap(raw) }; } catch (error) { return { error }; }
+      });
     },
   };
+}
+
+function unwrap(out) {
+  if (out.__thrown) throw new CalcError(out.__thrown, out.__xl);
+  for (const k of Object.keys(out)) {
+    const v = out[k];
+    if (v && typeof v === 'object' && v.__nonFinite) out[k] = Number(v.__nonFinite);
+    else if (v && typeof v === 'object' && v.__error) out[k] = { error: v.__error };
+  }
+  return out;
 }
 
 export class CalcError extends Error {

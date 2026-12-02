@@ -1,0 +1,6 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0 auto; max-width: 960px; padding: 16px; }
+pre { background: #8881; padding: 12px; overflow: auto; max-height: 60vh; font-size: 12px; }
+section { margin: 16px 0; }
+button, input { font: inherit; }
+#calc label { display: block; margin: 4px 0; }

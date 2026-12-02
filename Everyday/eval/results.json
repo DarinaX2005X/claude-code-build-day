@@ -1,0 +1,35 @@
+{
+ "summary": {
+  "ranAt": "2026-12-02T10:20:19.627Z",
+  "workbooks": 1,
+  "proved": 1,
+  "partial": 0,
+  "failed": 0,
+  "errors": 0,
+  "firstDraftProved": 0,
+  "casesChecked": 10000,
+  "issuesFound": 14,
+  "moneyIssues": 14,
+  "usd": 0.147,
+  "medianSeconds": 71.4
+ },
+ "results": [
+  {
+   "file": "holden_salisbury__12296__$ Calculator.xlsx",
+   "slug": "holden-salisbury-12296-calculator",
+   "status": "proved",
+   "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+   "matched": 10000,
+   "total": 10000,
+   "firstDraftMatched": 9995,
+   "firstDraftTotal": 10000,
+   "rounds": 2,
+   "inputs": 53,
+   "outputs": 8,
+   "issues": 14,
+   "moneyIssues": 14,
+   "usd": 0.146601,
+   "ms": 71443
+  }
+ ]
+}

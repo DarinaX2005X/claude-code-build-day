@@ -4,7 +4,7 @@ import { createLedger, ClaudeError, MODELS, claudeMode } from './claude.js';
 import { understand } from './understand.js';
 import { translate } from './translate.js';
 import { repair, MAX_REPAIR_ROUNDS } from './repair.js';
-import { explainIssues } from './explain.js';
+import { triageIssues, splitByVerdict } from './explain.js';
 
 export const PIPELINE_TIMEOUT_MS = 4 * 60 * 1000;
 export const CASES = 10000;
@@ -31,11 +31,12 @@ const STAGES = {
   parse: { at: 0.02, msg: 'Reading the spreadsheet' },
   graph: { at: 0.06, msg: 'Tracing which cells feed which' },
   understand: { at: 0.10, msg: 'Claude is reading the sheet: inputs, results, business steps' },
+  prepare: { at: 0.28, msg: 'Preparing 10,000 test inputs from the sheet' },
   translate: { at: 0.30, msg: 'Claude is writing the program' },
   prove: { at: 0.55, msg: 'Checking the program against the sheet on 10,000 inputs' },
   repair: { at: 0.62, msg: 'Showing Claude the inputs where it differs' },
   audit: { at: 0.85, msg: 'Looking for mistakes in the sheet' },
-  explain: { at: 0.92, msg: 'Writing up what was found' },
+  explain: { at: 0.92, msg: 'Claude is reviewing each suspicious cell: real mistake or on purpose?' },
   diff: { at: 0.96, msg: 'Comparing with the previous version' },
   done: { at: 1, msg: 'Done' },
 };
@@ -177,11 +178,11 @@ export async function runPipeline(opts, onProgress = () => {}, deps = {}) {
     if (!spec.outputs.length) throw new PipelineError('no outputs', { userMessage: 'Could not find any result cells (formulas) to turn into a tool.', retryHint: 'Check that the sheet computes its totals with formulas.', stage: 'understand', code: 'no_outputs' });
 
     // 4. oracle + cases (code)
-    const { oracle, cases } = await timed('prove', async () => {
+    const { oracle, cases } = await timed('prepare', async () => {
       const o = await core.createOracle(workbook, { graph });
       const c = await core.makeCases(spec, graph, { n: nCases });
       return { oracle: o, cases: c };
-    }, { message: 'Preparing 10,000 test inputs from the sheet' });
+    });
 
     const proveProgram = async (program) => {
       let compiled;
@@ -189,7 +190,16 @@ export async function runPipeline(opts, onProgress = () => {}, deps = {}) {
         return { proof: null, compileError: err.userMessage || err.message || String(err) };
       }
       try {
-        const proof = await core.prove({ workbook, spec, program: compiled, cases, oracle });
+        let proof = await core.prove({ workbook, spec, program: compiled, cases, oracle });
+        // The sandbox has a tiny per-call time limit; a GC pause can fail a case with "timeout".
+        // If every reported mismatch is such a timeout, check once more before blaming the program.
+        const isTimeout = (v) => v && typeof v === 'object' && /timeout/i.test(String(v.error || ''));
+        const onlyTimeouts = proof.mismatched > 0 && proof.mismatched <= (proof.cases || []).length
+          && proof.cases.every((c) => Object.values(c.actual || {}).some(isTimeout));
+        if (onlyTimeouts) {
+          const again = await core.prove({ workbook, spec, program: compiled, cases, oracle });
+          if (again.matched >= proof.matched) proof = { ...again, retriedTimeouts: proof.mismatched };
+        }
         return { proof };
       } catch (err) {
         return { proof: null, compileError: err.message || String(err) };
@@ -211,11 +221,19 @@ export async function runPipeline(opts, onProgress = () => {}, deps = {}) {
       if (done) break;
       if (ac.signal.aborted) break;
       if (Date.now() - t0 > timeoutMs - 45000) { rounds.push({ round: r, matched: best.proof?.matched || 0, total: best.proof?.total || cases.length, note: 'Stopped: out of time' }); break; }
-      const rp = await timed('repair', () => repair({
-        spec, graph, workbook, xlHelpersDoc: core.xlHelpersDoc,
-        program, proof: res.proof, compileError: res.compileError,
-        round: r, ledger, signal: ac.signal,
-      }), { message: `Repair round ${r} of ${MAX_REPAIR_ROUNDS}: showing Claude ${res.compileError ? 'the error' : `${fmt(res.proof?.mismatched)} inputs where it differs`}`, round: r, progress: STAGES.repair.at + (r - 1) * 0.07 });
+      let rp;
+      try {
+        rp = await timed('repair', () => repair({
+          spec, graph, workbook, xlHelpersDoc: core.xlHelpersDoc,
+          program, proof: res.proof, compileError: res.compileError,
+          round: r, ledger, signal: ac.signal,
+        }), { message: `Repair round ${r} of ${MAX_REPAIR_ROUNDS}: showing Claude ${res.compileError ? 'the error' : `${fmt(res.proof?.mismatched)} inputs where it differs`}`, round: r, progress: STAGES.repair.at + (r - 1) * 0.07 });
+      } catch (err) {
+        // A failed repair call keeps the best program so far (honest partial status) instead of losing the run.
+        if (ac.signal.aborted) throw err;
+        rounds.push({ round: r, matched: best.proof?.matched || 0, total: best.proof?.total || cases.length, note: `Repair stopped: ${err.userMessage || err.message}` });
+        break;
+      }
       program = rp.program;
       res = await timed('prove', () => proveProgram(program), { message: `Re-checking repaired program (round ${r})`, round: r });
       rounds.push({ round: r, matched: res.proof?.matched || 0, total: res.proof?.total || cases.length, note: res.compileError ? `Did not run: ${res.compileError.slice(0, 160)}` : (rp.notes || 'Repaired').slice(0, 240) });
@@ -228,21 +246,26 @@ export async function runPipeline(opts, onProgress = () => {}, deps = {}) {
     // 7. audit + fix impact (code)
     let issues = await timed('audit', async () => {
       let list = [];
-      try { list = (await core.auditWorkbook(workbook, graph, spec)) || []; } catch (err) { console.warn('[pipeline] audit failed:', err.message); return []; }
+      try { list = (await core.auditWorkbook(workbook, graph, oracle)) || []; } catch (err) { console.warn('[pipeline] audit failed:', err.message); return []; }
+      let measured = 0;
       for (const issue of list) {
-        if (!issue.fix || ac.signal.aborted) continue;
+        if (!issue.fix || ac.signal.aborted || measured >= 10) continue;
+        measured++;
         try {
-          const impact = await core.measureFixImpact({ workbook, spec, issue, cases: cases.slice(0, 2000), oracle });
+          const impact = await core.measureFixImpact(workbook, spec, issue, cases.slice(0, 1000));
           if (impact) issue.impact = impact;
         } catch (err) { console.warn('[pipeline] measureFixImpact failed:', issue.id, err.message); }
       }
       return list;
     });
 
-    // 8. explain (Haiku wording; numbers stay from code)
+    // 8. triage (model judges each candidate: error / check / intentional; numbers stay from code)
+    let intentional = [];
+    let triageNote = null;
     if (issues.length) {
-      const ex = await timed('explain', () => explainIssues({ issues, spec, ledger, signal: ac.signal }));
-      issues = ex.issues;
+      const ex = await timed('explain', () => triageIssues({ issues, workbook, spec, ledger, signal: ac.signal }));
+      ({ issues, intentional } = splitByVerdict(ex.issues));
+      if (ex.error) triageNote = `Issues were not reviewed by Claude (${ex.error}); showing what the checks found.`;
     }
 
     const run = {
@@ -263,16 +286,22 @@ export async function runPipeline(opts, onProgress = () => {}, deps = {}) {
       rounds,
       proof: best.proof || { total: 0, matched: 0, mismatched: 0, unsupported: 0, cases: [], tolerance: null, ms: 0 },
       issues,
+      intentional,
+      ...(triageNote ? { triageNote } : {}),
       status,
       statusLine,
     };
 
     // 9. diff vs previous version
-    if (previous && previous.program && run.program && status !== 'failed') {
+    if (previous && previous.spec && opts.previousBuffer) {
       try {
-        run.diff = await timed('diff', () => core.diffVersions({ previous, current: run, cases, workbook, spec }));
+        run.diff = await timed('diff', async () => {
+          const prevWorkbook = await core.parseWorkbook(opts.previousBuffer, opts.previousFileName || previous.workbookMeta?.fileName || 'previous.xlsx');
+          return core.diffVersions({ a: { workbook: prevWorkbook, spec: previous.spec }, b: { workbook, spec }, n: 2000, against: previous.version });
+        });
       } catch (err) { console.warn('[pipeline] diff failed:', err.message); }
     }
+    try { oracle.close?.(); } catch { /* ignore */ }
     return run;
   };
 

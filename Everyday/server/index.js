@@ -36,10 +36,33 @@ const CORS = {
   'access-control-allow-headers': 'content-type, x-file-name',
   'access-control-max-age': '600',
 };
+// Security headers on every response. Static files get a strict CSP (no inline or third-party script).
+const SECURITY = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY' };
+export const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+// CORS only for the read-only spec and the calculation API meant for other programs.
+export function isPublicApi(method, pathname) {
+  const p = pathname.replace(/\/+$/, '');
+  if (method === 'GET' && /^\/api\/tools\/[^/]+$/.test(p)) return true;
+  if (method === 'POST' && /^\/api\/tools\/[^/]+\/calculate$/.test(p)) return true;
+  return false;
+}
+const LOCAL_NAMES = ['localhost', '127.0.0.1', '[::1]'];
+function extraHosts() { return String(env('ALLOWED_HOSTS', '')).split(',').map((s) => s.trim().toLowerCase()).filter(Boolean); }
+export function allowedHost(host, port) {
+  if (!host) return false;
+  if (extraHosts().includes(host)) return true;
+  return LOCAL_NAMES.some((n) => host === `${n}:${port}` || (Number(port) === 80 && host === n));
+}
+function sameOrigin(origin, host) {
+  try {
+    const o = new URL(origin);
+    return (o.protocol === 'http:' || o.protocol === 'https:') && o.host.toLowerCase() === host;
+  } catch { return false; }
+}
 function sendJson(res, status, body) {
   if (res.headersSent) return;
   const data = JSON.stringify(body);
-  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...CORS });
+  res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SECURITY, ...(res.corsAllowed ? CORS : {}) });
   res.end(data);
 }
 function sendError(res, err) {
@@ -67,6 +90,7 @@ function readBody(req, limit, tooBigMessage) {
   });
 }
 async function readJsonBody(req) {
+  requireJson(req);
   const buf = await readBody(req, MAX_JSON, 'Request body is too large (max 256 KB).');
   if (!buf.length) return {};
   try {
@@ -76,6 +100,16 @@ async function readJsonBody(req) {
   } catch { throw new HttpError(400, 'Request body must be a JSON object.'); }
 }
 
+function requireJson(req) {
+  const ct = String(req.headers['content-type'] || '').toLowerCase();
+  if (!ct.startsWith('application/json')) throw new HttpError(415, 'Send this request with content-type: application/json.');
+}
+/** Uploads must carry x-file-name: a custom header forces a CORS preflight, so other sites cannot trigger paid runs. */
+function requireFileName(req) {
+  const name = fileNameFrom(req);
+  if (!name) { req.resume(); throw new HttpError(400, 'Missing file name: send it in the x-file-name header (e.g. quote.xlsx).'); }
+  return name;
+}
 function fileNameFrom(req) {
   let name = req.headers['x-file-name'];
   if (Array.isArray(name)) name = name[0];
@@ -150,16 +184,24 @@ export function validateInputs(spec, given = {}, { allowOutOfRange = false } = {
 // ---------- app ----------
 export function createApp({ store = createStore(), pipeline = runPipeline, core: coreOverride } = {}) {
   const jobs = new Map();
+  const reserved = new Map(); // toolId → highest version handed out
   const compiled = new Map(); // `${toolId}@${version}` → calculate fn
   const getCore = async () => coreOverride || loadCore();
 
   function startJob({ toolId, buffer, fileName, previous }) {
-    const version = store.nextVersion(toolId);
+    let previousBuffer = null; let previousFileName = null;
+    if (previous) {
+      const p = store.sourcePath(toolId, previous.version);
+      if (p) { try { previousBuffer = fs.readFileSync(p); previousFileName = previous.workbookMeta?.fileName || path.basename(p); } catch { /* diff is optional */ } }
+    }
+    // reserve the version number so two uploads in a row never collide
+    const version = Math.max(store.nextVersion(toolId), (reserved.get(toolId) || 0) + 1);
+    reserved.set(toolId, version);
     store.saveSource(toolId, version, fileName, buffer);
     const job = { id: newId('j'), status: 'running', stage: 'queued', progress: 0, message: 'Starting', toolId, version, startedAt: Date.now() };
     jobs.set(job.id, job);
     Promise.resolve()
-      .then(() => pipeline({ buffer, fileName, toolId, version, previous }, (p) => {
+      .then(() => pipeline({ buffer, fileName, toolId, version, previous, previousBuffer, previousFileName }, (p) => {
         job.stage = p.stage; job.progress = Math.max(job.progress, Math.min(1, p.progress ?? job.progress)); job.message = p.message || job.message;
         if (p.round !== undefined) job.round = p.round;
       }))
@@ -175,7 +217,6 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
           message: err.userMessage || 'Something went wrong.',
           error: { userMessage: err.userMessage || 'Something went wrong while processing this sheet.', retryHint: err.retryHint || 'Try again.', stage: err.stage || job.stage, code: err.code || 'internal' },
         });
-        const tool = store.getTool(toolId);
         store.markFailed(toolId, job.error);
       });
     // forget old jobs
@@ -205,7 +246,12 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
       compiled.set(key, fn);
     }
     let outputs;
-    try { outputs = await fn(values); } catch (err) {
+    try {
+      try { outputs = await fn(values); } catch (err) {
+        if (!/timeout/i.test(err.message)) throw err;
+        outputs = await fn(values); // the sandbox has a tiny per-call limit; one retry absorbs a GC pause
+      }
+    } catch (err) {
       const what = err.isExcelError ? `the sheet gives ${err.message} for these inputs` : err.message;
       throw new HttpError(422, `The calculation failed: ${what}.`);
     }
@@ -228,7 +274,7 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
     }
     if (parts[0] === 'tools') {
       if (parts.length === 1 && m === 'POST') {
-        const fileName = fileNameFrom(req);
+        const fileName = requireFileName(req);
         const buffer = await readBody(req, MAX_UPLOAD, 'This file is larger than 8 MB. Upload the sheet without archived data or pictures.');
         checkUpload(buffer, fileName);
         const tool = store.createTool({ fileName });
@@ -244,7 +290,7 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
         return sendJson(res, 200, { ...tool, spec: latest?.spec || null });
       }
       if (parts[2] === 'versions' && parts.length === 3 && m === 'POST') {
-        const fileName = fileNameFrom(req);
+        const fileName = requireFileName(req);
         const buffer = await readBody(req, MAX_UPLOAD, 'This file is larger than 8 MB. Upload the sheet without archived data or pictures.');
         checkUpload(buffer, fileName);
         const previous = store.latestRun(id, { withProgram: true });
@@ -260,7 +306,8 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
       if (parts[2] === 'versions' && parts[4] === 'source' && m === 'GET') {
         const file = store.sourcePath(id, Number(parts[3]));
         if (!file) throw new HttpError(404, 'Source file not found.');
-        res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream', 'content-disposition': `attachment; filename="${encodeURIComponent(tool.fileName || path.basename(file))}"`, ...CORS });
+        const safeName = encodeURIComponent(tool.fileName || path.basename(file));
+        res.writeHead(200, { 'content-type': 'application/octet-stream', 'content-disposition': `attachment; filename="source${path.extname(file)}"; filename*=UTF-8''${safeName}`, ...SECURITY });
         return fs.createReadStream(file).pipe(res);
       }
       if (parts[2] === 'calculate' && m === 'POST') {
@@ -281,6 +328,7 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
     if (parts[0] === 'examples') {
       if (parts.length === 1 && m === 'GET') return sendJson(res, 200, { examples: store.listExamples() });
       if (parts.length === 3 && parts[2] === 'open' && m === 'POST') {
+        requireJson(req);
         const tool = store.openExample(parts[1]);
         if (!tool) throw new HttpError(404, 'No such example.');
         return sendJson(res, 200, { toolId: tool.id, version: tool.latestVersion, source: 'saved' });
@@ -299,11 +347,11 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
     try { if (fs.statSync(file).isDirectory()) file = path.join(file, 'index.html'); } catch { /* handled below */ }
     if (!fs.existsSync(file) && appRoute) file = path.join(WEB, 'dev.html');
     if (!fs.existsSync(file)) {
-      res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+      res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8', ...SECURITY });
       return res.end('Not found');
     }
     const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
-    res.writeHead(200, { 'content-type': type, 'cache-control': type.startsWith('text/html') ? 'no-cache' : 'public, max-age=300' });
+    res.writeHead(200, { 'content-type': type, 'cache-control': type.startsWith('text/html') ? 'no-cache' : 'public, max-age=300', 'content-security-policy': CSP, ...SECURITY });
     if (req.method === 'HEAD') return res.end();
     fs.createReadStream(file).on('error', () => res.end()).pipe(res);
   }
@@ -311,8 +359,21 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     try {
+      // DNS-rebinding guard: only answer to our own host names.
+      const port = server.address()?.port;
+      const host = String(req.headers.host || '').toLowerCase();
+      if (!allowedHost(host, port)) return sendJson(res, 403, { error: 'Unknown host. Open the app at http://localhost.' });
       if (url.pathname.startsWith('/api/')) {
-        if (req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }
+        const pub = isPublicApi(req.method === 'OPTIONS' ? String(req.headers['access-control-request-method'] || '').toUpperCase() : req.method, url.pathname);
+        const origin = req.headers.origin;
+        if (pub) res.corsAllowed = true;
+        if (origin && !pub && !sameOrigin(origin, host)) {
+          return sendJson(res, 403, { error: 'This endpoint can only be used from the app itself. Other programs can call GET /api/tools/:id and POST /api/tools/:id/calculate.' });
+        }
+        if (req.method === 'OPTIONS') {
+          res.writeHead(204, pub ? { ...SECURITY, ...CORS } : SECURITY);
+          return res.end();
+        }
         return await handleApi(req, res, url);
       }
       return serveStatic(req, res, url);
@@ -325,9 +386,13 @@ export function createApp({ store = createStore(), pipeline = runPipeline, core:
   return { server, jobs, store };
 }
 
-export function start(port = Number(env('PORT', 5178))) {
+export function start(port = Number(env('PORT', 5178)), host = env('HOST', '127.0.0.1')) {
   const { server } = createApp();
-  server.listen(port, () => console.log(`Everyday: http://localhost:${port}  (CLAUDE_MODE=${env('CLAUDE_MODE', 'live')})`));
+  server.on('error', (e) => {
+    console.error(e.code === 'EADDRINUSE' ? `Port ${port} is busy: stop the other server or set PORT in .env.` : e);
+    process.exitCode = 1;
+  });
+  server.listen(port, host, () => console.log(`Everyday: http://localhost:${port}  (listening on ${host}, CLAUDE_MODE=${env('CLAUDE_MODE', 'live')})`));
   return server;
 }
 

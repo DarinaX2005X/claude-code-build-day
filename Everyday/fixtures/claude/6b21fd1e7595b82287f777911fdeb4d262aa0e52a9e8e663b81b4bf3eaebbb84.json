@@ -1,0 +1,16 @@
+{
+ "stage": "translate",
+ "model": "claude-sonnet-5-5",
+ "data": {
+  "program": "function calculate(input) {\n  // Quote!B1 quantity\n  const quantity = input.quantity;\n  // Quote!B2 unit price\n  const unitPrice = input.unitPrice;\n  // Quote!B3 region\n  const region = input.region;\n  // Quote!B8 tax rate\n  const taxRate = input.taxRate;\n  // Quote!B4 subtotal\n  const subtotal = xl.num(quantity) * xl.num(unitPrice);\n  // Quote!B5 volume discount rate\n  const volumeDiscount = quantity >= 100 ? 0.12 : (quantity >= 50 ? 0.05 : 0);\n  // Quote!B6 discounted subtotal\n  const discountedSubtotal = subtotal * (1 - volumeDiscount);\n  // Rates!A2:B4 shipping table\n  const rates = [['EU', 15], ['US', 25], ['UK', 20]];\n  // Quote!B7 shipping lookup (exact match)\n  const shipping = xl.vlookup(region, rates, 2, false);\n  // Quote!B9 tax rounded to 2 decimals, shipping not taxed\n  const tax = xl.round(discountedSubtotal * xl.num(taxRate), 2);\n  // Quote!B10 total\n  const total = discountedSubtotal + shipping + tax;\n  return { total, discountedSubtotal, tax, shipping, volumeDiscount };\n}",
+  "notes": "Shipping uses an exact-match VLOOKUP, so an unknown region yields #N/A for shipping and total. Tax is rounded to 2 decimals and excludes shipping; the discount tiers use >= at 100 and 50."
+ },
+ "usage": {
+  "input_tokens": 1173,
+  "output_tokens": 599,
+  "cache_read_input_tokens": 0,
+  "cache_creation_input_tokens": 1796
+ },
+ "ms": 4265,
+ "recordedAt": "2026-12-02T10:16:10.320Z"
+}

@@ -115,6 +115,24 @@ export function commissionsBook() {
   return book({ Reps: sheet(cells), Tiers: tiers, Settings: settings });
 }
 
+/** A job estimate whose subtotal misses the labour line, with a text Region input. */
+export function estimateBook() {
+  const estimate = sheet({
+    A1: s('Line'), B1: s('Hours'), C1: s('Rate'), D1: s('Amount'),
+    A2: s('Materials'), D2: n(1200),
+    A3: s('Permits'), D3: n(300),
+    A4: s('Equipment'), D4: n(450),
+    A5: s('Labour'), B5: n(40), C5: n(55), D5: f('B5*C5'),
+    A6: s('Subtotal'), D6: f('SUM(D2:D4)'),
+    A8: s('Region'), B8: s('EU'),
+    A9: s('VAT'), D9: f('IF(B8="EU",D6*0.2,0)'),
+    A10: s('Shipping'), D10: f('VLOOKUP(B8,Zones!$A$2:$B$4,2,FALSE)'),
+    A11: s('Total'), D11: f('D6+D9+D10'),
+  });
+  const zones = sheet({ A1: s('Zone'), B1: s('Shipping'), A2: s('EU'), B2: n(80), A3: s('US'), B3: n(120), A4: s('UK'), B4: n(95) });
+  return book({ Estimate: estimate, Zones: zones });
+}
+
 /** A formula over a whole column and a huge rectangle. */
 export function hugeRefBook() {
   const cells = { A1: n(1), A2: n(2), A3: n(3), B1: f('SUM(A:A)'), C1: f('SUM(A1:XFD1048576)') };
@@ -127,6 +145,7 @@ export const fixtures = {
   'pricing.ods': () => write(pricingBook(), 'ods'),
   'mistakes.xlsx': () => write(mistakesBook()),
   'commissions.xlsx': () => write(commissionsBook()),
+  'estimate.xlsx': () => write(estimateBook()),
   'huge-ref.xlsx': () => write(hugeRefBook()),
   'values-only.csv': () => Buffer.from('Name,Amount\nA,10\nB,20\n'),
 };

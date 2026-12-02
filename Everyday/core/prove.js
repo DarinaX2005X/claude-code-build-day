@@ -27,14 +27,20 @@ function toInputCells(spec, caseInputs) {
   return cells;
 }
 
-/** Program output as a plain JSON-friendly value; thrown errors become { error }. */
-function runProgram(compiled, inputs, outputs) {
-  try {
-    return { values: compiled.run(inputs), thrown: null };
-  } catch (err) {
-    if (!(err instanceof CalcError)) throw err;
-    return { values: Object.fromEntries(outputs.map((o) => [o.name, { error: err.message }])), thrown: err.message };
+const CHUNK = 500;
+
+/** Program outputs for a chunk of cases; a thrown error marks every output of that case as an error. */
+function runChunk(compiled, chunk, outputs) {
+  const asError = (err) => Object.fromEntries(outputs.map((o) => [o.name, err]));
+  if (compiled.runMany) {
+    return compiled.runMany(chunk.map((c) => c.inputs)).map((r) => (r.error ? asError(r.error) : r.outputs));
   }
+  return chunk.map((c) => {
+    try { return compiled.run(c.inputs); } catch (err) {
+      if (!(err instanceof CalcError)) throw err;
+      return asError(err);
+    }
+  });
 }
 
 const show = (v) => (v instanceof CalcError ? { error: v.message } : typeof v === 'number' && !Number.isFinite(v) ? { error: String(v) } : v === undefined ? null : v);
@@ -47,37 +53,42 @@ export function prove({ workbook, spec, program, cases, oracle: given, maxReport
   const outCells = outputs.map((o) => o.cell);
   const original = oracle.getMany(spec.inputs.map((i) => i.cell));
   const perOutput = Object.fromEntries(outputs.map((o) => [o.name, 0]));
-  const unsupportedCells = new Set(oracle.unsupported.map((u) => u.cell));
+  const hasUnsupported = oracle.unsupported.length > 0;
   const result = { total: 0, matched: 0, mismatched: 0, unsupported: 0, cases: [], tolerance: TOLERANCE, perOutput, byKind: {} };
 
+  const checkCase = (c, values) => {
+    result.total++;
+    oracle.setInputs(toInputCells(spec, c.inputs));
+    const expected = oracle.getMany(outCells);
+    // An output the oracle cannot compute (#NAME? from a missing function) proves nothing either way.
+    if (hasUnsupported && expected.some((v) => isError(v) && v.error === '#NAME?')) {
+      result.unsupported++;
+      return;
+    }
+    const diffs = outputs.filter((o, k) => !sameValue(expected[k], values[o.name]));
+    const kind = (result.byKind[c.kind] ||= { total: 0, mismatched: 0 });
+    kind.total++;
+    if (!diffs.length) { result.matched++; return; }
+    result.mismatched++;
+    kind.mismatched++;
+    for (const o of diffs) perOutput[o.name]++;
+    if (result.cases.length < maxReported) {
+      result.cases.push({
+        inputs: c.inputs,
+        kind: c.kind,
+        expected: Object.fromEntries(outputs.map((o, k) => [o.name, show(expected[k])])),
+        actual: Object.fromEntries(outputs.map((o) => [o.name, show(values[o.name])])),
+        differs: diffs.map((o) => o.name),
+        trace: oracle.trace(diffs[0].cell),
+      });
+    }
+  };
+
   try {
-    for (const c of cases) {
-      result.total++;
-      oracle.setInputs(toInputCells(spec, c.inputs));
-      const expectedList = oracle.getMany(outCells);
-      // An output the oracle cannot compute (#NAME? from a missing function) proves nothing either way.
-      if (unsupportedCells.size && expectedList.some((v) => isError(v) && v.error === '#NAME?')) {
-        result.unsupported++;
-        continue;
-      }
-      const { values } = runProgram(compiled, c.inputs, outputs);
-      const diffs = outputs.filter((o, k) => !sameValue(expectedList[k], values[o.name]));
-      const kind = (result.byKind[c.kind] ||= { total: 0, mismatched: 0 });
-      kind.total++;
-      if (!diffs.length) { result.matched++; continue; }
-      result.mismatched++;
-      kind.mismatched++;
-      for (const o of diffs) perOutput[o.name]++;
-      if (result.cases.length < maxReported) {
-        result.cases.push({
-          inputs: c.inputs,
-          kind: c.kind,
-          expected: Object.fromEntries(outputs.map((o, k) => [o.name, show(expectedList[k])])),
-          actual: Object.fromEntries(outputs.map((o) => [o.name, show(values[o.name])])),
-          differs: diffs.map((o) => o.name),
-          trace: oracle.trace(diffs[0].cell),
-        });
-      }
+    for (let start = 0; start < cases.length; start += CHUNK) {
+      const chunk = cases.slice(start, start + CHUNK);
+      const actual = runChunk(compiled, chunk, outputs);
+      chunk.forEach((c, k) => checkCase(c, actual[k]));
     }
   } finally {
     oracle.setInputs(Object.fromEntries(spec.inputs.map((i, k) => [i.cell, isError(original[k]) ? null : original[k]])));

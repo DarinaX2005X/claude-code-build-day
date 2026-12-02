@@ -1,8 +1,13 @@
-// Stage "explain": Haiku words each code-found issue as one plain business sentence.
-// Numbers come from code (evidence, impact); the model must not change them.
+// Stage "triage": code finds issue CANDIDATES; Claude judges each one with the cell, its formula,
+// its neighbours and labels: 'error' | 'intentional' | 'check', plus a title and one plain sentence why.
+// Numbers (evidence, impact) stay from code; the model never changes them.
 import { callClaude, MODELS } from './claude.js';
+import { decodeA1, encodeA1, findLabel, getCell, splitAddr } from '../core/index.js';
 
-const EXPLAIN_SCHEMA = {
+export const TRIAGE_CAP = 40;
+export const VERDICT_ORDER = { error: 0, check: 1, intentional: 2 };
+
+const TRIAGE_SCHEMA = {
   type: 'object',
   additionalProperties: false,
   required: ['issues'],
@@ -12,18 +17,64 @@ const EXPLAIN_SCHEMA = {
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['id', 'title', 'why'],
+        required: ['id', 'verdict', 'title', 'why'],
         properties: {
           id: { type: 'string' },
+          verdict: { type: 'string', enum: ['error', 'intentional', 'check'] },
           title: { type: 'string', description: 'Max ~8 words, plain business language' },
-          why: { type: 'string', description: 'One sentence: why it matters for the money, using only numbers given' },
+          why: { type: 'string', description: 'One plain sentence explaining the verdict, citing the cell' },
         },
       },
     },
   },
 };
 
-const SYSTEM = `You explain spreadsheet problems to the business owner who relies on the sheet. For each issue write a short title and one sentence on why it matters for the money. Plain words, no jargon (no "formula", "range" or "cell reference" unless unavoidable). Cite the cell address. Use only the numbers present in the evidence and impact; never invent or recalculate numbers. Write in the language of the sheet labels.`;
+export const TRIAGE_SYSTEM = `You review spreadsheet problems that automated checks flagged in a business sheet (cost estimates, quotes, commissions). The checks are mechanical and over-report: many flags are deliberate layout choices. For each candidate decide:
+- "error": the sheet most likely gives a wrong number today or will when inputs change (a total that skips a line item, a row that breaks its column's pattern for no visible reason, a typed number where a calculation belongs).
+- "intentional": the difference reads as a deliberate choice (a subtotal row inside a column of line items, an IF that shows a blank instead of 0 for display, a formula row that is a header or section total, empty optional lines that are meant to be 0).
+- "check": you cannot tell from what is shown; a person should look.
+Judge from the formula, the neighbouring cells, the labels and the evidence. Write for the business owner: title max ~8 words, "why" is one plain sentence that cites the cell and says what it means for the money. Use only numbers present in the evidence or impact; never invent or recompute numbers. impact.outputsChanged values are shares of tested inputs whose result would change if fixed (0.25 = 25%); if all are 0 or missing, do not mention impact. Write in the language of the sheet labels. Return exactly one entry per candidate id.`;
+
+function show(cell) {
+  if (!cell) return 'blank';
+  if (cell.f) return `=${cell.f} → ${JSON.stringify(cell.v ?? null)}`;
+  return JSON.stringify(cell.v ?? null);
+}
+
+/** Cell, label and up to two neighbours on each side (above/below and left/right). */
+export function cellContext(workbook, addr) {
+  const out = { cell: addr };
+  try {
+    const { sheet, r, c } = splitAddr(addr);
+    const at = (rr, cc) => (rr < 0 || cc < 0 ? null : `${sheet}!${encodeA1(rr, cc)}`);
+    out.value = show(getCell(workbook, addr));
+    out.label = findLabel(workbook, addr) || '';
+    const near = {};
+    for (const [dr, dc] of [[-2, 0], [-1, 0], [1, 0], [2, 0], [0, -2], [0, -1], [0, 1], [0, 2]]) {
+      const a = at(r + dr, c + dc);
+      if (!a) continue;
+      const cell = getCell(workbook, a);
+      if (cell) near[a.slice(sheet.length + 1)] = show(cell);
+    }
+    out.neighbours = near;
+  } catch { /* context is best effort */ }
+  return out;
+}
+
+function candidate(issue, workbook) {
+  const ctx = workbook ? cellContext(workbook, issue.cell) : { cell: issue.cell };
+  const c = {
+    id: String(issue.id),
+    kind: issue.kind,
+    severity: issue.severity,
+    ...ctx,
+    evidence: issue.evidence,
+  };
+  if (Array.isArray(issue.cells) && issue.cells.length > 1) c.alsoAt = issue.cells.slice(0, 20);
+  if (issue.fix) c.suggestedFix = issue.fix;
+  if (issue.impact?.outputsChanged) c.impact = issue.impact.outputsChanged;
+  return c;
+}
 
 const FALLBACK_TITLES = {
   'hardcoded-in-formula-run': 'Number typed over a formula',
@@ -39,27 +90,45 @@ const FALLBACK_TITLES = {
 };
 
 export function fallbackWording(issue) {
-  return { title: FALLBACK_TITLES[issue.kind] || issue.kind, why: `${issue.cell}: ${issue.evidence || ''}`.trim() };
+  return { title: issue.title || FALLBACK_TITLES[issue.kind] || issue.kind, why: issue.evidence || issue.cell, verdict: 'check', triaged: false };
 }
 
-export async function explainIssues({ issues, spec, ledger, signal }) {
+export function sortIssues(list) {
+  const sev = { money: 0, risk: 1, info: 2 };
+  return [...list].sort((a, b) => (VERDICT_ORDER[a.verdict] ?? 1) - (VERDICT_ORDER[b.verdict] ?? 1)
+    || (sev[a.severity] ?? 3) - (sev[b.severity] ?? 3));
+}
+
+/** Split triaged issues: { issues: error+check sorted, intentional: [...] }. */
+export function splitByVerdict(list) {
+  const sorted = sortIssues(list);
+  return { issues: sorted.filter((i) => i.verdict !== 'intentional'), intentional: sorted.filter((i) => i.verdict === 'intentional') };
+}
+
+/**
+ * triageIssues({ issues, workbook, spec, model?, ledger, signal }) → { issues (all, with verdict/title/why), call, error? }
+ */
+export async function triageIssues({ issues, workbook, spec, model = MODELS.explain, ledger, signal }) {
   if (!issues?.length) return { issues: [], call: null };
-  const list = issues.slice(0, 30).map((i) => ({
-    id: i.id, kind: i.kind, cell: i.cell, severity: i.severity, evidence: i.evidence,
-    fix: i.fix || null, impact: i.impact || null,
-  }));
-  const prompt = `Sheet: ${spec?.title || ''}\nOutputs: ${(spec?.outputs || []).map((o) => `${o.name} (${o.label})`).join(', ')}\n\nIssues found by code:\n${JSON.stringify(list, null, 1)}`;
-  let res = null;
+  const head = issues.slice(0, TRIAGE_CAP);
+  const rest = issues.slice(TRIAGE_CAP).map((i) => ({ ...i, ...fallbackWording(i) }));
+  const candidates = head.map((i) => candidate(i, workbook));
+  const prompt = `Sheet: ${spec?.title || workbook?.fileName || ''}\nWhat it calculates: ${spec?.summary || ''}\nResults people use: ${(spec?.outputs || []).map((o) => `${o.label} (${o.cell})`).join('; ')}\n\nCandidates flagged by code (${candidates.length}):\n${JSON.stringify(candidates, null, 1)}`;
+  let res;
   try {
-    res = await callClaude({ stage: 'explain', model: MODELS.explain, system: SYSTEM, prompt, schema: EXPLAIN_SCHEMA, effort: 'low', maxTokens: 8000, timeoutMs: 60000, ledger, signal });
+    res = await callClaude({ stage: 'explain', model, system: TRIAGE_SYSTEM, prompt, schema: TRIAGE_SCHEMA, effort: 'low', maxTokens: 16000, timeoutMs: 90000, ledger, signal });
   } catch (err) {
-    // Wording is optional: keep code evidence if Haiku fails.
-    return { issues: issues.map((i) => ({ ...i, ...fallbackWording(i) })), call: null, error: err.userMessage || err.message };
+    // Triage is optional: keep the code's evidence and let a person check.
+    return { issues: [...head, ...rest].map((i) => ({ ...i, ...fallbackWording(i) })), call: null, error: err.userMessage || err.message };
   }
   const byId = new Map((res.data?.issues || []).map((x) => [String(x.id), x]));
-  const out = issues.map((i) => {
+  const judged = head.map((i) => {
     const w = byId.get(String(i.id));
-    return w && w.title ? { ...i, title: w.title, why: w.why || '' } : { ...i, ...fallbackWording(i) };
+    if (!w || !VERDICT_ORDER.hasOwnProperty(w.verdict)) return { ...i, ...fallbackWording(i) };
+    return { ...i, verdict: w.verdict, title: w.title || fallbackWording(i).title, why: w.why || i.evidence, triaged: true, triageModel: res.model };
   });
-  return { issues: out, call: res };
+  return { issues: [...judged, ...rest], call: res };
 }
+
+// Back-compat name used by older callers.
+export const explainIssues = triageIssues;
