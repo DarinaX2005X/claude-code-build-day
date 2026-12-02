@@ -9,7 +9,7 @@ const STATUS = {
   partial: ['partial', 'i-differs', 'Partly proved'],
   failed: ['failed', 'i-alert', 'Not checked'],
 };
-const delta = (n) => (Number.isFinite(n) ? `${n > 0 ? '+' : n < 0 ? '−' : ''}${nf(Math.abs(n), 4)}` : '—');
+const delta = (n) => (Number.isFinite(n) ? `${n > 0 ? '+' : n < 0 ? '−' : ''}${nf(Math.abs(n), Math.abs(n) >= 100 ? 0 : Math.abs(n) >= 1 ? 2 : 4)}` : '—');
 const labelOf = (list, name) => clean((list || []).find((x) => x.name === name)?.label || name);
 
 export function mount(root, { params, navigate }) {
@@ -97,10 +97,10 @@ export function mount(root, { params, navigate }) {
         const nowIds = new Set((latest.issues || []).map((i) => i.id));
         const nFixed = [...wasIds].filter((x) => !nowIds.has(x)).length;
         const headText = !nCmp && nFixed ? `Version ${versions[0].version} fixes ${nFixed === 1 ? 'an error' : `${nFixed} errors`} in the sheet` : clean(d.headline || 'No change in the results');
-        const hl = h('p', 'vr-headline'); hl.append(h('span', 'plate', headText));
+        const hl = h('p', 'vr-headline', headText);
         s.append(hl);
         const strip = h('div', 'vr-strip');
-        const fig = (num, lab) => { const f = h('div', 'vr-fig'); f.append(h('span', 'vr-fig__n', num), h('span', 'vr-fig__l', lab)); return f; };
+        const fig = (num, lab) => { const f = h('div', 'vr-fig'); const lead = h('span', 'vr-fig__dots'); lead.setAttribute('aria-hidden', 'true'); f.append(h('span', 'vr-fig__l', lab), lead, h('span', 'vr-fig__n', num)); return f; };
         strip.append(fig(nf(d.total), 'same inputs run through both versions'));
         if (nCmp) strip.append(fig(d.changedShare != null ? pct(d.changedShare) : '—', 'of them gave a different result'));
         strip.append(fig(`${nf(vs(versions[0].version).proof?.matched ?? 0)} of ${nf(vs(versions[0].version).proof?.total ?? 0)}`, `inputs where version ${versions[0].version} matches the sheet`));
@@ -113,7 +113,7 @@ export function mount(root, { params, navigate }) {
           entries.sort((x, y) => y[1].changedShare - x[1].changedShare).forEach(([name, p]) => {
             const tr = h('tr'); if (p.changedShare > 0) tr.dataset.state = 'miss';
             const td = (t, lab, cls) => { const e = h('td', cls, t); e.dataset.label = lab; return e; };
-            tr.append(td(labelOf(spec.outputs, name), 'Result'), td(`${pct(p.changedShare)} of inputs`, 'Changed for', 'num'), td(delta(p.meanDelta), 'Average change', 'num'), td(delta(p.maxDelta), 'Largest change', 'num'));
+            tr.append(td(labelOf((prev && prev.spec ? prev.spec.outputs : []).concat(spec.outputs), name), 'Result'), td(`${pct(p.changedShare)} of inputs`, 'Changed for', 'num'), td(delta(p.meanDelta), 'Average change', 'num'), td(delta(p.maxDelta), 'Largest change', 'num'));
             body.append(tr);
           });
           tb.append(body); tw.append(tb); s.append(tw);
@@ -125,7 +125,7 @@ export function mount(root, { params, navigate }) {
           d.segments.forEach((g) => {
             const li = h('li', 'vr-seg__item');
             const [lo, hi] = g.range || [];
-            const nm = labelOf(spec.inputs, g.input);
+            const nm = labelOf((prev && prev.spec ? prev.spec.inputs : []).concat(spec.inputs), g.input);
             const where = lo != null && hi != null ? `${nm} from ${nf(lo, 4)} to ${nf(hi, 4)}` : nm;
             li.append(h('span', 'vr-seg__where', where), h('span', 'vr-seg__n', `${pct(g.changedShare)} changed`));
             const bar = h('span', 'tr-round__bar'); const f = h('span'); f.style.width = `${Math.min(1, g.changedShare) * 100}%`; bar.append(f); li.append(bar);

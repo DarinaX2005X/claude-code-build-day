@@ -329,6 +329,7 @@ gas.push(g * r);
       const bits = [];
       const nErr = ex.errors != null ? ex.errors : null;
       if (nErr != null) bits.push(nErr ? `${fmt(nErr)} ${nErr === 1 ? 'error' : 'errors'} found in the sheet` : 'No errors found in the sheet');
+      if (ex.versions > 1) bits.push(`${ex.versions} versions`);
       const run = [];
       if (ex.cost && ex.cost.usd != null) run.push(`$${ex.cost.usd.toFixed(2)}`);
       if (ex.totalMs) run.push(seconds(ex.totalMs));
@@ -344,7 +345,7 @@ gas.push(g * r);
           card.setAttribute('aria-busy', 'true');
           try {
             const r = await openExample(ex.slug, { signal: ac.signal });
-            if (alive) navigate(`/tool/${encodeURIComponent(r.toolId)}`);
+            if (alive) navigate(`/tool/${encodeURIComponent(r.toolId)}${ex.versions > 1 ? '?v=1' : ''}`);
           } catch (e) {
             if (e.aborted) return;
             card.removeAttribute('aria-busy');

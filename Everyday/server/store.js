@@ -153,8 +153,11 @@ export function createStore({ liveDir = path.join(ROOT, 'runs', 'live'), savedDi
         if (!safeId(slug)) continue;
         const run = readJson(path.join(savedDir, slug, 'run.json'));
         if (!run) continue;
+        // a saved version pair tells its story from version 1 (the sheet with the error), fixed in a later version
+        const first = Array.isArray(run.versions) && run.versions.length ? run.versions[0] : run;
         out.push({
           slug,
+          versions: Array.isArray(run.versions) ? run.versions.length : 1,
           title: run.spec?.title || slug,
           summary: run.spec?.summary || '',
           fileName: run.workbookMeta?.fileName,
@@ -162,9 +165,9 @@ export function createStore({ liveDir = path.join(ROOT, 'runs', 'live'), savedDi
           statusLine: run.statusLine,
           proof: run.proof ? { matched: run.proof.matched, total: run.proof.total } : null,
           firstDraft: run.rounds?.[0] ? { matched: run.rounds[0].matched, total: run.rounds[0].total } : null,
-          issues: run.issues?.length || 0,
-          errors: (run.issues || []).filter((i) => i.verdict === 'error').length,
-          intentional: run.intentional?.length || 0,
+          issues: first.issues?.length || 0,
+          errors: (first.issues || []).filter((i) => i.verdict === 'error').length,
+          intentional: first.intentional?.length || 0,
           createdAt: run.savedAt || run.createdAt,
           models: run.models,
           featured: run.featured || 0,
