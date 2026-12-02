@@ -1,6 +1,12 @@
 // Thaw demo film. Pure renderAt(t) on one 1920x1080 canvas. See ../FILM.md.
 'use strict';
-const W = 1920, H = 1080, DUR = 92;
+const W = 1920, H = 1080;
+// v4 time warp: the film is authored in source time; reading holds in the hook play at quarter speed.
+// WARP: [outT, srcT] knots, linear between, identity offset after the last knot.
+const WARP = [[0, 0], [3.35, 3.35], [5.05, 3.75], [6.4, 5.1], [7.95, 5.7], [9.35, 6.1], [10.75, 6.35], [13.2, 8.6], [15.0, 9.0]];
+const ADD = 15.0 - 9.0, DUR = 92 + ADD;
+function w2s(t) { for (let i = 1; i < WARP.length; i++) if (t <= WARP[i][0]) { const [o0, s0] = WARP[i - 1], [o1, s1] = WARP[i]; return s0 + (t - o0) / (o1 - o0) * (s1 - s0); } return t - ADD; }
+function s2w(s) { for (let i = 1; i < WARP.length; i++) if (s <= WARP[i][1]) { const [o0, s0] = WARP[i - 1], [o1, s1] = WARP[i]; return o0 + (s - s0) / (s1 - s0) * (o1 - o0); } return s + ADD; }
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 
@@ -31,7 +37,7 @@ const rnd = (a, b) => hash(a * 7919 + b * 104729 + 17);
 
 // ---------- events for sound ----------
 const EVENTS = [];
-function ev(t, kind, x = 960, extra = {}) { EVENTS.push({ t: +t.toFixed(4), kind, pan: +((x / W) * 2 - 1).toFixed(3), ...extra }); }
+function ev(t, kind, x = 960, extra = {}) { if (extra.dur) { extra = { ...extra, dur: +(s2w(t + extra.dur) - s2w(t)).toFixed(3) }; } EVENTS.push({ t: +s2w(t).toFixed(4), kind, pan: +((x / W) * 2 - 1).toFixed(3), ...extra }); }
 window.EVENTS = EVENTS;
 
 // ---------- footage frame cache ----------
@@ -216,9 +222,18 @@ scene(0, 10.4, (t) => {
     const capA = seg(t, 1.6, 2.0) * (1 - seg(t, 6.1, 6.35));
     txt('Figure 2. Basic discrete SIR model: share of the population over 50 days', 330, 915, F(400, 32, 'SI'), C.ink2, { a: capA });
     txt('arXiv 2609.21904, page 20', 1710, 110, F(600, 24), C.ink3, { align: 'right', a: seg(t, 1.6, 2.0) });
-    drawAxes(A_P, { gridP: expoOut(seg(t, 1.2, 1.9)), vgridP: expoOut(seg(t, 1.5, 2.1)), a: seg(t, 1.2, 1.5) });
+    drawAxes(A_P, { gridP: expoOut(seg(t, 2.3, 2.8)), vgridP: expoOut(seg(t, 2.4, 2.9)), a: seg(t, 2.3, 2.6) });
+    // v4: the real printed Figure 2 (crop from the arXiv PDF) sits on the page, then lifts toward the camera and dissolves into the redrawn plot
+    const fig = img(STATIC[0]); const figA = 1 - seg(t, 2.4, 2.75);
+    if (fig && figA > 0) {
+      const lift = expoOut(seg(t, 2.0, 2.6)); const fw = 760 * (1 + .07 * lift), fh = fw * 784 / 1212; const fx = 1000, fy = 650;
+      ctx.save(); ctx.globalAlpha = figA; if (lift > .02) ctx.filter = `blur(${(lift * 2.5).toFixed(2)}px)`;
+      ctx.shadowColor = `rgba(0,0,0,${(.08 + .4 * lift).toFixed(3)})`; ctx.shadowBlur = 6 + 60 * lift; ctx.shadowOffsetY = 4 + 36 * lift;
+      plate(fx - fw / 2, fy - fh / 2, fw, fh, 4, '#ffffff'); ctx.shadowColor = 'transparent';
+      ctx.drawImage(fig, fx - fw / 2, fy - fh / 2, fw, fh); ctx.restore();
+    }
   }
-  const drawP = cubicOut(seg(t, 1.7, 2.7));
+  const drawP = cubicOut(seg(t, 2.45, 3.15));
   const beta = lerp(1.5, .55, inOut(seg(t, 7.5, 8.7)));
   const S = sim(beta); const xs = S.x;
   const thawFront = lerp(-3, 53, inOut(seg(t, 4.05, 4.85)));
@@ -245,7 +260,7 @@ scene(0, 10.4, (t) => {
   for (const k of ['S', 'I', 'R']) {
     const pts = digPts(A_P, k);
     pts.forEach(([x, y, d], i) => {
-      const st = 1.75 + d / 50 * .95 + (k === 'R' ? .05 : 0); const p = seg(t, st, st + .18); if (p <= 0) return;
+      const st = 2.5 + d / 50 * .55 + (k === 'R' ? .05 : 0); const p = seg(t, st, st + .18); if (p <= 0) return;
       const pop = 1 + 1.1 * (1 - expoOut(p));
       // refreeze contact: dot pops teal as live curve settles through it
       const rf = 5.35 + d / 50 * .55; const q = seg(t, rf, rf + .35); const hit = q > 0 && q < 1 ? Math.sin(q * Math.PI) : 0;
@@ -334,7 +349,7 @@ scene(0, 10.4, (t) => {
   land('never went.', 330, 358, F(850, 96), C.live, t, 8.45, { out: 9.25 });
   grain(t, .05);
 });
-ev(0, 'hit_big', 960); ev(.95, 'smear', 960); ev(1.0, 'paper_slam', 960); ev(1.75, 'print_run', 600); ev(1.95, 'word', 300); ev(2.35, 'word', 300); ev(2.6, 'stamp', 600); ev(3.05, 'word', 1200); ev(3.25, 'tick_soft', 600);
+ev(0, 'hit_big', 960); ev(.95, 'smear', 960); ev(1.0, 'paper_slam', 960); ev(2.0, 'whoosh', 1000, { dur: .6 }); ev(2.5, 'print_run', 600); ev(1.95, 'word', 300); ev(2.35, 'word', 300); ev(2.6, 'stamp', 600); ev(3.05, 'word', 1200); ev(3.25, 'tick_soft', 600);
 ev(3.85, 'thaw_swell', 800); ev(4.1, 'hit', 300); ev(4.35, 'word', 900); ev(5.35, 'refreeze_ticks', 900, { n: 12, dur: .55 }); ev(5.55, 'word', 400); ev(5.95, 'chime_ok', 1300);
 ev(6.3, 'slide_grow', 960); ev(7.2, 'word', 300); ev(7.38, 'grab', 1000); ev(7.5, 'drag', 800, { dur: 1.2 }); ev(7.95, 'word', 400); ev(8.45, 'word', 900); ev(8.8, 'release', 700); ev(9.2, 'dive', 960, { dur: 1.0 });
 
@@ -688,14 +703,15 @@ ev(82.4, 'pops', 900, { n: 11, dur: .5 }); ev(82.5, 'draw', 900, { dur: 1.0 }); 
 [40.7, 51.1, 55.1, 67.7, 74.7].forEach(x => ev(x, 'whoosh', 1300, { dur: .75 }));
 // ====================================================================
 window.DUR = DUR;
-window.renderAt = function (t) {
+window.renderAt = function (tw) {
+  const t = w2s(tw);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = C.deep; ctx.fillRect(0, 0, W, H);
   // later scenes draw over earlier ones where ranges overlap
   for (const s of scenes) if (t >= s.a && t < s.b) { ctx.save(); s.fn(t); ctx.restore(); }
 };
 window.prepare = async function (t) {
-  missing.clear(); renderAt(t); if (missing.size) { await Promise.all([...missing].map(loadImg)); }
+  missing.clear(); window.renderAt(t); if (missing.size) { await Promise.all([...missing].map(loadImg)); }
 };
 window.ready = (async () => { await Promise.all([document.fonts.load(F(900, 100)), document.fonts.load(F(400, 100, 'S')), document.fonts.load(F(400, 100, 'SI'))]); await document.fonts.ready; return true; })();
 // preview scrubber
