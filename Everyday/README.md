@@ -100,6 +100,8 @@ The model understands and translates. Code does everything that has to be exact.
 | A function the checker does not support | Counts the inputs it could not compute and marks the result partial |
 | Damaged or renamed file, password | One plain sentence, for example "This file is damaged or is not really an Excel workbook", and a way to try again |
 | File over 8 MB | Rejects it and suggests removing archived data or pictures |
+| Formulas saved without their results (files written by a script, such as openpyxl) | Computes them itself; nothing is reported as an error |
+| No API key on the server | The saved examples open; uploading your own file says the key is needed and leads to the examples |
 | No full match after 3 rounds | Shows how many inputs match and where they differ; the version is marked partial |
 
 ## 3. Accuracy on real workbooks
