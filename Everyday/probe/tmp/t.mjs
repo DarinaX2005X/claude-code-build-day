@@ -26,4 +26,4 @@ let t = performance.now();
 const cases = makeCases(spec, g, { n: 10000, seed: 7 });
 console.log('cases', cases.length, Math.round(performance.now() - t), 'ms', cases.filter(c=>c.kind==='edge').length);
 const r = prove({ workbook: wb, spec, program, cases });
-console.log(JSON.stringify({ ...r, cases: r.cases.slice(0, 2) }).slice(0, 1500));
+console.log(r.matched, r.ms, JSON.stringify(r.cases.map(c=>[c.kind,c.expected,c.actual])));

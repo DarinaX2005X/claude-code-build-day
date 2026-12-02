@@ -104,7 +104,8 @@ function readWithSheetJS(buf, format) {
     });
   } catch (err) {
     const msg = String(err && err.message);
-    if (/password|encrypt/i.test(msg)) throw new SheetError('encrypted', 'The file is password-protected. Please remove the password in Excel (File → Info → Protect Workbook) and upload again.', err);
+    // "Unsupported ZIP encryption" comes from damaged zips; real Office encryption says password.
+    if (/password/i.test(msg)) throw new SheetError('encrypted', 'The file is password-protected. Please remove the password in Excel (File → Info → Protect Workbook) and upload again.', err);
     throw new SheetError('not-a-spreadsheet', 'We could not read this file as a spreadsheet. It may be damaged or in an unsupported format.', err);
   }
 }

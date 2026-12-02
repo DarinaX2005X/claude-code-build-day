@@ -1,0 +1,1197 @@
+{
+ "toolId": "holden-salisbury-12296-calculator",
+ "version": 1,
+ "createdAt": "2026-12-02T10:20:19.618Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "explain": "claude-haiku-5-5"
+ },
+ "cost": {
+  "usd": 0.146601,
+  "inputTokens": 32384,
+  "outputTokens": 9829,
+  "cacheReadTokens": 4049,
+  "cacheWriteTokens": 1783,
+  "calls": 4
+ },
+ "timing": {
+  "totalMs": 71436,
+  "stages": {
+   "parse": 86,
+   "graph": 25,
+   "understand": 24601,
+   "prepare": 535,
+   "translate": 9203,
+   "prove": 9279,
+   "repair": 15036,
+   "audit": 7236,
+   "explain": 4878
+  },
+  "claudeMs": 53705
+ },
+ "workbookMeta": {
+  "fileName": "holden_salisbury__12296__$ Calculator.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Calculator",
+    "ref": "B2:BS43",
+    "cells": 215,
+    "formulas": 28
+   },
+   {
+    "name": "Bal of Month",
+    "ref": "A1:O26",
+    "cells": 72,
+    "formulas": 18
+   },
+   {
+    "name": "You Call It",
+    "ref": "A1:I22",
+    "cells": 67,
+    "formulas": 15
+   }
+  ],
+  "formulaCells": 61,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Power Price Calculator (Peak/Off-Peak, Quarterly, Balance of Month, You Call It)",
+  "summary": "Energy trading workbook that converts On Peak, Off Peak and Flat power bid/ask quotes, computes hour-weighted quarterly prices from monthly prices, evaluates balance-of-month buy/sell positions, and builds delivered prices with wheeling and losses for scheduling.",
+  "inputs": [
+   {
+    "cell": "Calculator!D3",
+    "name": "onPeakHours",
+    "label": "On Peak MWH",
+    "kind": "number",
+    "value": 32,
+    "unit": "MWH",
+    "min": 0,
+    "max": 800
+   },
+   {
+    "cell": "Calculator!E3",
+    "name": "onPeakBid",
+    "label": "On Peak BID",
+    "kind": "number",
+    "value": 150,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 300
+   },
+   {
+    "cell": "Calculator!F3",
+    "name": "onPeakAsk",
+    "label": "On Peak ASK",
+    "kind": "number",
+    "value": 180,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 300
+   },
+   {
+    "cell": "Calculator!D5",
+    "name": "offPeakHours",
+    "label": "Off Peak MWH",
+    "kind": "number",
+    "value": 72,
+    "unit": "MWH",
+    "min": 0,
+    "max": 800
+   },
+   {
+    "cell": "Calculator!E5",
+    "name": "offPeakBid",
+    "label": "Off Peak BID",
+    "kind": "number",
+    "value": 85,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 300
+   },
+   {
+    "cell": "Calculator!F5",
+    "name": "offPeakAsk",
+    "label": "Off Peak ASK",
+    "kind": "number",
+    "value": 125,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 300
+   },
+   {
+    "cell": "Calculator!D15",
+    "name": "flatHoursB",
+    "label": "Flat MWH",
+    "kind": "number",
+    "value": 744,
+    "unit": "MWH",
+    "min": 0,
+    "max": 800
+   },
+   {
+    "cell": "Calculator!E15",
+    "name": "flatBidB",
+    "label": "Flat BID",
+    "kind": "number",
+    "value": 14.5,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!F15",
+    "name": "flatAskB",
+    "label": "Flat ASK",
+    "kind": "number",
+    "value": 20,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!D13",
+    "name": "onPeakHoursB",
+    "label": "On Peak MWH",
+    "kind": "number",
+    "value": 432,
+    "unit": "MWH",
+    "min": 0,
+    "max": 800
+   },
+   {
+    "cell": "Calculator!E13",
+    "name": "onPeakBidB",
+    "label": "On Peak BID",
+    "kind": "number",
+    "value": 15.75,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!F13",
+    "name": "onPeakAskB",
+    "label": "On Peak ASK",
+    "kind": "number",
+    "value": 25.25,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!D23",
+    "name": "flatHoursC",
+    "label": "Flat MWH",
+    "kind": "number",
+    "value": 744,
+    "unit": "MWH",
+    "min": 0,
+    "max": 800
+   },
+   {
+    "cell": "Calculator!E23",
+    "name": "flatBidC",
+    "label": "Flat BID",
+    "kind": "number",
+    "value": 14.3,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!F23",
+    "name": "flatAskC",
+    "label": "Flat ASK",
+    "kind": "number",
+    "value": 22.5,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!D25",
+    "name": "offPeakHoursC",
+    "label": "Off Peak MWH",
+    "kind": "number",
+    "value": 312,
+    "unit": "MWH",
+    "min": 0,
+    "max": 800
+   },
+   {
+    "cell": "Calculator!E25",
+    "name": "offPeakBidC",
+    "label": "Off Peak BID",
+    "kind": "number",
+    "value": 12.3,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!F25",
+    "name": "offPeakAskC",
+    "label": "Off Peak ASK",
+    "kind": "number",
+    "value": 13,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!B39",
+    "name": "priceJuly",
+    "label": "July",
+    "kind": "number",
+    "value": 156,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Calculator!C39",
+    "name": "priceAugust",
+    "label": "August",
+    "kind": "number",
+    "value": 171,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Calculator!D39",
+    "name": "priceSeptember",
+    "label": "September",
+    "kind": "number",
+    "value": 151,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Calculator!G39",
+    "name": "priceOctober",
+    "label": "October",
+    "kind": "number",
+    "value": 134,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Calculator!H39",
+    "name": "priceNovember",
+    "label": "November",
+    "kind": "number",
+    "value": 100,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Calculator!I39",
+    "name": "priceDecember",
+    "label": "December",
+    "kind": "number",
+    "value": 75,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Calculator!L39",
+    "name": "priceJanuary",
+    "label": "January",
+    "kind": "number",
+    "value": 120,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Calculator!M39",
+    "name": "priceFebruary",
+    "label": "February",
+    "kind": "number",
+    "value": 79,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Calculator!N39",
+    "name": "priceMarch",
+    "label": "March",
+    "kind": "number",
+    "value": 79,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Calculator!Q39",
+    "name": "priceApril",
+    "label": "April",
+    "kind": "number",
+    "value": 60,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Calculator!R39",
+    "name": "priceMay",
+    "label": "May",
+    "kind": "number",
+    "value": 52,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Calculator!S39",
+    "name": "priceJune",
+    "label": "June",
+    "kind": "number",
+    "value": 54,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Bal of Month!D4",
+    "name": "buyDays",
+    "label": "Buy days",
+    "kind": "integer",
+    "value": 9,
+    "unit": "days",
+    "min": 0,
+    "max": 31
+   },
+   {
+    "cell": "Bal of Month!F4",
+    "name": "buyPrice",
+    "label": "Buy price",
+    "kind": "number",
+    "value": 215,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Bal of Month!D6",
+    "name": "sellDays",
+    "label": "Sell days",
+    "kind": "integer",
+    "value": 3,
+    "unit": "days",
+    "min": 0,
+    "max": 31
+   },
+   {
+    "cell": "Bal of Month!F6",
+    "name": "sellPrice",
+    "label": "Sell price",
+    "kind": "number",
+    "value": 190,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "Bal of Month!F11",
+    "name": "profitPrice",
+    "label": "Price to show profit",
+    "kind": "number",
+    "value": 65,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 400
+   },
+   {
+    "cell": "You Call It!D2",
+    "name": "hlhDays16",
+    "label": "# of HLH Days (16 Hr)",
+    "kind": "integer",
+    "value": 4,
+    "unit": "days",
+    "min": 0,
+    "max": 31
+   },
+   {
+    "cell": "You Call It!D3",
+    "name": "llhDays16",
+    "label": "# of LLH Days (16 Hr)",
+    "kind": "integer",
+    "value": 1,
+    "unit": "days",
+    "min": 0,
+    "max": 31
+   },
+   {
+    "cell": "You Call It!D4",
+    "name": "hlhPrice16",
+    "label": "Price for HLH",
+    "kind": "number",
+    "value": 21.5,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "You Call It!E4",
+    "name": "hlhWheeling16",
+    "label": "Wheeling HLH",
+    "kind": "number",
+    "value": 2,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "You Call It!F4",
+    "name": "hlhLosses16",
+    "label": "Losses HLH",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "You Call It!D5",
+    "name": "llhPrice16",
+    "label": "Price for LLH",
+    "kind": "number",
+    "value": 15.5,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "You Call It!E5",
+    "name": "llhWheeling16",
+    "label": "Wheeling LLH",
+    "kind": "number",
+    "value": 1.4,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "You Call It!F5",
+    "name": "llhLosses16",
+    "label": "Losses LLH",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "You Call It!D10",
+    "name": "hlhDays24",
+    "label": "# of HLH Days (24 Hr)",
+    "kind": "integer",
+    "value": 22,
+    "unit": "days",
+    "min": 0,
+    "max": 31
+   },
+   {
+    "cell": "You Call It!D11",
+    "name": "llhDays24",
+    "label": "# of LLH Days (24 Hr)",
+    "kind": "integer",
+    "value": 4,
+    "unit": "days",
+    "min": 0,
+    "max": 31
+   },
+   {
+    "cell": "You Call It!D12",
+    "name": "hlhPrice24",
+    "label": "Price for HLH",
+    "kind": "number",
+    "value": 23,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "You Call It!D13",
+    "name": "llh16Price24",
+    "label": "Price for 16 LLH",
+    "kind": "number",
+    "value": 15,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "You Call It!D14",
+    "name": "llh8Price24",
+    "label": "Price for 8 LLH",
+    "kind": "number",
+    "value": 13.25,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "You Call It!E12",
+    "name": "hlhWheeling24",
+    "label": "Wheeling HLH",
+    "kind": "number",
+    "value": 1.75,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "You Call It!F12",
+    "name": "hlhLosses24",
+    "label": "Losses HLH",
+    "kind": "percent",
+    "value": 0.025,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "You Call It!D20",
+    "name": "kwMonthPrice",
+    "label": "KW Month Price",
+    "kind": "number",
+    "value": 2.5,
+    "unit": "$/kW-month",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "You Call It!G20",
+    "name": "daysPerMonth",
+    "label": "Days per Month",
+    "kind": "integer",
+    "value": 30,
+    "unit": "days",
+    "min": 28,
+    "max": 31
+   },
+   {
+    "cell": "You Call It!D21",
+    "name": "hoursPerMonth",
+    "label": "# of hrs/month",
+    "kind": "number",
+    "value": 733,
+    "unit": "hours",
+    "min": 600,
+    "max": 800
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Calculator!C43",
+    "name": "q3Price",
+    "label": "Q3 price",
+    "unit": "$/MWH"
+   },
+   {
+    "cell": "Calculator!H43",
+    "name": "q4Price",
+    "label": "Q4 price",
+    "unit": "$/MWH"
+   },
+   {
+    "cell": "Calculator!M43",
+    "name": "q1Price",
+    "label": "Q1 price",
+    "unit": "$/MWH"
+   },
+   {
+    "cell": "Calculator!R43",
+    "name": "q2Price",
+    "label": "Q2 price",
+    "unit": "$/MWH"
+   },
+   {
+    "cell": "Calculator!E7",
+    "name": "flatBid",
+    "label": "Flat BID",
+    "unit": "$/MWH"
+   },
+   {
+    "cell": "Calculator!F7",
+    "name": "flatAsk",
+    "label": "Flat ASK",
+    "unit": "$/MWH"
+   },
+   {
+    "cell": "Bal of Month!D12",
+    "name": "profitBlock1",
+    "label": "Balance of Month profit/loss",
+    "unit": "$"
+   },
+   {
+    "cell": "You Call It!G15",
+    "name": "deliveredFlatPrice",
+    "label": "Flat Price (delivered)",
+    "unit": "$/MWH"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Flat price from On/Off Peak",
+    "cells": [
+     "Calculator!D7:F7"
+    ],
+    "explanation": "Blends On Peak and Off Peak bid/ask prices into a Flat price, weighted by their hours (D3, D5)."
+   },
+   {
+    "title": "Implied Off Peak and On Peak prices",
+    "cells": [
+     "Calculator!D17:F17",
+     "Calculator!D27:F27"
+    ],
+    "explanation": "Backs out the Off Peak price (rows 13-17) or On Peak price (rows 23-27) from the Flat price and the other block, using hour weights."
+   },
+   {
+    "title": "Quarterly hour totals",
+    "cells": [
+     "Calculator!O27:S29"
+    ],
+    "explanation": "Sums HLH, LLH and FLAT hours for each quarter (Q2-99 to Q2-00) from the monthly hour tables."
+   },
+   {
+    "title": "Quarterly price",
+    "cells": [
+     "Calculator!C43",
+     "Calculator!H43",
+     "Calculator!M43",
+     "Calculator!R43"
+    ],
+    "explanation": "Each quarter's price is the average of the three monthly prices in row 39 weighted by monthly HLH hours. Note the Q1 formula uses a hard-coded 15 instead of O15."
+   },
+   {
+    "title": "Balance of month",
+    "cells": [
+     "Bal of Month!C9:F9",
+     "Bal of Month!C11:D12",
+     "Bal of Month!C23:F23",
+     "Bal of Month!C25:D26",
+     "Bal of Month!L9:O9",
+     "Bal of Month!L11:M12"
+    ],
+    "explanation": "Nets buy and sell days on a 25 MW block (16 hours/day) to find the breakeven price for the remaining days, then the profit or loss at the target price."
+   },
+   {
+    "title": "You Call It schedules",
+    "cells": [
+     "You Call It!G4:G5",
+     "You Call It!D6:G6",
+     "You Call It!G12:G14",
+     "You Call It!D15:G16"
+    ],
+    "explanation": "Adds wheeling and losses to get delivered prices, then weights HLH and LLH prices by days and hours into 16-hour, flat and off-peak prices."
+   },
+   {
+    "title": "KW month to MWH",
+    "cells": [
+     "You Call It!G21",
+     "You Call It!D22"
+    ],
+    "explanation": "Converts a $/kW-month price into $/MWH by dividing by hours per month; also computes hours from days."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Each output is computed separately so an Excel error in one does not affect the others\n  function safe(fn) {\n    try {\n      return fn();\n    } catch (e) {\n      return { error: '#DIV/0!', type: 'DIV_BY_ZERO' };\n    }\n  }\n\n  // Calculator!N15:S15 HLH hours (row 15)\n  const N15 = 400, O15 = 400, P15 = 432, Q15 = 400, R15 = 416, S15 = 416;\n  // Calculator!N21:S21 HLH hours (row 21)\n  const N21 = 400, O21 = 432, P21 = 400, Q21 = 416, R21 = 400, S21 = 400;\n\n  // Calculator!D7 flat hours\n  const flatHours = input.onPeakHours + input.offPeakHours;\n  // Calculator!E7 flat bid, hour weighted\n  const flatBid = safe(() => input.onPeakBid * xl.div(input.onPeakHours, flatHours) + input.offPeakBid * xl.div(input.offPeakHours, flatHours));\n  // Calculator!F7 flat ask, hour weighted\n  const flatAsk = safe(() => input.onPeakAsk * xl.div(input.onPeakHours, flatHours) + input.offPeakAsk * xl.div(input.offPeakHours, flatHours));\n\n  // Calculator!C43 Q3 price\n  const q3Price = safe(() => xl.div(N21 * input.priceJuly + O21 * input.priceAugust + P21 * input.priceSeptember, xl.sum(N21, O21, P21)));\n  // Calculator!H43 Q4 price\n  const q4Price = safe(() => xl.div(Q21 * input.priceOctober + R21 * input.priceNovember + S21 * input.priceDecember, xl.sum(Q21, R21, S21)));\n  // Calculator!M43 Q1 price, hard-coded 15 instead of O15\n  const q1Price = safe(() => xl.div(N15 * input.priceJanuary + 15 * input.priceFebruary + P15 * input.priceMarch, xl.sum(N15, O15, P15)));\n  // Calculator!R43 Q2 price\n  const q2Price = safe(() => xl.div(Q15 * input.priceApril + R15 * input.priceMay + S15 * input.priceJune, xl.sum(Q15, R15, S15)));\n\n  // Bal of Month!C9 breakeven action\n  const action = input.buyDays > input.sellDays ? 'Sell' : 'Buy';\n  // Bal of Month!D9 net days\n  const netDays = Math.abs(input.buyDays - input.sellDays);\n  // Bal of Month!F9 breakeven price\n  const profitBlock1 = safe(() => {\n    const breakeven = (input.buyDays - input.sellDays === 0) ? 0 : Math.abs(xl.div((input.buyDays * 16 * input.buyPrice) - (input.sellDays * 16 * input.sellPrice), netDays * 16));\n    // Bal of Month!D12 profit/loss\n    return action === 'Buy' ? (breakeven - input.profitPrice) * netDays * 16 * 25 : (breakeven - input.profitPrice) * netDays * 16 * 25 * -1;\n  });\n\n  // You Call It!G12 delivered HLH\n  const g12 = ((input.hlhPrice24 + input.hlhWheeling24) * input.hlhLosses24) + (input.hlhPrice24 + input.hlhWheeling24);\n  // You Call It!G13 delivered 16 LLH (wheeling 1.25, losses 0.025)\n  const g13 = ((input.llh16Price24 + 1.25) * 0.025) + (input.llh16Price24 + 1.25);\n  // You Call It!G14 delivered 8 LLH (wheeling 1.25, losses 0.025)\n  const g14 = ((input.llh8Price24 + 1.25) * 0.025) + (input.llh8Price24 + 1.25);\n  // You Call It!G15 delivered flat price\n  const deliveredFlatPrice = safe(() => xl.div((input.hlhDays24 * 16 * g12) + (input.llhDays24 * 16 * g13) + (input.hlhDays24 * 8 * g14) + (input.llhDays24 * 8 * g14), (input.hlhDays24 + input.llhDays24) * 24));\n\n  return { q3Price, q4Price, q1Price, q2Price, flatBid, flatAsk, profitBlock1, deliveredFlatPrice };\n}",
+ "programNotes": "One Excel #DIV/0! (flat price or delivered price) made the whole function throw and blanked every output; each output is now computed in its own guard so errors stay isolated as in the sheet.",
+ "firstDraftProgram": "function calculate(input) {\n  // Calculator!D7 flat hours\n  const flatHours = input.onPeakHours + input.offPeakHours;\n  // Calculator!E7 flat bid, hour weighted\n  const flatBid = input.onPeakBid * xl.div(input.onPeakHours, flatHours) + input.offPeakBid * xl.div(input.offPeakHours, flatHours);\n  // Calculator!F7 flat ask, hour weighted\n  const flatAsk = input.onPeakAsk * xl.div(input.onPeakHours, flatHours) + input.offPeakAsk * xl.div(input.offPeakHours, flatHours);\n\n  // Calculator!N15:S15 HLH hours (row 15)\n  const N15 = 400, O15 = 400, P15 = 432, Q15 = 400, R15 = 416, S15 = 416;\n  // Calculator!N21:S21 HLH hours (row 21)\n  const N21 = 400, O21 = 432, P21 = 400, Q21 = 416, R21 = 400, S21 = 400;\n\n  // Calculator!C43 Q3 price\n  const q3Price = xl.div(N21 * input.priceJuly + O21 * input.priceAugust + P21 * input.priceSeptember, xl.sum(N21, O21, P21));\n  // Calculator!H43 Q4 price\n  const q4Price = xl.div(Q21 * input.priceOctober + R21 * input.priceNovember + S21 * input.priceDecember, xl.sum(Q21, R21, S21));\n  // Calculator!M43 Q1 price, hard-coded 15 instead of O15\n  const q1Price = xl.div(N15 * input.priceJanuary + 15 * input.priceFebruary + P15 * input.priceMarch, xl.sum(N15, O15, P15));\n  // Calculator!R43 Q2 price\n  const q2Price = xl.div(Q15 * input.priceApril + R15 * input.priceMay + S15 * input.priceJune, xl.sum(Q15, R15, S15));\n\n  // Bal of Month!C9 breakeven action\n  const action = input.buyDays > input.sellDays ? 'Sell' : 'Buy';\n  // Bal of Month!D9 net days\n  const netDays = Math.abs(input.buyDays - input.sellDays);\n  // Bal of Month!F9 breakeven price\n  const breakeven = (input.buyDays - input.sellDays === 0) ? 0 : Math.abs(xl.div((input.buyDays * 16 * input.buyPrice) - (input.sellDays * 16 * input.sellPrice), netDays * 16));\n  // Bal of Month!D12 profit/loss\n  const profitBlock1 = action === 'Buy' ? (breakeven - input.profitPrice) * netDays * 16 * 25 : (breakeven - input.profitPrice) * netDays * 16 * 25 * -1;\n\n  // You Call It!G12 delivered HLH\n  const g12 = ((input.hlhPrice24 + input.hlhWheeling24) * input.hlhLosses24) + (input.hlhPrice24 + input.hlhWheeling24);\n  // You Call It!G13 delivered 16 LLH (wheeling 1.25, losses 0.025)\n  const g13 = ((input.llh16Price24 + 1.25) * 0.025) + (input.llh16Price24 + 1.25);\n  // You Call It!G14 delivered 8 LLH (wheeling 1.25, losses 0.025)\n  const g14 = ((input.llh8Price24 + 1.25) * 0.025) + (input.llh8Price24 + 1.25);\n  // You Call It!G15 delivered flat price\n  const deliveredFlatPrice = xl.div((input.hlhDays24 * 16 * g12) + (input.llhDays24 * 16 * g13) + (input.hlhDays24 * 8 * g14) + (input.llhDays24 * 8 * g14), (input.hlhDays24 + input.llhDays24) * 24);\n\n  return { q3Price, q4Price, q1Price, q2Price, flatBid, flatAsk, profitBlock1, deliveredFlatPrice };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 9995,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 10000,
+   "total": 10000,
+   "note": "One Excel #DIV/0! (flat price or delivered price) made the whole function throw and blanked every output; each output is now computed in its own guard so errors stay isolated as in the sheet."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "q3Price": 0,
+   "q4Price": 0,
+   "q1Price": 0,
+   "q2Price": 0,
+   "flatBid": 0,
+   "flatAsk": 0,
+   "profitBlock1": 0,
+   "deliveredFlatPrice": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 207,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9792,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 4292
+ },
+ "issues": [
+  {
+   "id": "sum-misses-row:Calculator!O27",
+   "kind": "sum-misses-row",
+   "cell": "Calculator!O27",
+   "severity": "money",
+   "evidence": "Calculator!O27 adds up Q3:S3, but Calculator!P3 right before it holds 432 and is left out. Total now 1232; including it gives 1664.",
+   "fix": {
+    "cell": "Calculator!O27",
+    "formula": "SUM(P3:S3)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "flatBid": 0,
+     "flatAsk": 0,
+     "profitBlock1": 0,
+     "deliveredFlatPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "title": "Monthly total in O27 skips a row",
+   "why": "Total in Calculator!O27 leaves out the 432 in P3, so it shows 1232 instead of 1664, understating the figure by 432."
+  },
+  {
+   "id": "sum-misses-row:Calculator!Q27",
+   "kind": "sum-misses-row",
+   "cell": "Calculator!Q27",
+   "severity": "money",
+   "evidence": "Calculator!Q27 adds up Q9:S9, but Calculator!P9 right before it holds 400 and is left out. Total now 1232; including it gives 1632.",
+   "fix": {
+    "cell": "Calculator!Q27",
+    "formula": "SUM(P9:S9)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "flatBid": 0,
+     "flatAsk": 0,
+     "profitBlock1": 0,
+     "deliveredFlatPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "title": "Total in Q27 skips a row",
+   "why": "Calculator!Q27 leaves out the 400 in P9, so it shows 1232 instead of 1632, understating the total by 400."
+  },
+  {
+   "id": "sum-misses-row:Calculator!S27",
+   "kind": "sum-misses-row",
+   "cell": "Calculator!S27",
+   "severity": "money",
+   "evidence": "Calculator!S27 adds up Q15:S15, but Calculator!P15 right before it holds 432 and is left out. Total now 1232; including it gives 1664.",
+   "fix": {
+    "cell": "Calculator!S27",
+    "formula": "SUM(P15:S15)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "flatBid": 0,
+     "flatAsk": 0,
+     "profitBlock1": 0,
+     "deliveredFlatPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "title": "Total in S27 skips a row",
+   "why": "Calculator!S27 leaves out the 432 in P15, so it shows 1232 instead of 1664, understating the total by 432."
+  },
+  {
+   "id": "sum-misses-row:Calculator!O28",
+   "kind": "sum-misses-row",
+   "cell": "Calculator!O28",
+   "severity": "money",
+   "evidence": "Calculator!O28 adds up Q4:S4, but Calculator!P4 right before it holds 312 and is left out. Total now 952; including it gives 1264.",
+   "fix": {
+    "cell": "Calculator!O28",
+    "formula": "SUM(P4:S4)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "flatBid": 0,
+     "flatAsk": 0,
+     "profitBlock1": 0,
+     "deliveredFlatPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "title": "Total in O28 skips a row",
+   "why": "Calculator!O28 leaves out the 312 in P4, so it shows 952 instead of 1264, understating the total by 312."
+  },
+  {
+   "id": "sum-misses-row:Calculator!Q28",
+   "kind": "sum-misses-row",
+   "cell": "Calculator!Q28",
+   "severity": "money",
+   "evidence": "Calculator!Q28 adds up Q10:S10, but Calculator!P10 right before it holds 320 and is left out. Total now 976; including it gives 1296.",
+   "fix": {
+    "cell": "Calculator!Q28",
+    "formula": "SUM(P10:S10)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "flatBid": 0,
+     "flatAsk": 0,
+     "profitBlock1": 0,
+     "deliveredFlatPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "title": "Total in Q28 skips a row",
+   "why": "Calculator!Q28 leaves out the 320 in P10, so it shows 976 instead of 1296, understating the total by 320."
+  },
+  {
+   "id": "sum-misses-row:Calculator!S28",
+   "kind": "sum-misses-row",
+   "cell": "Calculator!S28",
+   "severity": "money",
+   "evidence": "Calculator!S28 adds up Q16:S16, but Calculator!P16 right before it holds 312 and is left out. Total now 952; including it gives 1264.",
+   "fix": {
+    "cell": "Calculator!S28",
+    "formula": "SUM(P16:S16)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "flatBid": 0,
+     "flatAsk": 0,
+     "profitBlock1": 0,
+     "deliveredFlatPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "title": "Total in S28 skips a row",
+   "why": "Calculator!S28 leaves out the 312 in P16, so it shows 952 instead of 1264, understating the total by 312."
+  },
+  {
+   "id": "sum-misses-row:Calculator!O29",
+   "kind": "sum-misses-row",
+   "cell": "Calculator!O29",
+   "severity": "money",
+   "evidence": "Calculator!O29 adds up Q5:S5, but Calculator!P5 right before it holds 744 and is left out. Total now 2184; including it gives 2928.",
+   "fix": {
+    "cell": "Calculator!O29",
+    "formula": "SUM(P5:S5)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "flatBid": 0,
+     "flatAsk": 0,
+     "profitBlock1": 0,
+     "deliveredFlatPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "title": "Total in O29 skips a row",
+   "why": "Calculator!O29 leaves out the 744 in P5, so it shows 2184 instead of 2928, understating the total by 744."
+  },
+  {
+   "id": "sum-misses-row:Calculator!Q29",
+   "kind": "sum-misses-row",
+   "cell": "Calculator!Q29",
+   "severity": "money",
+   "evidence": "Calculator!Q29 adds up Q11:S11, but Calculator!P11 right before it holds 720 and is left out. Total now 2208; including it gives 2928.",
+   "fix": {
+    "cell": "Calculator!Q29",
+    "formula": "SUM(P11:S11)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "flatBid": 0,
+     "flatAsk": 0,
+     "profitBlock1": 0,
+     "deliveredFlatPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "title": "Total in Q29 skips a row",
+   "why": "Calculator!Q29 leaves out the 720 in P11, so it shows 2208 instead of 2928, understating the total by 720."
+  },
+  {
+   "id": "sum-misses-row:Calculator!S29",
+   "kind": "sum-misses-row",
+   "cell": "Calculator!S29",
+   "severity": "money",
+   "evidence": "Calculator!S29 adds up Q17:S17, but Calculator!P17 right before it holds 744 and is left out. Total now 2184; including it gives 2928.",
+   "fix": {
+    "cell": "Calculator!S29",
+    "formula": "SUM(P17:S17)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "flatBid": 0,
+     "flatAsk": 0,
+     "profitBlock1": 0,
+     "deliveredFlatPrice": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "title": "Total in S29 skips a row",
+   "why": "Calculator!S29 leaves out the 744 in P17, so it shows 2184 instead of 2928, understating the total by 744."
+  },
+  {
+   "id": "sum-misses-row:Calculator!H43",
+   "kind": "sum-misses-row",
+   "cell": "Calculator!H43",
+   "severity": "money",
+   "evidence": "Calculator!H43 adds up Q21:S21, but Calculator!P21 right before it holds 400 and is left out. Total now 103.40789474; including it gives 77.811881188.",
+   "fix": {
+    "cell": "Calculator!H43",
+    "formula": "((Q21*G39)+(R21*H39)+(S21*I39))/SUM(P21:S21)"
+   },
+   "impact": {
+    "outputsChanged": {
+     "q3Price": 0,
+     "q4Price": 0.998,
+     "q1Price": 0,
+     "q2Price": 0,
+     "flatBid": 0,
+     "flatAsk": 0,
+     "profitBlock1": 0,
+     "deliveredFlatPrice": 0
+    },
+    "example": {
+     "inputs": {
+      "onPeakHours": 32,
+      "onPeakBid": 150,
+      "onPeakAsk": 180,
+      "offPeakHours": 72,
+      "offPeakBid": 85,
+      "offPeakAsk": 125,
+      "flatHoursB": 744,
+      "flatBidB": 14.5,
+      "flatAskB": 20,
+      "onPeakHoursB": 432,
+      "onPeakBidB": 15.75,
+      "onPeakAskB": 25.25,
+      "flatHoursC": 744,
+      "flatBidC": 14.3,
+      "flatAskC": 22.5,
+      "offPeakHoursC": 312,
+      "offPeakBidC": 12.3,
+      "offPeakAskC": 13,
+      "priceJuly": 156,
+      "priceAugust": 171,
+      "priceSeptember": 151,
+      "priceOctober": 134,
+      "priceNovember": 100,
+      "priceDecember": 75,
+      "priceJanuary": 120,
+      "priceFebruary": 79,
+      "priceMarch": 79,
+      "priceApril": 60,
+      "priceMay": 52,
+      "priceJune": 54,
+      "buyDays": 9,
+      "buyPrice": 215,
+      "sellDays": 3,
+      "sellPrice": 190,
+      "profitPrice": 65,
+      "hlhDays16": 4,
+      "llhDays16": 1,
+      "hlhPrice16": 21.5,
+      "hlhWheeling16": 2,
+      "hlhLosses16": 0.03,
+      "llhPrice16": 15.5,
+      "llhWheeling16": 1.4,
+      "llhLosses16": 0.03,
+      "hlhDays24": 22,
+      "llhDays24": 4,
+      "hlhPrice24": 23,
+      "llh16Price24": 15,
+      "llh8Price24": 13.25,
+      "hlhWheeling24": 1.75,
+      "hlhLosses24": 0.025,
+      "kwMonthPrice": 2.5,
+      "daysPerMonth": 30,
+      "hoursPerMonth": 733
+     },
+     "output": "q4Price",
+     "before": 103.40789474,
+     "after": 77.811881188
+    },
+    "cases": 1000
+   },
+   "title": "Weighted average in H43 ignores a month",
+   "why": "Calculator!H43 leaves out the 400 hours in P21, so the average price shows 103.41 instead of 77.81, and the Q4 price changes in 99.8% of tested quotes."
+  },
+  {
+   "id": "sum-misses-row:Calculator!R43",
+   "kind": "sum-misses-row",
+   "cell": "Calculator!R43",
+   "severity": "money",
+   "evidence": "Calculator!R43 adds up Q15:S15, but Calculator!P15 right before it holds 432 and is left out. Total now 55.272727273; including it gives 40.923076923.",
+   "fix": {
+    "cell": "Calculator!R43",
+    "formula": "((Q15*Q39)+(R15*R39)+(S15*S39))/SUM(P15:S15)"
+   },
+   "title": "Weighted average in R43 ignores a month",
+   "why": "Calculator!R43 leaves out the 432 hours in P15, so the average shows 55.27 instead of 40.92, which overstates the price it feeds."
+  },
+  {
+   "id": "hardcoded-in-formula-run:Bal of Month!F11",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Bal of Month!F11",
+   "severity": "money",
+   "evidence": "Bal of Month!F11 holds the typed number 65, while the cells before it in the row calculate it with a formula. The same formula here (=F9) would give 227.5.",
+   "fix": {
+    "cell": "Bal of Month!F11",
+    "formula": "F9"
+   },
+   "title": "Typed-in value overrides formula in F11",
+   "why": "Bal of Month!F11 holds a typed 65 where a formula should give 227.5, so the balance-of-month profit or loss could be far off."
+  },
+  {
+   "id": "hardcoded-in-formula-run:Bal of Month!O11",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Bal of Month!O11",
+   "severity": "money",
+   "evidence": "Bal of Month!O11 holds the typed number 45.5, while the cells before it in the row calculate it with a formula. The same formula here (=O9) would give 44.055555556.",
+   "fix": {
+    "cell": "Bal of Month!O11",
+    "formula": "O9"
+   },
+   "title": "Typed-in value overrides formula in O11",
+   "why": "Bal of Month!O11 holds a typed 45.5 where a formula should give 44.06, so the balance-of-month result is misstated by about 1.44 per unit."
+  },
+  {
+   "id": "hardcoded-in-formula-run:Bal of Month!F25",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Bal of Month!F25",
+   "severity": "money",
+   "evidence": "Bal of Month!F25 holds the typed number 33, while the cells before it in the row calculate it with a formula. The same formula here (=F23) would give 35.277777778.",
+   "fix": {
+    "cell": "Bal of Month!F25",
+    "formula": "F23"
+   },
+   "title": "Typed-in value overrides formula in F25",
+   "why": "Bal of Month!F25 holds a typed 33 where a formula should give 35.28, so the balance-of-month figure is understated by about 2.28 per unit."
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 24596,
+   "usd": 0.067326,
+   "inputTokens": 10238,
+   "outputTokens": 4668,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 9199,
+   "usd": 0.027146,
+   "inputTokens": 5493,
+   "outputTokens": 1598,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 15033,
+   "usd": 0.051004,
+   "inputTokens": 11788,
+   "outputTokens": 2297,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-haiku-5-5",
+   "ms": 4877,
+   "usd": 0.001125,
+   "inputTokens": 4865,
+   "outputTokens": 1266,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:20:19.621Z"
+}

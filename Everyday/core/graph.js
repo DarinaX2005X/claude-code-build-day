@@ -298,13 +298,14 @@ export function buildGraph(workbook) {
   const order = addrOrder(workbook);
   const isConst = (addr) => { const c = getCell(workbook, addr); return c && !c.f && c.t !== 'z'; };
   const constantsUsed = Object.keys(dependents).filter(isConst).sort(order);
-  const inputCandidates = constantsUsed.filter((a) => getCell(workbook, a).t === 'n' && directOrSmall.has(a));
+  const text = findTextInputs(workbook, formulaCells, ctx);
+  const inputCandidates = constantsUsed.filter((a) => directOrSmall.has(a) && (getCell(workbook, a).t === 'n' || text.cells.has(a)));
   const outputCandidates = formulaCells.filter((a) => !dependents[a]).sort(order);
   formulaCells.sort(order);
 
   const graph = {
     precedents, dependents, formulaCells, constantsUsed, inputCandidates, outputCandidates,
-    labels: {}, thresholds: {}, refs, tables: [...tableCells].filter((a) => !directOrSmall.has(a)).length,
+    labels: {}, thresholds: {}, thresholdSources: [], choices: text.choices, refs, tables: [...tableCells].filter((a) => !directOrSmall.has(a)).length,
     truncatedRanges, externalRefs,
   };
   for (const a of [...constantsUsed, ...formulaCells]) {
@@ -365,8 +366,14 @@ function findThresholds(workbook, graph, ctx) {
   const inputs = new Set(graph.inputCandidates);
   const memo = new Map();
   const result = {};
+  const sources = new Map(); // compared formula cell -> threshold values (for solving in sample.js)
   const add = (refAddr, values) => {
     if (!refAddr) return;
+    if (!inputs.has(refAddr) && getCell(workbook, refAddr)?.f) {
+      const set = sources.get(refAddr) || new Set();
+      for (const v of values) if (Number.isFinite(v)) set.add(v);
+      sources.set(refAddr, set);
+    }
     for (const target of upstreamInputs(refAddr, graph, inputs, memo)) {
       const set = (result[target] ||= new Set());
       for (const v of values) if (Number.isFinite(v)) set.add(v);
@@ -418,6 +425,80 @@ function findThresholds(workbook, graph, ctx) {
   }
   const out = {};
   for (const [k, set] of Object.entries(result)) if (set.size) out[k] = [...set].sort((a, b) => a - b);
+  graph.thresholdSources = [...sources].map(([cell, set]) => ({
+    cell, values: [...set].sort((a, b) => a - b), inputs: [...upstreamInputs(cell, graph, inputs, memo)],
+  }));
+  return out;
+}
+
+// ---------- text inputs (Region = "EU") ----------
+
+const LOOKUP_FIRST_ARG = /\b(VLOOKUP|HLOOKUP|MATCH|XLOOKUP|LOOKUP)\s*\(/gi;
+const CRITERIA_SECOND_ARG = /\b(SUMIF|COUNTIF|AVERAGEIF)\s*\(/gi;
+
+/**
+ * Text constants that formulas branch on: compared with = / <>, used as a lookup value or as
+ * SUMIF criteria. choices = string literals they are compared with, or the lookup table's keys.
+ */
+function findTextInputs(workbook, formulaCells, ctx) {
+  const cells = new Set();
+  const choices = {};
+  const addChoice = (addr, v) => { if (typeof v === 'string' && v !== '') (choices[addr] ||= new Set()).add(v); };
+  for (const addr of formulaCells) {
+    const { sheet } = splitAddr(addr);
+    const f = getCell(workbook, addr).f;
+    const tokens = scanFormula(f, sheet).filter((t) => !t.external);
+    let masked = '';
+    let pos = 0;
+    tokens.forEach((t, i) => { masked += f.slice(pos, t.start) + `\u0002${i}\u0003`; pos = t.end; });
+    masked += f.slice(pos);
+    const textCell = (i) => {
+      const t = tokens[i];
+      if (!t || t.kind !== 'cell') return null;
+      const a = makeAddr(t.sheet, t.a.r, t.a.c);
+      return isText(getCell(workbook, a)) ? a : null;
+    };
+    for (const m of masked.matchAll(/\u0002(\d+)\u0003\s*(=|<>)\s*("(?:[^"]|"")*"|\u0002(\d+)\u0003)?/g)) {
+      const a = textCell(+m[1]);
+      if (!a) continue;
+      cells.add(a);
+      if (m[3] && m[3].startsWith('"')) addChoice(a, m[3].slice(1, -1).replace(/""/g, '"'));
+    }
+    for (const m of masked.matchAll(/("(?:[^"]|"")*")\s*(=|<>)\s*\u0002(\d+)\u0003/g)) {
+      const a = textCell(+m[3]);
+      if (a) { cells.add(a); addChoice(a, m[1].slice(1, -1).replace(/""/g, '"')); }
+    }
+    const argSlot = (re, argIndex, withTable) => {
+      for (const m of masked.matchAll(re)) {
+        const { args } = splitArgs(masked, m.index + m[0].length - 1);
+        const arg = args[argIndex];
+        const slot = arg && /^\s*\u0002(\d+)\u0003\s*$/.exec(masked.slice(arg.start, arg.end));
+        const a = slot && textCell(+slot[1]);
+        if (!a) continue;
+        cells.add(a);
+        const tableSlot = withTable && args[1] && /^\s*\u0002(\d+)\u0003\s*$/.exec(masked.slice(args[1].start, args[1].end));
+        if (tableSlot) for (const v of tableKeys(tokens[+tableSlot[1]], m[1].toUpperCase(), ctx)) addChoice(a, v);
+      }
+    };
+    argSlot(LOOKUP_FIRST_ARG, 0, true);
+    argSlot(CRITERIA_SECOND_ARG, 1, false);
+  }
+  for (const a of cells) addChoice(a, getCell(workbook, a).v);
+  return { cells, choices: Object.fromEntries(Object.entries(choices).map(([k, s]) => [k, [...s]])) };
+}
+
+/** Text keys of a lookup table: first column (first row for HLOOKUP), capped. */
+function tableKeys(t, fn, ctx) {
+  const s = t && ctx.sheetByName.get(t.sheet);
+  if (!s) return [];
+  const b = tokenBounds(t, ctx.extents.get(t.sheet));
+  const rowWise = fn === 'HLOOKUP' || (fn !== 'VLOOKUP' && b.r1 === b.r2);
+  const len = Math.min(rowWise ? b.c2 - b.c1 : b.r2 - b.r1, 50);
+  const out = [];
+  for (let k = 0; k <= len; k++) {
+    const cell = s.cells[rowWise ? encodeA1(b.r1, b.c1 + k) : encodeA1(b.r1 + k, b.c1)];
+    if (isText(cell)) out.push(String(cell.v));
+  }
   return out;
 }
 

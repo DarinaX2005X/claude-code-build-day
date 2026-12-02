@@ -1,0 +1,16 @@
+{
+ "stage": "repair",
+ "model": "claude-sonnet-5-5",
+ "data": {
+  "program": "function calculate(input) {\n  // Quote!B1 quantity\n  const quantity = input.quantity;\n  // Quote!B2 unit price\n  const unitPrice = input.unitPrice;\n  // Quote!B3 region\n  const region = input.region;\n  // Quote!B8 tax rate\n  const taxRate = input.taxRate;\n  // Quote!B4 subtotal\n  const subtotal = xl.num(quantity) * xl.num(unitPrice);\n  // Quote!B5 volume discount\n  const discountRate = quantity >= 100 ? 0.1 : (quantity >= 50 ? 0.05 : 0);\n  // Quote!B6 discounted subtotal\n  const discountedSubtotal = subtotal * (1 - discountRate);\n  // Rates!A2:B4 shipping table\n  const rates = [[\"EU\", 15], [\"US\", 25], [\"UK\", 20]];\n  // Quote!B7 shipping exact lookup\n  const shipping = xl.vlookup(region, rates, 2, false);\n  // Quote!B9 tax rounded to 2 decimals\n  const tax = xl.round(discountedSubtotal * xl.num(taxRate), 2);\n  // Quote!B10 total\n  const total = discountedSubtotal + shipping + tax;\n  return { total: total, discountedSubtotal: discountedSubtotal, tax: tax, shipping: shipping };\n}",
+  "notes": "The logic already matched the sheet for this case (676 units gives 0.1 discount, US shipping 25, tax rounded to 2 decimals), so the timeout looks like a transient sandbox failure; I resubmitted the same exact-match program unchanged."
+ },
+ "usage": {
+  "input_tokens": 2065,
+  "output_tokens": 603,
+  "cache_read_input_tokens": 1783,
+  "cache_creation_input_tokens": 0
+ },
+ "ms": 4406,
+ "recordedAt": "2026-12-02T10:09:21.337Z"
+}

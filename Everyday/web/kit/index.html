@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en" data-icons="/assets/icons.svg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tieout kit</title>
+<script>try{var t=localStorage.getItem('tieout-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/InstrumentSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/kit/tokens.css">
+<link rel="stylesheet" href="/kit/base.css">
+<link rel="stylesheet" href="/kit/components.css">
+<style>
+  /* kit page layout only */
+  .k-top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--paper) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--rule); }
+  .k-top .container { display: flex; align-items: center; gap: var(--sp-4); min-height: 64px; }
+  .k-top nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+  .k-top nav a { font-size: var(--t-small); font-weight: 600; color: var(--ink-2); text-decoration: none; padding: 8px 10px; border-radius: var(--r-control); white-space: nowrap; }
+  .k-top nav a:hover { background: var(--surface-sunk); color: var(--ink); }
+  @media (max-width: 767px) { .k-top nav { display: none; } .k-top .theme-slot { margin-left: auto; } }
+  .k-sec { padding-block: var(--sp-8); }
+  .k-sec > .container > h2 { margin-bottom: var(--sp-5); }
+  .k-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+  .k-label { font-size: var(--t-small); color: var(--ink-2); font-weight: 600; margin-bottom: var(--sp-2); }
+  .k-block + .k-block { margin-top: var(--sp-6); }
+  .k-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+  .k-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  @media (max-width: 899px) { .k-two, .k-three { grid-template-columns: minmax(0, 1fr); } }
+  .k-theme { background: var(--paper); color: var(--ink); border-radius: 24px; padding: clamp(16px, 3vw, 40px); box-shadow: 0 0 0 1px var(--rule); }
+  .k-theme + .k-theme { margin-top: var(--sp-6); }
+  .k-theme__name { font-size: var(--t-small); font-weight: 650; color: var(--ink-2); margin-bottom: var(--sp-5); display: flex; gap: 8px; align-items: center; }
+
+  /* hero study */
+  #signature { padding-top: 0; }
+  .k-hero { position: relative; min-height: max(560px, calc(100svh - 64px)); display: grid; place-items: center; overflow: hidden; background: var(--paper); box-shadow: 0 1px 0 var(--rule); }
+  .k-hero__field { position: absolute; inset: 0; }
+  .k-hero__text::before { content: ""; position: absolute; inset: -6% -10%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--paper) 82%, transparent) 55%, transparent); }
+  .k-hero__text { position: relative; z-index: 1; isolation: isolate; text-align: center; padding: var(--sp-7) var(--sp-4); display: grid; justify-items: center; gap: var(--sp-5); }
+  .k-hero__text .t-display { max-width: 12ch; }
+  .k-hero__text .t-lead { text-align: center; max-width: 44ch; margin: 0 auto; }
+
+  .k-proof { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gutter); align-items: stretch; }
+  @media (max-width: 899px) { .k-proof { grid-template-columns: 1fr; } }
+  .k-field-box { position: relative; aspect-ratio: 16 / 10; border-radius: var(--r-panel); background: var(--surface); box-shadow: 0 0 0 1px var(--rule), var(--shadow-rest); overflow: hidden; }
+  .k-tip { position: absolute; z-index: 3; pointer-events: none; transform: translate(-50%, calc(-100% - 10px)); padding: 6px 10px; border-radius: var(--r-control); background: var(--ink); color: var(--paper); font-size: var(--t-small); font-weight: 600; white-space: nowrap; box-shadow: var(--shadow-float); }
+
+  .sw { display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; align-items: center; }
+  .sw__chip { width: 44px; height: 44px; border-radius: 10px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent); grid-row: span 2; }
+  .sw__name { font-size: var(--t-ui); font-weight: 600; }
+  .sw__val { font-size: var(--t-small); color: var(--ink-2); }
+  .k-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--sp-4) var(--gutter); }
+
+  .k-type > * + * { margin-top: var(--sp-4); }
+  .k-type .meta { font-size: var(--t-small); color: var(--ink-2); font-weight: 500; }
+
+  .k-space { display: grid; gap: 8px; }
+  .k-space div { display: flex; align-items: center; gap: 12px; font-size: var(--t-small); color: var(--ink-2); }
+  .k-space span.b { height: 14px; background: var(--brand); border-radius: 2px; }
+
+  .k-foot { position: relative; margin-top: var(--sp-8); }
+  .k-foot__ribbon { position: relative; height: 96px; }
+  .k-foot__row { padding-block: var(--sp-6) var(--sp-7); display: flex; flex-wrap: wrap; gap: var(--sp-5); align-items: flex-end; justify-content: space-between; }
+  .k-foot__total { display: flex; align-items: baseline; gap: 12px; }
+</style>
+</head>
+<body>
+
+<div class="backstrip" id="backstrip" aria-hidden="false">
+  <button type="button" class="btn btn--quiet btn--sm" data-back><svg class="icon icon--sm" aria-hidden="true"><use href="/assets/icons.svg#i-back"/></svg>Back to search</button>
+  <span class="backstrip__where">Kit components</span>
+</div>
+
+<header class="k-top">
+  <div class="container">
+    <span id="logo-slot" aria-label="Tieout"></span>
+    <nav aria-label="Kit sections">
+      <a href="#signature">Proof field</a><a href="#brand">Brand</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#space">Space</a><a href="#components">Components</a><a href="#states">States</a>
+    </nav>
+    <span class="theme-slot" id="theme-slot"></span>
+  </div>
+</header>
+
+<main>
+  <!-- ======== signature ======== -->
+  <section class="k-sec" id="signature" aria-labelledby="sig-h">
+    <div class="container">
+      <h2 id="sig-h" class="visually-hidden">Proof field</h2>
+    </div>
+      <div class="k-hero">
+        <div class="k-hero__field" id="hero-field"></div>
+        <div class="k-hero__text">
+          <h1 class="t-display">Turn your <span class="plate">pricing sheet</span> into a form for your team</h1>
+          <p class="t-lead">Upload the spreadsheet. Tieout writes it as a readable program, checks it against the original on 10,000 inputs and shows the errors in the sheet by cell.</p>
+          <div class="cluster" style="justify-content:center">
+            <a class="btn btn--primary btn--lg" href="#components">Upload a spreadsheet</a>
+            <button type="button" class="chip chip--example"><span class="chip__cover" id="ex-cover-1"></span>Quote calculator</button>
+          </div>
+        </div>
+      </div>
+    <div class="container">
+      <div class="k-block" style="margin-top: var(--sp-8)">
+        <div class="k-proof">
+          <div>
+            <div class="k-row" style="margin-bottom: var(--sp-3)">
+              <div class="tabs" role="tablist" aria-label="Proof field state" id="pf-tabs">
+                <button class="tab" role="tab" aria-selected="false" data-state="idle">Idle</button>
+                <button class="tab" role="tab" aria-selected="false" data-state="running">Running</button>
+                <button class="tab" role="tab" aria-selected="true" data-state="done">Done</button>
+              </div>
+            </div>
+            <div class="k-field-box" id="pf-box"><div class="k-tip" id="pf-tip" hidden></div></div>
+          </div>
+          <div class="brand-field" style="padding: var(--sp-6); display:grid; align-content:space-between; gap: var(--sp-5)">
+            <div class="proof-mark">
+              <span class="proof-mark__sign"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-equals"/></svg></span>
+              <span class="proof-mark__figure">9,997<small>of 10,000</small></span>
+              <span class="proof-mark__text">inputs give the same total as the sheet</span>
+            </div>
+            <p class="t-ui" style="color: var(--on-field-2)">The 3 that differ all go through <strong style="color:var(--on-field)">Quote!F14</strong>, where the sheet rounds the discount before adding shipping.</p>
+            <div class="cluster"><a class="btn btn--on-field" href="#states">Open the 3 cases</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== brand ======== -->
+  <section class="k-sec" id="brand" aria-labelledby="brand-h">
+    <div class="container">
+      <h2 id="brand-h">Brand</h2>
+      <div class="k-three">
+        <div class="card" style="justify-content:center; min-height:200px"><span id="logo-big" style="display:block"></span></div>
+        <div class="card brand-field" style="justify-content:center; align-items:center; min-height:200px; box-shadow:none"><img src="/assets/logo-on-dark.svg" alt="Tieout logo on the brand field" style="height:44px; width:auto"></div>
+        <div class="card" style="flex-direction:row; align-items:center; justify-content:center; gap:24px; min-height:200px">
+          <img src="/assets/favicon.svg" alt="Tieout app icon" width="64" height="64">
+          <img src="/assets/favicon.svg" alt="" width="32" height="32">
+          <img src="/assets/favicon.svg" alt="" width="16" height="16">
+          <span id="mark-slot"></span>
+        </div>
+      </div>
+      <p class="t-body" style="margin-top: var(--sp-5)"><strong>Tieout.</strong> Turn the spreadsheet your prices depend on into a form for your team, proved to match it.</p>
+    </div>
+  </section>
+
+  <!-- ======== colour ======== -->
+  <section class="k-sec" id="colour" aria-labelledby="colour-h">
+    <div class="container">
+      <h2 id="colour-h">Colour</h2>
+      <div class="k-theme" data-theme="light"><p class="k-theme__name">Light</p><div class="k-swatches" data-swatches></div></div>
+      <div class="k-theme" data-theme="dark"><p class="k-theme__name">Dark</p><div class="k-swatches" data-swatches></div></div>
+    </div>
+  </section>
+
+  <!-- ======== type ======== -->
+  <section class="k-sec" id="type" aria-labelledby="type-h">
+    <div class="container k-type">
+      <h2 id="type-h">Type</h2>
+      <div><p class="meta">Display, clamp 48 to 120, 700, width 82%</p><p class="t-display">Quote <span class="plate">$12,480.50</span></p></div>
+      <div><p class="meta">H1, clamp 34 to 52, 700, width 86%</p><p class="t-h1">Commission plan, version 7</p></div>
+      <div><p class="meta">H2, 28, 650</p><p class="t-h2">Three errors in the original sheet</p></div>
+      <div><p class="meta">H3, 20, 600</p><p class="t-h3">Volume discount for orders above 500 units</p></div>
+      <div><p class="meta">Figure, clamp 40 to 64, 650, tabular</p><p class="t-figure">1,048,576.00</p></div>
+      <div><p class="meta">Body, 17 / 1.55, 400</p><p class="t-body">The discount comes from the volume table on the Rates sheet. Orders of 500 units or more get 6%, and the rate is applied before shipping is added.</p></div>
+      <div><p class="meta">UI, 15 / 1.4, 500</p><p class="t-ui">Units ordered · Unit price · Shipping region</p></div>
+      <div><p class="meta">Small, 13 / 1.4, 500</p><p class="t-small t-quiet">Whole number between 1 and 100,000. Comes from Quote!B4.</p></div>
+      <div><p class="meta">Code, JetBrains Mono 14 / 1.65</p><p class="t-code">const discount = xl.round(subtotal * rate, 2);</p></div>
+      <div><p class="meta">Tabular figures line up</p><p class="t-ui" style="display:grid; justify-items:end; width:max-content">11,111.11<br>9,870.40<br>1,004.07</p></div>
+    </div>
+  </section>
+
+  <!-- ======== space ======== -->
+  <section class="k-sec" id="space" aria-labelledby="space-h">
+    <div class="container">
+      <h2 id="space-h">Space, radii, elevation</h2>
+      <div class="k-three">
+        <div class="k-space" id="space-scale"></div>
+        <div class="k-row" style="align-items:flex-end">
+          <div style="text-align:center"><div style="width:64px;height:64px;background:var(--brand-tint);box-shadow:inset 0 0 0 2px var(--brand);border-radius:var(--r-cell)"></div><p class="t-small t-quiet">cell 3</p></div>
+          <div style="text-align:center"><div style="width:64px;height:64px;background:var(--brand-tint);box-shadow:inset 0 0 0 2px var(--brand);border-radius:var(--r-control)"></div><p class="t-small t-quiet">control 9</p></div>
+          <div style="text-align:center"><div style="width:64px;height:64px;background:var(--brand-tint);box-shadow:inset 0 0 0 2px var(--brand);border-radius:var(--r-panel)"></div><p class="t-small t-quiet">panel 16</p></div>
+        </div>
+        <div class="k-row">
+          <div class="card" style="width:100px;height:80px;box-shadow:var(--edge-light),0 0 0 1px var(--rule),var(--shadow-rest)"><span class="t-small t-quiet">rest</span></div>
+          <div class="card" style="width:100px;height:80px;box-shadow:var(--edge-light),0 0 0 1px var(--rule),var(--shadow-raise)"><span class="t-small t-quiet">raise</span></div>
+          <div class="card" style="width:100px;height:80px;box-shadow:0 0 0 1px var(--rule),var(--shadow-float)"><span class="t-small t-quiet">float</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== components, rendered in both themes ======== -->
+  <section class="k-sec" id="components" aria-labelledby="comp-h">
+    <div class="container">
+      <h2 id="comp-h">Components</h2>
+      <div class="field" style="max-width:420px; margin-bottom: var(--sp-6)" id="kit-search">
+        <label class="field__label" for="kit-q">Search tools</label>
+        <input class="input" id="kit-q" type="search" placeholder="Quote, commission, freight">
+      </div>
+      <div id="comp-light" class="k-theme" data-theme="light"><p class="k-theme__name">Light</p></div>
+      <div id="comp-dark" class="k-theme" data-theme="dark"><p class="k-theme__name">Dark</p></div>
+    </div>
+  </section>
+
+  <section class="k-sec" id="states" aria-labelledby="states-h">
+    <div class="container">
+      <h2 id="states-h">States</h2>
+      <div id="states-light" class="k-theme" data-theme="light"><p class="k-theme__name">Light</p></div>
+      <div id="states-dark" class="k-theme" data-theme="dark"><p class="k-theme__name">Dark</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="k-foot">
+  <div class="k-foot__ribbon" id="foot-ribbon"></div>
+  <div class="brand-field" style="border-radius:0">
+    <div class="container k-foot__row">
+      <div class="stack" style="--stack: var(--sp-3)">
+        <img src="/assets/logo-on-dark.svg" alt="Tieout" style="height:32px; width:auto">
+        <p class="t-ui" style="color:var(--on-field-2); max-width:44ch">The spreadsheet your prices depend on, as a form for your team and an API, proved to match it.</p>
+      </div>
+      <div class="k-foot__total totals" style="border-color: var(--on-field-2); padding-top: 10px">
+        <a class="btn btn--on-field" href="#signature">Upload a spreadsheet</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<template id="tpl-components">
+  <div class="k-block">
+    <p class="k-label">Buttons: rest, disabled, busy, done</p>
+    <div class="k-row">
+      <button class="btn btn--primary" type="button"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-upload"/></svg>Upload a spreadsheet</button>
+      <button class="btn btn--secondary" type="button">Open example</button>
+      <button class="btn btn--quiet" type="button">Show formulas</button>
+      <button class="btn btn--secondary btn--icon" type="button" aria-label="Copy link"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-link"/></svg></button>
+      <button class="btn btn--primary" type="button" disabled>Publish form</button>
+      <button class="btn btn--primary" type="button" aria-busy="true">Checking</button>
+      <button class="btn btn--secondary" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-copy"/></svg><span data-label>Copy form link</span></button>
+      <button class="btn btn--secondary" type="button" data-done><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg>Copied</button>
+      <button class="btn btn--secondary btn--sm" type="button" data-toast>Show a toast</button>
+    </div>
+  </div>
+
+  <div class="k-block k-two">
+    <div class="stack" style="--stack: var(--sp-5)">
+      <div class="field" data-cell="Quote!B4">
+        <div class="field__top"><label class="field__label" for="u-{id}">Units ordered</label><span class="cell-ref field__cell"><span class="cell-ref__sheet">Quote!</span>B4</span></div>
+        <div class="unit-input"><input id="u-{id}" inputmode="decimal" value="1,250"><span class="unit-input__unit">units</span></div>
+        <p class="field__hint">Whole number from 1 to 100,000</p>
+      </div>
+      <div class="field" data-cell="Quote!B5">
+        <div class="field__top"><label class="field__label" for="p-{id}">Unit price</label><span class="cell-ref field__cell"><span class="cell-ref__sheet">Quote!</span>B5</span></div>
+        <div class="unit-input"><span class="unit-input__unit">$</span><input id="p-{id}" inputmode="decimal" value="9.85" aria-invalid="true" aria-describedby="pe-{id}"></div>
+        <p class="field__error" id="pe-{id}"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg>The sheet only accepts prices from $10.00. Below that, F13 divides by zero.</p>
+      </div>
+    </div>
+    <div class="stack" style="--stack: var(--sp-5)">
+      <div class="field" data-cell="Quote!B7">
+        <label class="field__label" for="r-{id}">Shipping region</label>
+        <select class="select" id="r-{id}"><option>Domestic</option><option>EU</option><option>Rest of world</option></select>
+      </div>
+      <div class="field">
+        <label class="field__label" for="n-{id}">Customer name</label>
+        <input class="input" id="n-{id}" placeholder="As on the purchase order">
+      </div>
+      <div class="field">
+        <label class="field__label" for="d-{id}">Rate table</label>
+        <input class="input" id="d-{id}" value="Rates!A2:C6, from the sheet" disabled>
+        <p class="field__hint">Set by the sheet owner</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="k-block">
+    <p class="k-label">File drop zone: rest, file over the zone, reading, error</p>
+    <div class="k-two">
+      <label class="dropzone" data-drop>
+        <input type="file" accept=".xlsx,.xlsm,.xls,.ods,.csv" aria-describedby="dz-{id}">
+        <span class="dropzone__art" data-ill="drop"></span>
+        <span class="dropzone__title">Drop your spreadsheet here</span>
+        <span class="dropzone__hint" id="dz-{id}">xlsx, xlsm, xls, ods or csv, up to 20 MB. Macros are listed, not run.</span>
+      </label>
+      <div class="dropzone" data-drag="over"><span class="dropzone__art" data-ill="drop"></span><span class="dropzone__title">Release to upload</span><span class="dropzone__hint">Quote calculator v7.xlsx</span></div>
+      <div class="dropzone" aria-busy="true"><span class="dropzone__art" data-ill="drop"></span><span class="status" data-status="running"><span class="status__mark"></span><span>Reading 4 sheets in Quote calculator v7.xlsx</span></span></div>
+      <div class="dropzone" data-state="error"><span class="dropzone__art" data-ill="drop"></span><span class="dropzone__title">This file could not be opened</span><span class="dropzone__hint">It is password-protected. Save a copy without the password and upload it again.</span></div>
+    </div>
+  </div>
+
+  <div class="k-block">
+    <p class="k-label">Chips, cell references, severity</p>
+    <div class="k-row" style="margin-bottom: var(--sp-3)">
+      <span class="chip chip--input">Input</span><span class="chip chip--output">Result</span>
+      <button class="chip" type="button" aria-pressed="true">Money</button><button class="chip" type="button" aria-pressed="false">Risk</button>
+      <span class="chip">EU<button class="chip__x" type="button" aria-label="Remove filter EU"><svg class="icon icon--sm" aria-hidden="true"><use href="/assets/icons.svg#i-x"/></svg></button></span>
+      <span class="sev sev--money"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg>Money</span>
+      <span class="sev sev--risk"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg>Risk</span>
+      <span class="sev sev--info"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-info"/></svg>Note</span>
+    </div>
+    <div class="k-row" style="margin-bottom: var(--sp-3)">
+      <a class="cell-ref" href="#"><span class="cell-ref__sheet">Quote!</span>F14</a>
+      <a class="cell-ref" href="#" aria-current="true"><span class="cell-ref__sheet">Rates!</span>A2:C6</a>
+      <span class="cell-ref cell-ref--miss"><span class="cell-ref__sheet">Quote!</span>D22</span>
+    </div>
+    <div class="chip-row" data-fade>
+      <button class="chip chip--example" type="button"><span class="chip__cover" data-cover="1"></span>Quote calculator</button>
+      <button class="chip chip--example" type="button"><span class="chip__cover" data-cover="2"></span>Sales commission 2001</button>
+      <button class="chip chip--example" type="button"><span class="chip__cover" data-cover="3"></span>Freight rates by zone</button>
+      <button class="chip chip--example" type="button"><span class="chip__cover" data-cover="4"></span>Gas transport tariff</button>
+      <button class="chip chip--example" type="button"><span class="chip__cover" data-cover="5"></span>Project estimate, phase 2</button>
+    </div>
+  </div>
+
+  <div class="k-block">
+    <p class="k-label">Status line</p>
+    <div class="stack" style="--stack: var(--sp-3)">
+      <p class="status" data-status="proved"><span class="status__mark"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-equals"/></svg></span><span>Matches the sheet on <strong>10,000 of 10,000</strong> inputs.</span></p>
+      <p class="status" data-status="partial"><span class="status__mark"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-differs"/></svg></span><span>Matches on 9,997 of 10,000 inputs. The 3 that differ round twice in Quote!F14.</span></p>
+      <p class="status" data-status="failed"><span class="status__mark"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg></span><span>Could not check this sheet: F20 uses INDIRECT, which builds its address from text.</span></p>
+      <p class="status" data-status="running"><span class="status__mark"></span><span>Checking the program against the sheet on 10,000 inputs</span></p>
+      <p class="status" data-status="saved"><span class="status__mark"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-version"/></svg></span><span>Saved run from 2 December 2026, 15:42. Claude Sonnet 5.5, $0.41.</span></p>
+    </div>
+  </div>
+
+  <div class="k-block">
+    <p class="k-label">Proof mark</p>
+    <div class="k-row" style="gap: var(--sp-7)">
+      <div class="proof-mark"><span class="proof-mark__sign"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-equals"/></svg></span><span class="proof-mark__figure">10,000<small>of 10,000</small></span><span class="proof-mark__text">inputs match the sheet</span></div>
+      <div class="proof-mark" data-status="partial"><span class="proof-mark__sign"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-differs"/></svg></span><span class="proof-mark__figure">9,997<small>of 10,000</small></span><span class="proof-mark__text">inputs match the sheet</span></div>
+    </div>
+  </div>
+
+  <div class="k-block">
+    <p class="k-label">Cards of one height: tools (cover drawn from each tool's proof) and errors found in the sheet</p>
+    <div class="card-grid">
+      <a class="card" href="#"><div class="card__art" data-mini="ok"></div><p class="card__title">Quote calculator</p><p class="card__body">Price for an order from units, region and rush.</p><div class="card__foot"><span>Version 7, 2 Dec</span><span class="chip chip--output">Proved</span></div></a>
+      <a class="card" href="#"><div class="card__art" data-mini="partial"></div><p class="card__title">Sales commission 2001</p><p class="card__body">Commission per rep from booked margin, with the quarterly accelerator and the cap that applies above $250,000.</p><div class="card__foot"><span>Version 3, 28 Nov</span><span class="sev sev--risk">9,991 of 10,000</span></div></a>
+      <a class="card" href="#" aria-current="true"><div class="card__art" data-mini="ok"></div><p class="card__title">Freight rates by zone</p><p class="card__body">Cost per shipment.</p><div class="card__foot"><span>Version 1, 1 Dec</span><span class="chip chip--output">Proved</span></div></a>
+    </div>
+    <div class="card-grid" style="margin-top: var(--gutter)">
+      <article class="card issue">
+        <div class="issue__head"><span class="sev sev--money"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg>Money</span><a class="cell-ref cell-ref--miss" href="#"><span class="cell-ref__sheet">Quote!</span>F14</a></div>
+        <p class="issue__text">The total adds F9:F12 and misses the handling fee in row 13, so every order is $18.75 short.</p>
+        <div class="issue__fix"><del>=SUM(F9:F12)</del><ins>=SUM(F9:F13)</ins></div>
+        <p class="card__foot" style="padding:0"><span>Changes the total for 100% of orders</span></p>
+      </article>
+      <article class="card issue">
+        <div class="issue__head"><span class="sev sev--money"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg>Money</span><a class="cell-ref cell-ref--miss" href="#"><span class="cell-ref__sheet">Rates!</span>C5</a></div>
+        <p class="issue__text">0.18 is typed over the formula that the rest of column C uses.</p>
+        <div class="issue__fix"><del>0.18</del><ins>=B5*$C$1</ins></div>
+        <p class="card__foot" style="padding:0"><span>Changes orders of 1,000 to 4,999 units</span></p>
+      </article>
+      <article class="card issue">
+        <div class="issue__head"><span class="sev sev--risk"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-alert"/></svg>Risk</span><span class="cell-ref"><span class="cell-ref__sheet">Rates!</span>B2</span></div>
+        <p class="issue__text">Fuel surcharge comes from another file, rates_2023.xlsx. Tieout used the value saved in this sheet.</p>
+        <p class="card__foot" style="padding:0"><span>Update the value when the other file changes</span></p>
+      </article>
+    </div>
+  </div>
+
+  <div class="k-block">
+    <p class="k-label">Table of cells</p>
+    <div class="table-wrap">
+      <table class="cells cells--stack">
+        <thead><tr><th>Cell</th><th>Name</th><th>Kind</th><th class="num">Sheet</th><th class="num">Program</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="5">Inputs</td></tr>
+          <tr><td data-label="Cell"><span class="cell-ref"><span class="cell-ref__sheet">Quote!</span>B4</span></td><td data-label="Name">Units ordered</td><td data-label="Kind">Whole number</td><td data-label="Sheet" class="num">1,250</td><td data-label="Program" class="num">1,250</td></tr>
+          <tr aria-selected="true"><td data-label="Cell"><span class="cell-ref"><span class="cell-ref__sheet">Quote!</span>B5</span></td><td data-label="Name">Unit price</td><td data-label="Kind">Money</td><td data-label="Sheet" class="num">$9.85</td><td data-label="Program" class="num">$9.85</td></tr>
+          <tr class="group"><td colspan="5">Results</td></tr>
+          <tr><td data-label="Cell"><span class="cell-ref"><span class="cell-ref__sheet">Quote!</span>F13</span></td><td data-label="Name">Volume discount</td><td data-label="Kind">Money</td><td data-label="Sheet" class="num">$738.78</td><td data-label="Program" class="num">$738.78</td></tr>
+          <tr data-state="miss"><td data-label="Cell"><span class="cell-ref cell-ref--miss"><span class="cell-ref__sheet">Quote!</span>F14</span></td><td data-label="Name">Total</td><td data-label="Kind">Money</td><td data-label="Sheet" class="num expected">$11,593.97</td><td data-label="Program" class="num differs">$11,593.98</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="k-block">
+    <p class="k-label">The generated program, block by block</p>
+    <div class="program-block">
+      <div class="program-block__text">
+        <h3>Volume discount</h3>
+        <p>Orders get a discount from the table on the Rates sheet. The rate is looked up by units and applied to the subtotal, then rounded to cents before shipping is added.</p>
+        <div class="cluster program-block__cells"><a class="cell-ref" href="#"><span class="cell-ref__sheet">Rates!</span>A2:C6</a><a class="cell-ref" href="#"><span class="cell-ref__sheet">Quote!</span>F13</a></div>
+      </div>
+      <div class="program">
+        <div class="program__bar"><svg class="icon icon--sm" aria-hidden="true"><use href="/assets/icons.svg#i-api"/></svg>calculate.js<button class="btn btn--quiet btn--sm" type="button" data-copy-code><svg class="icon icon--sm" aria-hidden="true"><use href="/assets/icons.svg#i-copy"/></svg><span data-label>Copy</span></button></div>
+        <pre data-program></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="k-block k-two">
+    <div>
+      <p class="k-label">Tabs</p>
+      <div class="tabs" role="tablist" aria-label="Tool sections" data-tabs>
+        <button class="tab" role="tab" aria-selected="true">Form</button>
+        <button class="tab" role="tab" aria-selected="false">Program</button>
+        <button class="tab" role="tab" aria-selected="false">Errors <span class="tab__count">3</span></button>
+        <button class="tab" role="tab" aria-selected="false">Versions</button>
+      </div>
+    </div>
+    <div>
+      <p class="k-label">Stages of the real work</p>
+      <ol class="stages">
+        <li class="stage" data-state="done"><span class="stage__mark"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg></span>Read 4 sheets, 312 formulas<span class="stage__time">0.4 s</span></li>
+        <li class="stage" data-state="done"><span class="stage__mark"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-check"/></svg></span>Found 5 inputs and 3 results<span class="stage__time">8.1 s</span></li>
+        <li class="stage" data-state="now"><span class="stage__mark"></span>Writing the program<span class="stage__time">12 s</span></li>
+        <li class="stage"><span class="stage__mark"></span>Checking on 10,000 inputs<span class="stage__time"></span></li>
+        <li class="stage"><span class="stage__mark"></span>Looking for errors in the sheet<span class="stage__time"></span></li>
+      </ol>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-states">
+  <div class="k-three">
+    <div class="state"><div class="state__art" data-ill="empty"></div><p class="state__title">No tools yet</p><p class="state__text">Upload the spreadsheet your team asks you to run for them, or open an example.</p><div class="cluster"><button class="btn btn--primary" type="button">Upload a spreadsheet</button><button class="btn btn--secondary" type="button">Open an example</button></div></div>
+    <div class="state"><div class="state__art" data-ill="error"></div><p class="state__title">The check stopped at Quote!F20</p><p class="state__text">Your file is saved. Try again, or upload a version without the external link in F20.</p><div class="cluster"><button class="btn btn--primary" type="button">Try again</button></div></div>
+    <div class="state"><div class="state__art" data-ill="notFound"></div><p class="state__title">No tool at this address</p><p class="state__text">The link may be from a version that was replaced.</p><div class="cluster"><a class="btn btn--secondary" href="#"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-back"/></svg>All tools</a></div></div>
+    <div class="state"><div class="state__art" data-ill="unsupported"></div><p class="state__title">This is a Word document</p><p class="state__text">Tieout reads xlsx, xlsm, xls, ods and csv files.</p><div class="cluster"><button class="btn btn--primary" type="button">Choose another file</button></div></div>
+    <div class="state"><div class="state__art" data-ill="noFormulas"></div><p class="state__title">This sheet has no formulas</p><p class="state__text">Every cell in Quote is a typed number, so there is nothing to turn into a form. Upload the file where the prices are calculated.</p><div class="cluster"><button class="btn btn--primary" type="button">Choose another file</button></div></div>
+    <div class="state"><div class="stack" style="--stack: var(--sp-2); width:100%; max-width:320px"><div class="skeleton" style="height:28px; width:60%"></div><div class="skeleton" style="height:44px"></div><div class="skeleton" style="height:44px"></div><div class="skeleton" style="height:44px; width:70%"></div></div><p class="state__text">Loading the form</p></div>
+  </div>
+</template>
+
+<script type="module">
+  import { mountProofField, casesFromProof } from '/kit/proof-field.js';
+  import { mountThemeSwitch } from '/kit/theme.js';
+  import { ill, logo } from '/kit/illustrations.js';
+  import { toast, bindCopy, initTabs, watchBackStrip, fadeChipRow, bindDropzone, mountSelection } from '/kit/ui.js';
+  mountSelection();
+  import { renderProgram } from '/kit/program.js';
+
+  document.getElementById('logo-slot').innerHTML = logo();
+  document.getElementById('logo-big').innerHTML = logo();
+  document.querySelector('#logo-big .logo').style.height = '48px';
+  document.getElementById('mark-slot').innerHTML = logo({ mark: true });
+  mountThemeSwitch(document.getElementById('theme-slot'));
+
+  // swatches from the real computed tokens of each theme panel
+  const roles = [
+    ['--paper', 'Paper'], ['--surface', 'Surface'], ['--surface-sunk', 'Sunk surface'], ['--rule', 'Rule'], ['--line', 'Line'],
+    ['--ink', 'Ink'], ['--ink-2', 'Ink 2'], ['--brand', 'Brand'], ['--brand-tint', 'Brand tint'], ['--brand-field', 'Brand field'],
+    ['--miss', 'Red ink'], ['--miss-tint', 'Red ink tint'], ['--warn', 'Risk'], ['--warn-tint', 'Risk tint'],
+    ['--pf-pending', 'Cell, unchecked'], ['--pf-check', 'Cell, wavefront'], ['--pf-ok', 'Cell, matched'], ['--pf-miss', 'Cell, differs'],
+  ];
+  document.querySelectorAll('[data-swatches]').forEach((box) => {
+    const cs = getComputedStyle(box);
+    box.innerHTML = roles.map(([v, n]) => `<div class="sw"><span class="sw__chip" style="background:var(${v})"></span><span class="sw__name">${n}</span><span class="sw__val">${v} ${cs.getPropertyValue(v).trim()}</span></div>`).join('');
+  });
+  document.getElementById('space-scale').innerHTML = [4, 8, 12, 16, 24, 32, 48, 72, 120].map((n, i) => `<div><span class="b" style="width:${n}px"></span>--sp-${i + 1} ${n}</div>`).join('');
+
+  // components in both themes
+  const program = `// Volume discount: the rate comes from the table in Rates!A2:C6
+const VOLUME_TIERS = [[0, 0], [100, 0.02], [500, 0.06], [1000, 0.18], [5000, 0.22]];
+
+function calculate(input) {
+  const subtotal = input.units * input.unitPrice;              // Quote!F12
+  const rate = xl.vlookup(input.units, VOLUME_TIERS, 2, true);
+  const discount = xl.round(subtotal * rate, 2);               // Quote!F13
+  const shipping = input.region === 'EU' ? 42.5 : 18.75;       // Quote!F11
+  return { total: xl.round(subtotal - discount + shipping, 2) }; // Quote!F14
+}`;
+  const cleanups = [];
+  [['comp-light', 'tpl-components'], ['comp-dark', 'tpl-components'], ['states-light', 'tpl-states'], ['states-dark', 'tpl-states']].forEach(([id, tpl], n) => {
+    const host = document.getElementById(id);
+    const html = document.getElementById(tpl).innerHTML.replaceAll('{id}', id);
+    host.insertAdjacentHTML('beforeend', html);
+    host.querySelectorAll('[data-ill]').forEach((el) => { el.innerHTML = ill[el.dataset.ill](); });
+    host.querySelectorAll('[data-program]').forEach((pre) => cleanups.push(renderProgram(pre, program, { cellHref: (a) => '#', highlight: [7] })));
+    host.querySelectorAll('[data-tabs]').forEach((t) => cleanups.push(initTabs(t)));
+    host.querySelectorAll('[data-fade]').forEach((r) => cleanups.push(fadeChipRow(r)));
+    host.querySelectorAll('[data-copy]').forEach((b) => cleanups.push(bindCopy(b, location.href, { toastText: 'Form link copied' })));
+    host.querySelectorAll('[data-copy-code]').forEach((b) => cleanups.push(bindCopy(b, program)));
+    host.querySelectorAll('[data-toast]').forEach((b) => b.addEventListener('click', () => toast('Version 8 published to the team form', { action: { label: 'Undo', onClick: () => toast('Back to version 7') } })));
+    host.querySelectorAll('[data-drop]').forEach((z) => cleanups.push(bindDropzone(z, (f) => toast(`Got ${f.name}`))));
+    // tool covers and example covers are drawn from each tool's own proof
+    host.querySelectorAll('[data-mini]').forEach((el, k) => {
+      const total = 600, miss = el.dataset.mini === 'partial' ? 5 : 0;
+      mountProofField(el, { cases: casesFromProof({ total, mismatched: miss, cases: [] }), state: 'done', cursor: false, callouts: 0, seed: 11 + k });
+    });
+    host.querySelectorAll('[data-cover]').forEach((el) => {
+      mountProofField(el, { cases: casesFromProof({ total: 36, mismatched: el.dataset.cover === '2' ? 1 : 0 }), state: 'done', cursor: false, callouts: 0, maxCell: 5 });
+    });
+  });
+  mountProofField(document.getElementById('ex-cover-1'), { cases: 36, state: 'done', cursor: false, callouts: 0, maxCell: 5 });
+
+  // the hero: idle loop on the landing, a reading pool under the text
+  mountProofField(document.getElementById('hero-field'), {
+    cases: 10000, state: 'idle', cell: 13, frame: true, intensity: 0.8, quietFloor: 0.3, quiet: { x: 0.16, y: 0.14, w: 0.68, h: 0.74 }, idleLabels: ['Quote!F14', 'Rates!C5', 'Quote!D22'],
+  });
+
+  // the working field: real-shaped proof result, hover shows the case
+  const proof = { total: 10000, matched: 9997, mismatched: 3, unsupported: 0, cases: [{ index: 4127, cell: 'Quote!F14' }, { index: 7302, cell: 'Quote!F14' }, { index: 8815, cell: 'Quote!F14' }] };
+  const cases = casesFromProof(proof);
+  const tip = document.getElementById('pf-tip');
+  const pf = mountProofField(document.getElementById('pf-box'), {
+    cases, state: 'done', callouts: 3,
+    onCellHover(info) {
+      if (!info) { tip.hidden = true; return; }
+      tip.hidden = false;
+      tip.style.left = info.x + 'px'; tip.style.top = info.y + 'px';
+      tip.textContent = info.ok === false ? `Input ${(info.index + 1).toLocaleString('en-US')} differs in ${info.case.cell}` : `Input ${(info.index + 1).toLocaleString('en-US')} matches`;
+    },
+  });
+  const tabs = document.getElementById('pf-tabs');
+  initTabs(tabs, { onChange: (t) => pf.update({ state: t.dataset.state, cases: t.dataset.state === 'idle' ? 10000 : cases }) });
+
+  // footer: the same cells as a strip the page stands on
+  mountProofField(document.getElementById('foot-ribbon'), { layout: 'ribbon', rows: 6, cases: 0, state: 'idle', cursor: false });
+
+  watchBackStrip(document.getElementById('kit-search'), document.getElementById('backstrip'));
+</script>
+</body>
+</html>

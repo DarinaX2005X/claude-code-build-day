@@ -1,5 +1,5 @@
 // Pipeline end to end on a small quote sheet, using recorded Claude answers (CLAUDE_MODE=replay, no API calls).
-process.env.CLAUDE_MODE = 'replay';
+process.env.CLAUDE_MODE = process.env.PIPE_RECORD ? 'record' : 'replay'; // PIPE_RECORD=1 records new fixtures (real API)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as XLSX from 'xlsx';

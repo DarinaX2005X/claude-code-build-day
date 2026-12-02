@@ -121,7 +121,8 @@ export const UNDERSTAND_SYSTEM = `You read business spreadsheets that money depe
 Rules:
 - Inputs: cells a person types numbers or choices into (constants, never formulas) that flow into the results. Prefer the candidates you are given. Include every constant a user would realistically change for a new quote/estimate; leave fixed rates, lookup tables and reference data as constants (not inputs) unless they are clearly meant to be edited per calculation.
 - Outputs: formula cells with the numbers a colleague or customer actually needs (totals, price, commission, margin). At most 8, most important first. Never choose a constant as an output.
-- Names: camelCase English identifiers (e.g. unitPrice, volumeDiscount). Labels: in the sheet's own language, as a person would say them.
+- Names: camelCase English identifiers (e.g. unitPrice, volumeDiscount).
+- Language: write labels, block titles, explanations, title and summary in the language the sheet's own text is written in (English sheet → English; German sheet → German). Never translate into another language. Prefer the sheet's own label text for labels.
 - Kind: "percent" when the cell holds a rate stored as a fraction (0.15 = 15%); "integer" for counts; "choice" when the value must come from a fixed list (give options); "text" for free text; otherwise "number".
 - min/max: a sensible realistic testing range around the current value (non-negative where negatives make no sense). Use null only when there is truly no bound. For percent stored as a fraction use fractions (0..1).
 - Blocks: group the formula cells into the business steps of the calculation (e.g. "Volume discount", "Shipping", "Commission tiers") and explain each in one or two plain sentences, citing cells.

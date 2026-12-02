@@ -7,11 +7,42 @@ const HF_CONFIG = {
   evaluateNullToZero: true,          // =A1 on a blank cell is 0, like Excel
   leapYear1900: true,                // Excel serial dates
   nullDate: { year: 1899, month: 12, day: 30 },
-  useColumnIndex: true,              // faster VLOOKUP/MATCH
+  useColumnIndex: false,             // the index costs more on every write than it saves on lookups
   smartRounding: true,
 };
 
-const KNOWN_FUNCTIONS = new Set(HyperFormula.getRegisteredFunctionNames('enGB'));
+patchExcelRounding();
+
+/**
+ * HyperFormula deviates from Excel in rounding: ROUND(2157.615,2) gives 2157.61 (binary noise is
+ * not removed) and INT(-2.5) gives -2. Excel rounds to 15 significant digits first and INT floors.
+ */
+function patchExcelRounding() {
+  const Plugin = HyperFormula.getFunctionPlugin('ROUND');
+  if (!Plugin || Plugin.prototype.__excelRounding) return;
+  const fix = (x) => Number(x.toPrecision(15));
+  const withDigits = (fn) => (x, places) => {
+    const p = Math.trunc(places);
+    const s = 10 ** Math.abs(p);
+    const raw = p >= 0 ? Math.abs(x) * s : Math.abs(x) / s;
+    const fr = raw - Math.floor(raw);
+    const v = fr < 1e-6 || fr > 1 - 1e-6 || Math.abs(fr - 0.5) < 1e-6 ? fix(raw) : raw; // toPrecision only near a boundary
+    const r = fn(v);
+    return Math.sign(x) * (p >= 0 ? r / s : r * s);
+  };
+  const define = (method, id, impl) => {
+    Plugin.prototype[method] = function patched(ast, state) {
+      return this.runFunction(ast.args, state, this.metadata(id), impl);
+    };
+  };
+  define('round', 'ROUND', withDigits(Math.round));
+  define('roundup', 'ROUNDUP', withDigits(Math.ceil));
+  define('rounddown', 'ROUNDDOWN', withDigits(Math.floor));
+  define('intFunc', 'INT', (x) => Math.floor(fix(x)));
+  Plugin.prototype.__excelRounding = true;
+}
+
+const KNOWN_FUNCTIONS =new Set(HyperFormula.getRegisteredFunctionNames('enGB'));
 
 export const isError = (v) => !!v && typeof v === 'object' && typeof v.error === 'string';
 
@@ -118,6 +149,7 @@ export function createOracle(workbook, { graph } = {}) {
     }
   }
 
+  const lastWritten = new Map();
   let cachedGraph = graph || null;
   const getGraph = () => (cachedGraph ||= buildGraph(workbook));
 
@@ -126,17 +158,30 @@ export function createOracle(workbook, { graph } = {}) {
     warnings,
     unsupported,
     setInputs(values) {
-      const entries = Object.entries(values || {});
-      if (!entries.length) return;
+      // Only write what changed, and write vertical runs as one block: HF cost is per call.
+      const changed = [];
+      for (const [addr, value] of Object.entries(values || {})) {
+        const content = inputContent(value);
+        if (lastWritten.has(addr) && lastWritten.get(addr) === content) continue;
+        lastWritten.set(addr, content);
+        changed.push({ at: toSimple(addr), content });
+      }
+      if (!changed.length) return;
+      const blocks = toBlocks(changed);
+      if (blocks.length === 1) {
+        hf.setCellContents(blocks[0].at, blocks[0].rows);
+        return;
+      }
       hf.suspendEvaluation();
       try {
-        for (const [addr, value] of entries) hf.setCellContents(toSimple(addr), [[inputContent(value)]]);
+        for (const b of blocks) hf.setCellContents(b.at, b.rows);
       } finally {
         hf.resumeEvaluation();
       }
     },
     /** Replace a cell's content: formula text (with or without '=') or a literal value. */
     setCell(addr, content) {
+      lastWritten.delete(addr);
       hf.setCellContents(toSimple(addr), [[cellContent(content)]]);
     },
     get(addr) {
@@ -171,6 +216,22 @@ export function createOracle(workbook, { graph } = {}) {
     },
   };
   return oracle;
+}
+
+/** Group single-cell writes into vertical blocks of consecutive rows. */
+function toBlocks(changed) {
+  changed.sort((x, y) => (x.at.sheet - y.at.sheet) || (x.at.col - y.at.col) || (x.at.row - y.at.row));
+  const blocks = [];
+  let cur = null;
+  for (const { at, content } of changed) {
+    if (cur && at.sheet === cur.at.sheet && at.col === cur.at.col && at.row === cur.at.row + cur.rows.length) {
+      cur.rows.push([content]);
+    } else {
+      cur = { at, rows: [[content]] };
+      blocks.push(cur);
+    }
+  }
+  return blocks;
 }
 
 /** Fix content: "=..." or bare formula text become formulas, numeric text becomes a number. */

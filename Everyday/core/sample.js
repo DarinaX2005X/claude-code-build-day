@@ -1,4 +1,5 @@
 // Deterministic test cases for a spec: observed values, edge values, then random ones.
+import { createOracle } from './oracle.js';
 
 export function mulberry32(seed) {
   let a = seed >>> 0;
@@ -72,11 +73,67 @@ function randomValue(d, rnd) {
   return round(x, 2);
 }
 
-/** spec.inputs -> Case[] ({ inputs:{[name]:value}, kind }) with at most n cases. */
-export function makeCases(spec, graph, { n = 10000, seed = 1 } = {}) {
+/**
+ * Thresholds on derived cells (e.g. IF(subtotal>500)) are hit by solving: bisect one input at a
+ * time, others at their observed values, until the compared cell crosses the threshold.
+ * Returns extra edge cases ({ [name]: value }) that land exactly on, just below and just above it.
+ */
+export function solveThresholdEdges(spec, graph, oracle, { maxSources = 30, maxIter = 60 } = {}) {
+  const sources = ((graph && graph.thresholdSources) || []).slice(0, maxSources);
+  if (!sources.length || !oracle) return [];
+  const byCell = new Map(spec.inputs.map((i) => [i.cell, i]));
+  const observedCells = Object.fromEntries(spec.inputs.map((i) => [i.cell, inputDomain(i).value]));
+  const out = [];
+  const evalAt = (input, x, cell) => {
+    oracle.setInputs({ ...observedCells, [input.cell]: x });
+    const v = oracle.get(cell);
+    return typeof v === 'number' ? v : NaN;
+  };
+  try {
+    for (const src of sources) {
+      for (const inputCell of src.inputs) {
+        const input = byCell.get(inputCell);
+        if (!input) continue;
+        const d = inputDomain(input);
+        if (d.kind === 'choice' || d.kind === 'text') continue;
+        const hi0 = d.derived ? Math.max(d.max, 1e6) : d.max;
+        for (const t of src.values) {
+          let lo = d.min;
+          let hi = hi0;
+          let flo = evalAt(input, lo, src.cell) - t;
+          const fhi = evalAt(input, hi, src.cell) - t;
+          if (!Number.isFinite(flo) || !Number.isFinite(fhi) || Math.sign(flo) === Math.sign(fhi)) continue;
+          for (let k = 0; k < maxIter && hi - lo > 1e-9 * Math.max(1, Math.abs(hi)); k++) {
+            const mid = (lo + hi) / 2;
+            const fm = evalAt(input, mid, src.cell) - t;
+            if (fm === 0) { lo = hi = mid; break; }
+            if (Math.sign(fm) === Math.sign(flo)) { lo = mid; flo = fm; } else hi = mid;
+          }
+          const x = d.kind === 'integer' ? Math.round(hi) : hi;
+          for (const v of d.kind === 'integer' ? [x - 1, x, x + 1] : [x, lo, x - 0.01, x + 0.01]) {
+            if (v >= d.min && (d.derived || v <= d.max)) out.push({ [input.name]: v });
+          }
+        }
+      }
+    }
+  } finally {
+    oracle.setInputs(observedCells);
+  }
+  return out;
+}
+
+/**
+ * spec.inputs -> Case[] ({ inputs:{[name]:value}, kind }) with at most n cases.
+ * Pass { oracle } (or { workbook }) to also solve for thresholds on derived cells.
+ */
+export function makeCases(spec, graph, { n = 10000, seed = 1, oracle = null, workbook = null } = {}) {
   const inputs = (spec && spec.inputs) || [];
   const rnd = mulberry32(hashSeed(seed));
-  const domains = inputs.map((i) => ({ name: i.name, d: inputDomain(i), thresholds: (graph && graph.thresholds && graph.thresholds[i.cell]) || [] }));
+  const withChoices = (i) => {
+    const known = graph && graph.choices && graph.choices[i.cell];
+    return known && !(i.options && i.options.length) && typeof i.value === 'string' ? { ...i, options: known } : i;
+  };
+  const domains = inputs.map((i) => ({ name: i.name, d: inputDomain(withChoices(i)), thresholds: (graph && graph.thresholds && graph.thresholds[i.cell]) || [] }));
   const observed = Object.fromEntries(domains.map(({ name, d }) => [name, d.value]));
   const cases = [];
   const seen = new Set();
@@ -90,6 +147,13 @@ export function makeCases(spec, graph, { n = 10000, seed = 1 } = {}) {
 
   push({ ...observed }, 'observed');
   if (!domains.length) return cases;
+
+  const solver = oracle || (workbook && graph && graph.thresholdSources && graph.thresholdSources.length ? createOracle(workbook, { graph }) : null);
+  try {
+    for (const values of solveThresholdEdges(spec, graph, solver)) push({ ...observed, ...values }, 'edge');
+  } finally {
+    if (solver && !oracle) solver.close();
+  }
 
   // Edges: vary one input at a time around the observed point, then all-min / all-max.
   const edgeBudget = Math.max(1, Math.floor(n / 2));

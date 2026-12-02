@@ -1,5 +1,5 @@
 // Server endpoints on an ephemeral port, with a temp store and recorded Claude answers (no API calls).
-process.env.CLAUDE_MODE = 'replay';
+process.env.CLAUDE_MODE = process.env.PIPE_RECORD ? 'record' : 'replay'; // PIPE_RECORD=1 records new fixtures (real API)
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,18 +12,19 @@ import { resetEnvCache } from '../agent/claude.js';
 
 resetEnvCache();
 
-function quoteSheet() {
+function quoteSheet(top = 0.1) {
   const ws = XLSX.utils.aoa_to_sheet([
     ['Quantity', 120], ['Unit price', 9.5], ['Region', 'EU'], ['Subtotal', null], ['Volume discount', null],
     ['Discounted', null], ['Shipping', null], ['Tax rate', 0.2], ['Tax', null], ['Total', null],
   ]);
   const F = (a, f, v) => { ws[a] = { t: 'n', f, v }; };
+  const disc = 1140 * (1 - top); const tax = Math.round(disc * 0.2 * 100) / 100;
   F('B4', 'B1*B2', 1140);
-  F('B5', 'IF(B1>=100,0.1,IF(B1>=50,0.05,0))', 0.1);
-  F('B6', 'B4*(1-B5)', 1026);
+  F('B5', `IF(B1>=100,${top},IF(B1>=50,0.05,0))`, top);
+  F('B6', 'B4*(1-B5)', disc);
   F('B7', 'VLOOKUP(B3,Rates!A2:B4,2,FALSE)', 15);
-  F('B9', 'ROUND(B6*B8,2)', 205.2);
-  F('B10', 'B6+B7+B9', 1246.2);
+  F('B9', 'ROUND(B6*B8,2)', tax);
+  F('B10', 'B6+B7+B9', disc + 15 + tax);
   const rates = XLSX.utils.aoa_to_sheet([['Region', 'Shipping'], ['EU', 15], ['US', 25], ['UK', 20]]);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Quote');
@@ -72,14 +73,43 @@ const j = async (p, opts) => { const r = await fetch(base + p, opts); return { s
 const upload = (buf, name, p = '/api/tools') => j(p, { method: 'POST', headers: name ? { 'x-file-name': encodeURIComponent(name) } : {}, body: buf });
 const post = (p, body) => j(p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: typeof body === 'string' ? body : JSON.stringify(body) });
 
-test('health and CORS', async () => {
+test('health, CORS only on the public calculation API', async () => {
   const h = await j('/api/health');
   assert.equal(h.status, 200);
   assert.equal(h.body.ok, true);
-  assert.equal(h.headers.get('access-control-allow-origin'), '*');
-  const o = await fetch(`${base}/api/tools`, { method: 'OPTIONS' });
-  assert.equal(o.status, 204);
-  assert.match(o.headers.get('access-control-allow-methods'), /POST/);
+  assert.equal(h.headers.get('access-control-allow-origin'), null);
+  assert.equal(h.headers.get('x-content-type-options'), 'nosniff');
+  const pre = await fetch(`${base}/api/tools/abc/calculate`, { method: 'OPTIONS', headers: { origin: 'https://other.example', 'access-control-request-method': 'POST' } });
+  assert.equal(pre.status, 204);
+  assert.equal(pre.headers.get('access-control-allow-origin'), '*');
+  const preUpload = await fetch(`${base}/api/tools`, { method: 'OPTIONS', headers: { origin: 'https://other.example', 'access-control-request-method': 'POST' } });
+  assert.equal(preUpload.status, 403);
+});
+
+test('foreign Origin cannot upload; foreign Host is refused; POSTs need JSON', async () => {
+  const r = await fetch(`${base}/api/tools`, { method: 'POST', headers: { origin: 'https://evil.example', 'x-file-name': 'q.xlsx' }, body: quoteSheet() });
+  assert.equal(r.status, 403);
+  const ex = await fetch(`${base}/api/examples/mini-quote/open`, { method: 'POST', headers: { origin: 'https://evil.example', 'content-type': 'application/json' }, body: '{}' });
+  assert.equal(ex.status, 403);
+  const same = await fetch(`${base}/api/health`, { headers: { origin: base } });
+  assert.equal(same.status, 200);
+  const http = await import('node:http');
+  const status = await new Promise((resolve, reject) => {
+    const req = http.request(`${base}/api/health`, { headers: { host: 'attacker.example:80' } }, (res) => { res.resume(); resolve(res.statusCode); });
+    req.on('error', reject); req.end();
+  });
+  assert.equal(status, 403);
+  const form = await fetch(`${base}/api/examples/mini-quote/open`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: '{}' });
+  assert.equal(form.status, 415);
+});
+
+test('static pages carry a strict CSP', async () => {
+  const r = await fetch(`${base}/dev.html`);
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-security-policy'), /script-src 'self'/);
+  assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+  const html = await r.text();
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/, 'no inline script');
 });
 
 test('bad uploads get clear messages', async () => {
@@ -123,6 +153,28 @@ test('upload → job → proved run → calculate → calculations log', { timeo
   assert.equal(log.body.calculations[0].id, calc.body.calcId);
   const list = await j('/api/tools');
   assert.ok(list.body.tools.some((t) => t.id === up.body.toolId));
+
+  // New version of the sheet (top discount 10% → 12%): re-proved, with a behaviour diff against v1.
+  const up2 = await upload(quoteSheet(0.12), 'quote-v2.xlsx', `/api/tools/${up.body.toolId}/versions`);
+  assert.equal(up2.status, 202);
+  assert.equal(up2.body.version, 2);
+  let job2;
+  for (let i = 0; i < 300; i++) {
+    job2 = (await j(`/api/jobs/${up2.body.jobId}`)).body;
+    if (job2.status !== 'running') break;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  assert.equal(job2.status, 'done', JSON.stringify(job2.error));
+  const run2 = (await j(`/api/tools/${up.body.toolId}/versions/2`)).body;
+  assert.equal(run2.status, 'proved');
+  assert.ok(run2.diff, 'diff against v1');
+  assert.equal(run2.diff.against, 1);
+  assert.ok(run2.diff.headline);
+  const calc2 = await post(`/api/tools/${up.body.toolId}/calculate`, { inputs: { [qty.name]: 120 } });
+  assert.equal(calc2.body.version, 2);
+  assert.ok(calc2.body.outputs[run2.spec.outputs.find((o) => o.cell === 'Quote!B10').name] < 1246.2);
+  const old = await post(`/api/tools/${up.body.toolId}/calculate`, { inputs: { [qty.name]: 120 }, version: 1 });
+  assert.equal(old.body.version, 1);
 });
 
 test('examples list and open as a saved tool; calculate validates inputs', async () => {
@@ -130,6 +182,8 @@ test('examples list and open as a saved tool; calculate validates inputs', async
   assert.equal(ex.body.examples.length, 1);
   assert.equal(ex.body.examples[0].slug, 'mini-quote');
   const op = await post('/api/examples/mini-quote/open', {});
+  const calcCors = await post('/api/tools/nope/calculate', { inputs: {} });
+  assert.equal(calcCors.headers.get('access-control-allow-origin'), '*');
   assert.equal(op.status, 200);
   assert.equal(op.body.source, 'saved');
   const id = op.body.toolId;
