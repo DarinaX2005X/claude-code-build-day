@@ -407,7 +407,7 @@ S(0, 10.0, t => {
     { t: 3.05, cx: 1100, cy: 400, s: 1.22, d: .7 },
     { t: 4.45, cx: 1180, cy: 880, s: .78, d: .85 },
     { t: 7.0, cx: 1200, cy: 900, s: .84, d: 2.0 },
-    { t: 8.2, cx: 1060, cy: 620, s: .84, d: 1.15 },
+    { t: 8.2, cx: 1060, cy: 680, s: .84, d: 1.15 },
     { t: 10, cx: 1230, cy: 1000, s: .92, d: 1.7 },
   ]);
   const shake = Math.max(0, 1 - seg(t, 7.0, 7.4)) * (t > 7 ? 1 : 0);
@@ -846,7 +846,7 @@ S(73.0, 101.6, t => {
   vignette(.4);
   // passage title at the top, first seconds only
   const op = eo(seg(t, 73.1, 73.4)) * (1 - eo(seg(t, 76.6, 76.9)));
-  if (op > 0) { backing(1060, 40, 820 * op, 100, .85, '#140c07'); para(t, { x: 1100, y: 108, size: 52, w: 700, maxW: 800, words: 'How Claude Code built it today', t0: 73.15, step: .06, out: 76.7, col: '#ffd9c2' }); }
+  if (op > 0) { backing(1060, 40, 820 * op, 100, .85, '#140c07'); para(t, { x: 1100, y: 106, size: 44, w: 700, maxW: 800, words: 'How Claude Code built it today', t0: 73.15, step: .06, out: 76.7, col: '#ffd9c2' }); }
 });
 function tag(txt, x, y, h, size, wt, bg, fg, pad = 22) { // plate fitted to its text: x is the left edge, y the top; returns the plate width
   font(size, wt, true); const w = Math.ceil(ctx.measureText(txt).width) + pad * 2;
@@ -913,14 +913,20 @@ function renderAt(t) {
   ctx.textBaseline = 'alphabetic'; ctx.letterSpacing = '0px';
   for (const s of scenes) if (t >= s.a && t < s.b) { ctx.save(); s.fn(t); ctx.restore(); }
 }
-async function frame(t) {
+// Pace: every scene is drawn on its original clock (source seconds) and shown on a warped one.
+// The hook's two sentences and the name scene play slower, the build passage faster; everything between only shifts by 4 s.
+const WARP = [[0, 0], [5, 5], [10, 12], [20, 24], [73, 77], [100, 100], [112, 112]]; // [source, shown]
+const pw = (x, i, o) => { for (let k = 1; k < WARP.length; k++) if (x <= WARP[k][i] || k === WARP.length - 1) { const a = WARP[k - 1], b = WARP[k]; return a[o] + (b[o] - a[o]) * (x - a[i]) / (b[i] - a[i]); } };
+const toShown = t => pw(t, 0, 1), toSource = t => pw(t, 1, 0);
+async function frame(shown) {
+  const t = toSource(shown);
   for (let i = 0; i < 4; i++) { pending = []; renderAt(t); if (!pending.length) return; await Promise.all(pending); }
 }
 window.renderAt = renderAt; window.frame = frame; window.DUR = DUR;
-window.EVENTS = () => ({ duration: DUR, bpm: 120, key: 'A minor -> C major at 51', sections: [
+window.EVENTS = () => ({ duration: DUR, bpm: 120, key: 'A minor -> C major at ' + toShown(51), warp: WARP, sections: [
   { name: 'hook', start: 0, end: 10 }, { name: 'name', start: 10, end: 20 }, { name: 'run', start: 20, end: 38 }, { name: 'breach', start: 38, end: 47 },
-  { name: 'fix', start: 47, end: 51 }, { name: 'regression', start: 51, end: 60 }, { name: 'compare', start: 60, end: 73 }, { name: 'build', start: 73, end: 100 }, { name: 'end', start: 100, end: 112 }],
-  events: EV.slice().sort((a, b) => a.t - b.t) });
+  { name: 'fix', start: 47, end: 51 }, { name: 'regression', start: 51, end: 60 }, { name: 'compare', start: 60, end: 73 }, { name: 'build', start: 73, end: 100 }, { name: 'end', start: 100, end: 112 }].map(s => ({ name: s.name, start: toShown(s.start), end: toShown(s.end) })),
+  events: EV.map(e => ({ ...e, t: +toShown(e.t).toFixed(3) })).sort((a, b) => a.t - b.t) });
 window.READY = (async () => {
   const f = [new FontFace('Geologica', 'url(../../web/fonts/geologica-latin-wght.woff2)', { weight: '100 900' }),
     new FontFace('Geologica', 'url(../../web/fonts/geologica-latinext-wght.woff2)', { weight: '100 900', unicodeRange: 'U+0100-024F, U+2190-21FF, U+2260-22FF' }),

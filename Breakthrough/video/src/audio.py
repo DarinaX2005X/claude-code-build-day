@@ -173,15 +173,15 @@ DEFAULT_SEC = {"hook": (0, 10), "name": (10, 20), "run": (20, 38), "breach": (38
                "regression": (51, 60), "compare": (60, 73), "build": (73, 100), "end": (100, 112)}
 # (chord, seconds); scaled to the section length if the picture moved the section
 PLAN = {
-    "hook": [("Am9", 4), ("F", 2), ("E7", 2), ("Am", .6), ("Cadd9", .8), ("Am", .6)],
-    "name": [("Am", 2), ("F", 2), ("C", 2), ("G", 2), ("E7", 2)],
+    "hook": [("Am9", 4), ("F", 2), ("Dm7", 2), ("E7", 2), ("Am", .6), ("Cadd9", .8), ("Am", .6)],
+    "name": [("Am", 2), ("F", 2), ("C", 2), ("G", 2), ("Dm7", 2), ("E7", 2)],
     "run": [("Am", 2), ("F", 2), ("C", 2), ("G", 2), ("Am", 2), ("Dm7", 2), ("F", 2), ("E7", 2), ("Am", 2)],
     "breach": [("Am", 2), ("Fmaj7", 2), ("Dm", 2), ("E7", 3)],
     "fix": [("Fmaj7", 2), ("Gsus", 2)],
     "regression": [("C", 2), ("G", 2), ("Am7", 2), ("Fmaj7", 3)],
     "compare": [("Cadd9", 2), ("Am7", 2), ("Fmaj7", 2), ("G", 2), ("Cmaj7", 2), ("Am9", 2), ("Gsus", 1)],
     "build": [("C", 2), ("G", 2), ("Am", 2), ("F", 2), ("C", 2), ("Em", 2), ("Am", 2), ("F", 2),
-              ("Cadd9", 2), ("G", 2), ("Dm7", 2), ("F", 2), ("G", 2), ("Gsus", 1)],
+              ("Dm7", 2), ("F", 2), ("G", 2), ("Gsus", 1)],
     "end": [("F", 2), ("G", 2), ("Cadd9", 8)],
 }
 # motif: semitone offsets from tonic; two colours
@@ -200,6 +200,9 @@ BP = {
     "p4": [(0, 0, 8, 1), (8, 0, 5, .85), (14, 0, 2, .6)],
     "long": [(0, 0, 16, .9)],
 }
+# the picture's pace warp: (source second, shown second); automation below is written in source seconds
+WARP = [(0, 0), (112, 112)]
+def wl(points): return [(float(np.interp(t, [a for a, _ in WARP], [b for _, b in WARP])), v) for t, v in points]
 # automation (t, value) -- dB for music master, Hz for filters
 MUS_DB = [(0, -9), (8, -7), (9.97, -7), (10.0, 0), (38, 0), (38.02, -2), (46.6, -2), (47, -8), (50.5, -6),
           (51, 0.5), (60, 0), (73, -5), (89, -3), (100, -1), (104, 0), (111, -2), (112, -3)]
@@ -448,11 +451,11 @@ def render_music(N, SEC, chords, events):
     s0, s1 = sec("hook")
     for k, c in enumerate([c for c in chords if c["sec"] == "hook"]):
         pad(c, 1.2, .5 if c["name"] != "Cadd9" else .6, 1.5)
-    for t, v in ((2.0, .5), (2.375, .3), (4.0, .6), (4.375, .35), (6.0, .7), (6.375, .4), (8.0, .6), (9.0, .6)):
+    for t, v in ((2.0, .5), (2.375, .3), (4.0, .6), (4.375, .35), (6.0, .7), (6.375, .4), (s1 - 3, .6), (s1 - 2, .6), (s1 - 1, .6)):
         add(S["kick"], fade_out(pitch_sine(52, 95, .05, int(.5 * SR)) * np.exp(-T(int(.5 * SR)) / .18), .05), int(t * SR), v * .8)
     motif(2.0, 69, "min", R1, 0, .55, 520)
     motif(5.0, 69, "min", R1, 0, .6, 600, notes=[0, 1, 2])
-    for k, m in enumerate((72, 76, 79)): bell(8.6 + .25 * k, m + 12, 1.4, .6)
+    for k, m in enumerate((72, 76, 79)): bell(s1 - 1.4 + .25 * k, m + 12, 1.4, .6)
     # ---- name 10-20 (drop)
     s0, s1 = sec("name")
     for c in [c for c in chords if c["sec"] == "name"]: pad(c, .25, .6)
@@ -557,8 +560,8 @@ def render_music(N, SEC, chords, events):
     bass(s0 + 8, s1, None, fn=lambda b: ("long" if b < 4 else ("p1" if b < 8 else "p2")), cut=700, vel=.85, until=s1 - 1.0)
     for b0 in (89, 97):
         mc = int(b0 - 73)
-        if b0 == 89: motif(89, 72, "maj", R2, 1, .55, 4800)
-        else: motif(97, 72, "maj", [(0, .9), (1, .9), (2, .8)], 1, .6, 5000)
+        if b0 == 89: motif(s1 - 11, 72, "maj", R2, 1, .55, 4800)
+        else: motif(s1 - 3, 72, "maj", [(0, .9), (1, .9), (2, .8)], 1, .6, 5000)
     motif(81, 72, "maj", R1, 1, .4, 4200, notes=[0, 1, 2]) if False else None
     do_fill(s1, .9)
     # ---- end 100-112
@@ -584,9 +587,9 @@ def mix_music(N, S, kicks, events):
     kd_bass = duck_env(kicks, .35, .09, N); kd_pad = duck_env(kicks, .5, .17, N); kd_hi = duck_env(kicks, .18, .12, N)
     pad = S["pad"] * kd_pad
     pad = hp(pad, 140).astype(np.float32)
-    pad_cut = curve(PAD_CUT, N) * (1 + .12 * np.sin(2 * np.pi * .09 * np.arange(N) / SR))
+    pad_cut = curve(wl(PAD_CUT), N) * (1 + .12 * np.sin(2 * np.pi * .09 * np.arange(N) / SR))
     pad = sweep_lp(pad, pad_cut)
-    lead = sweep_lp(hp(S["lead"], 160).astype(np.float32), curve(LEAD_CUT, N)) * kd_hi
+    lead = sweep_lp(hp(S["lead"], 160).astype(np.float32), curve(wl(LEAD_CUT), N)) * kd_hi
     lead = lead + .4 * pingpong(lead, .375, .5, 4)
     pluck = hp(S["pluck"], 180).astype(np.float32) * kd_hi
     pluck = pluck + .45 * pingpong(pluck, .375, .5, 4, 4200)
@@ -603,8 +606,8 @@ def mix_music(N, S, kicks, events):
     bus = bus_comp(bus, -17.0, 2.2)
     bus = (np.tanh(bus * 1.5) / 1.5).astype(np.float32)
     # contour automation + near silence 7.0-7.2 + ducking under hits
-    g = dbl(curve(MUS_DB, N))
-    gap = curve([(0, 1), (6.97, 1), (7.0, .02), (7.2, .02), (7.23, 1), (112, 1)], N)
+    g = dbl(curve(wl(MUS_DB), N))
+    gap = curve(wl([(0, 1), (6.97, 1), (7.0, .02), (7.2, .02), (7.23, 1), (112, 1)]), N)
     g = g * gap
     dd = {"hit": 2.5, "drop": 4.0, "break": 3.5, "stamp": 2.5, "logo": 4.0}
     for e in events:
@@ -929,6 +932,8 @@ def main():
     os.makedirs(BUILD, exist_ok=True)
     D = json.load(open(ev_path, encoding="utf8"))
     dur = float(D["duration"]); N = int(round(dur * SR)); events = D.get("events", [])
+    global WARP
+    if D.get("warp"): WARP = [tuple(p) for p in D["warp"]]
     SEC = dict(DEFAULT_SEC)
     for s in D.get("sections", []):
         if s.get("name") in SEC: SEC[s["name"]] = (float(s["start"]), float(s["end"]))

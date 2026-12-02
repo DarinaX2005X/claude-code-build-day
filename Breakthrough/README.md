@@ -39,7 +39,7 @@ Three sample agents with 7 known holes, every method run 3 times on 2 December 2
 
 ## Demo film
 
-https://github.com/user-attachments/assets/acbfe628-a107-4321-b146-4903f1220443
+https://github.com/user-attachments/assets/bcaf17e6-817e-4cee-9cbb-466f2bd63761
 
 1 min 52 s with sound, also in the repository as [video/coalmine-demo.mp4](video/coalmine-demo.mp4). The film is drawn and scored in code. Its interface parts are the product replaying recorded runs, and its numbers come from the saved data. To re-render it on Windows, run `video\render.cmd` from this folder; the source is in [video/](video/).
 
