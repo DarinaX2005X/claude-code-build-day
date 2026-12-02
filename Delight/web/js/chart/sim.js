@@ -34,7 +34,8 @@ export function createSimulator(code) {
     frame.setAttribute("aria-hidden", "true");
     frame.setAttribute("tabindex", "-1");
     frame.title = "Simulation sandbox";
-    frame.hidden = true;
+    // kept out of sight but not display:none (some browsers never load a display:none frame)
+    Object.assign(frame.style, { position: "fixed", width: "1px", height: "1px", left: "-10px", top: "-10px", border: "0", opacity: "0", pointerEvents: "none" });
     const mine = frame;
     loadSandbox().then((html) => {
       if (dead || frame !== mine) return;

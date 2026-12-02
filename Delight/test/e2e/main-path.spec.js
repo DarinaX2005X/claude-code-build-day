@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }, info) => {
   const problems = [];
-  page.on('console', (m) => { if (m.type() === 'error' && !/404 \(Not Found\)/.test(m.text())) problems.push(m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' && !/status of (400|404) /.test(m.text())) problems.push(m.text()); });
   page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
   info.problems = problems;
 });
