@@ -453,6 +453,17 @@ export function mount(root, params, ctx) {
     openedAt = performance.now();
     if (mode === 'live') {
       view.status.textContent = 'Connecting to the run.';
+      if (!isReplay) {
+        try { await api.getRun(id); } catch (err) {
+          if (disposed) return;
+          if (err?.status === 404 || err?.code === 'not_found' || err?.code === 'unknown_run') {
+            showState(ILLUSTRATIONS.notFound(), 'This live run is gone',
+              'Live runs only exist while the server that started them is running. Start a new one, or open a saved run instead.',
+              [h('a', { class: 'cm-btn cm-btn--primary', href: '#/' }, 'Pick a target')]);
+            return;
+          }
+        }
+      }
       closeStream = api.streamRun(id, onEvent, {
         onState: (s) => {
           if (disposed) return;

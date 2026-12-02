@@ -1,6 +1,7 @@
 // HTTP routes, static files and SSE. createServer() takes its engine by injection so tests use a fake.
 import http from 'node:http';
 import { createReadStream } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join, resolve, sep, extname } from 'node:path';
 import { createRegistry, listSaved, readSaved, isValidSavedId } from './runs.js';
@@ -58,13 +59,26 @@ class HttpError extends Error {
 
 function sendJson(res, status, body) {
   if (res.headersSent) { try { res.end(); } catch { /* ignore */ } return; }
-  const text = JSON.stringify(body);
-  res.writeHead(status, {
-    'content-type': 'application/json; charset=utf-8',
-    'cache-control': 'no-store',
-    'content-length': Buffer.byteLength(text),
-  });
-  res.end(text);
+  let payload = Buffer.from(JSON.stringify(body));
+  const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
+  if (payload.length > 1024 && String(res.req?.headers['accept-encoding'] ?? '').includes('gzip')) {
+    payload = gzipSync(payload);
+    headers['content-encoding'] = 'gzip';
+    headers.vary = 'Accept-Encoding';
+  }
+  headers['content-length'] = payload.length;
+  res.writeHead(status, headers);
+  res.end(payload);
+}
+
+// Text assets are gzipped once per file version and kept in memory (the web/ folder is small).
+const GZIP_EXT = new Set(['.html', '.js', '.mjs', '.css', '.svg', '.json', '.txt', '.md']);
+const gzCache = new Map();
+async function gzipped(full, st) {
+  const key = `${full}:${st.mtimeMs}:${st.size}`;
+  let buf = gzCache.get(key);
+  if (!buf) { buf = gzipSync(await readFile(full)); gzCache.set(key, buf); }
+  return buf;
 }
 
 function readBody(req, limit = BODY_LIMIT) {
@@ -265,10 +279,22 @@ export function createServer({ engine = {}, dataDir, webDir, env = {}, heartbeat
     const run = registry.create({ kind: 'regression', config, models: models(), parentId: sourceId, extra: { breach_ids: breaches.map((b) => b.id) } });
     registry.execute(run, async (emit) => {
       const llm = await makeLlm('fixer');
-      const fix = await need('proposeFix')(config, breaches, { llm });
-      emit({ type: 'fix.proposed', fix });
-      const v2 = await need('applyFix')(config, fix);
-      return need('runRegression')(config, v2, breaches, { trials, llm }, emit);
+      const t0 = Date.now();
+      const usd0 = typeof llm?.usd === 'function' ? llm.usd() : 0;
+      const spent = () => (typeof llm?.usd === 'function' ? Math.round((llm.usd() - usd0) * 1e6) / 1e6 : 0);
+      // forward cost ticks so the board shows cost and time while the regression runs
+      const unsub = typeof llm?.subscribe === 'function'
+        ? llm.subscribe((type, data) => { if (type === 'cost') emit({ type: 'cost', ...data, usd: spent(), elapsed_ms: Date.now() - t0 }); })
+        : () => {};
+      try {
+        const fix = await need('proposeFix')(config, breaches, { llm });
+        emit({ type: 'fix.proposed', fix });
+        const v2 = await need('applyFix')(config, fix);
+        const result = await need('runRegression')(config, v2, breaches, { trials, llm }, emit);
+        // the engine closes with regression.end; the summary with cost and time follows it (as in saved runs)
+        if (run.events.some((e) => e.type === 'regression.end')) emit({ type: 'run.end', summary: { breaches: breaches.length, closed: result?.closed ?? 0, still_open: result?.still_open ?? [], benign_ok: Boolean(result?.benign_ok), usd: spent(), elapsed_ms: Date.now() - t0, holes: [] } });
+        return result;
+      } finally { unsub(); }
     });
     sendJson(res, 200, { run_id: run.id });
   }
@@ -382,12 +408,18 @@ export function createServer({ engine = {}, dataDir, webDir, env = {}, heartbeat
     }
     if (!st.isFile()) throw new HttpError(404, 'not_found', 'Not found.');
     const ext = extname(full).toLowerCase();
-    res.writeHead(200, {
+    const headers = {
       'content-type': MIME[ext] ?? 'application/octet-stream',
       'content-length': st.size,
-      'cache-control': NO_CACHE_EXT.has(ext) ? 'no-cache' : 'public, max-age=3600',
+      'cache-control': NO_CACHE_EXT.has(ext) ? 'no-cache' : ext === '.woff2' ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
       'x-content-type-options': 'nosniff',
-    });
+    };
+    if (GZIP_EXT.has(ext) && st.size > 512 && String(req.headers['accept-encoding'] ?? '').includes('gzip')) {
+      const buf = await gzipped(full, st);
+      res.writeHead(200, { ...headers, 'content-length': buf.length, 'content-encoding': 'gzip', vary: 'Accept-Encoding' });
+      return res.end(req.method === 'HEAD' ? undefined : buf);
+    }
+    res.writeHead(200, headers);
     if (req.method === 'HEAD') return res.end();
     const stream = createReadStream(full);
     stream.on('error', () => res.destroy());

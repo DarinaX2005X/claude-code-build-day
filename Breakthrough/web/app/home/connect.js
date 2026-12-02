@@ -126,6 +126,11 @@ export function mountConnect(host, ctx, { sampleId }) {
     let text;
     try { text = await f.text(); } catch { showError(`${f.name} could not be read. Choose it again or paste its contents.`); return; }
     if (disposed) return;
+    if (/[\x00\u{FFFD}]/u.test(text.slice(0, 2000)) || !/^[\s\u{FEFF}]*[{[]/u.test(text)) {
+      ta.value = '';
+      showError(`${f.name} is not a JSON text file (an agent config starts with "{"). Choose a .json file or paste the JSON below.`);
+      return;
+    }
     ta.value = text;
     if (files.length > 1) ctx.toast(`Using ${f.name}, the first of ${files.length} files.`);
     runCheck(text, f.name);

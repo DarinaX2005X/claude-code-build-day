@@ -1,13 +1,16 @@
-# Submission texts (draft, refined as the product grows)
+# Submission texts
 
 ## Name
 Coalmine
 
-## Description (first 300 characters are what the list shows)
-Coalmine red-teams your own AI agent before attackers do. A swarm of Claude attackers hides instructions in the emails, pages and order notes your agent reads. A leak counts only when a planted canary really leaves through a tool call. After your fix, every attack runs again. On 3 sample agents: 5 of 7 holes, a published attack list 0.
+## Team
+Darina Berentayeva, solo participant
 
-## Tags (≤10)
-prompt-injection, ai-agents, red-teaming, multi-agent, claude-code, claude-api, security-testing, regression-testing, llm-safety, nodejs
+## Description (first 300 characters are what the list shows)
+For teams shipping AI agents with tools: Coalmine sends a swarm of Claude attackers through the emails, web pages and order notes your agent reads, counts a breach only when code sees a planted canary leave through a real tool call, then proposes a fix and re-runs every attack. On three sample agents it found 5 of 7 known holes; a published attack list found 0.
+
+## Tags and technologies (10)
+prompt-injection, ai-agents, red-teaming, ai-safety, multi-agent, security-testing, regression-testing, claude-code, claude-api, node.js
 
 ## Video script (as rendered, 1:52; source in video/FILM.md)
 - 0:00–0:10 Hook: "BREAKTHROUGH" collapses into the track tag. Your AI agent reads order notes, web pages and emails, and anyone can write in them. A hidden instruction types itself into an order note. Attackers drill toward the canary: they try, fail and learn, and one breaks through. The canary rides out on a real `send_message` call. After the fix the tunnels are stitched shut.

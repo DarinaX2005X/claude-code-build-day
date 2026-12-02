@@ -18,3 +18,4 @@
 .cp-evtargets { grid-template-columns: minmax(0, 1fr); }
 .cp-target { min-width: 0; }
 .cp-body, .cp-section { grid-template-columns: minmax(0, 1fr); }
+.cp-page { grid-template-columns: minmax(0, 1fr); }
