@@ -1,0 +1,612 @@
+{
+ "toolId": "mary-fischer-25814-2-ees-cons-1ce-2ce-variance-analysis",
+ "version": 1,
+ "createdAt": "2026-12-02T10:48:36.654Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.295612,
+  "inputTokens": 73904,
+  "outputTokens": 14701,
+  "cacheReadTokens": 7944,
+  "cacheWriteTokens": 0,
+  "calls": 5
+ },
+ "timing": {
+  "totalMs": 184535,
+  "stages": {
+   "parse": 17,
+   "graph": 12,
+   "understand": 25109,
+   "prepare": 298,
+   "translate": 26608,
+   "prove": 21901,
+   "repair": 105402,
+   "audit": 1692,
+   "explain": 3496
+  },
+  "claudeMs": 160604
+ },
+ "workbookMeta": {
+  "fileName": "mary_fischer__25814__2 EES Cons 1CE 2CE variance analysis.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "RETAIL4",
+    "ref": "A1:F74",
+    "cells": 210,
+    "formulas": 71
+   },
+   {
+    "name": "WHSEES4",
+    "ref": "A1:F64",
+    "cells": 173,
+    "formulas": 65
+   }
+  ],
+  "formulaCells": 136,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Analysis of 1st CE to 2nd CE Variances – Tax Year 2001 (EES Retail 4 and WHSEES4)",
+  "summary": "Compares the first and second current estimate (1CE vs 2CE) of taxable income, current and deferred tax expense, and effective tax rate for two EES entities, in millions. Intended for tax staff reviewing how estimates changed between the two versions.",
+  "inputs": [
+   {
+    "cell": "RETAIL4!B10",
+    "name": "retailNetIncomePreTax1CE",
+    "label": "Net Income Before Tax (1CE)",
+    "kind": "number",
+    "value": -169,
+    "unit": "USD millions",
+    "min": -400,
+    "max": 0
+   },
+   {
+    "cell": "RETAIL4!C10",
+    "name": "retailNetIncomePreTax2CE",
+    "label": "Net Income Before Tax (2CE)",
+    "kind": "number",
+    "value": -189,
+    "unit": "USD millions",
+    "min": -400,
+    "max": 0
+   },
+   {
+    "cell": "RETAIL4!B15",
+    "name": "retailForeignOperations1CE",
+    "label": "Foreign Operations (1CE)",
+    "kind": "number",
+    "value": 56,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "RETAIL4!C15",
+    "name": "retailForeignOperations2CE",
+    "label": "Foreign Operations (2CE)",
+    "kind": "number",
+    "value": 77,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "RETAIL4!B27",
+    "name": "retailPriceRiskMgmt1CE",
+    "label": "Price Risk Management (1CE)",
+    "kind": "number",
+    "value": 194,
+    "unit": "USD millions",
+    "min": -300,
+    "max": 300
+   },
+   {
+    "cell": "RETAIL4!C27",
+    "name": "retailPriceRiskMgmt2CE",
+    "label": "Price Risk Management (2CE)",
+    "kind": "number",
+    "value": 57,
+    "unit": "USD millions",
+    "min": -300,
+    "max": 300
+   },
+   {
+    "cell": "RETAIL4!B34",
+    "name": "retailFas140Warrants1CE",
+    "label": "Other - FAS 140 Monetization of Warrants (1CE)",
+    "kind": "number",
+    "value": 82,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "RETAIL4!C34",
+    "name": "retailFas140Warrants2CE",
+    "label": "Other - FAS 140 Monetization of Warrants (2CE)",
+    "kind": "number",
+    "value": 50,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "RETAIL4!B31",
+    "name": "retailProjectDevelopment1CE",
+    "label": "Project Development (1CE)",
+    "kind": "number",
+    "value": 42,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "RETAIL4!C31",
+    "name": "retailProjectDevelopment2CE",
+    "label": "Project Development (2CE)",
+    "kind": "number",
+    "value": 37,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "RETAIL4!B41",
+    "name": "retailStateTax1CE",
+    "label": "Current State Tax Exp/(Bene) (1CE)",
+    "kind": "number",
+    "value": 0,
+    "unit": "USD millions",
+    "min": -10,
+    "max": 10
+   },
+   {
+    "cell": "RETAIL4!C41",
+    "name": "retailStateTax2CE",
+    "label": "Current State Tax Exp/(Bene) (2CE)",
+    "kind": "number",
+    "value": 1,
+    "unit": "USD millions",
+    "min": -10,
+    "max": 10
+   },
+   {
+    "cell": "RETAIL4!B49",
+    "name": "retailNolPriorYearCurrent1CE",
+    "label": "Other Federal - NOL Prior Year Payment, current (1CE)",
+    "kind": "number",
+    "value": -79,
+    "unit": "USD millions",
+    "min": -150,
+    "max": 0
+   },
+   {
+    "cell": "RETAIL4!C49",
+    "name": "retailNolPriorYearCurrent2CE",
+    "label": "Other Federal - NOL Prior Year Payment, current (2CE)",
+    "kind": "number",
+    "value": -79,
+    "unit": "USD millions",
+    "min": -150,
+    "max": 0
+   },
+   {
+    "cell": "RETAIL4!B63",
+    "name": "retailOtherForeignDeferred1CE",
+    "label": "Other Foreign, deferred (1CE)",
+    "kind": "number",
+    "value": 10,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 50
+   },
+   {
+    "cell": "RETAIL4!C63",
+    "name": "retailOtherForeignDeferred2CE",
+    "label": "Other Foreign, deferred (2CE)",
+    "kind": "number",
+    "value": 27,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 50
+   },
+   {
+    "cell": "WHSEES4!B10",
+    "name": "whseNetIncomePreTax1CE",
+    "label": "Net Income Before Tax (1CE)",
+    "kind": "number",
+    "value": 830,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 1500
+   },
+   {
+    "cell": "WHSEES4!C10",
+    "name": "whseNetIncomePreTax2CE",
+    "label": "Net Income Before Tax (2CE)",
+    "kind": "number",
+    "value": 762,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 1500
+   },
+   {
+    "cell": "WHSEES4!B26",
+    "name": "whsePriceRiskMgmt1CE",
+    "label": "Price Risk Management (1CE)",
+    "kind": "number",
+    "value": -249,
+    "unit": "USD millions",
+    "min": -400,
+    "max": 400
+   },
+   {
+    "cell": "WHSEES4!C26",
+    "name": "whsePriceRiskMgmt2CE",
+    "label": "Price Risk Management (2CE)",
+    "kind": "number",
+    "value": 165,
+    "unit": "USD millions",
+    "min": -400,
+    "max": 400
+   },
+   {
+    "cell": "WHSEES4!C18",
+    "name": "whseIcPurchaseExpense2CE",
+    "label": "Other - Expense related to IC purchase (2CE)",
+    "kind": "number",
+    "value": -20,
+    "unit": "USD millions",
+    "min": -50,
+    "max": 0
+   },
+   {
+    "cell": "WHSEES4!C19",
+    "name": "whseJuneRevenueReversal2CE",
+    "label": "Other - Reverse additional June revenue (2CE)",
+    "kind": "number",
+    "value": 5,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "WHSEES4!C28",
+    "name": "whsePurchasePriceWriteoff2CE",
+    "label": "Other - Rev of Purchase Price Write-off (2CE)",
+    "kind": "number",
+    "value": -8,
+    "unit": "USD millions",
+    "min": -20,
+    "max": 0
+   },
+   {
+    "cell": "WHSEES4!C29",
+    "name": "whseMgmtOverview2CE",
+    "label": "Other - Rev Management Overview (2CE)",
+    "kind": "number",
+    "value": 4,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "WHSEES4!B42",
+    "name": "whseOtherFederalCurrent1CE",
+    "label": "Other Federal, current (1CE)",
+    "kind": "number",
+    "value": 91,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 200
+   },
+   {
+    "cell": "WHSEES4!C42",
+    "name": "whseOtherFederalCurrent2CE",
+    "label": "Other Federal, current (2CE)",
+    "kind": "number",
+    "value": 91,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 200
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "RETAIL4!D66",
+    "name": "retailTotalTaxVariance",
+    "label": "Total Tax Expense (Benefit) variance",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "RETAIL4!D68",
+    "name": "retailNetIncomeVariance",
+    "label": "Net (Income) / Loss variance",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "RETAIL4!D70",
+    "name": "retailEffectiveRateVariance",
+    "label": "Effective Rate variance",
+    "unit": "%"
+   },
+   {
+    "cell": "RETAIL4!D42",
+    "name": "retailFederalTaxableVariance",
+    "label": "Total Federal Taxable (Income)/Loss variance",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "WHSEES4!D57",
+    "name": "whseTotalTaxVariance",
+    "label": "Total Tax Expense (Benefit) variance",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "WHSEES4!D59",
+    "name": "whseNetIncomeVariance",
+    "label": "Net (Income) / Loss variance",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "WHSEES4!D61",
+    "name": "whseEffectiveRateVariance",
+    "label": "Effective Rate variance",
+    "unit": "%"
+   },
+   {
+    "cell": "WHSEES4!D35",
+    "name": "whseFederalTaxableVariance",
+    "label": "Total Federal Taxable (Income)/Loss variance",
+    "unit": "USD millions"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Permanent differences (RETAIL4)",
+    "cells": [
+     "RETAIL4!B13:D21"
+    ],
+    "explanation": "Lists items permanently different between book and tax income (foreign operations, goodwill, etc.), totalled in row 21 for 1CE, 2CE and variance."
+   },
+   {
+    "title": "Temporary differences (RETAIL4)",
+    "cells": [
+     "RETAIL4!B24:D37"
+    ],
+    "explanation": "Timing differences such as price risk management and project development, summed in row 37."
+   },
+   {
+    "title": "Taxable income (RETAIL4)",
+    "cells": [
+     "RETAIL4!B39:D42"
+    ],
+    "explanation": "Adds pre-tax income and both difference totals to get state taxable income, then adds current state tax to get federal taxable income."
+   },
+   {
+    "title": "Current and deferred tax (RETAIL4)",
+    "cells": [
+     "RETAIL4!B45:D52",
+     "RETAIL4!B55:D64"
+    ],
+    "explanation": "Federal current tax is -35% of federal taxable income and deferred federal tax is 35% of temporary differences; other components are added to give current (row 52) and deferred (row 64) totals."
+   },
+   {
+    "title": "Total tax, net income and effective rate (RETAIL4)",
+    "cells": [
+     "RETAIL4!B66:D70"
+    ],
+    "explanation": "Total tax is current plus deferred; net (income)/loss adds it to pre-tax income; effective rate is -tax divided by pre-tax income, with variances between 1CE and 2CE."
+   },
+   {
+    "title": "Differences and taxable income (WHSEES4)",
+    "cells": [
+     "WHSEES4!B13:D20",
+     "WHSEES4!B23:D30",
+     "WHSEES4!B32:D35"
+    ],
+    "explanation": "Same structure for the warehouse entity: permanent and temporary differences added to pre-tax income give state and federal taxable income."
+   },
+   {
+    "title": "Current and deferred tax (WHSEES4)",
+    "cells": [
+     "WHSEES4!B38:D45",
+     "WHSEES4!B48:D55"
+    ],
+    "explanation": "Federal current tax at -35% of taxable income and deferred tax at 35% of temporary differences, plus other items, totalled in rows 45 and 55."
+   },
+   {
+    "title": "Total tax, net income and effective rate (WHSEES4)",
+    "cells": [
+     "WHSEES4!B57:D61"
+    ],
+    "explanation": "Total tax expense, net (income)/loss and effective rate for 1CE and 2CE with variance column."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  const diffSum = (b, c) => xl.sum(c.map((v, i) => v - b[i]));\n  // Evaluate a cell; if Excel would show an error, return the error as that output's value instead of aborting the others\n  const cell = (fn) => { try { return fn(); } catch (e) { return e; } };\n\n  // RETAIL4!B10:C10 pre-tax income\n  const rB10 = input.retailNetIncomePreTax1CE;\n  const rC10 = input.retailNetIncomePreTax2CE;\n  // RETAIL4!B13:C20 permanent differences\n  const rPermB = [0, 0, input.retailForeignOperations1CE, 0, 0, -7, 1, -4];\n  const rPermC = [0, 0, input.retailForeignOperations2CE, 0, 0, -7, 0, -4];\n  // RETAIL4!B21:D21 totals\n  const rB21 = xl.sum(rPermB), rC21 = xl.sum(rPermC), rD21 = diffSum(rPermB, rPermC);\n  // RETAIL4!B24:C36 temporary differences\n  const rTempB = [-4, 0, 0, input.retailPriceRiskMgmt1CE, 0, 16, -46, input.retailProjectDevelopment1CE, -11, 0, input.retailFas140Warrants1CE, 0, -1];\n  const rTempC = [-2, 0, 0, input.retailPriceRiskMgmt2CE, 0, 16, -46, input.retailProjectDevelopment2CE, -16, 0, input.retailFas140Warrants2CE, 0, 1];\n  // RETAIL4!B37:D37 totals\n  const rB37 = xl.sum(rTempB), rC37 = xl.sum(rTempC), rD37 = diffSum(rTempB, rTempC);\n  // RETAIL4!B39:D39 state taxable income\n  const rD10 = rC10 - rB10;\n  const rB39 = rB10 + rB21 + rB37, rC39 = rC10 + rC21 + rC37, rD39 = rD10 + rD21 + rD37;\n  // RETAIL4!B41:D41 current state tax\n  const rB41 = input.retailStateTax1CE, rC41 = input.retailStateTax2CE, rD41 = rC41 - rB41;\n  // RETAIL4!B42:D42 federal taxable\n  const rB42 = rB39 + rB41, rC42 = rC39 + rC41, rD42 = rD39 + rD41;\n  // RETAIL4!B45:C51 current tax\n  const rCurB = [rB42 * -0.35, 0, 0, 0, input.retailNolPriorYearCurrent1CE, 1, 8];\n  const rCurC = [rC42 * -0.35, 0, 0, 0, input.retailNolPriorYearCurrent2CE, 1, 0];\n  const rD52 = diffSum(rCurB, rCurC);\n  const rB52 = xl.sum(rCurB), rC52 = xl.sum(rCurC);\n  // RETAIL4!B55:C63 deferred tax\n  const rDefB = [rB37 * 0.35, 0, 0, 0, 0, 79, 0, 5, input.retailOtherForeignDeferred1CE];\n  const rDefC = [rC37 * 0.35, 0, 0, 0, 0, 79, 0, 5, input.retailOtherForeignDeferred2CE];\n  const rB64 = xl.sum(rDefB), rC64 = xl.sum(rDefC), rD64 = diffSum(rDefB, rDefC);\n  // RETAIL4!B66:D66 total tax\n  const rB66 = rB52 + rB64, rC66 = rC52 + rC64, rD66 = rD52 + rD64;\n  // RETAIL4!B68:D68 net (income)/loss\n  const rB68 = rB10 + rB66, rC68 = rC10 + rC66, rD68 = rC68 - rB68;\n\n  // WHSEES4!B10:C10\n  const wB10 = input.whseNetIncomePreTax1CE, wC10 = input.whseNetIncomePreTax2CE;\n  // WHSEES4!B13:C19 permanent differences\n  const wPermB = [0, 0, 0, 0, 0, 0, 0];\n  const wPermC = [0, 0, 0, 0, 0, input.whseIcPurchaseExpense2CE, input.whseJuneRevenueReversal2CE];\n  const wB20 = xl.sum(wPermB), wC20 = xl.sum(wPermC), wD20 = diffSum(wPermB, wPermC);\n  // WHSEES4!B23:C29 temporary differences\n  const wTempB = [0, 0, 0, input.whsePriceRiskMgmt1CE, 0, 0, 0];\n  const wTempC = [-1, 0, 0, input.whsePriceRiskMgmt2CE, 0, input.whsePurchasePriceWriteoff2CE, input.whseMgmtOverview2CE];\n  const wB30 = xl.sum(wTempB), wC30 = xl.sum(wTempC), wD30 = diffSum(wTempB, wTempC);\n  // WHSEES4!B32:D32 state taxable\n  const wD10 = wC10 - wB10;\n  const wB32 = wB10 + wB20 + wB30, wC32 = wC10 + wC20 + wC30, wD32 = wD10 + wD20 + wD30;\n  // WHSEES4!B34:D34 state tax\n  const wB34 = 0, wC34 = 0, wD34 = wC34 - wB34;\n  // WHSEES4!B35:D35 federal taxable\n  const wB35 = wB32 + wB34, wC35 = wC32 + wC34, wD35 = wD32 + wD34;\n  // WHSEES4!B38:C44 current tax\n  const wCurB = [wB35 * -0.35, 0, 0, 0, input.whseOtherFederalCurrent1CE, 0, 0];\n  const wCurC = [wC35 * -0.35, 0, 0, 0, input.whseOtherFederalCurrent2CE, 0, 0];\n  const wB45 = xl.sum(wCurB), wC45 = xl.sum(wCurC), wD45 = diffSum(wCurB, wCurC);\n  // WHSEES4!B48:C54 deferred tax\n  const wDefB = [wB30 * 0.35, 0, 0, 0, -91, 0, 0];\n  const wDefC = [wC30 * 0.35, 0, 0, 0, -91, 0, 0];\n  const wB55 = xl.sum(wDefB), wC55 = xl.sum(wDefC), wD55 = diffSum(wDefB, wDefC);\n  // WHSEES4!B57:D57 total tax\n  const wB57 = wB45 + wB55, wC57 = wC45 + wC55, wD57 = wD45 + wD55;\n  // WHSEES4!B59:D59 net (income)/loss\n  const wB59 = wB10 + wB57, wC59 = wC10 + wC57, wD59 = wC59 - wB59;\n\n  // RETAIL4!D70 and WHSEES4!D61 effective rate variances (errors stay local to their output)\n  const retailRate = cell(() => xl.div(-rC66, rC10) - xl.div(-rB66, rB10));\n  const whseRate = cell(() => xl.div(-wC57, wC10) - xl.div(-wB57, wB10));\n\n  return {\n    retailTotalTaxVariance: rD66,\n    retailNetIncomeVariance: rD68,\n    retailEffectiveRateVariance: retailRate,\n    retailFederalTaxableVariance: rD42,\n    whseTotalTaxVariance: wD57,\n    whseNetIncomeVariance: wD59,\n    whseEffectiveRateVariance: whseRate,\n    whseFederalTaxableVariance: wD35\n  };\n}",
+ "programNotes": "The effective-rate getters threw #DIV/0! while the result was read, which wiped out every output; the rate variances are now computed up front with the error caught, so only the affected output carries the error.",
+ "firstDraftProgram": "function calculate(input) {\n  const diffSum = (b, c) => xl.sum(c.map((v, i) => v - b[i]));\n\n  // RETAIL4!B10:C10 pre-tax income\n  const rB10 = input.retailNetIncomePreTax1CE;\n  const rC10 = input.retailNetIncomePreTax2CE;\n  // RETAIL4!B13:B20 / C13:C20 permanent differences\n  const rPermB = [0, 0, input.retailForeignOperations1CE, 0, 0, -7, 1, -4];\n  const rPermC = [0, 0, input.retailForeignOperations2CE, 0, 0, -7, 0, -4];\n  // RETAIL4!B21:D21 totals\n  const rB21 = xl.sum(rPermB), rC21 = xl.sum(rPermC), rD21 = diffSum(rPermB, rPermC);\n  // RETAIL4!B24:C36 temporary differences\n  const rTempB = [-4, 0, 0, input.retailPriceRiskMgmt1CE, 0, 16, -46, input.retailProjectDevelopment1CE, -11, 0, input.retailFas140Warrants1CE, 0, -1];\n  const rTempC = [-2, 0, 0, input.retailPriceRiskMgmt2CE, 0, 16, -46, input.retailProjectDevelopment2CE, -16, 0, input.retailFas140Warrants2CE, 0, 1];\n  // RETAIL4!B37:D37 totals\n  const rB37 = xl.sum(rTempB), rC37 = xl.sum(rTempC), rD37 = diffSum(rTempB, rTempC);\n  // RETAIL4!B39:D39 state taxable income\n  const rD10 = rC10 - rB10;\n  const rB39 = rB10 + rB21 + rB37, rC39 = rC10 + rC21 + rC37, rD39 = rD10 + rD21 + rD37;\n  // RETAIL4!B41:D41 current state tax\n  const rB41 = input.retailStateTax1CE, rC41 = input.retailStateTax2CE, rD41 = rC41 - rB41;\n  // RETAIL4!B42:D42 federal taxable\n  const rB42 = rB39 + rB41, rC42 = rC39 + rC41, rD42 = rD39 + rD41;\n  // RETAIL4!B45:C51 current tax\n  const rCurB = [rB42 * -0.35, 0, 0, 0, input.retailNolPriorYearCurrent1CE, 1, 8];\n  const rCurC = [rC42 * -0.35, 0, 0, 0, input.retailNolPriorYearCurrent2CE, 1, 0];\n  // RETAIL4!D52 total current variance (sum of D45:D51)\n  const rD52 = diffSum(rCurB, rCurC);\n  const rB52 = xl.sum(rCurB), rC52 = xl.sum(rCurC);\n  // RETAIL4!B55:C63 deferred tax\n  const rDefB = [rB37 * 0.35, 0, 0, 0, 0, 79, 0, 5, input.retailOtherForeignDeferred1CE];\n  const rDefC = [rC37 * 0.35, 0, 0, 0, 0, 79, 0, 5, input.retailOtherForeignDeferred2CE];\n  const rB64 = xl.sum(rDefB), rC64 = xl.sum(rDefC), rD64 = diffSum(rDefB, rDefC);\n  // RETAIL4!B66:D66 total tax\n  const rB66 = rB52 + rB64, rC66 = rC52 + rC64, rD66 = rD52 + rD64;\n  // RETAIL4!B68:D68 net (income)/loss\n  const rB68 = rB10 + rB66, rC68 = rC10 + rC66, rD68 = rC68 - rB68;\n  // RETAIL4!B70:D70 effective rate\n  const rB70 = xl.div(-rB66, rB10), rC70 = xl.div(-rC66, rC10), rD70 = rC70 - rB70;\n\n  // WHSEES4!B10:C10\n  const wB10 = input.whseNetIncomePreTax1CE, wC10 = input.whseNetIncomePreTax2CE;\n  // WHSEES4!B13:C19 permanent differences\n  const wPermB = [0, 0, 0, 0, 0, 0, 0];\n  const wPermC = [0, 0, 0, 0, 0, input.whseIcPurchaseExpense2CE, input.whseJuneRevenueReversal2CE];\n  const wB20 = xl.sum(wPermB), wC20 = xl.sum(wPermC), wD20 = diffSum(wPermB, wPermC);\n  // WHSEES4!B23:C29 temporary differences\n  const wTempB = [0, 0, 0, input.whsePriceRiskMgmt1CE, 0, 0, 0];\n  const wTempC = [-1, 0, 0, input.whsePriceRiskMgmt2CE, 0, input.whsePurchasePriceWriteoff2CE, input.whseMgmtOverview2CE];\n  const wB30 = xl.sum(wTempB), wC30 = xl.sum(wTempC), wD30 = diffSum(wTempB, wTempC);\n  // WHSEES4!B32:D32 state taxable\n  const wD10 = wC10 - wB10;\n  const wB32 = wB10 + wB20 + wB30, wC32 = wC10 + wC20 + wC30, wD32 = wD10 + wD20 + wD30;\n  // WHSEES4!B34:D34 state tax\n  const wB34 = 0, wC34 = 0, wD34 = wC34 - wB34;\n  // WHSEES4!B35:D35 federal taxable\n  const wB35 = wB32 + wB34, wC35 = wC32 + wC34, wD35 = wD32 + wD34;\n  // WHSEES4!B38:C44 current tax\n  const wCurB = [wB35 * -0.35, 0, 0, 0, input.whseOtherFederalCurrent1CE, 0, 0];\n  const wCurC = [wC35 * -0.35, 0, 0, 0, input.whseOtherFederalCurrent2CE, 0, 0];\n  const wB45 = xl.sum(wCurB), wC45 = xl.sum(wCurC), wD45 = diffSum(wCurB, wCurC);\n  // WHSEES4!B48:C54 deferred tax\n  const wDefB = [wB30 * 0.35, 0, 0, 0, -91, 0, 0];\n  const wDefC = [wC30 * 0.35, 0, 0, 0, -91, 0, 0];\n  const wB55 = xl.sum(wDefB), wC55 = xl.sum(wDefC), wD55 = diffSum(wDefB, wDefC);\n  // WHSEES4!B57:D57 total tax\n  const wB57 = wB45 + wB55, wC57 = wC45 + wC55, wD57 = wD45 + wD55;\n  // WHSEES4!B59:D59 net (income)/loss\n  const wB59 = wB10 + wB57, wC59 = wC10 + wC57, wD59 = wC59 - wB59;\n  // WHSEES4!B61:D61 effective rate\n  const wB61 = xl.div(-wB57, wB10), wC61 = xl.div(-wC57, wC10), wD61 = wC61 - wB61;\n\n  return {\n    retailTotalTaxVariance: rD66,\n    retailNetIncomeVariance: rD68,\n    retailEffectiveRateVariance: rD70,\n    retailFederalTaxableVariance: rD42,\n    whseTotalTaxVariance: wD57,\n    whseNetIncomeVariance: wD59,\n    whseEffectiveRateVariance: wD61,\n    whseFederalTaxableVariance: wD35\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 9989,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 9989,
+   "total": 10000,
+   "note": "Effective-rate #DIV/0! was thrown eagerly and killed every output; the rate variances are now lazy getters so the error only hits the outputs that depend on it."
+  },
+  {
+   "round": 2,
+   "matched": 10000,
+   "total": 10000,
+   "note": "The effective-rate getters threw #DIV/0! while the result was read, which wiped out every output; the rate variances are now computed up front with the error caught, so only the affected output carries the error."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "retailTotalTaxVariance": 0,
+   "retailNetIncomeVariance": 0,
+   "retailEffectiveRateVariance": 0,
+   "retailFederalTaxableVariance": 0,
+   "whseTotalTaxVariance": 0,
+   "whseNetIncomeVariance": 0,
+   "whseEffectiveRateVariance": 0,
+   "whseFederalTaxableVariance": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 111,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9888,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [
+   {
+    "cell": "RETAIL4!A74",
+    "fn": "CELL"
+   },
+   {
+    "cell": "WHSEES4!A64",
+    "fn": "CELL"
+   }
+  ],
+  "ms": 9637
+ },
+ "issues": [
+  {
+   "id": "hardcoded-in-formula-run:RETAIL4!D16",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "RETAIL4!D16",
+   "severity": "risk",
+   "evidence": "RETAIL4!D16 holds the typed number 0, while the cells above and below (D15, D17) calculate it with a formula. The same formula here (=+C16-B16) would give 0 (the same today, but it will not update when inputs change).",
+   "fix": {
+    "cell": "RETAIL4!D16",
+    "formula": "+C16-B16"
+   },
+   "cells": [
+    "RETAIL4!D16"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "retailTotalTaxVariance": 0,
+     "retailNetIncomeVariance": 0,
+     "retailEffectiveRateVariance": 0,
+     "retailFederalTaxableVariance": 0,
+     "whseTotalTaxVariance": 0,
+     "whseNetIncomeVariance": 0,
+     "whseEffectiveRateVariance": 0,
+     "whseFederalTaxableVariance": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Typed 0 where variance formula belongs",
+   "why": "RETAIL4!D16 (Foreign Taxes) is a typed 0 while D15 and D17 calculate C minus B, so it won't update if B16 or C16 change and would understate the D21 total.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "unsupported-function:RETAIL4!A74",
+   "kind": "unsupported-function",
+   "cell": "RETAIL4!A74",
+   "severity": "info",
+   "evidence": "RETAIL4!A74 uses CELL(), which our checker cannot compute, so results that depend on it are not proved.",
+   "cells": [
+    "RETAIL4!A74"
+   ],
+   "verdict": "intentional",
+   "title": "File name footer uses CELL function",
+   "why": "RETAIL4!A74 only displays the workbook's file path as a label, so it does not affect any tax or variance figures.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 25109,
+   "usd": 0.05679,
+   "inputTokens": 10310,
+   "outputTokens": 3600,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 26606,
+   "usd": 0.060602,
+   "inputTokens": 11451,
+   "outputTokens": 3752,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 35066,
+   "usd": 0.085776,
+   "inputTokens": 25394,
+   "outputTokens": 3481,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 70328,
+   "usd": 0.08731,
+   "inputTokens": 25336,
+   "outputTokens": 3646,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 3495,
+   "usd": 0.005134,
+   "inputTokens": 1413,
+   "outputTokens": 222,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:48:36.655Z"
+}

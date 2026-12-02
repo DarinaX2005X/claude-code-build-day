@@ -1,0 +1,75 @@
+Running 50 workbooks, concurrency 4
+proved   benjamin_rogers__1129__R2BS.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.039  19s  
+proved   chris_germany__2107__VNG NOV-trpt2.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.073  33s  
+proved   benjamin_rogers__1057__FP&L Operating Margin Comparison.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 1  $0.132  49s  
+proved   chris_germany__2916__1999_2000 Winter Oil Orders.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 2  $0.081  39s  
+proved   benjamin_rogers__1032__Coal presentation Backup.xlsx  10000/10000  first 9999  errors 0 check 0 intentional 0  $0.221  76s  
+proved   chris_stokley__3842__SLC March 2001 From MAX sale only.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 2  $0.115  43s  
+proved   dan_hyvl__4866__HL&PSwap00-01.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 3  $0.121  58s  
+proved   daren_farmer__6521__3rdrev.xlsx  10000/10000  first 10000  errors 1 check 0 intentional 5  $0.105  54s  
+proved   drew_fossum__8874__01_19_00StanH_mtg_final.xlsx  10000/10000  first 10000  errors 0 check 1 intentional 2  $0.118  49s  
+proved   gerald_nemec__11391__CostEstimateCarbonBlack.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 3  $0.138  52s  
+proved   gerald_nemec__11488__Gallup.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 2  $0.095  52s  
+proved   gerald_nemec__11560__Stagecoach Consumption Band.xlsx  10000/10000  first 10000  errors 1 check 0 intentional 0  $0.097  60s  
+proved   david_delainey__8076__Pro Forma P & L.xlsx  10000/10000  first 9992  errors 0 check 1 intentional 3  $0.318  114s  
+proved   harry_arora__12178__enersaexamples RSA 2000 12-11-00.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.069  36s  
+proved   jeff_dasovich__14027__WinterPriceProj.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.061  23s  
+proved   jeff_dasovich__14206__E204_HaasvilleAB_sim.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.048  22s  
+proved   jeff_dasovich__14163__ROIC_Under_FERC.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.063  31s  
+proved   holden_salisbury__12296__$ Calculator.xlsx  10000/10000  first 9995  errors 0 check 0 intentional 1  $0.227  109s  
+proved   john_forney__15542__fronteracalc.xlsx  10000/10000  first 10000  errors 4 check 2 intentional 1  $0.114  65s  
+proved   jeffrey_a_shankman__13998__Exhibit 14 (Scenario 4).xlsx  10000/10000  first 9998  errors 0 check 2 intentional 1  $0.209  83s  
+[claude] understand: 429, retry 1 in 1500 ms
+[claude] understand: 429, retry 2 in 4000 ms
+[claude] translate: 429, retry 1 in 1500 ms
+proved   john_griffith__15593__New Preston VPP Calculation 11-30.xlsx  10000/10000  first 0  errors 0 check 1 intentional 1  $0.156  91s  
+proved   jonathan_mckay__16899__Paradise Hill Farm Inc..xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.071  52s  
+proved   jonathan_mckay__16914__Lindsay- Buy.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.074  70s  
+proved   juan_hernandez__17717__PJM_Cinergy Prices.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.052  104s  
+[claude] explain: 429, retry 1 in 1500 ms
+proved   john_hodge__16248__THORNBOROUGH SUMMARY.xlsx  10000/10000  first 10000  errors 0 check 1 intentional 2  $0.169  165s  
+[claude] understand: 429, retry 1 in 1500 ms
+proved   jonathan_mckay__16918__CODA - Buy.xlsx  10000/10000  first 10000  errors 0 check 1 intentional 4  $0.079  132s  
+proved   kay_mann__19203__APPENDIXCTOGEAGRMT.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.047  24s  
+proved   kate_symes__18217__Daily EOL Graphs2.xlsx  10000/10000  first 9999  errors 4 check 7 intentional 7  $0.153  142s  
+proved   kevin_hyatt__19594__TW01DEAL.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 2  $0.118  67s  
+proved   larry_campbell__21327__AMP_COST_WORKSHEET.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.103  81s  
+[claude] repair: APIConnectionError, retry 1 in 1500 ms
+proved   kim_ward__20665__griffith1.xlsx  10000/10000  first 9997  errors 0 check 0 intentional 0  $0.144  156s  
+error    kay_mann__19199__501D5A Transfer Price w CALME Actuals.xlsx  /  first -  errors - check - intentional -  $0.000  247s  This sheet took longer than 4 minutes to process (stopped at: Claude is reviewing each suspicious cell: real mistake or on purpose?).
+proved   kimberly_watson__20561__Index-Indexmarginanalysissummaryunwind.xlsx  10000/10000  first 9997  errors 1 check 1 intentional 3  $0.143  187s  
+proved   lindy_donoho__21965__lindylivingexpsest.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 1  $0.102  110s  
+proved   louise_kitchen__22668__DRIFT_BUDGET_2002_092801_ENA.xlsx  10000/10000  first 9999  errors 0 check 0 intentional 0  $0.106  55s  
+proved   lindy_donoho__22186__SoCalIntCalc.xlsx  10000/10000  first 10000  errors 1 check 1 intentional 2  $0.118  134s  
+proved   martin_cuilla__25347__TestPowerArb1.xlsx  10000/10000  first 10000  errors 1 check 0 intentional 1  $0.097  59s  
+proved   mary_fischer__25809__RTA explanations.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.106  51s  
+proved   mark_taylor__25022__Allowance Peaker.xlsx  10000/10000  first 3  errors 0 check 0 intentional 7  $0.189  102s  
+proved   mary_fischer__25813__ECM Wholesale 2CE 3CE variance analysis.xlsx  10000/10000  first 9997  errors 1 check 1 intentional 1  $0.192  101s  
+proved   paul_y'barbo__28502__Margin Projections.xlsx  10000/10000  first 9999  errors 0 check 0 intentional 0  $0.120  73s  
+proved   phillip_allen__29936__LeanderCF0723.xlsx  10000/10000  first 10000  errors 1 check 0 intentional 0  $0.075  88s  
+proved   phillip_allen__29904__BANKONE_PROFORMA_0820_estimate.xlsx  10000/10000  first 9998  errors 3 check 3 intentional 5  $0.192  151s  
+proved   mary_fischer__25814__2 EES Cons 1CE 2CE variance analysis.xlsx  10000/10000  first 9989  errors 1 check 0 intentional 1  $0.296  185s  
+proved   shelley_corman__38752__Price-ImbalQtyTableAug2000-Sep2001-Ver3.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.061  36s  
+proved   randall_gay__31432__Change Orders Forecasted & SCC Claims.xlsx  10000/10000  first 10000  errors 0 check 2 intentional 0  $0.147  124s  
+[claude] explain: APIConnectionTimeoutError, retry 1 in 1500 ms
+proved   tracy_geaccone__40162__2001_Q1_Negotiated Deals_Rev1.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 0  $0.061  144s  
+proved   tracy_geaccone__40154__2001_Q1_Negotiated Deals.xlsx  10000/10000  first 10000  errors 1 check 1 intentional 5  $0.119  177s  
+proved   sally_beck__35538__Outsourcing Margin.xlsx  10000/10000  first 55  errors 0 check 0 intentional 1  $0.112  191s  
+proved   tracy_geaccone__40483__EOTT Summary subunits.xlsx  10000/10000  first 10000  errors 0 check 0 intentional 2  $0.095  148s  
+{
+ "ranAt": "2026-12-02T10:51:46.889Z",
+ "workbooks": 50,
+ "proved": 49,
+ "partial": 0,
+ "failed": 0,
+ "errors": 1,
+ "firstDraftProved": 34,
+ "casesChecked": 490000,
+ "issuesFound": 45,
+ "moneyIssues": 28,
+ "errorsFound": 20,
+ "toCheck": 25,
+ "intentional": 71,
+ "usd": 5.942,
+ "medianSeconds": 73.1
+}

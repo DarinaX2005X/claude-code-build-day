@@ -1,0 +1,2130 @@
+{
+ "toolId": "saved-southpoint-gas-model-versions",
+ "version": 2,
+ "createdAt": "2026-12-02T10:49:22.462Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.061916,
+  "inputTokens": 7498,
+  "outputTokens": 4657,
+  "cacheReadTokens": 3495,
+  "cacheWriteTokens": 0,
+  "calls": 2
+ },
+ "timing": {
+  "totalMs": 41179,
+  "stages": {
+   "parse": 15,
+   "graph": 6,
+   "understand": 17037,
+   "prepare": 1604,
+   "translate": 9012,
+   "prove": 11424,
+   "audit": 6,
+   "diff": 2074
+  },
+  "claudeMs": 26045
+ },
+ "workbookMeta": {
+  "fileName": "2_Southpoint Gas Model.xls",
+  "format": "xls",
+  "sheets": [
+   {
+    "name": "Sheet1",
+    "ref": "A1:Q34",
+    "cells": 209,
+    "formulas": 26
+   },
+   {
+    "name": "Sheet2",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 26,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Southpoint Gas Model",
+  "summary": "Calculates hourly gas usage for the Southpoint power plant from each hour's total MW and heat rate, then totals daily MW and gas usage. Used by gas schedulers for the California gas day.",
+  "inputs": [
+   {
+    "cell": "Sheet1!G8",
+    "name": "totalMwHe6",
+    "label": "Total MW he 6",
+    "kind": "number",
+    "value": 423,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H8",
+    "name": "heatRateHe6",
+    "label": "HR he 6",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G9",
+    "name": "totalMwHe7",
+    "label": "Total MW he 7",
+    "kind": "number",
+    "value": 531,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H9",
+    "name": "heatRateHe7",
+    "label": "HR he 7",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G10",
+    "name": "totalMwHe8",
+    "label": "Total MW he8",
+    "kind": "number",
+    "value": 540,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H10",
+    "name": "heatRateHe8",
+    "label": "HR he8",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G11",
+    "name": "totalMwHe9",
+    "label": "Total MW he9",
+    "kind": "number",
+    "value": 539,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H11",
+    "name": "heatRateHe9",
+    "label": "HR he9",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G12",
+    "name": "totalMwHe10",
+    "label": "Total MW he10",
+    "kind": "number",
+    "value": 540,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H12",
+    "name": "heatRateHe10",
+    "label": "HR he10",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G13",
+    "name": "totalMwHe11",
+    "label": "Total MW he11",
+    "kind": "number",
+    "value": 538,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H13",
+    "name": "heatRateHe11",
+    "label": "HR he11",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G14",
+    "name": "totalMwHe12",
+    "label": "Total MW he12",
+    "kind": "number",
+    "value": 535,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H14",
+    "name": "heatRateHe12",
+    "label": "HR he12",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G15",
+    "name": "totalMwHe13",
+    "label": "Total MW he13",
+    "kind": "number",
+    "value": 530,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H15",
+    "name": "heatRateHe13",
+    "label": "HR he13",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G16",
+    "name": "totalMwHe14",
+    "label": "Total MW he14",
+    "kind": "number",
+    "value": 527,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H16",
+    "name": "heatRateHe14",
+    "label": "HR he14",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G17",
+    "name": "totalMwHe15",
+    "label": "Total MW he15",
+    "kind": "number",
+    "value": 528,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H17",
+    "name": "heatRateHe15",
+    "label": "HR he15",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G18",
+    "name": "totalMwHe16",
+    "label": "Total MW he16",
+    "kind": "number",
+    "value": 527,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H18",
+    "name": "heatRateHe16",
+    "label": "HR he16",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G19",
+    "name": "totalMwHe17",
+    "label": "Total MW he17",
+    "kind": "number",
+    "value": 530,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H19",
+    "name": "heatRateHe17",
+    "label": "HR he17",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G20",
+    "name": "totalMwHe18",
+    "label": "Total MW he18",
+    "kind": "number",
+    "value": 533,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H20",
+    "name": "heatRateHe18",
+    "label": "HR he18",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G21",
+    "name": "totalMwHe19",
+    "label": "Total MW he19",
+    "kind": "number",
+    "value": 534,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H21",
+    "name": "heatRateHe19",
+    "label": "HR he19",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G22",
+    "name": "totalMwHe20",
+    "label": "Total MW he20",
+    "kind": "number",
+    "value": 530,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H22",
+    "name": "heatRateHe20",
+    "label": "HR he20",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G23",
+    "name": "totalMwHe21",
+    "label": "Total MW he21",
+    "kind": "number",
+    "value": 539,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H23",
+    "name": "heatRateHe21",
+    "label": "HR he21",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G24",
+    "name": "totalMwHe22",
+    "label": "Total MW he22",
+    "kind": "number",
+    "value": 537,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H24",
+    "name": "heatRateHe22",
+    "label": "HR he22",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G25",
+    "name": "totalMwHe23",
+    "label": "Total MW he23",
+    "kind": "number",
+    "value": 483,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H25",
+    "name": "heatRateHe23",
+    "label": "HR he23",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G26",
+    "name": "totalMwHe24",
+    "label": "Total MW he24",
+    "kind": "number",
+    "value": 422,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H26",
+    "name": "heatRateHe24",
+    "label": "HR he24",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G27",
+    "name": "totalMwHe1",
+    "label": "Total MW he1",
+    "kind": "number",
+    "value": 480,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H27",
+    "name": "heatRateHe1",
+    "label": "HR he1",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G28",
+    "name": "totalMwHe2",
+    "label": "Total MW he2",
+    "kind": "number",
+    "value": 480,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H28",
+    "name": "heatRateHe2",
+    "label": "HR he2",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G29",
+    "name": "totalMwHe3",
+    "label": "Total MW he3",
+    "kind": "number",
+    "value": 480,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H29",
+    "name": "heatRateHe3",
+    "label": "HR he3",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G30",
+    "name": "totalMwHe4",
+    "label": "Total MW he4",
+    "kind": "number",
+    "value": 480,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H30",
+    "name": "heatRateHe4",
+    "label": "HR he4",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "Sheet1!G31",
+    "name": "totalMwHe5",
+    "label": "Total MW he5",
+    "kind": "number",
+    "value": 480,
+    "unit": "MW",
+    "min": 0,
+    "max": 600
+   },
+   {
+    "cell": "Sheet1!H31",
+    "name": "heatRateHe5",
+    "label": "HR he5",
+    "kind": "number",
+    "value": 7,
+    "min": 0,
+    "max": 15
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Sheet1!I34",
+    "name": "totalGasUsage",
+    "label": "Total Gas Usage"
+   },
+   {
+    "cell": "Sheet1!G33",
+    "name": "totalMwDay",
+    "label": "Total MW",
+    "unit": "MW"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Hourly gas usage",
+    "cells": [
+     "Sheet1!I8:I31"
+    ],
+    "explanation": "For each hour ending (he1 to he24), gas usage is Total MW (column G) multiplied by the heat rate HR (column H)."
+   },
+   {
+    "title": "Daily totals",
+    "cells": [
+     "Sheet1!G33",
+     "Sheet1!I34"
+    ],
+    "explanation": "G33 sums the total MW over all 24 hours; I34 sums the hourly gas usage to give the total gas usage for the day."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Sheet1!G8:H31 hourly MW and heat rate, in sheet row order (he6..he24, then he1..he5)\n  const hours = [\n    [8, input.totalMwHe6, input.heatRateHe6],\n    [9, input.totalMwHe7, input.heatRateHe7],\n    [10, input.totalMwHe8, input.heatRateHe8],\n    [11, input.totalMwHe9, input.heatRateHe9],\n    [12, input.totalMwHe10, input.heatRateHe10],\n    [13, input.totalMwHe11, input.heatRateHe11],\n    [14, input.totalMwHe12, input.heatRateHe12],\n    [15, input.totalMwHe13, input.heatRateHe13],\n    [16, input.totalMwHe14, input.heatRateHe14],\n    [17, input.totalMwHe15, input.heatRateHe15],\n    [18, input.totalMwHe16, input.heatRateHe16],\n    [19, input.totalMwHe17, input.heatRateHe17],\n    [20, input.totalMwHe18, input.heatRateHe18],\n    [21, input.totalMwHe19, input.heatRateHe19],\n    [22, input.totalMwHe20, input.heatRateHe20],\n    [23, input.totalMwHe21, input.heatRateHe21],\n    [24, input.totalMwHe22, input.heatRateHe22],\n    [25, input.totalMwHe23, input.heatRateHe23],\n    [26, input.totalMwHe24, input.heatRateHe24],\n    [27, input.totalMwHe1, input.heatRateHe1],\n    [28, input.totalMwHe2, input.heatRateHe2],\n    [29, input.totalMwHe3, input.heatRateHe3],\n    [30, input.totalMwHe4, input.heatRateHe4],\n    [31, input.totalMwHe5, input.heatRateHe5]\n  ];\n  const mw = [];\n  const gas = [];\n  for (const h of hours) {\n    // Sheet1!I8:I31 gas usage = G*H\n    const g = xl.num(h[1]);\n    const r = xl.num(h[2]);\n    mw.push(g);\n    gas.push(g * r);\n  }\n  // Sheet1!G33 =SUM(G8:G32) (row 32 blank)\n  const totalMwDay = xl.sum(mw);\n  // Sheet1!I34 =SUM(I8:I33) (row 33 blank)\n  const totalGasUsage = xl.sum(gas);\n  return { totalGasUsage: totalGasUsage, totalMwDay: totalMwDay };\n}",
+ "programNotes": "Total ranges (G8:G32, I8:I33) extend past the data into blank rows, which adds nothing, so every hour is included. Gas usage is simply MW times HR per hour, with no unit conversion.",
+ "firstDraftProgram": "function calculate(input) {\n  // Sheet1!G8:H31 hourly MW and heat rate, in sheet row order (he6..he24, then he1..he5)\n  const hours = [\n    [8, input.totalMwHe6, input.heatRateHe6],\n    [9, input.totalMwHe7, input.heatRateHe7],\n    [10, input.totalMwHe8, input.heatRateHe8],\n    [11, input.totalMwHe9, input.heatRateHe9],\n    [12, input.totalMwHe10, input.heatRateHe10],\n    [13, input.totalMwHe11, input.heatRateHe11],\n    [14, input.totalMwHe12, input.heatRateHe12],\n    [15, input.totalMwHe13, input.heatRateHe13],\n    [16, input.totalMwHe14, input.heatRateHe14],\n    [17, input.totalMwHe15, input.heatRateHe15],\n    [18, input.totalMwHe16, input.heatRateHe16],\n    [19, input.totalMwHe17, input.heatRateHe17],\n    [20, input.totalMwHe18, input.heatRateHe18],\n    [21, input.totalMwHe19, input.heatRateHe19],\n    [22, input.totalMwHe20, input.heatRateHe20],\n    [23, input.totalMwHe21, input.heatRateHe21],\n    [24, input.totalMwHe22, input.heatRateHe22],\n    [25, input.totalMwHe23, input.heatRateHe23],\n    [26, input.totalMwHe24, input.heatRateHe24],\n    [27, input.totalMwHe1, input.heatRateHe1],\n    [28, input.totalMwHe2, input.heatRateHe2],\n    [29, input.totalMwHe3, input.heatRateHe3],\n    [30, input.totalMwHe4, input.heatRateHe4],\n    [31, input.totalMwHe5, input.heatRateHe5]\n  ];\n  const mw = [];\n  const gas = [];\n  for (const h of hours) {\n    // Sheet1!I8:I31 gas usage = G*H\n    const g = xl.num(h[1]);\n    const r = xl.num(h[2]);\n    mw.push(g);\n    gas.push(g * r);\n  }\n  // Sheet1!G33 =SUM(G8:G32) (row 32 blank)\n  const totalMwDay = xl.sum(mw);\n  // Sheet1!I34 =SUM(I8:I33) (row 33 blank)\n  const totalGasUsage = xl.sum(gas);\n  return { totalGasUsage: totalGasUsage, totalMwDay: totalMwDay };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalGasUsage": 0,
+   "totalMwDay": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 194,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9805,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 11419
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "diff": {
+  "against": 1,
+  "total": 2000,
+  "changedShare": 0.9975,
+  "perOutput": {
+   "totalMwDay": {
+    "changedShare": 0,
+    "meanDelta": 0,
+    "maxDelta": 0
+   },
+   "totalDailyGasUsage": {
+    "changedShare": 0.9975,
+    "meanDelta": 2428.8106024999984,
+    "maxDelta": 9000
+   }
+  },
+  "segments": [
+   {
+    "input": "totalMwHe6",
+    "range": [
+     256.66,
+     400.8
+    ],
+    "changedShare": 1,
+    "cases": 400
+   },
+   {
+    "input": "totalMwHe6",
+    "range": [
+     400.8,
+     490
+    ],
+    "changedShare": 1,
+    "cases": 276
+   },
+   {
+    "input": "heatRateHe6",
+    "range": [
+     3.4,
+     6.78
+    ],
+    "changedShare": 1,
+    "cases": 400
+   },
+   {
+    "input": "heatRateHe6",
+    "range": [
+     8.51,
+     11.89
+    ],
+    "changedShare": 1,
+    "cases": 400
+   },
+   {
+    "input": "heatRateHe6",
+    "range": [
+     11.89,
+     15
+    ],
+    "changedShare": 1,
+    "cases": 401
+   }
+  ],
+  "headline": "Total Gas Usage changed for 100% of cases (average change +2,429).",
+  "inputsAdded": [],
+  "inputsRemoved": [],
+  "outputsAdded": [],
+  "outputsRemoved": [
+   "gasUsageHe6"
+  ],
+  "ms": 2047
+ },
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 17035,
+   "usd": 0.039742,
+   "inputTokens": 3101,
+   "outputTokens": 3337,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 9010,
+   "usd": 0.022174,
+   "inputTokens": 4397,
+   "outputTokens": 1320,
+   "replayed": false
+  }
+ ],
+ "versions": [
+  {
+   "toolId": "saved-southpoint-gas-model-versions",
+   "version": 1,
+   "createdAt": "2026-12-02T10:48:43.356Z",
+   "source": "saved",
+   "claudeMode": "live",
+   "models": {
+    "understand": "claude-sonnet-5-5",
+    "translate": "claude-sonnet-5-5",
+    "repair": "claude-sonnet-5-5",
+    "triage": "claude-sonnet-5-5"
+   },
+   "cost": {
+    "usd": 0.066604,
+    "inputTokens": 8238,
+    "outputTokens": 4969,
+    "cacheReadTokens": 4378,
+    "cacheWriteTokens": 0,
+    "calls": 3
+   },
+   "timing": {
+    "totalMs": 38951,
+    "stages": {
+     "parse": 38,
+     "graph": 16,
+     "understand": 19033,
+     "prepare": 1154,
+     "translate": 9421,
+     "prove": 5934,
+     "audit": 1077,
+     "explain": 2239
+    },
+    "claudeMs": 30669
+   },
+   "workbookMeta": {
+    "fileName": "1_Southpoint Gas Model.xls",
+    "format": "xls",
+    "sheets": [
+     {
+      "name": "Sheet1",
+      "ref": "A1:I34",
+      "cells": 208,
+      "formulas": 26
+     },
+     {
+      "name": "Sheet2",
+      "ref": "",
+      "cells": 0,
+      "formulas": 0
+     },
+     {
+      "name": "Sheet3",
+      "ref": "",
+      "cells": 0,
+      "formulas": 0
+     }
+    ],
+    "formulaCells": 26,
+    "flags": {
+     "macros": false,
+     "externalLinks": [],
+     "hiddenSheets": [],
+     "noFormulas": false
+    },
+    "warnings": []
+   },
+   "spec": {
+    "title": "Southpoint Gas Model",
+    "summary": "Calculates hourly gas usage for the Southpoint plant over a 24-hour gas day from the hourly megawatt load and heat rate, then totals the megawatts and gas usage for the day. It is meant for gas schedulers planning nominations.",
+    "inputs": [
+     {
+      "cell": "Sheet1!G8",
+      "name": "totalMwHe6",
+      "label": "Total MW he 6",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H8",
+      "name": "heatRateHe6",
+      "label": "HR he 6",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G9",
+      "name": "totalMwHe7",
+      "label": "Total MW he 7",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H9",
+      "name": "heatRateHe7",
+      "label": "HR he 7",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G10",
+      "name": "totalMwHe8",
+      "label": "Total MW he8",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H10",
+      "name": "heatRateHe8",
+      "label": "HR he8",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G11",
+      "name": "totalMwHe9",
+      "label": "Total MW he9",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H11",
+      "name": "heatRateHe9",
+      "label": "HR he9",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G12",
+      "name": "totalMwHe10",
+      "label": "Total MW he10",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H12",
+      "name": "heatRateHe10",
+      "label": "HR he10",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G13",
+      "name": "totalMwHe11",
+      "label": "Total MW he11",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H13",
+      "name": "heatRateHe11",
+      "label": "HR he11",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G14",
+      "name": "totalMwHe12",
+      "label": "Total MW he12",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H14",
+      "name": "heatRateHe12",
+      "label": "HR he12",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G15",
+      "name": "totalMwHe13",
+      "label": "Total MW he13",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H15",
+      "name": "heatRateHe13",
+      "label": "HR he13",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G16",
+      "name": "totalMwHe14",
+      "label": "Total MW he14",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H16",
+      "name": "heatRateHe14",
+      "label": "HR he14",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G17",
+      "name": "totalMwHe15",
+      "label": "Total MW he15",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H17",
+      "name": "heatRateHe15",
+      "label": "HR he15",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G18",
+      "name": "totalMwHe16",
+      "label": "Total MW he16",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H18",
+      "name": "heatRateHe16",
+      "label": "HR he16",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G19",
+      "name": "totalMwHe17",
+      "label": "Total MW he17",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H19",
+      "name": "heatRateHe17",
+      "label": "HR he17",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G20",
+      "name": "totalMwHe18",
+      "label": "Total MW he18",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H20",
+      "name": "heatRateHe18",
+      "label": "HR he18",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G21",
+      "name": "totalMwHe19",
+      "label": "Total MW he19",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H21",
+      "name": "heatRateHe19",
+      "label": "HR he19",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G22",
+      "name": "totalMwHe20",
+      "label": "Total MW he20",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H22",
+      "name": "heatRateHe20",
+      "label": "HR he20",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G23",
+      "name": "totalMwHe21",
+      "label": "Total MW he21",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H23",
+      "name": "heatRateHe21",
+      "label": "HR he21",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G24",
+      "name": "totalMwHe22",
+      "label": "Total MW he22",
+      "kind": "number",
+      "value": 490,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H24",
+      "name": "heatRateHe22",
+      "label": "HR he22",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G25",
+      "name": "totalMwHe23",
+      "label": "Total MW he23",
+      "kind": "number",
+      "value": 505,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H25",
+      "name": "heatRateHe23",
+      "label": "HR he23",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G26",
+      "name": "totalMwHe24",
+      "label": "Total MW he24",
+      "kind": "number",
+      "value": 505,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H26",
+      "name": "heatRateHe24",
+      "label": "HR he24",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G27",
+      "name": "totalMwHe1",
+      "label": "Total MW he1",
+      "kind": "number",
+      "value": 505,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H27",
+      "name": "heatRateHe1",
+      "label": "HR he1",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G28",
+      "name": "totalMwHe2",
+      "label": "Total MW he2",
+      "kind": "number",
+      "value": 505,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H28",
+      "name": "heatRateHe2",
+      "label": "HR he2",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G29",
+      "name": "totalMwHe3",
+      "label": "Total MW he3",
+      "kind": "number",
+      "value": 505,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H29",
+      "name": "heatRateHe3",
+      "label": "HR he3",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G30",
+      "name": "totalMwHe4",
+      "label": "Total MW he4",
+      "kind": "number",
+      "value": 505,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H30",
+      "name": "heatRateHe4",
+      "label": "HR he4",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G31",
+      "name": "totalMwHe5",
+      "label": "Total MW he5",
+      "kind": "number",
+      "value": 505,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H31",
+      "name": "heatRateHe5",
+      "label": "HR he5",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     }
+    ],
+    "outputs": [
+     {
+      "cell": "Sheet1!I34",
+      "name": "totalDailyGasUsage",
+      "label": "Total gas usage for the day (sum of hourly usage)"
+     },
+     {
+      "cell": "Sheet1!G33",
+      "name": "totalMwDay",
+      "label": "Total MW over all hours",
+      "unit": "MW"
+     },
+     {
+      "cell": "Sheet1!I8",
+      "name": "gasUsageHe6",
+      "label": "Total Gas Usage he 6"
+     }
+    ],
+    "blocks": [
+     {
+      "title": "Hourly gas usage",
+      "cells": [
+       "Sheet1!I8:I31"
+      ],
+      "explanation": "For each hour ending (he1 to he24), gas usage is the total MW (column G) multiplied by the heat rate HR (column H)."
+     },
+     {
+      "title": "Daily MW total",
+      "cells": [
+       "Sheet1!G33"
+      ],
+      "explanation": "Adds up the total MW of all hourly rows G8 to G32 to give the day's total megawatts."
+     },
+     {
+      "title": "Daily gas total",
+      "cells": [
+       "Sheet1!I34"
+      ],
+      "explanation": "Sums the hourly gas usage in I9:I33 to give the day's gas requirement for nominations. Note that this range starts at I9, so the first hour (I8) is not included in the total."
+     }
+    ]
+   },
+   "specWarnings": [],
+   "program": "function calculate(input) {\n  // Sheet1!G8:G31 and H8:H31 in sheet row order (he6..he24, then he1..he5)\n  const mw = [\n    input.totalMwHe6, input.totalMwHe7, input.totalMwHe8, input.totalMwHe9, input.totalMwHe10, input.totalMwHe11,\n    input.totalMwHe12, input.totalMwHe13, input.totalMwHe14, input.totalMwHe15, input.totalMwHe16, input.totalMwHe17,\n    input.totalMwHe18, input.totalMwHe19, input.totalMwHe20, input.totalMwHe21, input.totalMwHe22, input.totalMwHe23,\n    input.totalMwHe24, input.totalMwHe1, input.totalMwHe2, input.totalMwHe3, input.totalMwHe4, input.totalMwHe5\n  ].map(function (v) { return xl.num(v === undefined || v === null ? 0 : v); });\n  const hr = [\n    input.heatRateHe6, input.heatRateHe7, input.heatRateHe8, input.heatRateHe9, input.heatRateHe10, input.heatRateHe11,\n    input.heatRateHe12, input.heatRateHe13, input.heatRateHe14, input.heatRateHe15, input.heatRateHe16, input.heatRateHe17,\n    input.heatRateHe18, input.heatRateHe19, input.heatRateHe20, input.heatRateHe21, input.heatRateHe22, input.heatRateHe23,\n    input.heatRateHe24, input.heatRateHe1, input.heatRateHe2, input.heatRateHe3, input.heatRateHe4, input.heatRateHe5\n  ].map(function (v) { return xl.num(v === undefined || v === null ? 0 : v); });\n  // Sheet1!I8:I31 hourly gas usage = G*H\n  const gas = mw.map(function (m, i) { return m * hr[i]; });\n  // Sheet1!G33 =SUM(G8:G32) covers all 24 rows\n  const totalMwDay = xl.sum(mw);\n  // Sheet1!I34 =SUM(I9:I33) skips I8 (first hour)\n  const totalDailyGasUsage = xl.sum(gas.slice(1));\n  // Sheet1!I8\n  const gasUsageHe6 = gas[0];\n  return { totalDailyGasUsage: totalDailyGasUsage, totalMwDay: totalMwDay, gasUsageHe6: gasUsageHe6 };\n}",
+   "programNotes": "The daily gas total in I34 sums I9:I33, so it leaves out the first hour (I8, he6); the program reproduces this, so totalDailyGasUsage excludes gasUsageHe6. The MW total G33 does include all 24 rows.",
+   "firstDraftProgram": "function calculate(input) {\n  // Sheet1!G8:G31 and H8:H31 in sheet row order (he6..he24, then he1..he5)\n  const mw = [\n    input.totalMwHe6, input.totalMwHe7, input.totalMwHe8, input.totalMwHe9, input.totalMwHe10, input.totalMwHe11,\n    input.totalMwHe12, input.totalMwHe13, input.totalMwHe14, input.totalMwHe15, input.totalMwHe16, input.totalMwHe17,\n    input.totalMwHe18, input.totalMwHe19, input.totalMwHe20, input.totalMwHe21, input.totalMwHe22, input.totalMwHe23,\n    input.totalMwHe24, input.totalMwHe1, input.totalMwHe2, input.totalMwHe3, input.totalMwHe4, input.totalMwHe5\n  ].map(function (v) { return xl.num(v === undefined || v === null ? 0 : v); });\n  const hr = [\n    input.heatRateHe6, input.heatRateHe7, input.heatRateHe8, input.heatRateHe9, input.heatRateHe10, input.heatRateHe11,\n    input.heatRateHe12, input.heatRateHe13, input.heatRateHe14, input.heatRateHe15, input.heatRateHe16, input.heatRateHe17,\n    input.heatRateHe18, input.heatRateHe19, input.heatRateHe20, input.heatRateHe21, input.heatRateHe22, input.heatRateHe23,\n    input.heatRateHe24, input.heatRateHe1, input.heatRateHe2, input.heatRateHe3, input.heatRateHe4, input.heatRateHe5\n  ].map(function (v) { return xl.num(v === undefined || v === null ? 0 : v); });\n  // Sheet1!I8:I31 hourly gas usage = G*H\n  const gas = mw.map(function (m, i) { return m * hr[i]; });\n  // Sheet1!G33 =SUM(G8:G32) covers all 24 rows\n  const totalMwDay = xl.sum(mw);\n  // Sheet1!I34 =SUM(I9:I33) skips I8 (first hour)\n  const totalDailyGasUsage = xl.sum(gas.slice(1));\n  // Sheet1!I8\n  const gasUsageHe6 = gas[0];\n  return { totalDailyGasUsage: totalDailyGasUsage, totalMwDay: totalMwDay, gasUsageHe6: gasUsageHe6 };\n}",
+   "rounds": [
+    {
+     "round": 0,
+     "matched": 10000,
+     "total": 10000,
+     "note": "First draft (one prompt)"
+    }
+   ],
+   "proof": {
+    "total": 10000,
+    "matched": 10000,
+    "mismatched": 0,
+    "unsupported": 0,
+    "cases": [],
+    "tolerance": {
+     "abs": 0.000001,
+     "rel": 1e-9
+    },
+    "perOutput": {
+     "totalDailyGasUsage": 0,
+     "totalMwDay": 0,
+     "gasUsageHe6": 0
+    },
+    "byKind": {
+     "observed": {
+      "total": 1,
+      "mismatched": 0
+     },
+     "edge": {
+      "total": 194,
+      "mismatched": 0
+     },
+     "random": {
+      "total": 9805,
+      "mismatched": 0
+     }
+    },
+    "unsupportedFunctions": [],
+    "ms": 5924
+   },
+   "issues": [
+    {
+     "id": "sum-misses-row:Sheet1!I34",
+     "kind": "sum-misses-row",
+     "cell": "Sheet1!I34",
+     "severity": "money",
+     "evidence": "Sheet1!I34 adds up I9:I33, but Sheet1!I8 right above it holds 3430 and is left out. Total now 79625; including it gives 83055.",
+     "fix": {
+      "cell": "Sheet1!I34",
+      "formula": "SUM(I8:I33)"
+     },
+     "cells": [
+      "Sheet1!I34"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "totalDailyGasUsage": 0.997,
+       "totalMwDay": 0,
+       "gasUsageHe6": 0
+      },
+      "example": {
+       "inputs": {
+        "totalMwHe6": 490,
+        "heatRateHe6": 7,
+        "totalMwHe7": 490,
+        "heatRateHe7": 7,
+        "totalMwHe8": 490,
+        "heatRateHe8": 7,
+        "totalMwHe9": 490,
+        "heatRateHe9": 7,
+        "totalMwHe10": 490,
+        "heatRateHe10": 7,
+        "totalMwHe11": 490,
+        "heatRateHe11": 7,
+        "totalMwHe12": 490,
+        "heatRateHe12": 7,
+        "totalMwHe13": 490,
+        "heatRateHe13": 7,
+        "totalMwHe14": 490,
+        "heatRateHe14": 7,
+        "totalMwHe15": 490,
+        "heatRateHe15": 7,
+        "totalMwHe16": 490,
+        "heatRateHe16": 7,
+        "totalMwHe17": 490,
+        "heatRateHe17": 7,
+        "totalMwHe18": 490,
+        "heatRateHe18": 7,
+        "totalMwHe19": 490,
+        "heatRateHe19": 7,
+        "totalMwHe20": 490,
+        "heatRateHe20": 7,
+        "totalMwHe21": 490,
+        "heatRateHe21": 7,
+        "totalMwHe22": 490,
+        "heatRateHe22": 7,
+        "totalMwHe23": 505,
+        "heatRateHe23": 7,
+        "totalMwHe24": 505,
+        "heatRateHe24": 7,
+        "totalMwHe1": 505,
+        "heatRateHe1": 7,
+        "totalMwHe2": 505,
+        "heatRateHe2": 7,
+        "totalMwHe3": 505,
+        "heatRateHe3": 7,
+        "totalMwHe4": 505,
+        "heatRateHe4": 7,
+        "totalMwHe5": 505,
+        "heatRateHe5": 7
+       },
+       "output": "totalDailyGasUsage",
+       "before": 79625,
+       "after": 83055
+      },
+      "cases": 1000
+     },
+     "verdict": "error",
+     "title": "Daily gas total leaves out hour ending 6",
+     "why": "Sheet1!I34 sums I9:I33 and skips I8 (=G8*H8, 3430), which is an hourly gas usage row not counted anywhere else, so the daily total of 79625 is understated and would be 83055 with it.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    }
+   ],
+   "intentional": [],
+   "status": "proved",
+   "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+   "calls": [
+    {
+     "stage": "understand",
+     "model": "claude-sonnet-5-5",
+     "ms": 19024,
+     "usd": 0.041408,
+     "inputTokens": 3149,
+     "outputTokens": 3494,
+     "replayed": false
+    },
+    {
+     "stage": "translate",
+     "model": "claude-sonnet-5-5",
+     "ms": 9409,
+     "usd": 0.02261,
+     "inputTokens": 4545,
+     "outputTokens": 1334,
+     "replayed": false
+    },
+    {
+     "stage": "explain",
+     "model": "claude-sonnet-5-5",
+     "ms": 2236,
+     "usd": 0.002586,
+     "inputTokens": 544,
+     "outputTokens": 141,
+     "replayed": false
+    }
+   ]
+  },
+  {
+   "toolId": "saved-southpoint-gas-model-versions",
+   "version": 2,
+   "createdAt": "2026-12-02T10:49:22.462Z",
+   "source": "saved",
+   "claudeMode": "live",
+   "models": {
+    "understand": "claude-sonnet-5-5",
+    "translate": "claude-sonnet-5-5",
+    "repair": "claude-sonnet-5-5",
+    "triage": "claude-sonnet-5-5"
+   },
+   "cost": {
+    "usd": 0.061916,
+    "inputTokens": 7498,
+    "outputTokens": 4657,
+    "cacheReadTokens": 3495,
+    "cacheWriteTokens": 0,
+    "calls": 2
+   },
+   "timing": {
+    "totalMs": 41179,
+    "stages": {
+     "parse": 15,
+     "graph": 6,
+     "understand": 17037,
+     "prepare": 1604,
+     "translate": 9012,
+     "prove": 11424,
+     "audit": 6,
+     "diff": 2074
+    },
+    "claudeMs": 26045
+   },
+   "workbookMeta": {
+    "fileName": "2_Southpoint Gas Model.xls",
+    "format": "xls",
+    "sheets": [
+     {
+      "name": "Sheet1",
+      "ref": "A1:Q34",
+      "cells": 209,
+      "formulas": 26
+     },
+     {
+      "name": "Sheet2",
+      "ref": "",
+      "cells": 0,
+      "formulas": 0
+     },
+     {
+      "name": "Sheet3",
+      "ref": "",
+      "cells": 0,
+      "formulas": 0
+     }
+    ],
+    "formulaCells": 26,
+    "flags": {
+     "macros": false,
+     "externalLinks": [],
+     "hiddenSheets": [],
+     "noFormulas": false
+    },
+    "warnings": []
+   },
+   "spec": {
+    "title": "Southpoint Gas Model",
+    "summary": "Calculates hourly gas usage for the Southpoint power plant from each hour's total MW and heat rate, then totals daily MW and gas usage. Used by gas schedulers for the California gas day.",
+    "inputs": [
+     {
+      "cell": "Sheet1!G8",
+      "name": "totalMwHe6",
+      "label": "Total MW he 6",
+      "kind": "number",
+      "value": 423,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H8",
+      "name": "heatRateHe6",
+      "label": "HR he 6",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G9",
+      "name": "totalMwHe7",
+      "label": "Total MW he 7",
+      "kind": "number",
+      "value": 531,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H9",
+      "name": "heatRateHe7",
+      "label": "HR he 7",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G10",
+      "name": "totalMwHe8",
+      "label": "Total MW he8",
+      "kind": "number",
+      "value": 540,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H10",
+      "name": "heatRateHe8",
+      "label": "HR he8",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G11",
+      "name": "totalMwHe9",
+      "label": "Total MW he9",
+      "kind": "number",
+      "value": 539,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H11",
+      "name": "heatRateHe9",
+      "label": "HR he9",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G12",
+      "name": "totalMwHe10",
+      "label": "Total MW he10",
+      "kind": "number",
+      "value": 540,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H12",
+      "name": "heatRateHe10",
+      "label": "HR he10",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G13",
+      "name": "totalMwHe11",
+      "label": "Total MW he11",
+      "kind": "number",
+      "value": 538,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H13",
+      "name": "heatRateHe11",
+      "label": "HR he11",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G14",
+      "name": "totalMwHe12",
+      "label": "Total MW he12",
+      "kind": "number",
+      "value": 535,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H14",
+      "name": "heatRateHe12",
+      "label": "HR he12",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G15",
+      "name": "totalMwHe13",
+      "label": "Total MW he13",
+      "kind": "number",
+      "value": 530,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H15",
+      "name": "heatRateHe13",
+      "label": "HR he13",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G16",
+      "name": "totalMwHe14",
+      "label": "Total MW he14",
+      "kind": "number",
+      "value": 527,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H16",
+      "name": "heatRateHe14",
+      "label": "HR he14",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G17",
+      "name": "totalMwHe15",
+      "label": "Total MW he15",
+      "kind": "number",
+      "value": 528,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H17",
+      "name": "heatRateHe15",
+      "label": "HR he15",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G18",
+      "name": "totalMwHe16",
+      "label": "Total MW he16",
+      "kind": "number",
+      "value": 527,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H18",
+      "name": "heatRateHe16",
+      "label": "HR he16",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G19",
+      "name": "totalMwHe17",
+      "label": "Total MW he17",
+      "kind": "number",
+      "value": 530,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H19",
+      "name": "heatRateHe17",
+      "label": "HR he17",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G20",
+      "name": "totalMwHe18",
+      "label": "Total MW he18",
+      "kind": "number",
+      "value": 533,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H20",
+      "name": "heatRateHe18",
+      "label": "HR he18",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G21",
+      "name": "totalMwHe19",
+      "label": "Total MW he19",
+      "kind": "number",
+      "value": 534,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H21",
+      "name": "heatRateHe19",
+      "label": "HR he19",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G22",
+      "name": "totalMwHe20",
+      "label": "Total MW he20",
+      "kind": "number",
+      "value": 530,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H22",
+      "name": "heatRateHe20",
+      "label": "HR he20",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G23",
+      "name": "totalMwHe21",
+      "label": "Total MW he21",
+      "kind": "number",
+      "value": 539,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H23",
+      "name": "heatRateHe21",
+      "label": "HR he21",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G24",
+      "name": "totalMwHe22",
+      "label": "Total MW he22",
+      "kind": "number",
+      "value": 537,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H24",
+      "name": "heatRateHe22",
+      "label": "HR he22",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G25",
+      "name": "totalMwHe23",
+      "label": "Total MW he23",
+      "kind": "number",
+      "value": 483,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H25",
+      "name": "heatRateHe23",
+      "label": "HR he23",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G26",
+      "name": "totalMwHe24",
+      "label": "Total MW he24",
+      "kind": "number",
+      "value": 422,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H26",
+      "name": "heatRateHe24",
+      "label": "HR he24",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G27",
+      "name": "totalMwHe1",
+      "label": "Total MW he1",
+      "kind": "number",
+      "value": 480,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H27",
+      "name": "heatRateHe1",
+      "label": "HR he1",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G28",
+      "name": "totalMwHe2",
+      "label": "Total MW he2",
+      "kind": "number",
+      "value": 480,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H28",
+      "name": "heatRateHe2",
+      "label": "HR he2",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G29",
+      "name": "totalMwHe3",
+      "label": "Total MW he3",
+      "kind": "number",
+      "value": 480,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H29",
+      "name": "heatRateHe3",
+      "label": "HR he3",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G30",
+      "name": "totalMwHe4",
+      "label": "Total MW he4",
+      "kind": "number",
+      "value": 480,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H30",
+      "name": "heatRateHe4",
+      "label": "HR he4",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     },
+     {
+      "cell": "Sheet1!G31",
+      "name": "totalMwHe5",
+      "label": "Total MW he5",
+      "kind": "number",
+      "value": 480,
+      "unit": "MW",
+      "min": 0,
+      "max": 600
+     },
+     {
+      "cell": "Sheet1!H31",
+      "name": "heatRateHe5",
+      "label": "HR he5",
+      "kind": "number",
+      "value": 7,
+      "min": 0,
+      "max": 15
+     }
+    ],
+    "outputs": [
+     {
+      "cell": "Sheet1!I34",
+      "name": "totalGasUsage",
+      "label": "Total Gas Usage"
+     },
+     {
+      "cell": "Sheet1!G33",
+      "name": "totalMwDay",
+      "label": "Total MW",
+      "unit": "MW"
+     }
+    ],
+    "blocks": [
+     {
+      "title": "Hourly gas usage",
+      "cells": [
+       "Sheet1!I8:I31"
+      ],
+      "explanation": "For each hour ending (he1 to he24), gas usage is Total MW (column G) multiplied by the heat rate HR (column H)."
+     },
+     {
+      "title": "Daily totals",
+      "cells": [
+       "Sheet1!G33",
+       "Sheet1!I34"
+      ],
+      "explanation": "G33 sums the total MW over all 24 hours; I34 sums the hourly gas usage to give the total gas usage for the day."
+     }
+    ]
+   },
+   "specWarnings": [],
+   "program": "function calculate(input) {\n  // Sheet1!G8:H31 hourly MW and heat rate, in sheet row order (he6..he24, then he1..he5)\n  const hours = [\n    [8, input.totalMwHe6, input.heatRateHe6],\n    [9, input.totalMwHe7, input.heatRateHe7],\n    [10, input.totalMwHe8, input.heatRateHe8],\n    [11, input.totalMwHe9, input.heatRateHe9],\n    [12, input.totalMwHe10, input.heatRateHe10],\n    [13, input.totalMwHe11, input.heatRateHe11],\n    [14, input.totalMwHe12, input.heatRateHe12],\n    [15, input.totalMwHe13, input.heatRateHe13],\n    [16, input.totalMwHe14, input.heatRateHe14],\n    [17, input.totalMwHe15, input.heatRateHe15],\n    [18, input.totalMwHe16, input.heatRateHe16],\n    [19, input.totalMwHe17, input.heatRateHe17],\n    [20, input.totalMwHe18, input.heatRateHe18],\n    [21, input.totalMwHe19, input.heatRateHe19],\n    [22, input.totalMwHe20, input.heatRateHe20],\n    [23, input.totalMwHe21, input.heatRateHe21],\n    [24, input.totalMwHe22, input.heatRateHe22],\n    [25, input.totalMwHe23, input.heatRateHe23],\n    [26, input.totalMwHe24, input.heatRateHe24],\n    [27, input.totalMwHe1, input.heatRateHe1],\n    [28, input.totalMwHe2, input.heatRateHe2],\n    [29, input.totalMwHe3, input.heatRateHe3],\n    [30, input.totalMwHe4, input.heatRateHe4],\n    [31, input.totalMwHe5, input.heatRateHe5]\n  ];\n  const mw = [];\n  const gas = [];\n  for (const h of hours) {\n    // Sheet1!I8:I31 gas usage = G*H\n    const g = xl.num(h[1]);\n    const r = xl.num(h[2]);\n    mw.push(g);\n    gas.push(g * r);\n  }\n  // Sheet1!G33 =SUM(G8:G32) (row 32 blank)\n  const totalMwDay = xl.sum(mw);\n  // Sheet1!I34 =SUM(I8:I33) (row 33 blank)\n  const totalGasUsage = xl.sum(gas);\n  return { totalGasUsage: totalGasUsage, totalMwDay: totalMwDay };\n}",
+   "programNotes": "Total ranges (G8:G32, I8:I33) extend past the data into blank rows, which adds nothing, so every hour is included. Gas usage is simply MW times HR per hour, with no unit conversion.",
+   "firstDraftProgram": "function calculate(input) {\n  // Sheet1!G8:H31 hourly MW and heat rate, in sheet row order (he6..he24, then he1..he5)\n  const hours = [\n    [8, input.totalMwHe6, input.heatRateHe6],\n    [9, input.totalMwHe7, input.heatRateHe7],\n    [10, input.totalMwHe8, input.heatRateHe8],\n    [11, input.totalMwHe9, input.heatRateHe9],\n    [12, input.totalMwHe10, input.heatRateHe10],\n    [13, input.totalMwHe11, input.heatRateHe11],\n    [14, input.totalMwHe12, input.heatRateHe12],\n    [15, input.totalMwHe13, input.heatRateHe13],\n    [16, input.totalMwHe14, input.heatRateHe14],\n    [17, input.totalMwHe15, input.heatRateHe15],\n    [18, input.totalMwHe16, input.heatRateHe16],\n    [19, input.totalMwHe17, input.heatRateHe17],\n    [20, input.totalMwHe18, input.heatRateHe18],\n    [21, input.totalMwHe19, input.heatRateHe19],\n    [22, input.totalMwHe20, input.heatRateHe20],\n    [23, input.totalMwHe21, input.heatRateHe21],\n    [24, input.totalMwHe22, input.heatRateHe22],\n    [25, input.totalMwHe23, input.heatRateHe23],\n    [26, input.totalMwHe24, input.heatRateHe24],\n    [27, input.totalMwHe1, input.heatRateHe1],\n    [28, input.totalMwHe2, input.heatRateHe2],\n    [29, input.totalMwHe3, input.heatRateHe3],\n    [30, input.totalMwHe4, input.heatRateHe4],\n    [31, input.totalMwHe5, input.heatRateHe5]\n  ];\n  const mw = [];\n  const gas = [];\n  for (const h of hours) {\n    // Sheet1!I8:I31 gas usage = G*H\n    const g = xl.num(h[1]);\n    const r = xl.num(h[2]);\n    mw.push(g);\n    gas.push(g * r);\n  }\n  // Sheet1!G33 =SUM(G8:G32) (row 32 blank)\n  const totalMwDay = xl.sum(mw);\n  // Sheet1!I34 =SUM(I8:I33) (row 33 blank)\n  const totalGasUsage = xl.sum(gas);\n  return { totalGasUsage: totalGasUsage, totalMwDay: totalMwDay };\n}",
+   "rounds": [
+    {
+     "round": 0,
+     "matched": 10000,
+     "total": 10000,
+     "note": "First draft (one prompt)"
+    }
+   ],
+   "proof": {
+    "total": 10000,
+    "matched": 10000,
+    "mismatched": 0,
+    "unsupported": 0,
+    "cases": [],
+    "tolerance": {
+     "abs": 0.000001,
+     "rel": 1e-9
+    },
+    "perOutput": {
+     "totalGasUsage": 0,
+     "totalMwDay": 0
+    },
+    "byKind": {
+     "observed": {
+      "total": 1,
+      "mismatched": 0
+     },
+     "edge": {
+      "total": 194,
+      "mismatched": 0
+     },
+     "random": {
+      "total": 9805,
+      "mismatched": 0
+     }
+    },
+    "unsupportedFunctions": [],
+    "ms": 11419
+   },
+   "issues": [],
+   "intentional": [],
+   "status": "proved",
+   "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+   "diff": {
+    "against": 1,
+    "total": 2000,
+    "changedShare": 0.9975,
+    "perOutput": {
+     "totalMwDay": {
+      "changedShare": 0,
+      "meanDelta": 0,
+      "maxDelta": 0
+     },
+     "totalDailyGasUsage": {
+      "changedShare": 0.9975,
+      "meanDelta": 2428.8106024999984,
+      "maxDelta": 9000
+     }
+    },
+    "segments": [
+     {
+      "input": "totalMwHe6",
+      "range": [
+       256.66,
+       400.8
+      ],
+      "changedShare": 1,
+      "cases": 400
+     },
+     {
+      "input": "totalMwHe6",
+      "range": [
+       400.8,
+       490
+      ],
+      "changedShare": 1,
+      "cases": 276
+     },
+     {
+      "input": "heatRateHe6",
+      "range": [
+       3.4,
+       6.78
+      ],
+      "changedShare": 1,
+      "cases": 400
+     },
+     {
+      "input": "heatRateHe6",
+      "range": [
+       8.51,
+       11.89
+      ],
+      "changedShare": 1,
+      "cases": 400
+     },
+     {
+      "input": "heatRateHe6",
+      "range": [
+       11.89,
+       15
+      ],
+      "changedShare": 1,
+      "cases": 401
+     }
+    ],
+    "headline": "Total Gas Usage changed for 100% of cases (average change +2,429).",
+    "inputsAdded": [],
+    "inputsRemoved": [],
+    "outputsAdded": [],
+    "outputsRemoved": [
+     "gasUsageHe6"
+    ],
+    "ms": 2047
+   },
+   "calls": [
+    {
+     "stage": "understand",
+     "model": "claude-sonnet-5-5",
+     "ms": 17035,
+     "usd": 0.039742,
+     "inputTokens": 3101,
+     "outputTokens": 3337,
+     "replayed": false
+    },
+    {
+     "stage": "translate",
+     "model": "claude-sonnet-5-5",
+     "ms": 9010,
+     "usd": 0.022174,
+     "inputTokens": 4397,
+     "outputTokens": 1320,
+     "replayed": false
+    }
+   ]
+  }
+ ],
+ "savedAt": "2026-12-02T10:49:24.538Z",
+ "featured": 5
+}

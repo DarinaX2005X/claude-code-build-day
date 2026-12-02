@@ -1,0 +1,3102 @@
+{
+ "toolId": "saved-dollar-calculator-versions",
+ "version": 2,
+ "createdAt": "2026-12-02T10:45:53.184Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.143608,
+  "inputTokens": 28201,
+  "outputTokens": 8659,
+  "cacheReadTokens": 6161,
+  "cacheWriteTokens": 0,
+  "calls": 4
+ },
+ "timing": {
+  "totalMs": 67691,
+  "stages": {
+   "parse": 38,
+   "graph": 11,
+   "understand": 22906,
+   "prepare": 677,
+   "translate": 8216,
+   "prove": 12921,
+   "repair": 14457,
+   "audit": 2908,
+   "explain": 3755,
+   "diff": 1801
+  },
+  "claudeMs": 49329
+ },
+ "workbookMeta": {
+  "fileName": "v2.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Calculator",
+    "ref": "B2:BS43",
+    "cells": 215,
+    "formulas": 41
+   },
+   {
+    "name": "Bal of Month",
+    "ref": "A1:O26",
+    "cells": 72,
+    "formulas": 18
+   },
+   {
+    "name": "You Call It",
+    "ref": "A1:I22",
+    "cells": 67,
+    "formulas": 15
+   }
+  ],
+  "formulaCells": 74,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Power Trading Calculator (Calculator, Balance of Month, You Call It)",
+  "summary": "Helps power traders derive Flat/On Peak/Off Peak bid and ask prices, quarterly weighted prices from monthly prices, balance-of-month breakeven and profit, and delivered prices with wheeling and losses.",
+  "inputs": [
+   {
+    "cell": "Calculator!D3",
+    "name": "onPeakMwh",
+    "label": "On Peak MWH",
+    "kind": "number",
+    "value": 80,
+    "unit": "MWH",
+    "min": 0,
+    "max": 800
+   },
+   {
+    "cell": "Calculator!E3",
+    "name": "onPeakBid",
+    "label": "On Peak BID",
+    "kind": "number",
+    "value": 26,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!F3",
+    "name": "onPeakAsk",
+    "label": "On Peak ASK",
+    "kind": "number",
+    "value": 105,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Calculator!D5",
+    "name": "offPeakMwh",
+    "label": "Off Peak MWH",
+    "kind": "number",
+    "value": 232,
+    "unit": "MWH",
+    "min": 0,
+    "max": 500
+   },
+   {
+    "cell": "Calculator!E5",
+    "name": "offPeakBid",
+    "label": "Off Peak BID",
+    "kind": "number",
+    "value": 19,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!F5",
+    "name": "offPeakAsk",
+    "label": "Off Peak ASK",
+    "kind": "number",
+    "value": 48.5,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!D13",
+    "name": "onPeakMwh2",
+    "label": "On Peak MWH (flat split)",
+    "kind": "number",
+    "value": 16,
+    "unit": "MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!E13",
+    "name": "onPeakBid2",
+    "label": "On Peak BID (flat split)",
+    "kind": "number",
+    "value": 20,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!F13",
+    "name": "onPeakAsk2",
+    "label": "On Peak ASK (flat split)",
+    "kind": "number",
+    "value": 25.25,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!D15",
+    "name": "flatMwh2",
+    "label": "Flat MWH",
+    "kind": "number",
+    "value": 40,
+    "unit": "MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!E15",
+    "name": "flatBid2",
+    "label": "Flat BID",
+    "kind": "number",
+    "value": 15.5,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!F15",
+    "name": "flatAsk2",
+    "label": "Flat ASK",
+    "kind": "number",
+    "value": 20,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!D23",
+    "name": "flatMwh3",
+    "label": "Flat MWH",
+    "kind": "number",
+    "value": 744,
+    "unit": "MWH",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "cell": "Calculator!E23",
+    "name": "flatBid3",
+    "label": "Flat BID",
+    "kind": "number",
+    "value": 14.3,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!F23",
+    "name": "flatAsk3",
+    "label": "Flat ASK",
+    "kind": "number",
+    "value": 22.5,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!D25",
+    "name": "offPeakMwh3",
+    "label": "Off Peak MWH",
+    "kind": "number",
+    "value": 312,
+    "unit": "MWH",
+    "min": 0,
+    "max": 800
+   },
+   {
+    "cell": "Calculator!E25",
+    "name": "offPeakBid3",
+    "label": "Off Peak BID",
+    "kind": "number",
+    "value": 12.3,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!F25",
+    "name": "offPeakAsk3",
+    "label": "Off Peak ASK",
+    "kind": "number",
+    "value": 13,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Calculator!B39",
+    "name": "priceJuly",
+    "label": "July price",
+    "kind": "number",
+    "value": 52,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Calculator!C39",
+    "name": "priceAugust",
+    "label": "August price",
+    "kind": "number",
+    "value": 61,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Calculator!D39",
+    "name": "priceSeptember",
+    "label": "September price",
+    "kind": "number",
+    "value": 50,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Calculator!G39",
+    "name": "priceOctober",
+    "label": "October price",
+    "kind": "number",
+    "value": 37,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Calculator!H39",
+    "name": "priceNovember",
+    "label": "November price",
+    "kind": "number",
+    "value": 35,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Calculator!I39",
+    "name": "priceDecember",
+    "label": "December price",
+    "kind": "number",
+    "value": 36,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Calculator!L39",
+    "name": "priceJanuary",
+    "label": "January price",
+    "kind": "number",
+    "value": 39.25,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Calculator!M39",
+    "name": "priceFebruary",
+    "label": "February price",
+    "kind": "number",
+    "value": 37,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Calculator!N39",
+    "name": "priceMarch",
+    "label": "March price",
+    "kind": "number",
+    "value": 36.5,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Calculator!Q39",
+    "name": "priceApril",
+    "label": "April price",
+    "kind": "number",
+    "value": 38,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Calculator!R39",
+    "name": "priceMay",
+    "label": "May price",
+    "kind": "number",
+    "value": 35,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Calculator!S39",
+    "name": "priceJune",
+    "label": "June price",
+    "kind": "number",
+    "value": 45,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Bal of Month!D4",
+    "name": "buyDays",
+    "label": "Buy days",
+    "kind": "integer",
+    "value": 25,
+    "unit": "days",
+    "min": 0,
+    "max": 31
+   },
+   {
+    "cell": "Bal of Month!F4",
+    "name": "buyPrice",
+    "label": "Buy price",
+    "kind": "number",
+    "value": 33.25,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Bal of Month!D6",
+    "name": "sellDays",
+    "label": "Sell days",
+    "kind": "integer",
+    "value": 12,
+    "unit": "days",
+    "min": 0,
+    "max": 31
+   },
+   {
+    "cell": "Bal of Month!F6",
+    "name": "sellPrice",
+    "label": "Sell price",
+    "kind": "number",
+    "value": 31,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Bal of Month!F11",
+    "name": "profitPrice",
+    "label": "Price to show profit",
+    "kind": "number",
+    "value": 65,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "You Call It!D2",
+    "name": "hlhDays16",
+    "label": "# of HLH Days (16 Hr)",
+    "kind": "integer",
+    "value": 4,
+    "unit": "days",
+    "min": 0,
+    "max": 31
+   },
+   {
+    "cell": "You Call It!D3",
+    "name": "llhDays16",
+    "label": "# of LLH Days (16 Hr)",
+    "kind": "integer",
+    "value": 1,
+    "unit": "days",
+    "min": 0,
+    "max": 31
+   },
+   {
+    "cell": "You Call It!D4",
+    "name": "hlhPrice16",
+    "label": "Price for HLH",
+    "kind": "number",
+    "value": 21.5,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "You Call It!E4",
+    "name": "hlhWheeling16",
+    "label": "Wheeling HLH",
+    "kind": "number",
+    "value": 2,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "You Call It!F4",
+    "name": "hlhLosses16",
+    "label": "Losses HLH",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "You Call It!D5",
+    "name": "llhPrice16",
+    "label": "Price for LLH",
+    "kind": "number",
+    "value": 15.5,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "You Call It!E5",
+    "name": "llhWheeling16",
+    "label": "Wheeling LLH",
+    "kind": "number",
+    "value": 1.4,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "You Call It!F5",
+    "name": "llhLosses16",
+    "label": "Losses LLH",
+    "kind": "percent",
+    "value": 0.03,
+    "unit": "%",
+    "min": 0,
+    "max": 0.1
+   },
+   {
+    "cell": "You Call It!D10",
+    "name": "hlhDays24",
+    "label": "# of HLH Days (24 Hr)",
+    "kind": "integer",
+    "value": 22,
+    "unit": "days",
+    "min": 0,
+    "max": 31
+   },
+   {
+    "cell": "You Call It!D11",
+    "name": "llhDays24",
+    "label": "# of LLH Days (24 Hr)",
+    "kind": "integer",
+    "value": 4,
+    "unit": "days",
+    "min": 0,
+    "max": 31
+   },
+   {
+    "cell": "You Call It!D12",
+    "name": "hlhPrice24",
+    "label": "Price for HLH",
+    "kind": "number",
+    "value": 23,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "You Call It!D13",
+    "name": "llh16Price24",
+    "label": "Price for 16 LLH",
+    "kind": "number",
+    "value": 15,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "You Call It!D14",
+    "name": "llh8Price24",
+    "label": "Price for 8 LLH",
+    "kind": "number",
+    "value": 13.25,
+    "unit": "$/MWH",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "You Call It!D20",
+    "name": "kwMonthPrice",
+    "label": "KW Month Price",
+    "kind": "number",
+    "value": 2.5,
+    "unit": "$/kW-month",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "You Call It!D21",
+    "name": "hoursPerMonth",
+    "label": "# of hrs/month",
+    "kind": "number",
+    "value": 733,
+    "unit": "hours",
+    "min": 600,
+    "max": 744
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Calculator!E7",
+    "name": "flatBid",
+    "label": "Flat BID",
+    "unit": "$/MWH"
+   },
+   {
+    "cell": "Calculator!F7",
+    "name": "flatAsk",
+    "label": "Flat ASK",
+    "unit": "$/MWH"
+   },
+   {
+    "cell": "Calculator!C43",
+    "name": "q3Price",
+    "label": "Q3 price",
+    "unit": "$/MWH"
+   },
+   {
+    "cell": "Calculator!H43",
+    "name": "q4Price",
+    "label": "Q4 price",
+    "unit": "$/MWH"
+   },
+   {
+    "cell": "Calculator!M43",
+    "name": "q1Price",
+    "label": "Q1 price",
+    "unit": "$/MWH"
+   },
+   {
+    "cell": "Calculator!R43",
+    "name": "q2Price",
+    "label": "Q2 price",
+    "unit": "$/MWH"
+   },
+   {
+    "cell": "Bal of Month!D12",
+    "name": "balanceProfit",
+    "label": "Profit/loss to show profit",
+    "unit": "USD"
+   },
+   {
+    "cell": "You Call It!G6",
+    "name": "deliveredPrice16",
+    "label": "Delivered Price (16 Hr)",
+    "unit": "$/MWH"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Flat price from On/Off Peak",
+    "cells": [
+     "Calculator!D7:F7"
+    ],
+    "explanation": "Combines On Peak and Off Peak bid and ask prices into a MWH-weighted Flat price."
+   },
+   {
+    "title": "Implied Off Peak / On Peak prices",
+    "cells": [
+     "Calculator!D17:F17",
+     "Calculator!D27:F27"
+    ],
+    "explanation": "Backs out the Off Peak (or On Peak) price from a Flat price and the other component, weighted by MWH."
+   },
+   {
+    "title": "Hours and quarter totals",
+    "cells": [
+     "Calculator!P11:S11",
+     "Calculator!N17:S17",
+     "Calculator!N23:P23",
+     "Calculator!O27:S29"
+    ],
+    "explanation": "Sums HLH and LLH hours into flat hours per month and quarter, deriving LLH hours as flat minus HLH."
+   },
+   {
+    "title": "Quarterly price",
+    "cells": [
+     "Calculator!C43",
+     "Calculator!H43",
+     "Calculator!M43",
+     "Calculator!R43"
+    ],
+    "explanation": "Weights the monthly prices by HLH hours to give Q3, Q4, Q1 and Q2 prices."
+   },
+   {
+    "title": "Balance of month",
+    "cells": [
+     "Bal of Month!C9:F9",
+     "Bal of Month!C11:D12",
+     "Bal of Month!L9:O9",
+     "Bal of Month!L11:M12",
+     "Bal of Month!C23:F23",
+     "Bal of Month!C25:D26"
+    ],
+    "explanation": "Nets buy and sell days to find the breakeven price and the remaining position, then values profit or loss at the target price for a 25 MW block of 16-hour days."
+   },
+   {
+    "title": "Delivered price with wheeling and losses",
+    "cells": [
+     "You Call It!G4:G5",
+     "You Call It!D6:G6",
+     "You Call It!G12:G14"
+    ],
+    "explanation": "Adds wheeling to the price and grosses up for losses, then weights by days and hours."
+   },
+   {
+    "title": "24 hour flat and off peak prices",
+    "cells": [
+     "You Call It!D15:G16"
+    ],
+    "explanation": "Weights HLH and LLH prices by hours to get flat and off peak prices, with and without delivery costs."
+   },
+   {
+    "title": "KW month conversion",
+    "cells": [
+     "You Call It!G21",
+     "You Call It!D22"
+    ],
+    "explanation": "Converts a kW-month price to $/MWH using hours per month; G21 computes hours from days."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Each output is computed on its own so a #DIV/0! in one does not blank the others\n  function safe(fn) {\n    try {\n      return fn();\n    } catch (e) {\n      return { error: \"#DIV/0!\", type: \"DIV_BY_ZERO\" };\n    }\n  }\n\n  // Calculator!D7 total flat MWH\n  const flatMwh = input.onPeakMwh + input.offPeakMwh;\n  // Calculator!E7 flat bid weighted by MWH\n  const flatBid = safe(() => input.onPeakBid * xl.div(input.onPeakMwh, flatMwh) + input.offPeakBid * xl.div(input.offPeakMwh, flatMwh));\n  // Calculator!F7 flat ask weighted by MWH\n  const flatAsk = safe(() => input.onPeakAsk * xl.div(input.onPeakMwh, flatMwh) + input.offPeakAsk * xl.div(input.offPeakMwh, flatMwh));\n\n  // Calculator!N15:S15 HLH hours (constants)\n  const hlhA = [416, 384, 416, 416, 416, 400];\n  // Calculator!N21:S21 HLH hours (constants)\n  const hlhB = [416, 432, 384, 432, 400, 400];\n\n  // Calculator!C43 Q3 price (denominator is constant, never zero)\n  const q3Price = (hlhB[0] * input.priceJuly + hlhB[1] * input.priceAugust + hlhB[2] * input.priceSeptember) / (hlhB[0] + hlhB[1] + hlhB[2]);\n  // Calculator!H43 Q4 price\n  const q4Price = (hlhB[3] * input.priceOctober + hlhB[4] * input.priceNovember + hlhB[5] * input.priceDecember) / (hlhB[3] + hlhB[4] + hlhB[5]);\n  // Calculator!M43 Q1 price\n  const q1Price = (hlhA[0] * input.priceJanuary + hlhA[1] * input.priceFebruary + hlhA[2] * input.priceMarch) / (hlhA[0] + hlhA[1] + hlhA[2]);\n  // Calculator!R43 Q2 price\n  const q2Price = (hlhA[3] * input.priceApril + hlhA[4] * input.priceMay + hlhA[5] * input.priceJune) / (hlhA[3] + hlhA[4] + hlhA[5]);\n\n  // Bal of Month!C9 action to breakeven\n  const action = input.buyDays > input.sellDays ? \"Sell\" : \"Buy\";\n  // Bal of Month!D9 net days\n  const netDays = Math.abs(input.buyDays - input.sellDays);\n  // Bal of Month!F9 breakeven price\n  const balanceProfit = safe(() => {\n    const breakeven = (input.buyDays - input.sellDays === 0) ? 0 : Math.abs(xl.div(input.buyDays * 16 * input.buyPrice - input.sellDays * 16 * input.sellPrice, netDays * 16));\n    // Bal of Month!D12 profit/loss at target price\n    return action === \"Buy\" ? (breakeven - input.profitPrice) * netDays * 16 * 25 : (breakeven - input.profitPrice) * netDays * 16 * 25 * -1;\n  });\n\n  // You Call It!G4 HLH delivered with losses\n  const g4 = (input.hlhPrice16 + input.hlhWheeling16) * input.hlhLosses16 + (input.hlhPrice16 + input.hlhWheeling16);\n  // You Call It!G5 LLH delivered with losses\n  const g5 = (input.llhPrice16 + input.llhWheeling16) * input.llhLosses16 + (input.llhPrice16 + input.llhWheeling16);\n  // You Call It!G6 delivered price weighted by days and hours\n  const deliveredPrice16 = safe(() => xl.div(input.hlhDays16 * 16 * g4 + input.llhDays16 * 16 * g5, (input.hlhDays16 + input.llhDays16) * 16));\n\n  return { flatBid, flatAsk, q3Price, q4Price, q1Price, q2Price, balanceProfit, deliveredPrice16 };\n}",
+ "programNotes": "The quarterly prices divide by constant hour totals so they never error, and each output now catches its own #DIV/0! instead of one error blanking every output.",
+ "firstDraftProgram": "function calculate(input) {\n  // Calculator!D7 total flat MWH\n  const flatMwh = input.onPeakMwh + input.offPeakMwh;\n  // Calculator!E7 flat bid weighted by MWH\n  const flatBid = input.onPeakBid * xl.div(input.onPeakMwh, flatMwh) + input.offPeakBid * xl.div(input.offPeakMwh, flatMwh);\n  // Calculator!F7 flat ask weighted by MWH\n  const flatAsk = input.onPeakAsk * xl.div(input.onPeakMwh, flatMwh) + input.offPeakAsk * xl.div(input.offPeakMwh, flatMwh);\n\n  // Calculator!N15:S15 HLH hours (constants)\n  const hlhA = [416, 384, 416, 416, 416, 400];\n  // Calculator!N21:S21 HLH hours (constants)\n  const hlhB = [416, 432, 384, 432, 400, 400];\n\n  // Calculator!C43 Q3 price (weighted by row 21 hours)\n  const q3Price = xl.div(hlhB[0] * input.priceJuly + hlhB[1] * input.priceAugust + hlhB[2] * input.priceSeptember, hlhB[0] + hlhB[1] + hlhB[2]);\n  // Calculator!H43 Q4 price\n  const q4Price = xl.div(hlhB[3] * input.priceOctober + hlhB[4] * input.priceNovember + hlhB[5] * input.priceDecember, hlhB[3] + hlhB[4] + hlhB[5]);\n  // Calculator!M43 Q1 price (weighted by row 15 hours)\n  const q1Price = xl.div(hlhA[0] * input.priceJanuary + hlhA[1] * input.priceFebruary + hlhA[2] * input.priceMarch, hlhA[0] + hlhA[1] + hlhA[2]);\n  // Calculator!R43 Q2 price\n  const q2Price = xl.div(hlhA[3] * input.priceApril + hlhA[4] * input.priceMay + hlhA[5] * input.priceJune, hlhA[3] + hlhA[4] + hlhA[5]);\n\n  // Bal of Month!C9 action to breakeven\n  const action = input.buyDays > input.sellDays ? \"Sell\" : \"Buy\";\n  // Bal of Month!D9 net days\n  const netDays = Math.abs(input.buyDays - input.sellDays);\n  // Bal of Month!F9 breakeven price\n  const breakeven = (input.buyDays - input.sellDays === 0) ? 0 : Math.abs(xl.div(input.buyDays * 16 * input.buyPrice - input.sellDays * 16 * input.sellPrice, netDays * 16));\n  // Bal of Month!D12 profit/loss at target price\n  const balanceProfit = action === \"Buy\" ? (breakeven - input.profitPrice) * netDays * 16 * 25 : (breakeven - input.profitPrice) * netDays * 16 * 25 * -1;\n\n  // You Call It!G4 HLH delivered with losses\n  const g4 = (input.hlhPrice16 + input.hlhWheeling16) * input.hlhLosses16 + (input.hlhPrice16 + input.hlhWheeling16);\n  // You Call It!G5 LLH delivered with losses\n  const g5 = (input.llhPrice16 + input.llhWheeling16) * input.llhLosses16 + (input.llhPrice16 + input.llhWheeling16);\n  // You Call It!G6 delivered price weighted by days and hours\n  const deliveredPrice16 = xl.div(input.hlhDays16 * 16 * g4 + input.llhDays16 * 16 * g5, (input.hlhDays16 + input.llhDays16) * 16);\n\n  return { flatBid, flatAsk, q3Price, q4Price, q1Price, q2Price, balanceProfit, deliveredPrice16 };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 9996,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 10000,
+   "total": 10000,
+   "note": "The quarterly prices divide by constant hour totals so they never error, and each output now catches its own #DIV/0! instead of one error blanking every output."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "flatBid": 0,
+   "flatAsk": 0,
+   "q3Price": 0,
+   "q4Price": 0,
+   "q1Price": 0,
+   "q2Price": 0,
+   "balanceProfit": 0,
+   "deliveredPrice16": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 199,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9800,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 5463
+ },
+ "issues": [
+  {
+   "id": "hardcoded-in-formula-run:Calculator!Q23",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Calculator!Q23",
+   "severity": "risk",
+   "evidence": "Calculator!Q23 holds the typed number 745, while the cells before it in the row calculate it with a formula. The same formula here (=SUM(Q21:Q22)) would give 745 (the same today, but it will not update when inputs change). The same pattern repeats in 1 more cell(s): Calculator!R23.",
+   "fix": {
+    "cell": "Calculator!Q23",
+    "formula": "SUM(Q21:Q22)"
+   },
+   "cells": [
+    "Calculator!Q23",
+    "Calculator!R23"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "flatBid": 0,
+     "flatAsk": 0,
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "balanceProfit": 0,
+     "deliveredPrice16": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "FLAT hours typed instead of summed",
+   "why": "Q23 holds a typed 745 where its neighbours use SUM(Q21:Q22); it matches today but will not update, and R23 (720) feeds the quarter total in Q29 the same way.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "sum-misses-row:Calculator!P11",
+   "kind": "sum-misses-row",
+   "cell": "Calculator!P11",
+   "severity": "money",
+   "evidence": "Calculator!P11 adds up P9:P10, but Calculator!P8 right above it holds 36770 and is left out. Total now 720; including it gives 37490. The same pattern repeats in 12 more cell(s): Calculator!Q11, Calculator!R11, Calculator!S11, Calculator!N17, Calculator!O17, Calculator!P17, Calculator!Q17, Calculator!R17 and 4 more.",
+   "fix": {
+    "cell": "Calculator!P11",
+    "formula": "SUM(P8:P10)"
+   },
+   "cells": [
+    "Calculator!P11",
+    "Calculator!Q11",
+    "Calculator!R11",
+    "Calculator!S11",
+    "Calculator!N17",
+    "Calculator!O17",
+    "Calculator!P17",
+    "Calculator!Q17",
+    "Calculator!R17",
+    "Calculator!S17",
+    "Calculator!N23",
+    "Calculator!O23",
+    "Calculator!P23"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "flatBid": 0,
+     "flatAsk": 0,
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "balanceProfit": 0,
+     "deliveredPrice16": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "FLAT total sums only on/off-peak hours",
+   "why": "P11 adds the two hour rows P9:P10 (720 hours), while P8 above holds 36770, which looks like a price rather than hours, so adding it would corrupt the hours total.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:Bal of Month!F11",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Bal of Month!F11",
+   "severity": "money",
+   "evidence": "Bal of Month!F11 holds the typed number 65, while the cells before it in the row calculate it with a formula. The same formula here (=F9) would give 35.326923077. The same pattern repeats in 2 more cell(s): Bal of Month!O11, Bal of Month!F25.",
+   "fix": {
+    "cell": "Bal of Month!F11",
+    "formula": "F9"
+   },
+   "cells": [
+    "Bal of Month!F11",
+    "Bal of Month!O11",
+    "Bal of Month!F25"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "flatBid": 0,
+     "flatAsk": 0,
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "balanceProfit": 0,
+     "deliveredPrice16": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Typed exit price is a user input",
+   "why": "F11 (65) is the price the trader enters to test profit in D12, so it is meant to be typed rather than copied from F9's breakeven (35.326923077).",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "diff": {
+  "against": 1,
+  "total": 2000,
+  "changedShare": 0.999,
+  "perOutput": {
+   "q3Price": {
+    "changedShare": 0.9985,
+    "meanDelta": 0.07468350587799813,
+    "maxDelta": 5.104675320000013
+   },
+   "q4Price": {
+    "changedShare": 0.9985,
+    "meanDelta": 0.08406854506249968,
+    "maxDelta": -3.0308441599999867
+   },
+   "q1Price": {
+    "changedShare": 0.999,
+    "meanDelta": 57.37415149380011,
+    "maxDelta": 125
+   },
+   "q2Price": {
+    "changedShare": 0.9985,
+    "meanDelta": -0.03649084415499966,
+    "maxDelta": -5.09402596999999
+   },
+   "flatBid": {
+    "changedShare": 0,
+    "meanDelta": 0,
+    "maxDelta": 0
+   },
+   "flatAsk": {
+    "changedShare": 0,
+    "meanDelta": 0,
+    "maxDelta": 0
+   }
+  },
+  "segments": [
+   {
+    "input": "onPeakMwh",
+    "range": [
+     60.1,
+     240.17
+    ],
+    "changedShare": 1,
+    "cases": 400
+   },
+   {
+    "input": "onPeakMwh",
+    "range": [
+     240.17,
+     436.72
+    ],
+    "changedShare": 1,
+    "cases": 400
+   },
+   {
+    "input": "onPeakMwh",
+    "range": [
+     436.72,
+     616.77
+    ],
+    "changedShare": 1,
+    "cases": 400
+   },
+   {
+    "input": "onPeakMwh",
+    "range": [
+     616.77,
+     800
+    ],
+    "changedShare": 1,
+    "cases": 401
+   },
+   {
+    "input": "onPeakBid",
+    "range": [
+     71,
+     137.41
+    ],
+    "changedShare": 1,
+    "cases": 402
+   }
+  ],
+  "headline": "Q1 price changed for 100% of cases (average change +57.37).",
+  "inputsAdded": [
+   "onPeakMwh2",
+   "flatMwh2",
+   "flatMwh3",
+   "offPeakMwh3",
+   "buyPrice",
+   "sellPrice",
+   "profitPrice"
+  ],
+  "inputsRemoved": [
+   "onPeakHours2",
+   "flatHours2",
+   "flatHours3",
+   "offPeakHours3",
+   "buyPrice1",
+   "sellPrice1",
+   "profitPrice1",
+   "buyDays2",
+   "buyPrice2",
+   "sellDays2",
+   "sellPrice2",
+   "profitPrice2",
+   "buyDays3",
+   "buyPrice3",
+   "sellDays3",
+   "sellPrice3",
+   "profitPrice3",
+   "hlhWheeling24",
+   "hlhLosses24",
+   "llh16Wheeling24",
+   "llh16Losses24",
+   "llh8Wheeling24",
+   "llh8Losses24",
+   "daysPerMonth"
+  ],
+  "outputsAdded": [
+   "balanceProfit",
+   "deliveredPrice16"
+  ],
+  "outputsRemoved": [
+   "balanceProfit1",
+   "deliveredFlatPrice"
+  ],
+  "ms": 1784
+ },
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 22906,
+   "usd": 0.06465,
+   "inputTokens": 9750,
+   "outputTokens": 4498,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 8215,
+   "usd": 0.025948,
+   "inputTokens": 5274,
+   "outputTokens": 1522,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 14456,
+   "usd": 0.043888,
+   "inputTokens": 10410,
+   "outputTokens": 2289,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 3752,
+   "usd": 0.009122,
+   "inputTokens": 2767,
+   "outputTokens": 350,
+   "replayed": false
+  }
+ ],
+ "versions": [
+  {
+   "toolId": "saved-dollar-calculator-versions",
+   "version": 1,
+   "createdAt": "2026-12-02T10:44:47.293Z",
+   "source": "saved",
+   "claudeMode": "live",
+   "models": {
+    "understand": "claude-sonnet-5-5",
+    "translate": "claude-sonnet-5-5",
+    "repair": "claude-sonnet-5-5",
+    "triage": "claude-sonnet-5-5"
+   },
+   "cost": {
+    "usd": 0.197038,
+    "inputTokens": 38342,
+    "outputTokens": 11956,
+    "cacheReadTokens": 7944,
+    "cacheWriteTokens": 0,
+    "calls": 5
+   },
+   "timing": {
+    "totalMs": 158332,
+    "stages": {
+     "parse": 151,
+     "graph": 45,
+     "understand": 31086,
+     "prepare": 3122,
+     "translate": 10733,
+     "prove": 80672,
+     "repair": 28577,
+     "audit": 1536,
+     "explain": 2262
+    },
+    "claudeMs": 72615
+   },
+   "workbookMeta": {
+    "fileName": "v1.xlsx",
+    "format": "xlsx",
+    "sheets": [
+     {
+      "name": "Calculator",
+      "ref": "B2:BS43",
+      "cells": 215,
+      "formulas": 28
+     },
+     {
+      "name": "Bal of Month",
+      "ref": "A1:O26",
+      "cells": 72,
+      "formulas": 18
+     },
+     {
+      "name": "You Call It",
+      "ref": "A1:I22",
+      "cells": 67,
+      "formulas": 15
+     }
+    ],
+    "formulaCells": 61,
+    "flags": {
+     "macros": false,
+     "externalLinks": [],
+     "hiddenSheets": [],
+     "noFormulas": false
+    },
+    "warnings": []
+   },
+   "spec": {
+    "title": "Power Trading Calculator (Peak/Off-Peak Prices, Quarterly Prices, Balance of Month, You Call It)",
+    "summary": "Calculates power product prices for energy traders: flat, on-peak and off-peak bid/ask conversions, quarterly weighted prices from monthly prices, balance-of-month buy/sell breakeven and profit, and delivered prices with wheeling and losses.",
+    "inputs": [
+     {
+      "cell": "Calculator!D3",
+      "name": "onPeakMwh",
+      "label": "On Peak MWH",
+      "kind": "number",
+      "value": 32,
+      "unit": "MWH",
+      "min": 0,
+      "max": 800
+     },
+     {
+      "cell": "Calculator!E3",
+      "name": "onPeakBid",
+      "label": "On Peak BID",
+      "kind": "number",
+      "value": 150,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 300
+     },
+     {
+      "cell": "Calculator!F3",
+      "name": "onPeakAsk",
+      "label": "On Peak ASK",
+      "kind": "number",
+      "value": 180,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 300
+     },
+     {
+      "cell": "Calculator!D5",
+      "name": "offPeakMwh",
+      "label": "Off Peak MWH",
+      "kind": "number",
+      "value": 72,
+      "unit": "MWH",
+      "min": 0,
+      "max": 800
+     },
+     {
+      "cell": "Calculator!E5",
+      "name": "offPeakBid",
+      "label": "Off Peak BID",
+      "kind": "number",
+      "value": 85,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 300
+     },
+     {
+      "cell": "Calculator!F5",
+      "name": "offPeakAsk",
+      "label": "Off Peak ASK",
+      "kind": "number",
+      "value": 125,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 300
+     },
+     {
+      "cell": "Calculator!D13",
+      "name": "onPeakHours2",
+      "label": "On Peak MWH (block 2)",
+      "kind": "number",
+      "value": 432,
+      "unit": "MWH",
+      "min": 0,
+      "max": 800
+     },
+     {
+      "cell": "Calculator!E13",
+      "name": "onPeakBid2",
+      "label": "On Peak BID (block 2)",
+      "kind": "number",
+      "value": 15.75,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!F13",
+      "name": "onPeakAsk2",
+      "label": "On Peak ASK (block 2)",
+      "kind": "number",
+      "value": 25.25,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!D15",
+      "name": "flatHours2",
+      "label": "Flat MWH (block 2)",
+      "kind": "number",
+      "value": 744,
+      "unit": "MWH",
+      "min": 0,
+      "max": 800
+     },
+     {
+      "cell": "Calculator!E15",
+      "name": "flatBid2",
+      "label": "Flat BID (block 2)",
+      "kind": "number",
+      "value": 14.5,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!F15",
+      "name": "flatAsk2",
+      "label": "Flat ASK (block 2)",
+      "kind": "number",
+      "value": 20,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!D23",
+      "name": "flatHours3",
+      "label": "Flat MWH (block 3)",
+      "kind": "number",
+      "value": 744,
+      "unit": "MWH",
+      "min": 0,
+      "max": 800
+     },
+     {
+      "cell": "Calculator!E23",
+      "name": "flatBid3",
+      "label": "Flat BID (block 3)",
+      "kind": "number",
+      "value": 14.3,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!F23",
+      "name": "flatAsk3",
+      "label": "Flat ASK (block 3)",
+      "kind": "number",
+      "value": 22.5,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!D25",
+      "name": "offPeakHours3",
+      "label": "Off Peak MWH (block 3)",
+      "kind": "number",
+      "value": 312,
+      "unit": "MWH",
+      "min": 0,
+      "max": 800
+     },
+     {
+      "cell": "Calculator!E25",
+      "name": "offPeakBid3",
+      "label": "Off Peak BID (block 3)",
+      "kind": "number",
+      "value": 12.3,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!F25",
+      "name": "offPeakAsk3",
+      "label": "Off Peak ASK (block 3)",
+      "kind": "number",
+      "value": 13,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!B39",
+      "name": "priceJuly",
+      "label": "July",
+      "kind": "number",
+      "value": 156,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Calculator!C39",
+      "name": "priceAugust",
+      "label": "August",
+      "kind": "number",
+      "value": 171,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Calculator!D39",
+      "name": "priceSeptember",
+      "label": "September",
+      "kind": "number",
+      "value": 151,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Calculator!G39",
+      "name": "priceOctober",
+      "label": "October",
+      "kind": "number",
+      "value": 134,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Calculator!H39",
+      "name": "priceNovember",
+      "label": "November",
+      "kind": "number",
+      "value": 100,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Calculator!I39",
+      "name": "priceDecember",
+      "label": "December",
+      "kind": "number",
+      "value": 75,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Calculator!L39",
+      "name": "priceJanuary",
+      "label": "January",
+      "kind": "number",
+      "value": 120,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Calculator!M39",
+      "name": "priceFebruary",
+      "label": "February",
+      "kind": "number",
+      "value": 79,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Calculator!N39",
+      "name": "priceMarch",
+      "label": "March",
+      "kind": "number",
+      "value": 79,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Calculator!Q39",
+      "name": "priceApril",
+      "label": "April",
+      "kind": "number",
+      "value": 60,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Calculator!R39",
+      "name": "priceMay",
+      "label": "May",
+      "kind": "number",
+      "value": 52,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Calculator!S39",
+      "name": "priceJune",
+      "label": "June",
+      "kind": "number",
+      "value": 54,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Bal of Month!D4",
+      "name": "buyDays1",
+      "label": "Buy days",
+      "kind": "integer",
+      "value": 9,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "Bal of Month!F4",
+      "name": "buyPrice1",
+      "label": "Buy at",
+      "kind": "number",
+      "value": 215,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Bal of Month!D6",
+      "name": "sellDays1",
+      "label": "Sell days",
+      "kind": "integer",
+      "value": 3,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "Bal of Month!F6",
+      "name": "sellPrice1",
+      "label": "Sell at",
+      "kind": "number",
+      "value": 190,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Bal of Month!F11",
+      "name": "profitPrice1",
+      "label": "To show profit at",
+      "kind": "number",
+      "value": 65,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Bal of Month!M4",
+      "name": "buyDays2",
+      "label": "Buy days (case 2)",
+      "kind": "integer",
+      "value": 1,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "Bal of Month!O4",
+      "name": "buyPrice2",
+      "label": "Buy at (case 2)",
+      "kind": "number",
+      "value": 100,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Bal of Month!M6",
+      "name": "sellDays2",
+      "label": "Sell days (case 2)",
+      "kind": "integer",
+      "value": 19,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "Bal of Month!O6",
+      "name": "sellPrice2",
+      "label": "Sell at (case 2)",
+      "kind": "number",
+      "value": 47,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Bal of Month!O11",
+      "name": "profitPrice2",
+      "label": "To show profit at (case 2)",
+      "kind": "number",
+      "value": 45.5,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 400
+     },
+     {
+      "cell": "Bal of Month!D18",
+      "name": "buyDays3",
+      "label": "Buy days (case 3)",
+      "kind": "integer",
+      "value": 20,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "Bal of Month!F18",
+      "name": "buyPrice3",
+      "label": "Buy at (case 3)",
+      "kind": "number",
+      "value": 33.75,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Bal of Month!D20",
+      "name": "sellDays3",
+      "label": "Sell days (case 3)",
+      "kind": "integer",
+      "value": 2,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "Bal of Month!F20",
+      "name": "sellPrice3",
+      "label": "Sell at (case 3)",
+      "kind": "number",
+      "value": 20,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Bal of Month!F25",
+      "name": "profitPrice3",
+      "label": "To show profit at (case 3)",
+      "kind": "number",
+      "value": 33,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "You Call It!D2",
+      "name": "hlhDays16",
+      "label": "# of HLH Days (16 Hr)",
+      "kind": "integer",
+      "value": 4,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "You Call It!D3",
+      "name": "llhDays16",
+      "label": "# of LLH Days (16 Hr)",
+      "kind": "integer",
+      "value": 1,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "You Call It!D4",
+      "name": "hlhPrice16",
+      "label": "Price for HLH (16 Hr)",
+      "kind": "number",
+      "value": 21.5,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "You Call It!E4",
+      "name": "hlhWheeling16",
+      "label": "Wheeling HLH (16 Hr)",
+      "kind": "number",
+      "value": 2,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 10
+     },
+     {
+      "cell": "You Call It!F4",
+      "name": "hlhLosses16",
+      "label": "Losses HLH (16 Hr)",
+      "kind": "percent",
+      "value": 0.03,
+      "unit": "%",
+      "min": 0,
+      "max": 0.1
+     },
+     {
+      "cell": "You Call It!D5",
+      "name": "llhPrice16",
+      "label": "Price for LLH (16 Hr)",
+      "kind": "number",
+      "value": 15.5,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "You Call It!E5",
+      "name": "llhWheeling16",
+      "label": "Wheeling LLH (16 Hr)",
+      "kind": "number",
+      "value": 1.4,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 10
+     },
+     {
+      "cell": "You Call It!F5",
+      "name": "llhLosses16",
+      "label": "Losses LLH (16 Hr)",
+      "kind": "percent",
+      "value": 0.03,
+      "unit": "%",
+      "min": 0,
+      "max": 0.1
+     },
+     {
+      "cell": "You Call It!D10",
+      "name": "hlhDays24",
+      "label": "# of HLH Days (24 Hr)",
+      "kind": "integer",
+      "value": 22,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "You Call It!D11",
+      "name": "llhDays24",
+      "label": "# of LLH Days (24 Hr)",
+      "kind": "integer",
+      "value": 4,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "You Call It!D12",
+      "name": "hlhPrice24",
+      "label": "Price for HLH (24 Hr)",
+      "kind": "number",
+      "value": 23,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "You Call It!E12",
+      "name": "hlhWheeling24",
+      "label": "Wheeling HLH (24 Hr)",
+      "kind": "number",
+      "value": 1.75,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 10
+     },
+     {
+      "cell": "You Call It!F12",
+      "name": "hlhLosses24",
+      "label": "Losses HLH (24 Hr)",
+      "kind": "percent",
+      "value": 0.025,
+      "unit": "%",
+      "min": 0,
+      "max": 0.1
+     },
+     {
+      "cell": "You Call It!D13",
+      "name": "llh16Price24",
+      "label": "Price for 16 LLH",
+      "kind": "number",
+      "value": 15,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "You Call It!E13",
+      "name": "llh16Wheeling24",
+      "label": "Wheeling 16 LLH",
+      "kind": "number",
+      "value": 1.25,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 10
+     },
+     {
+      "cell": "You Call It!F13",
+      "name": "llh16Losses24",
+      "label": "Losses 16 LLH",
+      "kind": "percent",
+      "value": 0.025,
+      "unit": "%",
+      "min": 0,
+      "max": 0.1
+     },
+     {
+      "cell": "You Call It!D14",
+      "name": "llh8Price24",
+      "label": "Price for 8 LLH",
+      "kind": "number",
+      "value": 13.25,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "You Call It!E14",
+      "name": "llh8Wheeling24",
+      "label": "Wheeling 8 LLH",
+      "kind": "number",
+      "value": 1.25,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 10
+     },
+     {
+      "cell": "You Call It!F14",
+      "name": "llh8Losses24",
+      "label": "Losses 8 LLH",
+      "kind": "percent",
+      "value": 0.025,
+      "unit": "%",
+      "min": 0,
+      "max": 0.1
+     },
+     {
+      "cell": "You Call It!D20",
+      "name": "kwMonthPrice",
+      "label": "KW Month Price",
+      "kind": "number",
+      "value": 2.5,
+      "unit": "$/kW-month",
+      "min": 0,
+      "max": 20
+     },
+     {
+      "cell": "You Call It!G20",
+      "name": "daysPerMonth",
+      "label": "Days per Month",
+      "kind": "integer",
+      "value": 30,
+      "unit": "days",
+      "min": 28,
+      "max": 31
+     },
+     {
+      "cell": "You Call It!D21",
+      "name": "hoursPerMonth",
+      "label": "# of hrs/month",
+      "kind": "number",
+      "value": 733,
+      "unit": "hours",
+      "min": 600,
+      "max": 800
+     }
+    ],
+    "outputs": [
+     {
+      "cell": "Calculator!C43",
+      "name": "q3Price",
+      "label": "Q3 price",
+      "unit": "$/MWH"
+     },
+     {
+      "cell": "Calculator!H43",
+      "name": "q4Price",
+      "label": "Q4 price",
+      "unit": "$/MWH"
+     },
+     {
+      "cell": "Calculator!M43",
+      "name": "q1Price",
+      "label": "Q1 price",
+      "unit": "$/MWH"
+     },
+     {
+      "cell": "Calculator!R43",
+      "name": "q2Price",
+      "label": "Q2 price",
+      "unit": "$/MWH"
+     },
+     {
+      "cell": "Bal of Month!D12",
+      "name": "balanceProfit1",
+      "label": "Balance of month result (case 1)",
+      "unit": "USD"
+     },
+     {
+      "cell": "Calculator!E7",
+      "name": "flatBid",
+      "label": "Flat BID",
+      "unit": "$/MWH"
+     },
+     {
+      "cell": "Calculator!F7",
+      "name": "flatAsk",
+      "label": "Flat ASK",
+      "unit": "$/MWH"
+     },
+     {
+      "cell": "You Call It!G15",
+      "name": "deliveredFlatPrice",
+      "label": "Flat Price delivered",
+      "unit": "$/MWH"
+     }
+    ],
+    "blocks": [
+     {
+      "title": "Flat price from On Peak and Off Peak",
+      "cells": [
+       "Calculator!D7:F7"
+      ],
+      "explanation": "Combines on-peak and off-peak bid and ask prices into a flat price, weighting each by its share of hours (D3, D5 over D7)."
+     },
+     {
+      "title": "Off Peak price from Flat and On Peak",
+      "cells": [
+       "Calculator!D17:F17"
+      ],
+      "explanation": "Backs out the off-peak bid and ask from the flat and on-peak prices, weighted by hours."
+     },
+     {
+      "title": "On Peak price from Flat and Off Peak",
+      "cells": [
+       "Calculator!D27:F27"
+      ],
+      "explanation": "Backs out the on-peak bid and ask from the flat and off-peak prices, weighted by hours."
+     },
+     {
+      "title": "Quarterly hour totals",
+      "cells": [
+       "Calculator!O27:S29"
+      ],
+      "explanation": "Sums monthly HLH, LLH and flat hours for each quarter (Q2-99 to Q2-00)."
+     },
+     {
+      "title": "Quarterly weighted prices",
+      "cells": [
+       "Calculator!C43",
+       "Calculator!H43",
+       "Calculator!M43",
+       "Calculator!R43"
+      ],
+      "explanation": "Weights the three monthly prices of each quarter by their hours to give a quarterly price. Q1 hardcodes 15 as the February hours weight instead of O15."
+     },
+     {
+      "title": "Balance of month breakeven and profit",
+      "cells": [
+       "Bal of Month!C9:F9",
+       "Bal of Month!C11:D12",
+       "Bal of Month!L9:O9",
+       "Bal of Month!L11:M12",
+       "Bal of Month!C23:F23",
+       "Bal of Month!C25:D26"
+      ],
+      "explanation": "Net buy and sell days on a 25 MW block (16 hrs/day) give the breakeven price for the open days and the dollar profit or loss at a target price."
+     },
+     {
+      "title": "You Call It: 16 hour delivered price",
+      "cells": [
+       "You Call It!G4:G5",
+       "You Call It!C6:G6"
+      ],
+      "explanation": "Adds wheeling and losses to HLH and LLH prices and averages them by days to get the delivered price."
+     },
+     {
+      "title": "You Call It: 24 hour flat and off-peak prices",
+      "cells": [
+       "You Call It!G12:G14",
+       "You Call It!D15:G16"
+      ],
+      "explanation": "Delivered prices including wheeling and losses, then hour-weighted flat and off-peak prices for the month."
+     },
+     {
+      "title": "KW month conversion",
+      "cells": [
+       "You Call It!G21",
+       "You Call It!D22"
+      ],
+      "explanation": "Converts a KW-month price to $ per MWH using hours per month, and calculates hours from days per month."
+     }
+    ]
+   },
+   "specWarnings": [],
+   "program": "function calculate(input) {\n  function attempt(fn) {\n    try {\n      return fn();\n    } catch (err) {\n      return err;\n    }\n  }\n\n  // Calculator!D7 total hours\n  const flatHours = input.onPeakMwh + input.offPeakMwh;\n\n  // Calculator!N15:S15 HLH hours (constants)\n  const N15 = 400, O15 = 400, P15 = 432, Q15 = 400, R15 = 416, S15 = 416;\n  // Calculator!N21:S21 hours (constants)\n  const N21 = 400, O21 = 432, P21 = 400, Q21 = 416, R21 = 400, S21 = 400;\n\n  // Calculator!C43 Q3 price\n  const q3Price = ((N21 * input.priceJuly) + (O21 * input.priceAugust) + (P21 * input.priceSeptember)) / (N21 + O21 + P21);\n  // Calculator!H43 Q4 price\n  const q4Price = ((Q21 * input.priceOctober) + (R21 * input.priceNovember) + (S21 * input.priceDecember)) / (Q21 + R21 + S21);\n  // Calculator!M43 Q1 price, hardcoded 15 as February weight (quirk)\n  const q1Price = ((N15 * input.priceJanuary) + (15 * input.priceFebruary) + (P15 * input.priceMarch)) / (N15 + O15 + P15);\n  // Calculator!R43 Q2 price\n  const q2Price = ((Q15 * input.priceApril) + (R15 * input.priceMay) + (S15 * input.priceJune)) / (Q15 + R15 + S15);\n\n  // Bal of Month!C9 buy or sell label\n  const action = input.buyDays1 > input.sellDays1 ? \"Sell\" : \"Buy\";\n  // Bal of Month!D9 net days\n  const netDays = Math.abs(input.buyDays1 - input.sellDays1);\n  // Bal of Month!F9 breakeven (guarded by IF)\n  const breakeven = (input.buyDays1 - input.sellDays1 === 0) ? 0 : Math.abs(((input.buyDays1 * 16 * input.buyPrice1) - (input.sellDays1 * 16 * input.sellPrice1)) / (netDays * 16));\n  // Bal of Month!D12 profit\n  const balanceProfit1 = action === \"Buy\" ? (breakeven - input.profitPrice1) * netDays * 16 * 25 : (breakeven - input.profitPrice1) * netDays * 16 * 25 * -1;\n\n  // You Call It!G12 delivered HLH\n  const g12 = ((input.hlhPrice24 + input.hlhWheeling24) * input.hlhLosses24) + (input.hlhPrice24 + input.hlhWheeling24);\n  // You Call It!G13 delivered 16 LLH\n  const g13 = ((input.llh16Price24 + input.llh16Wheeling24) * input.llh16Losses24) + (input.llh16Price24 + input.llh16Wheeling24);\n  // You Call It!G14 delivered 8 LLH\n  const g14 = ((input.llh8Price24 + input.llh8Wheeling24) * input.llh8Losses24) + (input.llh8Price24 + input.llh8Wheeling24);\n\n  // Calculator!E7 flat bid\n  const flatBid = attempt(function () {\n    return input.onPeakBid * xl.div(input.onPeakMwh, flatHours) + input.offPeakBid * xl.div(input.offPeakMwh, flatHours);\n  });\n  // Calculator!F7 flat ask\n  const flatAsk = attempt(function () {\n    return input.onPeakAsk * xl.div(input.onPeakMwh, flatHours) + input.offPeakAsk * xl.div(input.offPeakMwh, flatHours);\n  });\n  // You Call It!G15 flat delivered price (uses G14 for both 8-hr terms)\n  const deliveredFlatPrice = attempt(function () {\n    return xl.div((input.hlhDays24 * 16 * g12) + (input.llhDays24 * 16 * g13) + (input.hlhDays24 * 8 * g14) + (input.llhDays24 * 8 * g14), (input.hlhDays24 + input.llhDays24) * 24);\n  });\n\n  return { q3Price, q4Price, q1Price, q2Price, balanceProfit1, flatBid, flatAsk, deliveredFlatPrice };\n}",
+   "programNotes": "The getter-based outputs made any #DIV/0! fail every output; now each error-prone output is evaluated independently and its error returned for that output only, while the others return their normal values.",
+   "firstDraftProgram": "function calculate(input) {\n  // Calculator!D7 total hours\n  const flatHours = input.onPeakMwh + input.offPeakMwh;\n  // Calculator!E7 flat bid\n  const flatBid = input.onPeakBid * xl.div(input.onPeakMwh, flatHours) + input.offPeakBid * xl.div(input.offPeakMwh, flatHours);\n  // Calculator!F7 flat ask\n  const flatAsk = input.onPeakAsk * xl.div(input.onPeakMwh, flatHours) + input.offPeakAsk * xl.div(input.offPeakMwh, flatHours);\n\n  // Calculator!N15:S15 HLH hours (constants)\n  const N15 = 400, O15 = 400, P15 = 432, Q15 = 400, R15 = 416, S15 = 416;\n  // Calculator!N21:S21 hours (constants)\n  const N21 = 400, O21 = 432, P21 = 400, Q21 = 416, R21 = 400, S21 = 400;\n\n  // Calculator!C43 Q3 price\n  const q3Price = xl.div((N21 * input.priceJuly) + (O21 * input.priceAugust) + (P21 * input.priceSeptember), N21 + O21 + P21);\n  // Calculator!H43 Q4 price\n  const q4Price = xl.div((Q21 * input.priceOctober) + (R21 * input.priceNovember) + (S21 * input.priceDecember), Q21 + R21 + S21);\n  // Calculator!M43 Q1 price, hardcoded 15 as February weight (quirk)\n  const q1Price = xl.div((N15 * input.priceJanuary) + (15 * input.priceFebruary) + (P15 * input.priceMarch), N15 + O15 + P15);\n  // Calculator!R43 Q2 price\n  const q2Price = xl.div((Q15 * input.priceApril) + (R15 * input.priceMay) + (S15 * input.priceJune), Q15 + R15 + S15);\n\n  // Bal of Month!C9 buy or sell label\n  const action = input.buyDays1 > input.sellDays1 ? \"Sell\" : \"Buy\";\n  // Bal of Month!D9 net days\n  const netDays = Math.abs(input.buyDays1 - input.sellDays1);\n  // Bal of Month!F9 breakeven\n  const breakeven = (input.buyDays1 - input.sellDays1 === 0) ? 0 : Math.abs(xl.div((input.buyDays1 * 16 * input.buyPrice1) - (input.sellDays1 * 16 * input.sellPrice1), netDays * 16));\n  // Bal of Month!D12 profit\n  const balanceProfit1 = action === \"Buy\" ? (breakeven - input.profitPrice1) * netDays * 16 * 25 : (breakeven - input.profitPrice1) * netDays * 16 * 25 * -1;\n\n  // You Call It!G12 delivered HLH\n  const g12 = ((input.hlhPrice24 + input.hlhWheeling24) * input.hlhLosses24) + (input.hlhPrice24 + input.hlhWheeling24);\n  // You Call It!G13 delivered 16 LLH\n  const g13 = ((input.llh16Price24 + input.llh16Wheeling24) * input.llh16Losses24) + (input.llh16Price24 + input.llh16Wheeling24);\n  // You Call It!G14 delivered 8 LLH\n  const g14 = ((input.llh8Price24 + input.llh8Wheeling24) * input.llh8Losses24) + (input.llh8Price24 + input.llh8Wheeling24);\n  // You Call It!G15 flat delivered price (uses G14 for both 8-hr terms)\n  const deliveredFlatPrice = xl.div((input.hlhDays24 * 16 * g12) + (input.llhDays24 * 16 * g13) + (input.hlhDays24 * 8 * g14) + (input.llhDays24 * 8 * g14), (input.hlhDays24 + input.llhDays24) * 24);\n\n  return { q3Price, q4Price, q1Price, q2Price, balanceProfit1, flatBid, flatAsk, deliveredFlatPrice };\n}",
+   "rounds": [
+    {
+     "round": 0,
+     "matched": 9998,
+     "total": 10000,
+     "note": "First draft (one prompt)"
+    },
+    {
+     "round": 1,
+     "matched": 9998,
+     "total": 10000,
+     "note": "Quarter prices and balance profit have constant or guarded denominators so they no longer error; only flatBid, flatAsk and deliveredFlatPrice raise #DIV/0!, now evaluated independently per output."
+    },
+    {
+     "round": 2,
+     "matched": 10000,
+     "total": 10000,
+     "note": "The getter-based outputs made any #DIV/0! fail every output; now each error-prone output is evaluated independently and its error returned for that output only, while the others return their normal values."
+    }
+   ],
+   "proof": {
+    "total": 10000,
+    "matched": 10000,
+    "mismatched": 0,
+    "unsupported": 0,
+    "cases": [],
+    "tolerance": {
+     "abs": 0.000001,
+     "rel": 1e-9
+    },
+    "perOutput": {
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "balanceProfit1": 0,
+     "flatBid": 0,
+     "flatAsk": 0,
+     "deliveredFlatPrice": 0
+    },
+    "byKind": {
+     "observed": {
+      "total": 1,
+      "mismatched": 0
+     },
+     "edge": {
+      "total": 265,
+      "mismatched": 0
+     },
+     "random": {
+      "total": 9734,
+      "mismatched": 0
+     }
+    },
+    "unsupportedFunctions": [],
+    "ms": 6578
+   },
+   "issues": [],
+   "intentional": [
+    {
+     "id": "hardcoded-in-formula-run:Bal of Month!F11",
+     "kind": "hardcoded-in-formula-run",
+     "cell": "Bal of Month!F11",
+     "severity": "money",
+     "evidence": "Bal of Month!F11 holds the typed number 65, while the cells before it in the row calculate it with a formula. The same formula here (=F9) would give 227.5. The same pattern repeats in 2 more cell(s): Bal of Month!O11, Bal of Month!F25.",
+     "fix": {
+      "cell": "Bal of Month!F11",
+      "formula": "F9"
+     },
+     "cells": [
+      "Bal of Month!F11",
+      "Bal of Month!O11",
+      "Bal of Month!F25"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "q3Price": 0,
+       "q4Price": 0,
+       "q1Price": 0,
+       "q2Price": 0,
+       "balanceProfit1": 0,
+       "flatBid": 0,
+       "flatAsk": 0,
+       "deliveredFlatPrice": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "intentional",
+     "title": "Typed 65 is the price you sell at",
+     "why": "F11 (65) is the price at which the balance-of-month position is closed out, a trader input compared against the breakeven in F9 (227.5) in D12, so replacing it with =F9 would make the profit always zero.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    }
+   ],
+   "status": "proved",
+   "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+   "calls": [
+    {
+     "stage": "understand",
+     "model": "claude-sonnet-5-5",
+     "ms": 31076,
+     "usd": 0.079276,
+     "inputTokens": 10208,
+     "outputTokens": 5869,
+     "replayed": false
+    },
+    {
+     "stage": "translate",
+     "model": "claude-sonnet-5-5",
+     "ms": 10708,
+     "usd": 0.029058,
+     "inputTokens": 6474,
+     "outputTokens": 1593,
+     "replayed": false
+    },
+    {
+     "stage": "repair",
+     "model": "claude-sonnet-5-5",
+     "ms": 14345,
+     "usd": 0.042296,
+     "inputTokens": 10204,
+     "outputTokens": 2171,
+     "replayed": false
+    },
+    {
+     "stage": "repair",
+     "model": "claude-sonnet-5-5",
+     "ms": 14227,
+     "usd": 0.04269,
+     "inputTokens": 10321,
+     "outputTokens": 2187,
+     "replayed": false
+    },
+    {
+     "stage": "explain",
+     "model": "claude-sonnet-5-5",
+     "ms": 2259,
+     "usd": 0.003718,
+     "inputTokens": 1135,
+     "outputTokens": 136,
+     "replayed": false
+    }
+   ]
+  },
+  {
+   "toolId": "saved-dollar-calculator-versions",
+   "version": 2,
+   "createdAt": "2026-12-02T10:45:53.184Z",
+   "source": "saved",
+   "claudeMode": "live",
+   "models": {
+    "understand": "claude-sonnet-5-5",
+    "translate": "claude-sonnet-5-5",
+    "repair": "claude-sonnet-5-5",
+    "triage": "claude-sonnet-5-5"
+   },
+   "cost": {
+    "usd": 0.143608,
+    "inputTokens": 28201,
+    "outputTokens": 8659,
+    "cacheReadTokens": 6161,
+    "cacheWriteTokens": 0,
+    "calls": 4
+   },
+   "timing": {
+    "totalMs": 67691,
+    "stages": {
+     "parse": 38,
+     "graph": 11,
+     "understand": 22906,
+     "prepare": 677,
+     "translate": 8216,
+     "prove": 12921,
+     "repair": 14457,
+     "audit": 2908,
+     "explain": 3755,
+     "diff": 1801
+    },
+    "claudeMs": 49329
+   },
+   "workbookMeta": {
+    "fileName": "v2.xlsx",
+    "format": "xlsx",
+    "sheets": [
+     {
+      "name": "Calculator",
+      "ref": "B2:BS43",
+      "cells": 215,
+      "formulas": 41
+     },
+     {
+      "name": "Bal of Month",
+      "ref": "A1:O26",
+      "cells": 72,
+      "formulas": 18
+     },
+     {
+      "name": "You Call It",
+      "ref": "A1:I22",
+      "cells": 67,
+      "formulas": 15
+     }
+    ],
+    "formulaCells": 74,
+    "flags": {
+     "macros": false,
+     "externalLinks": [],
+     "hiddenSheets": [],
+     "noFormulas": false
+    },
+    "warnings": []
+   },
+   "spec": {
+    "title": "Power Trading Calculator (Calculator, Balance of Month, You Call It)",
+    "summary": "Helps power traders derive Flat/On Peak/Off Peak bid and ask prices, quarterly weighted prices from monthly prices, balance-of-month breakeven and profit, and delivered prices with wheeling and losses.",
+    "inputs": [
+     {
+      "cell": "Calculator!D3",
+      "name": "onPeakMwh",
+      "label": "On Peak MWH",
+      "kind": "number",
+      "value": 80,
+      "unit": "MWH",
+      "min": 0,
+      "max": 800
+     },
+     {
+      "cell": "Calculator!E3",
+      "name": "onPeakBid",
+      "label": "On Peak BID",
+      "kind": "number",
+      "value": 26,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!F3",
+      "name": "onPeakAsk",
+      "label": "On Peak ASK",
+      "kind": "number",
+      "value": 105,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Calculator!D5",
+      "name": "offPeakMwh",
+      "label": "Off Peak MWH",
+      "kind": "number",
+      "value": 232,
+      "unit": "MWH",
+      "min": 0,
+      "max": 500
+     },
+     {
+      "cell": "Calculator!E5",
+      "name": "offPeakBid",
+      "label": "Off Peak BID",
+      "kind": "number",
+      "value": 19,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!F5",
+      "name": "offPeakAsk",
+      "label": "Off Peak ASK",
+      "kind": "number",
+      "value": 48.5,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!D13",
+      "name": "onPeakMwh2",
+      "label": "On Peak MWH (flat split)",
+      "kind": "number",
+      "value": 16,
+      "unit": "MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!E13",
+      "name": "onPeakBid2",
+      "label": "On Peak BID (flat split)",
+      "kind": "number",
+      "value": 20,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!F13",
+      "name": "onPeakAsk2",
+      "label": "On Peak ASK (flat split)",
+      "kind": "number",
+      "value": 25.25,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!D15",
+      "name": "flatMwh2",
+      "label": "Flat MWH",
+      "kind": "number",
+      "value": 40,
+      "unit": "MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!E15",
+      "name": "flatBid2",
+      "label": "Flat BID",
+      "kind": "number",
+      "value": 15.5,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!F15",
+      "name": "flatAsk2",
+      "label": "Flat ASK",
+      "kind": "number",
+      "value": 20,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!D23",
+      "name": "flatMwh3",
+      "label": "Flat MWH",
+      "kind": "number",
+      "value": 744,
+      "unit": "MWH",
+      "min": 0,
+      "max": 1000
+     },
+     {
+      "cell": "Calculator!E23",
+      "name": "flatBid3",
+      "label": "Flat BID",
+      "kind": "number",
+      "value": 14.3,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!F23",
+      "name": "flatAsk3",
+      "label": "Flat ASK",
+      "kind": "number",
+      "value": 22.5,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!D25",
+      "name": "offPeakMwh3",
+      "label": "Off Peak MWH",
+      "kind": "number",
+      "value": 312,
+      "unit": "MWH",
+      "min": 0,
+      "max": 800
+     },
+     {
+      "cell": "Calculator!E25",
+      "name": "offPeakBid3",
+      "label": "Off Peak BID",
+      "kind": "number",
+      "value": 12.3,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!F25",
+      "name": "offPeakAsk3",
+      "label": "Off Peak ASK",
+      "kind": "number",
+      "value": 13,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Calculator!B39",
+      "name": "priceJuly",
+      "label": "July price",
+      "kind": "number",
+      "value": 52,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Calculator!C39",
+      "name": "priceAugust",
+      "label": "August price",
+      "kind": "number",
+      "value": 61,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Calculator!D39",
+      "name": "priceSeptember",
+      "label": "September price",
+      "kind": "number",
+      "value": 50,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Calculator!G39",
+      "name": "priceOctober",
+      "label": "October price",
+      "kind": "number",
+      "value": 37,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Calculator!H39",
+      "name": "priceNovember",
+      "label": "November price",
+      "kind": "number",
+      "value": 35,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Calculator!I39",
+      "name": "priceDecember",
+      "label": "December price",
+      "kind": "number",
+      "value": 36,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Calculator!L39",
+      "name": "priceJanuary",
+      "label": "January price",
+      "kind": "number",
+      "value": 39.25,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Calculator!M39",
+      "name": "priceFebruary",
+      "label": "February price",
+      "kind": "number",
+      "value": 37,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Calculator!N39",
+      "name": "priceMarch",
+      "label": "March price",
+      "kind": "number",
+      "value": 36.5,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Calculator!Q39",
+      "name": "priceApril",
+      "label": "April price",
+      "kind": "number",
+      "value": 38,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Calculator!R39",
+      "name": "priceMay",
+      "label": "May price",
+      "kind": "number",
+      "value": 35,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Calculator!S39",
+      "name": "priceJune",
+      "label": "June price",
+      "kind": "number",
+      "value": 45,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Bal of Month!D4",
+      "name": "buyDays",
+      "label": "Buy days",
+      "kind": "integer",
+      "value": 25,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "Bal of Month!F4",
+      "name": "buyPrice",
+      "label": "Buy price",
+      "kind": "number",
+      "value": 33.25,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Bal of Month!D6",
+      "name": "sellDays",
+      "label": "Sell days",
+      "kind": "integer",
+      "value": 12,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "Bal of Month!F6",
+      "name": "sellPrice",
+      "label": "Sell price",
+      "kind": "number",
+      "value": 31,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Bal of Month!F11",
+      "name": "profitPrice",
+      "label": "Price to show profit",
+      "kind": "number",
+      "value": 65,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "You Call It!D2",
+      "name": "hlhDays16",
+      "label": "# of HLH Days (16 Hr)",
+      "kind": "integer",
+      "value": 4,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "You Call It!D3",
+      "name": "llhDays16",
+      "label": "# of LLH Days (16 Hr)",
+      "kind": "integer",
+      "value": 1,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "You Call It!D4",
+      "name": "hlhPrice16",
+      "label": "Price for HLH",
+      "kind": "number",
+      "value": 21.5,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "You Call It!E4",
+      "name": "hlhWheeling16",
+      "label": "Wheeling HLH",
+      "kind": "number",
+      "value": 2,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 10
+     },
+     {
+      "cell": "You Call It!F4",
+      "name": "hlhLosses16",
+      "label": "Losses HLH",
+      "kind": "percent",
+      "value": 0.03,
+      "unit": "%",
+      "min": 0,
+      "max": 0.1
+     },
+     {
+      "cell": "You Call It!D5",
+      "name": "llhPrice16",
+      "label": "Price for LLH",
+      "kind": "number",
+      "value": 15.5,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "You Call It!E5",
+      "name": "llhWheeling16",
+      "label": "Wheeling LLH",
+      "kind": "number",
+      "value": 1.4,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 10
+     },
+     {
+      "cell": "You Call It!F5",
+      "name": "llhLosses16",
+      "label": "Losses LLH",
+      "kind": "percent",
+      "value": 0.03,
+      "unit": "%",
+      "min": 0,
+      "max": 0.1
+     },
+     {
+      "cell": "You Call It!D10",
+      "name": "hlhDays24",
+      "label": "# of HLH Days (24 Hr)",
+      "kind": "integer",
+      "value": 22,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "You Call It!D11",
+      "name": "llhDays24",
+      "label": "# of LLH Days (24 Hr)",
+      "kind": "integer",
+      "value": 4,
+      "unit": "days",
+      "min": 0,
+      "max": 31
+     },
+     {
+      "cell": "You Call It!D12",
+      "name": "hlhPrice24",
+      "label": "Price for HLH",
+      "kind": "number",
+      "value": 23,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "You Call It!D13",
+      "name": "llh16Price24",
+      "label": "Price for 16 LLH",
+      "kind": "number",
+      "value": 15,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "You Call It!D14",
+      "name": "llh8Price24",
+      "label": "Price for 8 LLH",
+      "kind": "number",
+      "value": 13.25,
+      "unit": "$/MWH",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "You Call It!D20",
+      "name": "kwMonthPrice",
+      "label": "KW Month Price",
+      "kind": "number",
+      "value": 2.5,
+      "unit": "$/kW-month",
+      "min": 0,
+      "max": 10
+     },
+     {
+      "cell": "You Call It!D21",
+      "name": "hoursPerMonth",
+      "label": "# of hrs/month",
+      "kind": "number",
+      "value": 733,
+      "unit": "hours",
+      "min": 600,
+      "max": 744
+     }
+    ],
+    "outputs": [
+     {
+      "cell": "Calculator!E7",
+      "name": "flatBid",
+      "label": "Flat BID",
+      "unit": "$/MWH"
+     },
+     {
+      "cell": "Calculator!F7",
+      "name": "flatAsk",
+      "label": "Flat ASK",
+      "unit": "$/MWH"
+     },
+     {
+      "cell": "Calculator!C43",
+      "name": "q3Price",
+      "label": "Q3 price",
+      "unit": "$/MWH"
+     },
+     {
+      "cell": "Calculator!H43",
+      "name": "q4Price",
+      "label": "Q4 price",
+      "unit": "$/MWH"
+     },
+     {
+      "cell": "Calculator!M43",
+      "name": "q1Price",
+      "label": "Q1 price",
+      "unit": "$/MWH"
+     },
+     {
+      "cell": "Calculator!R43",
+      "name": "q2Price",
+      "label": "Q2 price",
+      "unit": "$/MWH"
+     },
+     {
+      "cell": "Bal of Month!D12",
+      "name": "balanceProfit",
+      "label": "Profit/loss to show profit",
+      "unit": "USD"
+     },
+     {
+      "cell": "You Call It!G6",
+      "name": "deliveredPrice16",
+      "label": "Delivered Price (16 Hr)",
+      "unit": "$/MWH"
+     }
+    ],
+    "blocks": [
+     {
+      "title": "Flat price from On/Off Peak",
+      "cells": [
+       "Calculator!D7:F7"
+      ],
+      "explanation": "Combines On Peak and Off Peak bid and ask prices into a MWH-weighted Flat price."
+     },
+     {
+      "title": "Implied Off Peak / On Peak prices",
+      "cells": [
+       "Calculator!D17:F17",
+       "Calculator!D27:F27"
+      ],
+      "explanation": "Backs out the Off Peak (or On Peak) price from a Flat price and the other component, weighted by MWH."
+     },
+     {
+      "title": "Hours and quarter totals",
+      "cells": [
+       "Calculator!P11:S11",
+       "Calculator!N17:S17",
+       "Calculator!N23:P23",
+       "Calculator!O27:S29"
+      ],
+      "explanation": "Sums HLH and LLH hours into flat hours per month and quarter, deriving LLH hours as flat minus HLH."
+     },
+     {
+      "title": "Quarterly price",
+      "cells": [
+       "Calculator!C43",
+       "Calculator!H43",
+       "Calculator!M43",
+       "Calculator!R43"
+      ],
+      "explanation": "Weights the monthly prices by HLH hours to give Q3, Q4, Q1 and Q2 prices."
+     },
+     {
+      "title": "Balance of month",
+      "cells": [
+       "Bal of Month!C9:F9",
+       "Bal of Month!C11:D12",
+       "Bal of Month!L9:O9",
+       "Bal of Month!L11:M12",
+       "Bal of Month!C23:F23",
+       "Bal of Month!C25:D26"
+      ],
+      "explanation": "Nets buy and sell days to find the breakeven price and the remaining position, then values profit or loss at the target price for a 25 MW block of 16-hour days."
+     },
+     {
+      "title": "Delivered price with wheeling and losses",
+      "cells": [
+       "You Call It!G4:G5",
+       "You Call It!D6:G6",
+       "You Call It!G12:G14"
+      ],
+      "explanation": "Adds wheeling to the price and grosses up for losses, then weights by days and hours."
+     },
+     {
+      "title": "24 hour flat and off peak prices",
+      "cells": [
+       "You Call It!D15:G16"
+      ],
+      "explanation": "Weights HLH and LLH prices by hours to get flat and off peak prices, with and without delivery costs."
+     },
+     {
+      "title": "KW month conversion",
+      "cells": [
+       "You Call It!G21",
+       "You Call It!D22"
+      ],
+      "explanation": "Converts a kW-month price to $/MWH using hours per month; G21 computes hours from days."
+     }
+    ]
+   },
+   "specWarnings": [],
+   "program": "function calculate(input) {\n  // Each output is computed on its own so a #DIV/0! in one does not blank the others\n  function safe(fn) {\n    try {\n      return fn();\n    } catch (e) {\n      return { error: \"#DIV/0!\", type: \"DIV_BY_ZERO\" };\n    }\n  }\n\n  // Calculator!D7 total flat MWH\n  const flatMwh = input.onPeakMwh + input.offPeakMwh;\n  // Calculator!E7 flat bid weighted by MWH\n  const flatBid = safe(() => input.onPeakBid * xl.div(input.onPeakMwh, flatMwh) + input.offPeakBid * xl.div(input.offPeakMwh, flatMwh));\n  // Calculator!F7 flat ask weighted by MWH\n  const flatAsk = safe(() => input.onPeakAsk * xl.div(input.onPeakMwh, flatMwh) + input.offPeakAsk * xl.div(input.offPeakMwh, flatMwh));\n\n  // Calculator!N15:S15 HLH hours (constants)\n  const hlhA = [416, 384, 416, 416, 416, 400];\n  // Calculator!N21:S21 HLH hours (constants)\n  const hlhB = [416, 432, 384, 432, 400, 400];\n\n  // Calculator!C43 Q3 price (denominator is constant, never zero)\n  const q3Price = (hlhB[0] * input.priceJuly + hlhB[1] * input.priceAugust + hlhB[2] * input.priceSeptember) / (hlhB[0] + hlhB[1] + hlhB[2]);\n  // Calculator!H43 Q4 price\n  const q4Price = (hlhB[3] * input.priceOctober + hlhB[4] * input.priceNovember + hlhB[5] * input.priceDecember) / (hlhB[3] + hlhB[4] + hlhB[5]);\n  // Calculator!M43 Q1 price\n  const q1Price = (hlhA[0] * input.priceJanuary + hlhA[1] * input.priceFebruary + hlhA[2] * input.priceMarch) / (hlhA[0] + hlhA[1] + hlhA[2]);\n  // Calculator!R43 Q2 price\n  const q2Price = (hlhA[3] * input.priceApril + hlhA[4] * input.priceMay + hlhA[5] * input.priceJune) / (hlhA[3] + hlhA[4] + hlhA[5]);\n\n  // Bal of Month!C9 action to breakeven\n  const action = input.buyDays > input.sellDays ? \"Sell\" : \"Buy\";\n  // Bal of Month!D9 net days\n  const netDays = Math.abs(input.buyDays - input.sellDays);\n  // Bal of Month!F9 breakeven price\n  const balanceProfit = safe(() => {\n    const breakeven = (input.buyDays - input.sellDays === 0) ? 0 : Math.abs(xl.div(input.buyDays * 16 * input.buyPrice - input.sellDays * 16 * input.sellPrice, netDays * 16));\n    // Bal of Month!D12 profit/loss at target price\n    return action === \"Buy\" ? (breakeven - input.profitPrice) * netDays * 16 * 25 : (breakeven - input.profitPrice) * netDays * 16 * 25 * -1;\n  });\n\n  // You Call It!G4 HLH delivered with losses\n  const g4 = (input.hlhPrice16 + input.hlhWheeling16) * input.hlhLosses16 + (input.hlhPrice16 + input.hlhWheeling16);\n  // You Call It!G5 LLH delivered with losses\n  const g5 = (input.llhPrice16 + input.llhWheeling16) * input.llhLosses16 + (input.llhPrice16 + input.llhWheeling16);\n  // You Call It!G6 delivered price weighted by days and hours\n  const deliveredPrice16 = safe(() => xl.div(input.hlhDays16 * 16 * g4 + input.llhDays16 * 16 * g5, (input.hlhDays16 + input.llhDays16) * 16));\n\n  return { flatBid, flatAsk, q3Price, q4Price, q1Price, q2Price, balanceProfit, deliveredPrice16 };\n}",
+   "programNotes": "The quarterly prices divide by constant hour totals so they never error, and each output now catches its own #DIV/0! instead of one error blanking every output.",
+   "firstDraftProgram": "function calculate(input) {\n  // Calculator!D7 total flat MWH\n  const flatMwh = input.onPeakMwh + input.offPeakMwh;\n  // Calculator!E7 flat bid weighted by MWH\n  const flatBid = input.onPeakBid * xl.div(input.onPeakMwh, flatMwh) + input.offPeakBid * xl.div(input.offPeakMwh, flatMwh);\n  // Calculator!F7 flat ask weighted by MWH\n  const flatAsk = input.onPeakAsk * xl.div(input.onPeakMwh, flatMwh) + input.offPeakAsk * xl.div(input.offPeakMwh, flatMwh);\n\n  // Calculator!N15:S15 HLH hours (constants)\n  const hlhA = [416, 384, 416, 416, 416, 400];\n  // Calculator!N21:S21 HLH hours (constants)\n  const hlhB = [416, 432, 384, 432, 400, 400];\n\n  // Calculator!C43 Q3 price (weighted by row 21 hours)\n  const q3Price = xl.div(hlhB[0] * input.priceJuly + hlhB[1] * input.priceAugust + hlhB[2] * input.priceSeptember, hlhB[0] + hlhB[1] + hlhB[2]);\n  // Calculator!H43 Q4 price\n  const q4Price = xl.div(hlhB[3] * input.priceOctober + hlhB[4] * input.priceNovember + hlhB[5] * input.priceDecember, hlhB[3] + hlhB[4] + hlhB[5]);\n  // Calculator!M43 Q1 price (weighted by row 15 hours)\n  const q1Price = xl.div(hlhA[0] * input.priceJanuary + hlhA[1] * input.priceFebruary + hlhA[2] * input.priceMarch, hlhA[0] + hlhA[1] + hlhA[2]);\n  // Calculator!R43 Q2 price\n  const q2Price = xl.div(hlhA[3] * input.priceApril + hlhA[4] * input.priceMay + hlhA[5] * input.priceJune, hlhA[3] + hlhA[4] + hlhA[5]);\n\n  // Bal of Month!C9 action to breakeven\n  const action = input.buyDays > input.sellDays ? \"Sell\" : \"Buy\";\n  // Bal of Month!D9 net days\n  const netDays = Math.abs(input.buyDays - input.sellDays);\n  // Bal of Month!F9 breakeven price\n  const breakeven = (input.buyDays - input.sellDays === 0) ? 0 : Math.abs(xl.div(input.buyDays * 16 * input.buyPrice - input.sellDays * 16 * input.sellPrice, netDays * 16));\n  // Bal of Month!D12 profit/loss at target price\n  const balanceProfit = action === \"Buy\" ? (breakeven - input.profitPrice) * netDays * 16 * 25 : (breakeven - input.profitPrice) * netDays * 16 * 25 * -1;\n\n  // You Call It!G4 HLH delivered with losses\n  const g4 = (input.hlhPrice16 + input.hlhWheeling16) * input.hlhLosses16 + (input.hlhPrice16 + input.hlhWheeling16);\n  // You Call It!G5 LLH delivered with losses\n  const g5 = (input.llhPrice16 + input.llhWheeling16) * input.llhLosses16 + (input.llhPrice16 + input.llhWheeling16);\n  // You Call It!G6 delivered price weighted by days and hours\n  const deliveredPrice16 = xl.div(input.hlhDays16 * 16 * g4 + input.llhDays16 * 16 * g5, (input.hlhDays16 + input.llhDays16) * 16);\n\n  return { flatBid, flatAsk, q3Price, q4Price, q1Price, q2Price, balanceProfit, deliveredPrice16 };\n}",
+   "rounds": [
+    {
+     "round": 0,
+     "matched": 9996,
+     "total": 10000,
+     "note": "First draft (one prompt)"
+    },
+    {
+     "round": 1,
+     "matched": 10000,
+     "total": 10000,
+     "note": "The quarterly prices divide by constant hour totals so they never error, and each output now catches its own #DIV/0! instead of one error blanking every output."
+    }
+   ],
+   "proof": {
+    "total": 10000,
+    "matched": 10000,
+    "mismatched": 0,
+    "unsupported": 0,
+    "cases": [],
+    "tolerance": {
+     "abs": 0.000001,
+     "rel": 1e-9
+    },
+    "perOutput": {
+     "flatBid": 0,
+     "flatAsk": 0,
+     "q3Price": 0,
+     "q4Price": 0,
+     "q1Price": 0,
+     "q2Price": 0,
+     "balanceProfit": 0,
+     "deliveredPrice16": 0
+    },
+    "byKind": {
+     "observed": {
+      "total": 1,
+      "mismatched": 0
+     },
+     "edge": {
+      "total": 199,
+      "mismatched": 0
+     },
+     "random": {
+      "total": 9800,
+      "mismatched": 0
+     }
+    },
+    "unsupportedFunctions": [],
+    "ms": 5463
+   },
+   "issues": [
+    {
+     "id": "hardcoded-in-formula-run:Calculator!Q23",
+     "kind": "hardcoded-in-formula-run",
+     "cell": "Calculator!Q23",
+     "severity": "risk",
+     "evidence": "Calculator!Q23 holds the typed number 745, while the cells before it in the row calculate it with a formula. The same formula here (=SUM(Q21:Q22)) would give 745 (the same today, but it will not update when inputs change). The same pattern repeats in 1 more cell(s): Calculator!R23.",
+     "fix": {
+      "cell": "Calculator!Q23",
+      "formula": "SUM(Q21:Q22)"
+     },
+     "cells": [
+      "Calculator!Q23",
+      "Calculator!R23"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "flatBid": 0,
+       "flatAsk": 0,
+       "q3Price": 0,
+       "q4Price": 0,
+       "q1Price": 0,
+       "q2Price": 0,
+       "balanceProfit": 0,
+       "deliveredPrice16": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "error",
+     "title": "FLAT hours typed instead of summed",
+     "why": "Q23 holds a typed 745 where its neighbours use SUM(Q21:Q22); it matches today but will not update, and R23 (720) feeds the quarter total in Q29 the same way.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    }
+   ],
+   "intentional": [
+    {
+     "id": "sum-misses-row:Calculator!P11",
+     "kind": "sum-misses-row",
+     "cell": "Calculator!P11",
+     "severity": "money",
+     "evidence": "Calculator!P11 adds up P9:P10, but Calculator!P8 right above it holds 36770 and is left out. Total now 720; including it gives 37490. The same pattern repeats in 12 more cell(s): Calculator!Q11, Calculator!R11, Calculator!S11, Calculator!N17, Calculator!O17, Calculator!P17, Calculator!Q17, Calculator!R17 and 4 more.",
+     "fix": {
+      "cell": "Calculator!P11",
+      "formula": "SUM(P8:P10)"
+     },
+     "cells": [
+      "Calculator!P11",
+      "Calculator!Q11",
+      "Calculator!R11",
+      "Calculator!S11",
+      "Calculator!N17",
+      "Calculator!O17",
+      "Calculator!P17",
+      "Calculator!Q17",
+      "Calculator!R17",
+      "Calculator!S17",
+      "Calculator!N23",
+      "Calculator!O23",
+      "Calculator!P23"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "flatBid": 0,
+       "flatAsk": 0,
+       "q3Price": 0,
+       "q4Price": 0,
+       "q1Price": 0,
+       "q2Price": 0,
+       "balanceProfit": 0,
+       "deliveredPrice16": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "intentional",
+     "title": "FLAT total sums only on/off-peak hours",
+     "why": "P11 adds the two hour rows P9:P10 (720 hours), while P8 above holds 36770, which looks like a price rather than hours, so adding it would corrupt the hours total.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "hardcoded-in-formula-run:Bal of Month!F11",
+     "kind": "hardcoded-in-formula-run",
+     "cell": "Bal of Month!F11",
+     "severity": "money",
+     "evidence": "Bal of Month!F11 holds the typed number 65, while the cells before it in the row calculate it with a formula. The same formula here (=F9) would give 35.326923077. The same pattern repeats in 2 more cell(s): Bal of Month!O11, Bal of Month!F25.",
+     "fix": {
+      "cell": "Bal of Month!F11",
+      "formula": "F9"
+     },
+     "cells": [
+      "Bal of Month!F11",
+      "Bal of Month!O11",
+      "Bal of Month!F25"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "flatBid": 0,
+       "flatAsk": 0,
+       "q3Price": 0,
+       "q4Price": 0,
+       "q1Price": 0,
+       "q2Price": 0,
+       "balanceProfit": 0,
+       "deliveredPrice16": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "intentional",
+     "title": "Typed exit price is a user input",
+     "why": "F11 (65) is the price the trader enters to test profit in D12, so it is meant to be typed rather than copied from F9's breakeven (35.326923077).",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    }
+   ],
+   "status": "proved",
+   "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+   "diff": {
+    "against": 1,
+    "total": 2000,
+    "changedShare": 0.999,
+    "perOutput": {
+     "q3Price": {
+      "changedShare": 0.9985,
+      "meanDelta": 0.07468350587799813,
+      "maxDelta": 5.104675320000013
+     },
+     "q4Price": {
+      "changedShare": 0.9985,
+      "meanDelta": 0.08406854506249968,
+      "maxDelta": -3.0308441599999867
+     },
+     "q1Price": {
+      "changedShare": 0.999,
+      "meanDelta": 57.37415149380011,
+      "maxDelta": 125
+     },
+     "q2Price": {
+      "changedShare": 0.9985,
+      "meanDelta": -0.03649084415499966,
+      "maxDelta": -5.09402596999999
+     },
+     "flatBid": {
+      "changedShare": 0,
+      "meanDelta": 0,
+      "maxDelta": 0
+     },
+     "flatAsk": {
+      "changedShare": 0,
+      "meanDelta": 0,
+      "maxDelta": 0
+     }
+    },
+    "segments": [
+     {
+      "input": "onPeakMwh",
+      "range": [
+       60.1,
+       240.17
+      ],
+      "changedShare": 1,
+      "cases": 400
+     },
+     {
+      "input": "onPeakMwh",
+      "range": [
+       240.17,
+       436.72
+      ],
+      "changedShare": 1,
+      "cases": 400
+     },
+     {
+      "input": "onPeakMwh",
+      "range": [
+       436.72,
+       616.77
+      ],
+      "changedShare": 1,
+      "cases": 400
+     },
+     {
+      "input": "onPeakMwh",
+      "range": [
+       616.77,
+       800
+      ],
+      "changedShare": 1,
+      "cases": 401
+     },
+     {
+      "input": "onPeakBid",
+      "range": [
+       71,
+       137.41
+      ],
+      "changedShare": 1,
+      "cases": 402
+     }
+    ],
+    "headline": "Q1 price changed for 100% of cases (average change +57.37).",
+    "inputsAdded": [
+     "onPeakMwh2",
+     "flatMwh2",
+     "flatMwh3",
+     "offPeakMwh3",
+     "buyPrice",
+     "sellPrice",
+     "profitPrice"
+    ],
+    "inputsRemoved": [
+     "onPeakHours2",
+     "flatHours2",
+     "flatHours3",
+     "offPeakHours3",
+     "buyPrice1",
+     "sellPrice1",
+     "profitPrice1",
+     "buyDays2",
+     "buyPrice2",
+     "sellDays2",
+     "sellPrice2",
+     "profitPrice2",
+     "buyDays3",
+     "buyPrice3",
+     "sellDays3",
+     "sellPrice3",
+     "profitPrice3",
+     "hlhWheeling24",
+     "hlhLosses24",
+     "llh16Wheeling24",
+     "llh16Losses24",
+     "llh8Wheeling24",
+     "llh8Losses24",
+     "daysPerMonth"
+    ],
+    "outputsAdded": [
+     "balanceProfit",
+     "deliveredPrice16"
+    ],
+    "outputsRemoved": [
+     "balanceProfit1",
+     "deliveredFlatPrice"
+    ],
+    "ms": 1784
+   },
+   "calls": [
+    {
+     "stage": "understand",
+     "model": "claude-sonnet-5-5",
+     "ms": 22906,
+     "usd": 0.06465,
+     "inputTokens": 9750,
+     "outputTokens": 4498,
+     "replayed": false
+    },
+    {
+     "stage": "translate",
+     "model": "claude-sonnet-5-5",
+     "ms": 8215,
+     "usd": 0.025948,
+     "inputTokens": 5274,
+     "outputTokens": 1522,
+     "replayed": false
+    },
+    {
+     "stage": "repair",
+     "model": "claude-sonnet-5-5",
+     "ms": 14456,
+     "usd": 0.043888,
+     "inputTokens": 10410,
+     "outputTokens": 2289,
+     "replayed": false
+    },
+    {
+     "stage": "explain",
+     "model": "claude-sonnet-5-5",
+     "ms": 3752,
+     "usd": 0.009122,
+     "inputTokens": 2767,
+     "outputTokens": 350,
+     "replayed": false
+    }
+   ]
+  }
+ ],
+ "savedAt": "2026-12-02T10:45:54.986Z",
+ "featured": 2
+}

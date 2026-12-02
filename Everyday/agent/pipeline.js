@@ -173,7 +173,7 @@ export async function runPipeline(opts, onProgress = () => {}, deps = {}) {
     }
 
     // 3. understand
-    const u = await timed('understand', () => understand({ workbook, graph, sheetMap: map, ledger, signal: ac.signal }));
+    const u = await timed('understand', () => understand({ workbook, graph, sheetMap: map, previousSpec: previous?.spec, ledger, signal: ac.signal }));
     const spec = u.spec;
     if (!spec.outputs.length) throw new PipelineError('no outputs', { userMessage: 'Could not find any result cells (formulas) to turn into a tool.', retryHint: 'Check that the sheet computes its totals with formulas.', stage: 'understand', code: 'no_outputs' });
 

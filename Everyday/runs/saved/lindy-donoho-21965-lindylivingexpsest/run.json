@@ -1,0 +1,616 @@
+{
+ "toolId": "lindy-donoho-21965-lindylivingexpsest",
+ "version": 1,
+ "createdAt": "2026-12-02T10:44:33.332Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.102346,
+  "inputTokens": 23829,
+  "outputTokens": 5425,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 110231,
+  "stages": {
+   "parse": 154,
+   "graph": 49,
+   "understand": 94525,
+   "prepare": 1425,
+   "translate": 8803,
+   "prove": 2674,
+   "audit": 434,
+   "explain": 2167
+  },
+  "claudeMs": 105491
+ },
+ "workbookMeta": {
+  "fileName": "lindy_donoho__21965__lindylivingexpsest.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Mortgage House & Buy 3 Condo's",
+    "ref": "A1:I54",
+    "cells": 116,
+    "formulas": 19
+   },
+   {
+    "name": "Buy House & Buy 1 Condo",
+    "ref": "A1:I54",
+    "cells": 116,
+    "formulas": 17
+   },
+   {
+    "name": "Mortgage House & Buy 1 Cond0",
+    "ref": "A1:I54",
+    "cells": 118,
+    "formulas": 21
+   },
+   {
+    "name": "Sheet2",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   },
+   {
+    "name": "Buy House & Buy 1 Condo (2)",
+    "ref": "A2:M67",
+    "cells": 324,
+    "formulas": 70
+   }
+  ],
+  "formulaCells": 127,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Living Expenses Estimate: Buying a House and Condos",
+  "summary": "Compares scenarios for selling a house and buying a new house, with or without rental condos. It shows the cash left in the bank and the gross income Tony needs per month and per year. The inputs below are for the first scenario sheet (Mortgage House & Buy 3 Condo's).",
+  "inputs": [
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A1",
+    "name": "sellHouse",
+    "label": "sell house",
+    "kind": "number",
+    "value": 425000,
+    "unit": "USD",
+    "min": 300000,
+    "max": 600000
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A2",
+    "name": "payoffMortgage",
+    "label": "pay-off mortgage",
+    "kind": "number",
+    "value": -189000,
+    "unit": "USD",
+    "min": -300000,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A3",
+    "name": "payoffCars",
+    "label": "pay-off cars",
+    "kind": "number",
+    "value": -50000,
+    "unit": "USD",
+    "min": -100000,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A4",
+    "name": "payoffLineOfCredit",
+    "label": "pay-off line of credit",
+    "kind": "number",
+    "value": -10000,
+    "unit": "USD",
+    "min": -50000,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A5",
+    "name": "housePurchaseDownPayment",
+    "label": "20% down payment on $125,000 house",
+    "kind": "number",
+    "value": -25000,
+    "unit": "USD",
+    "min": -150000,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A6",
+    "name": "payoffCondo",
+    "label": "pay-off condo",
+    "kind": "number",
+    "value": -20000,
+    "unit": "USD",
+    "min": -50000,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A8",
+    "name": "netBonus",
+    "label": "net bonus",
+    "kind": "number",
+    "value": 17000,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A10",
+    "name": "extraCondoPurchase",
+    "label": "buy 2 more condo's @ $30,000",
+    "kind": "number",
+    "value": -60000,
+    "unit": "USD",
+    "min": -120000,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A21",
+    "name": "housePayment",
+    "label": "monthly payment on $125,000 house",
+    "kind": "number",
+    "value": -670,
+    "unit": "USD/month",
+    "min": -2000,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A22",
+    "name": "condo1Income",
+    "label": "income from condo1",
+    "kind": "number",
+    "value": 700,
+    "unit": "USD/month",
+    "min": 0,
+    "max": 1500
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A23",
+    "name": "condo2Income",
+    "label": "income from condo2",
+    "kind": "number",
+    "value": 700,
+    "unit": "USD/month",
+    "min": 0,
+    "max": 1500
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A24",
+    "name": "condo3Income",
+    "label": "income from condo3",
+    "kind": "number",
+    "value": 700,
+    "unit": "USD/month",
+    "min": 0,
+    "max": 1500
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A25",
+    "name": "childSupport",
+    "label": "child support",
+    "kind": "number",
+    "value": -1125,
+    "unit": "USD/month",
+    "min": -3000,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A27",
+    "name": "cable",
+    "label": "cable (TV, internet)",
+    "kind": "number",
+    "value": -50,
+    "unit": "USD/month",
+    "min": -200,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A28",
+    "name": "phone",
+    "label": "phone",
+    "kind": "number",
+    "value": -75,
+    "unit": "USD/month",
+    "min": -200,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A29",
+    "name": "electricity",
+    "label": "electricity",
+    "kind": "number",
+    "value": -125,
+    "unit": "USD/month",
+    "min": -400,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A30",
+    "name": "gas",
+    "label": "gas",
+    "kind": "number",
+    "value": -40,
+    "unit": "USD/month",
+    "min": -200,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A31",
+    "name": "waterGarbage",
+    "label": "water/garbage",
+    "kind": "number",
+    "value": -45,
+    "unit": "USD/month",
+    "min": -200,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A32",
+    "name": "cellPhone",
+    "label": "cell phone",
+    "kind": "number",
+    "value": -150,
+    "unit": "USD/month",
+    "min": -400,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A33",
+    "name": "lawn",
+    "label": "lawn",
+    "kind": "number",
+    "value": -100,
+    "unit": "USD/month",
+    "min": -300,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A34",
+    "name": "houseInsurance",
+    "label": "house insurance",
+    "kind": "number",
+    "value": -100,
+    "unit": "USD/month",
+    "min": -400,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A35",
+    "name": "carInsurance",
+    "label": "car insurance (2)",
+    "kind": "number",
+    "value": -100,
+    "unit": "USD/month",
+    "min": -400,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A36",
+    "name": "lifeInsurance",
+    "label": "life insurance",
+    "kind": "number",
+    "value": -100,
+    "unit": "USD/month",
+    "min": -400,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A37",
+    "name": "floodInsurance",
+    "label": "flood insurance",
+    "kind": "number",
+    "value": -100,
+    "unit": "USD/month",
+    "min": -400,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A42",
+    "name": "groceries",
+    "label": "groceries",
+    "kind": "number",
+    "value": -600,
+    "unit": "USD/month",
+    "min": -1500,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A43",
+    "name": "clothesGiftsEntertainment",
+    "label": "clothes, gifts, entertainment",
+    "kind": "number",
+    "value": -400,
+    "unit": "USD/month",
+    "min": -1500,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A44",
+    "name": "golf",
+    "label": "golf (2)",
+    "kind": "number",
+    "value": -100,
+    "unit": "USD/month",
+    "min": -500,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A45",
+    "name": "haircut",
+    "label": "haircut/color",
+    "kind": "number",
+    "value": -75,
+    "unit": "USD/month",
+    "min": -300,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A49",
+    "name": "healthInsurancePreTax",
+    "label": "health insurance (pre-tax)",
+    "kind": "number",
+    "value": -400,
+    "unit": "USD/month",
+    "min": -1000,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A50",
+    "name": "savings401k",
+    "label": "401(k) & savings",
+    "kind": "number",
+    "value": -400,
+    "unit": "USD/month",
+    "min": -1500,
+    "max": 0
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!G37",
+    "name": "propertyValue",
+    "label": "Estimated property value",
+    "kind": "number",
+    "value": 118000,
+    "unit": "USD",
+    "min": 80000,
+    "max": 300000
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!H37",
+    "name": "floodInsuranceRate",
+    "label": "flood insurance rate",
+    "kind": "percent",
+    "value": 0.005326,
+    "unit": "%",
+    "min": 0,
+    "max": 0.02
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!G17",
+    "name": "requiredGrossIncomeYear",
+    "label": "Tony's gross income/year (required)",
+    "unit": "USD/year"
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A17",
+    "name": "requiredGrossIncomeMonth",
+    "label": "Required gross income/month",
+    "unit": "USD/month"
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!A11",
+    "name": "moneyInBank",
+    "label": "$$ in the bank",
+    "unit": "USD"
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!G18",
+    "name": "rentalIncomeYear",
+    "label": "Rental income/year",
+    "unit": "USD/year"
+   },
+   {
+    "cell": "Mortgage House & Buy 3 Condo's!I42",
+    "name": "estimatedPropertyTaxTotal",
+    "label": "Estimated County value-based taxes total",
+    "unit": "USD"
+   },
+   {
+    "cell": "Buy House & Buy 1 Condo (2)!B10",
+    "name": "scenarioIncomeYearB",
+    "label": "Total required gross income/year (mortgage $165k house, 1 condo)",
+    "unit": "USD/year"
+   },
+   {
+    "cell": "Buy House & Buy 1 Condo (2)!B21",
+    "name": "scenarioBankB",
+    "label": "$$ IN BANK (mortgage $165k house, 1 condo)",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Cash from sale and purchases",
+    "cells": [
+     "Mortgage House & Buy 3 Condo's!A1:A11"
+    ],
+    "explanation": "Starts with the house sale, subtracts pay-offs and the down payment, adds the net bonus and subtracts condo purchases to give the money left in the bank (A11)."
+   },
+   {
+    "title": "After-tax monthly expenses",
+    "cells": [
+     "Mortgage House & Buy 3 Condo's!A21:A46"
+    ],
+    "explanation": "Sums the monthly payment, rental income, child support, utilities, insurance and living costs into a net monthly after-tax figure (A46)."
+   },
+   {
+    "title": "Pre-tax / deductible expenses",
+    "cells": [
+     "Mortgage House & Buy 3 Condo's!A49:A54"
+    ],
+    "explanation": "Adds health insurance, 401(k), condo maintenance fees and property taxes, which are paid from gross income (A54)."
+   },
+   {
+    "title": "Required gross income",
+    "cells": [
+     "Mortgage House & Buy 3 Condo's!A15:A17",
+     "Mortgage House & Buy 3 Condo's!G17:G18"
+    ],
+    "explanation": "Grosses up after-tax expenses at a 25% tax rate (A15), adds the pre-tax expenses (A16) for the monthly requirement (A17), and multiplies by 12 for the yearly figure (G17). G18 is the annual rental income from three condos."
+   },
+   {
+    "title": "County value-based taxes and fees",
+    "cells": [
+     "Mortgage House & Buy 3 Condo's!G37:I42"
+    ],
+    "explanation": "Multiplies the estimated property value by each county rate and totals them (I42)."
+   },
+   {
+    "title": "Scenario comparison",
+    "cells": [
+     "Buy House & Buy 1 Condo (2)!B7:G58"
+    ],
+    "explanation": "Compares six scenarios side by side (mortgage vs. cash purchase, $125k vs. $165k house, 1 or 3 condos), showing cash in the bank, mortgage amount and required gross income."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Mortgage House!A7 sum of sale and payoffs\n  const a7 = xl.sum(input.sellHouse, input.payoffMortgage, input.payoffCars, input.payoffLineOfCredit, input.housePurchaseDownPayment, input.payoffCondo);\n  // Mortgage House!A9\n  const a9 = a7 + input.netBonus;\n  // Mortgage House!A11 money in bank\n  const moneyInBank = a9 + input.extraCondoPurchase;\n\n  // Mortgage House!I37:I41 county value-based taxes (only G37/H37 are inputs; others hardcoded)\n  const i37 = input.propertyValue * input.floodInsuranceRate;\n  const i38 = 118000 * 0.01585;\n  const i39 = 118000 * 0.006385;\n  const i40 = 118000 * 0.00155;\n  const i41 = 118000 * 0.000124;\n  // Mortgage House!I42 total\n  const estimatedPropertyTaxTotal = xl.sum(i37, i38, i39, i40, i41);\n\n  // Mortgage House!A46 after-tax monthly expenses (A26 blank; property tax cells in G:I are not in this range)\n  const a46 = xl.sum(input.housePayment, input.condo1Income, input.condo2Income, input.condo3Income, input.childSupport,\n    input.cable, input.phone, input.electricity, input.gas, input.waterGarbage, input.cellPhone, input.lawn,\n    input.houseInsurance, input.carInsurance, input.lifeInsurance, input.floodInsurance,\n    input.groceries, input.clothesGiftsEntertainment, input.golf, input.haircut);\n\n  // Mortgage House!A49:A54 pre-tax expenses\n  const a51 = -145 * 3;\n  const a52 = -3000 / 12;\n  const a53 = -3450 / 12;\n  const a54 = xl.sum(input.healthInsurancePreTax, input.savings401k, a51, a52, a53);\n\n  // Mortgage House!A15 gross up at 25%\n  const a15 = -(a46 / 0.75);\n  // Mortgage House!A16\n  const a16 = -a54;\n  // Mortgage House!A17\n  const requiredGrossIncomeMonth = a15 + a16;\n  // Mortgage House!G17\n  const requiredGrossIncomeYear = requiredGrossIncomeMonth * 12;\n  // Mortgage House!G18 rental income per year (condo1 income x3)\n  const rentalIncomeYear = (input.condo1Income * 3) * 12;\n\n  // Buy House (2)!B24, B26\n  const b24 = 165000;\n  const b26 = 1;\n  // Buy House (2)!B31:B48\n  const b49 = xl.sum(b26 * 700, -1125, -100, -50, -100, -100, -50, -150, -40, -75, -75, -45, -50, -100, -600, -400, -100, -75);\n  // Buy House (2)!B52:B57\n  const b55 = -(b24 * 0.85) * 0.03 / 12;\n  const b56 = -(b26 * 1000) / 12;\n  const b57 = -b26 * 145;\n  const b58 = xl.sum(-400, -400, -800, b55, b56, b57);\n  // Buy House (2)!B7:B10\n  const b7 = -b49 / 0.75;\n  const b8 = -b58;\n  const scenarioIncomeYearB = (b7 + b8) * 12;\n  // Buy House (2)!B21\n  const scenarioBankB = xl.sum(425000, 17000, -189000, -18000, -25000, -10000, -20000, -45000);\n\n  return { requiredGrossIncomeYear, requiredGrossIncomeMonth, moneyInBank, rentalIncomeYear, estimatedPropertyTaxTotal, scenarioIncomeYearB, scenarioBankB };\n}",
+ "programNotes": "Rental income G18 uses only condo1Income times 3 (A22*3), ignoring condo2/3 inputs. The county tax rows I38:I41 use hardcoded 118000 rather than the property value input, and the tax total I42 does not feed into required income (A51:A53 are hardcoded instead).",
+ "firstDraftProgram": "function calculate(input) {\n  // Mortgage House!A7 sum of sale and payoffs\n  const a7 = xl.sum(input.sellHouse, input.payoffMortgage, input.payoffCars, input.payoffLineOfCredit, input.housePurchaseDownPayment, input.payoffCondo);\n  // Mortgage House!A9\n  const a9 = a7 + input.netBonus;\n  // Mortgage House!A11 money in bank\n  const moneyInBank = a9 + input.extraCondoPurchase;\n\n  // Mortgage House!I37:I41 county value-based taxes (only G37/H37 are inputs; others hardcoded)\n  const i37 = input.propertyValue * input.floodInsuranceRate;\n  const i38 = 118000 * 0.01585;\n  const i39 = 118000 * 0.006385;\n  const i40 = 118000 * 0.00155;\n  const i41 = 118000 * 0.000124;\n  // Mortgage House!I42 total\n  const estimatedPropertyTaxTotal = xl.sum(i37, i38, i39, i40, i41);\n\n  // Mortgage House!A46 after-tax monthly expenses (A26 blank; property tax cells in G:I are not in this range)\n  const a46 = xl.sum(input.housePayment, input.condo1Income, input.condo2Income, input.condo3Income, input.childSupport,\n    input.cable, input.phone, input.electricity, input.gas, input.waterGarbage, input.cellPhone, input.lawn,\n    input.houseInsurance, input.carInsurance, input.lifeInsurance, input.floodInsurance,\n    input.groceries, input.clothesGiftsEntertainment, input.golf, input.haircut);\n\n  // Mortgage House!A49:A54 pre-tax expenses\n  const a51 = -145 * 3;\n  const a52 = -3000 / 12;\n  const a53 = -3450 / 12;\n  const a54 = xl.sum(input.healthInsurancePreTax, input.savings401k, a51, a52, a53);\n\n  // Mortgage House!A15 gross up at 25%\n  const a15 = -(a46 / 0.75);\n  // Mortgage House!A16\n  const a16 = -a54;\n  // Mortgage House!A17\n  const requiredGrossIncomeMonth = a15 + a16;\n  // Mortgage House!G17\n  const requiredGrossIncomeYear = requiredGrossIncomeMonth * 12;\n  // Mortgage House!G18 rental income per year (condo1 income x3)\n  const rentalIncomeYear = (input.condo1Income * 3) * 12;\n\n  // Buy House (2)!B24, B26\n  const b24 = 165000;\n  const b26 = 1;\n  // Buy House (2)!B31:B48\n  const b49 = xl.sum(b26 * 700, -1125, -100, -50, -100, -100, -50, -150, -40, -75, -75, -45, -50, -100, -600, -400, -100, -75);\n  // Buy House (2)!B52:B57\n  const b55 = -(b24 * 0.85) * 0.03 / 12;\n  const b56 = -(b26 * 1000) / 12;\n  const b57 = -b26 * 145;\n  const b58 = xl.sum(-400, -400, -800, b55, b56, b57);\n  // Buy House (2)!B7:B10\n  const b7 = -b49 / 0.75;\n  const b8 = -b58;\n  const scenarioIncomeYearB = (b7 + b8) * 12;\n  // Buy House (2)!B21\n  const scenarioBankB = xl.sum(425000, 17000, -189000, -18000, -25000, -10000, -20000, -45000);\n\n  return { requiredGrossIncomeYear, requiredGrossIncomeMonth, moneyInBank, rentalIncomeYear, estimatedPropertyTaxTotal, scenarioIncomeYearB, scenarioBankB };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "requiredGrossIncomeYear": 0,
+   "requiredGrossIncomeMonth": 0,
+   "moneyInBank": 0,
+   "rentalIncomeYear": 0,
+   "estimatedPropertyTaxTotal": 0,
+   "scenarioIncomeYearB": 0,
+   "scenarioBankB": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 126,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9873,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 2664
+ },
+ "issues": [],
+ "intentional": [
+  {
+   "id": "hardcoded-in-formula-run:Buy House & Buy 1 Condo (2)!D25",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Buy House & Buy 1 Condo (2)!D25",
+   "severity": "risk",
+   "evidence": "Buy House & Buy 1 Condo (2)!D25 holds the typed number 0, while the cells left and right (C25, E25) calculate it with a formula. The same formula here (=D24+D19) would give 0 (the same today, but it will not update when inputs change). The same pattern repeats in 1 more cell(s): Buy House & Buy 1 Condo (2)!E25.",
+   "fix": {
+    "cell": "Buy House & Buy 1 Condo (2)!D25",
+    "formula": "D24+D19"
+   },
+   "cells": [
+    "Buy House & Buy 1 Condo (2)!D25",
+    "Buy House & Buy 1 Condo (2)!E25"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "requiredGrossIncomeYear": 0,
+     "requiredGrossIncomeMonth": 0,
+     "moneyInBank": 0,
+     "rentalIncomeYear": 0,
+     "estimatedPropertyTaxTotal": 0,
+     "scenarioIncomeYearB": 0,
+     "scenarioBankB": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Mortgage on house typed as 0 in D25",
+   "why": "D24 is 165000 and D19 is -165000, so the formula would give 0, the same as the typed 0 in D25 (and E25), which reads as a deliberate no-mortgage scenario column; none of the tested outputs change.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 94523,
+   "usd": 0.068998,
+   "inputTokens": 15704,
+   "outputTokens": 3742,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 8801,
+   "usd": 0.02923,
+   "inputTokens": 6890,
+   "outputTokens": 1527,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 2167,
+   "usd": 0.004118,
+   "inputTokens": 1235,
+   "outputTokens": 156,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:44:33.333Z"
+}

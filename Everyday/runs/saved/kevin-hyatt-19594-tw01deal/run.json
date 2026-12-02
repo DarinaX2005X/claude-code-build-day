@@ -1,0 +1,595 @@
+{
+ "toolId": "kevin-hyatt-19594-tw01deal",
+ "version": 1,
+ "createdAt": "2026-12-02T10:41:22.080Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.117702,
+  "inputTokens": 28797,
+  "outputTokens": 5967,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 66893,
+  "stages": {
+   "parse": 43,
+   "graph": 41,
+   "understand": 17959,
+   "prepare": 431,
+   "translate": 23414,
+   "prove": 12668,
+   "audit": 4302,
+   "explain": 8034
+  },
+  "claudeMs": 49401
+ },
+ "workbookMeta": {
+  "fileName": "kevin_hyatt__19594__TW01DEAL.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Summary",
+    "ref": "C2:K24",
+    "cells": 66,
+    "formulas": 42
+   },
+   {
+    "name": "#1@15.15",
+    "ref": "D2:M39",
+    "cells": 71,
+    "formulas": 32
+   },
+   {
+    "name": "#2@15.10",
+    "ref": "C3:M44",
+    "cells": 71,
+    "formulas": 32
+   },
+   {
+    "name": "#3@15.50",
+    "ref": "C3:M44",
+    "cells": 71,
+    "formulas": 31
+   },
+   {
+    "name": "#4Daily Deal",
+    "ref": "C3:K71",
+    "cells": 165,
+    "formulas": 33
+   },
+   {
+    "name": "#5Feb@10.00",
+    "ref": "C3:M44",
+    "cells": 73,
+    "formulas": 34
+   },
+   {
+    "name": "#6Feb@11.55",
+    "ref": "C3:M44",
+    "cells": 71,
+    "formulas": 32
+   }
+  ],
+  "formulaCells": 236,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "TW - Operation Sun Devil Summary",
+  "summary": "Values six gas packages (Jan/Feb 2001 Permian-to-California deals) by computing cash flow, the Tenaska 8% / NNG-TW 92% split and the swap payment, then totals them with a Tenaska swap on the Summary sheet. It is for the NNG/TW commercial team.",
+  "inputs": [
+   {
+    "cell": "Summary!E16",
+    "name": "swapVolume",
+    "label": "VOLUME",
+    "kind": "number",
+    "value": 20000,
+    "unit": "MMBtu/day",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Summary!D19",
+    "name": "nngBuysFixed",
+    "label": "NNG BUYS FIXED",
+    "kind": "number",
+    "value": -5,
+    "unit": "USD/MMBtu",
+    "min": -10,
+    "max": 0
+   },
+   {
+    "cell": "Summary!D20",
+    "name": "nngSellsNymexLastDay",
+    "label": "NNG SELLS NYMEX LAST DAY",
+    "kind": "number",
+    "value": 6,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 12
+   },
+   {
+    "cell": "Summary!D22",
+    "name": "nngSellsFixed",
+    "label": "NNG SELLS FIXED",
+    "kind": "number",
+    "value": 5.6026,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 12
+   },
+   {
+    "cell": "#1@15.15!H6",
+    "name": "pkg1NymexPrice",
+    "label": "JANUARY 2001 NYMEX PRICE",
+    "kind": "number",
+    "value": 9.52,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "#1@15.15!H7",
+    "name": "pkg1PermianBasis",
+    "label": "JANUARY 2001 PERMIAN BASIS PRICE",
+    "kind": "number",
+    "value": 0.24,
+    "unit": "USD/MMBtu",
+    "min": -1,
+    "max": 1
+   },
+   {
+    "cell": "#1@15.15!H8",
+    "name": "pkg1PhysicalPremium",
+    "label": "PHYSICAL PREMIUM / DISCOUNT",
+    "kind": "number",
+    "value": 0.05,
+    "unit": "USD/MMBtu",
+    "min": -1,
+    "max": 1
+   },
+   {
+    "cell": "#1@15.15!H22",
+    "name": "pkg1CaliforniaPrice",
+    "label": "CALIFORNIA PRICE",
+    "kind": "number",
+    "value": 15.15,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 25
+   },
+   {
+    "cell": "#1@15.15!H36",
+    "name": "pkg1PermianPoolVolume",
+    "label": "PERMIAN POOL VOLUME",
+    "kind": "number",
+    "value": 5332,
+    "unit": "MMBtu/day",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "#1@15.15!H38",
+    "name": "pkg1BorderVolume",
+    "label": "VOLUME AT THE BORDER",
+    "kind": "number",
+    "value": 5000,
+    "unit": "MMBtu/day",
+    "min": 0,
+    "max": 20000
+   },
+   {
+    "cell": "#2@15.10!G7",
+    "name": "pkg2NymexPrice",
+    "label": "JANUARY 2001 NYMEX PRICE",
+    "kind": "number",
+    "value": 9.82,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "#2@15.10!G8",
+    "name": "pkg2PermianBasis",
+    "label": "JANUARY 2001 PERMIAN BASIS PRICE",
+    "kind": "number",
+    "value": 0.27,
+    "unit": "USD/MMBtu",
+    "min": -1,
+    "max": 1
+   },
+   {
+    "cell": "#2@15.10!G23",
+    "name": "pkg2CaliforniaPrice",
+    "label": "CALIFORNIA PRICE",
+    "kind": "number",
+    "value": 15.1,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 25
+   },
+   {
+    "cell": "#3@15.50!G7",
+    "name": "pkg3NymexPrice",
+    "label": "JANUARY 2001 NYMEX PRICE",
+    "kind": "number",
+    "value": 9.57,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 15
+   },
+   {
+    "cell": "#3@15.50!G8",
+    "name": "pkg3PermianBasis",
+    "label": "JANUARY 2001 PERMIAN BASIS PRICE",
+    "kind": "number",
+    "value": 0.26,
+    "unit": "USD/MMBtu",
+    "min": -1,
+    "max": 1
+   },
+   {
+    "cell": "#3@15.50!G23",
+    "name": "pkg3CaliforniaPrice",
+    "label": "CALIFORNIA PRICE",
+    "kind": "number",
+    "value": 15.5,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 25
+   },
+   {
+    "cell": "#4Daily Deal!G21",
+    "name": "pkg4CaliforniaPrice",
+    "label": "CALIFORNIA PRICE",
+    "kind": "number",
+    "value": 10.795,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "#5Feb@10.00!G7",
+    "name": "pkg5NymexPrice",
+    "label": "FEBRUARY 2001 NYMEX PRICE",
+    "kind": "number",
+    "value": 6.293,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 12
+   },
+   {
+    "cell": "#5Feb@10.00!G8",
+    "name": "pkg5PermianBasis",
+    "label": "FEBRUARY 2001 PERMIAN BASIS PRICE",
+    "kind": "number",
+    "value": -0.035,
+    "unit": "USD/MMBtu",
+    "min": -1,
+    "max": 1
+   },
+   {
+    "cell": "#5Feb@10.00!G23",
+    "name": "pkg5CaliforniaPrice",
+    "label": "CALIFORNIA PRICE",
+    "kind": "number",
+    "value": 10,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "#5Feb@10.00!G44",
+    "name": "pkg5BorderVolume",
+    "label": "VOLUME AT THE BORDER",
+    "kind": "number",
+    "value": 10000,
+    "unit": "MMBtu/day",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "#6Feb@11.55!G7",
+    "name": "pkg6NymexPrice",
+    "label": "FEBRUARY 2001 NYMEX PRICE",
+    "kind": "number",
+    "value": 7.275,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 12
+   },
+   {
+    "cell": "#6Feb@11.55!G8",
+    "name": "pkg6PermianBasis",
+    "label": "FEBRUARY 2001 PERMIAN BASIS PRICE",
+    "kind": "number",
+    "value": 0,
+    "unit": "USD/MMBtu",
+    "min": -1,
+    "max": 1
+   },
+   {
+    "cell": "#6Feb@11.55!G23",
+    "name": "pkg6CaliforniaPrice",
+    "label": "CALIFORNIA PRICE",
+    "kind": "number",
+    "value": 11.55,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "#6Feb@11.55!G44",
+    "name": "pkg6BorderVolume",
+    "label": "VOLUME AT THE BORDER",
+    "kind": "number",
+    "value": 10000,
+    "unit": "MMBtu/day",
+    "min": 0,
+    "max": 30000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Summary!K8",
+    "name": "totalEtsValue",
+    "label": "TOTAL ETS VALUE (Totals)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Summary!D8",
+    "name": "pkg1EtsValue",
+    "label": "TOTAL ETS VALUE Package #1",
+    "unit": "USD"
+   },
+   {
+    "cell": "Summary!E8",
+    "name": "pkg2EtsValue",
+    "label": "TOTAL ETS VALUE Package #2",
+    "unit": "USD"
+   },
+   {
+    "cell": "Summary!F8",
+    "name": "pkg3EtsValue",
+    "label": "TOTAL ETS VALUE Package #3",
+    "unit": "USD"
+   },
+   {
+    "cell": "Summary!G8",
+    "name": "pkg4EtsValue",
+    "label": "TOTAL ETS VALUE Package #4",
+    "unit": "USD"
+   },
+   {
+    "cell": "Summary!I8",
+    "name": "pkg5EtsValue",
+    "label": "TOTAL ETS VALUE Package #5",
+    "unit": "USD"
+   },
+   {
+    "cell": "Summary!J8",
+    "name": "pkg6EtsValue",
+    "label": "TOTAL ETS VALUE Package #6",
+    "unit": "USD"
+   },
+   {
+    "cell": "Summary!K11",
+    "name": "totalTenaskaShare",
+    "label": "TENASKA SHARE total",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Package cash flow",
+    "cells": [
+     "#1@15.15!H9:J22",
+     "#2@15.10!G10:I23",
+     "#3@15.50!G10:I23",
+     "#4Daily Deal!G7:I21",
+     "#5Feb@10.00!G10:I23",
+     "#6Feb@11.55!G10:I23"
+    ],
+    "explanation": "In each package the Permian purchase cost (NYMEX + basis + premium, times pool volume and days) is netted against California sales revenue, after TW fuel, demand and commodity charges."
+   },
+   {
+    "title": "Sharing and swap payment",
+    "cells": [
+     "#1@15.15!I24:L32",
+     "#2@15.10!H25:K33",
+     "#3@15.50!H25:K33",
+     "#4Daily Deal!H23:K31",
+     "#5Feb@10.00!H25:K33",
+     "#6Feb@11.55!H25:K33"
+    ],
+    "explanation": "Cash flow before sharing is split 8% to Tenaska and 92% to NNG/TW. The swap payment is the transfer that makes the cash flow match that split."
+   },
+   {
+    "title": "Daily price table",
+    "cells": [
+     "#4Daily Deal!C40:E71"
+    ],
+    "explanation": "Package #4 uses daily Permian and PG&E city-gate prices, averaged over January."
+   },
+   {
+    "title": "Summary by package",
+    "cells": [
+     "Summary!D5:K8",
+     "Summary!D11:K11"
+    ],
+    "explanation": "Collects NNG and TW transport revenue, swap value and Tenaska share for each package and totals them."
+   },
+   {
+    "title": "Tenaska swap (Apr-Dec)",
+    "cells": [
+     "Summary!E14:E24"
+    ],
+    "explanation": "Values the fixed-for-NYMEX swap as daily volume times price times 275 days, summing the four legs into the net swap value."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  function pkg(fixedPrice, poolVol, borderVol, commodityRate, califPrice, days) {\n    const twHaley = borderVol * 1.05;\n    const demandRate = 7.913 / 31;\n    const permian = -fixedPrice * poolVol * days;\n    const demand = -demandRate * twHaley * days;\n    const commodity = -twHaley * commodityRate * days;\n    const twDemand = -0.3519 * borderVol * days;\n    const twCommodity = -0.0318 * borderVol * days;\n    const sales = califPrice * borderVol * days;\n    const cashBefore = permian + sales;\n    const fullSum = permian + demand + commodity + twDemand + twCommodity + sales;\n    const tenaska = cashBefore * 0.08;\n    const swap = -(tenaska - fullSum);\n    const nngRev = -demand + -commodity;\n    const twRev = -twDemand + -twCommodity;\n    return { tenaska, swap, nngRev, twRev };\n  }\n  // #1@15.15!H9 fixed price; H36 pool, H38 border, H13 commodity\n  const p1 = pkg(input.pkg1NymexPrice + input.pkg1PermianBasis + input.pkg1PhysicalPremium, input.pkg1PermianPoolVolume, input.pkg1BorderVolume, 0.01, input.pkg1CaliforniaPrice, 31);\n  // #2@15.10!G10\n  const p2 = pkg(input.pkg2NymexPrice + input.pkg2PermianBasis + 0.05, 5332, 5000, 0.0063, input.pkg2CaliforniaPrice, 31);\n  // #3@15.50!G10\n  const p3 = pkg(input.pkg3NymexPrice + input.pkg3PermianBasis + 0.05, 5332, 5000, 0.006, input.pkg3CaliforniaPrice, 31);\n  // #4Daily Deal!G7 hardcoded price\n  const p4 = pkg(8.21 + 0.05, 5332, 5000, 0.006, input.pkg4CaliforniaPrice, 31);\n  // #5Feb@10.00 (28 days, pool 10664)\n  const p5 = pkg(input.pkg5NymexPrice + input.pkg5PermianBasis + 0.02, 10664, input.pkg5BorderVolume, 0.01, input.pkg5CaliforniaPrice, 28);\n  // #6Feb@11.55\n  const p6 = pkg(input.pkg6NymexPrice + input.pkg6PermianBasis + 0.02, 10664, input.pkg6BorderVolume, 0.01, input.pkg6CaliforniaPrice, 28);\n  // Summary!D5:G5 all equal package 1 NNG revenue; D6:G6 package 1 TW revenue\n  const nng = [p1.nngRev, p1.nngRev, p1.nngRev, p1.nngRev, p5.nngRev, p6.nngRev];\n  const tw = [p1.twRev, p1.twRev, p1.twRev, p1.twRev, p5.twRev, p6.twRev];\n  const swaps = [p1.swap, p2.swap, p3.swap, p4.swap, p5.swap, p6.swap];\n  // Summary!D8:J8\n  const ets = swaps.map((s, i) => nng[i] + tw[i] + s);\n  // Summary!K8 = SUM(K5:K7)\n  const totalEtsValue = xl.sum(nng) + xl.sum(tw) + xl.sum(swaps);\n  // Summary!K11 = SUM(D11:J11); I11 and J11 both point at package 6; package 5 share omitted\n  const totalTenaskaShare = p1.tenaska + p2.tenaska + p3.tenaska + p4.tenaska + p6.tenaska + p6.tenaska;\n  return { totalEtsValue, pkg1EtsValue: ets[0], pkg2EtsValue: ets[1], pkg3EtsValue: ets[2], pkg4EtsValue: ets[3], pkg5EtsValue: ets[4], pkg6EtsValue: ets[5], totalTenaskaShare };\n}",
+ "programNotes": "Summary NNG/TW transport revenue for packages 2-4 just copies package 1's. Tenaska share total counts package 6 twice (I11 and J11) and omits package 5. Swap payment is cash flow net of all charges minus 8% of purchase-plus-sales only. The Tenaska swap inputs do not feed any output.",
+ "firstDraftProgram": "function calculate(input) {\n  function pkg(fixedPrice, poolVol, borderVol, commodityRate, califPrice, days) {\n    const twHaley = borderVol * 1.05;\n    const demandRate = 7.913 / 31;\n    const permian = -fixedPrice * poolVol * days;\n    const demand = -demandRate * twHaley * days;\n    const commodity = -twHaley * commodityRate * days;\n    const twDemand = -0.3519 * borderVol * days;\n    const twCommodity = -0.0318 * borderVol * days;\n    const sales = califPrice * borderVol * days;\n    const cashBefore = permian + sales;\n    const fullSum = permian + demand + commodity + twDemand + twCommodity + sales;\n    const tenaska = cashBefore * 0.08;\n    const swap = -(tenaska - fullSum);\n    const nngRev = -demand + -commodity;\n    const twRev = -twDemand + -twCommodity;\n    return { tenaska, swap, nngRev, twRev };\n  }\n  // #1@15.15!H9 fixed price; H36 pool, H38 border, H13 commodity\n  const p1 = pkg(input.pkg1NymexPrice + input.pkg1PermianBasis + input.pkg1PhysicalPremium, input.pkg1PermianPoolVolume, input.pkg1BorderVolume, 0.01, input.pkg1CaliforniaPrice, 31);\n  // #2@15.10!G10\n  const p2 = pkg(input.pkg2NymexPrice + input.pkg2PermianBasis + 0.05, 5332, 5000, 0.0063, input.pkg2CaliforniaPrice, 31);\n  // #3@15.50!G10\n  const p3 = pkg(input.pkg3NymexPrice + input.pkg3PermianBasis + 0.05, 5332, 5000, 0.006, input.pkg3CaliforniaPrice, 31);\n  // #4Daily Deal!G7 hardcoded price\n  const p4 = pkg(8.21 + 0.05, 5332, 5000, 0.006, input.pkg4CaliforniaPrice, 31);\n  // #5Feb@10.00 (28 days, pool 10664)\n  const p5 = pkg(input.pkg5NymexPrice + input.pkg5PermianBasis + 0.02, 10664, input.pkg5BorderVolume, 0.01, input.pkg5CaliforniaPrice, 28);\n  // #6Feb@11.55\n  const p6 = pkg(input.pkg6NymexPrice + input.pkg6PermianBasis + 0.02, 10664, input.pkg6BorderVolume, 0.01, input.pkg6CaliforniaPrice, 28);\n  // Summary!D5:G5 all equal package 1 NNG revenue; D6:G6 package 1 TW revenue\n  const nng = [p1.nngRev, p1.nngRev, p1.nngRev, p1.nngRev, p5.nngRev, p6.nngRev];\n  const tw = [p1.twRev, p1.twRev, p1.twRev, p1.twRev, p5.twRev, p6.twRev];\n  const swaps = [p1.swap, p2.swap, p3.swap, p4.swap, p5.swap, p6.swap];\n  // Summary!D8:J8\n  const ets = swaps.map((s, i) => nng[i] + tw[i] + s);\n  // Summary!K8 = SUM(K5:K7)\n  const totalEtsValue = xl.sum(nng) + xl.sum(tw) + xl.sum(swaps);\n  // Summary!K11 = SUM(D11:J11); I11 and J11 both point at package 6; package 5 share omitted\n  const totalTenaskaShare = p1.tenaska + p2.tenaska + p3.tenaska + p4.tenaska + p6.tenaska + p6.tenaska;\n  return { totalEtsValue, pkg1EtsValue: ets[0], pkg2EtsValue: ets[1], pkg3EtsValue: ets[2], pkg4EtsValue: ets[3], pkg5EtsValue: ets[4], pkg6EtsValue: ets[5], totalTenaskaShare };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalEtsValue": 0,
+   "pkg1EtsValue": 0,
+   "pkg2EtsValue": 0,
+   "pkg3EtsValue": 0,
+   "pkg4EtsValue": 0,
+   "pkg5EtsValue": 0,
+   "pkg6EtsValue": 0,
+   "totalTenaskaShare": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 93,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9906,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 12662
+ },
+ "issues": [],
+ "intentional": [
+  {
+   "id": "inconsistent-formula:Summary!I8",
+   "kind": "inconsistent-formula",
+   "cell": "Summary!I8",
+   "severity": "risk",
+   "evidence": "Summary!I8 has =+I5+I6+I7, but the cells left and right (H8, J8) follow the pattern =SUM(I5:I7). Today it gives 851404.27008; with the pattern it would give 851404.27008.",
+   "fix": {
+    "cell": "Summary!I8",
+    "formula": "SUM(I5:I7)"
+   },
+   "cells": [
+    "Summary!I8"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalEtsValue": 0,
+     "pkg1EtsValue": 0,
+     "pkg2EtsValue": 0,
+     "pkg3EtsValue": 0,
+     "pkg4EtsValue": 0,
+     "pkg5EtsValue": 0,
+     "pkg6EtsValue": 0,
+     "totalTenaskaShare": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Package #5 total written as addition, not SUM",
+   "why": "Summary!I8 adds I5, I6 and I7 directly, which covers the same three rows as SUM(I5:I7), so the Package #5 total is unchanged.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Summary!K8",
+   "kind": "inconsistent-formula",
+   "cell": "Summary!K8",
+   "severity": "risk",
+   "evidence": "Summary!K8 has =SUM(K5:K7), but the cells above and below (K7, K9) follow the pattern =SUM(D8:J8). Today it gives 4095640.5987; with the pattern it would give 4095640.5987.",
+   "fix": {
+    "cell": "Summary!K8",
+    "formula": "SUM(D8:J8)"
+   },
+   "cells": [
+    "Summary!K8"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalEtsValue": 0,
+     "pkg1EtsValue": 0,
+     "pkg2EtsValue": 0,
+     "pkg3EtsValue": 0,
+     "pkg4EtsValue": 0,
+     "pkg5EtsValue": 0,
+     "pkg6EtsValue": 0,
+     "totalTenaskaShare": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Grand total sums row totals instead of packages",
+   "why": "Summary!K8 adds the three row totals K5:K7, which cover the same cells as summing D8:J8, so the grand total is the same either way.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 17956,
+   "usd": 0.065098,
+   "inputTokens": 16049,
+   "outputTokens": 3283,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 23412,
+   "usd": 0.0465,
+   "inputTokens": 10825,
+   "outputTokens": 2467,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 8033,
+   "usd": 0.006104,
+   "inputTokens": 1923,
+   "outputTokens": 217,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:41:22.082Z"
+}

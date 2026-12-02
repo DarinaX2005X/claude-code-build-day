@@ -1,0 +1,459 @@
+{
+ "toolId": "tracy-geaccone-40162-2001-q1-negotiated-deals-rev1",
+ "version": 1,
+ "createdAt": "2026-12-02T10:51:33.815Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.060706,
+  "inputTokens": 7968,
+  "outputTokens": 4442,
+  "cacheReadTokens": 3495,
+  "cacheWriteTokens": 0,
+  "calls": 2
+ },
+ "timing": {
+  "totalMs": 144284,
+  "stages": {
+   "parse": 14,
+   "graph": 4,
+   "understand": 15030,
+   "prepare": 814,
+   "translate": 119225,
+   "prove": 9169,
+   "audit": 27
+  },
+  "claudeMs": 134236
+ },
+ "workbookMeta": {
+  "fileName": "tracy_geaccone__40162__2001_Q1_Negotiated Deals_Rev1.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Detail",
+    "ref": "A1:L95",
+    "cells": 164,
+    "formulas": 36
+   }
+  ],
+  "formulaCells": 36,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Q1 2001 Negotiated Deals – Revenue vs. Max Rate",
+  "summary": "Compares revenue from negotiated transportation deals in January–March 2001 with what the max (tariff) rate would have produced, and totals the difference for Q1. Used by the pricing/commercial team to see the premium earned over max rate.",
+  "inputs": [
+   {
+    "cell": "Detail!G4",
+    "name": "januaryDealRevenue",
+    "label": "January deal revenue (SJ to EOT)",
+    "kind": "number",
+    "value": 155000,
+    "unit": "USD",
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Detail!E6",
+    "name": "januaryVolumeSjEot",
+    "label": "January max rate volume SJ to EOT",
+    "kind": "number",
+    "value": 216888,
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Detail!F6",
+    "name": "maxRateSjEot",
+    "label": "Max rate SJ to EOT",
+    "kind": "number",
+    "value": 0.2144,
+    "unit": "USD/unit",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Detail!E7",
+    "name": "januaryVolumeSjWot",
+    "label": "January max rate volume SJ to WOT",
+    "kind": "number",
+    "value": 39990,
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Detail!F7",
+    "name": "maxRateSjWot",
+    "label": "Max rate SJ to WOT",
+    "kind": "number",
+    "value": 0.3845,
+    "unit": "USD/unit",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Detail!G16",
+    "name": "febSempraEotWotRevenue",
+    "label": "Sempra revenue EOT to WOT (Feb)",
+    "kind": "number",
+    "value": 1501076,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "Detail!G17",
+    "name": "febSempraSjWotRevenue",
+    "label": "Sempra revenue SJ to WOT (Feb)",
+    "kind": "number",
+    "value": 2940668,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000000
+   },
+   {
+    "cell": "Detail!E20",
+    "name": "febSempraEotWotVolume",
+    "label": "Sempra max rate volume EOT to WOT (Feb)",
+    "kind": "number",
+    "value": 139885,
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Detail!F20",
+    "name": "maxRateEotWot",
+    "label": "Max rate EOT to WOT",
+    "kind": "number",
+    "value": 0.3699,
+    "unit": "USD/unit",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Detail!E21",
+    "name": "febSempraSjWotVolume",
+    "label": "Sempra max rate volume SJ to WOT (Feb)",
+    "kind": "number",
+    "value": 267323,
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Detail!G26",
+    "name": "febRichardsonRevenue",
+    "label": "Richardson revenue (Feb)",
+    "kind": "number",
+    "value": 1480810,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "Detail!E27",
+    "name": "febRichardsonVolume",
+    "label": "Richardson max rate volume (Feb)",
+    "kind": "number",
+    "value": 258911,
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Detail!G34",
+    "name": "marAstraRevenue",
+    "label": "Astra revenue (Mar)",
+    "kind": "number",
+    "value": 305221.43,
+    "unit": "USD",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "Detail!H34",
+    "name": "marAstraInvoiced",
+    "label": "Astra invoiced (Mar)",
+    "kind": "number",
+    "value": 355534,
+    "unit": "USD",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "Detail!E35",
+    "name": "marAstraVolume",
+    "label": "Astra max rate volume (Mar)",
+    "kind": "number",
+    "value": 195513,
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Detail!G40",
+    "name": "marBpRevenue",
+    "label": "BP Energy revenue (Mar)",
+    "kind": "number",
+    "value": 489282,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "Detail!E41",
+    "name": "marBpVolume",
+    "label": "BP Energy max rate volume (Mar)",
+    "kind": "number",
+    "value": 163003,
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Detail!G45",
+    "name": "marReliantRevenue",
+    "label": "Reliant revenue (Mar)",
+    "kind": "number",
+    "value": 495219,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "Detail!H45",
+    "name": "marReliantInvoiced",
+    "label": "Reliant invoiced (Mar)",
+    "kind": "number",
+    "value": 498016,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "Detail!E46",
+    "name": "marReliantVolume",
+    "label": "Reliant max rate volume (Mar)",
+    "kind": "number",
+    "value": 375071,
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "Detail!H50",
+    "name": "marSempraInvoiced",
+    "label": "Sempra invoiced (Mar)",
+    "kind": "number",
+    "value": 1828051,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "Detail!G51",
+    "name": "marSempraSjWotRevenue",
+    "label": "Sempra revenue SJ to WOT (Mar)",
+    "kind": "number",
+    "value": 1126654,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "Detail!E54",
+    "name": "marSempraEotWotVolume",
+    "label": "Sempra max rate volume EOT to WOT (Mar)",
+    "kind": "number",
+    "value": 159645,
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Detail!E55",
+    "name": "marSempraSjWotVolume",
+    "label": "Sempra max rate volume SJ to WOT (Mar)",
+    "kind": "number",
+    "value": 291269,
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Detail!G61",
+    "name": "marRichardsonRevenue",
+    "label": "Richardson revenue (Mar)",
+    "kind": "number",
+    "value": 1299622,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "Detail!H61",
+    "name": "marRichardsonInvoiced",
+    "label": "Richardson invoiced (Mar)",
+    "kind": "number",
+    "value": 1299638,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "Detail!E62",
+    "name": "marRichardsonVolume",
+    "label": "Richardson max rate volume (Mar)",
+    "kind": "number",
+    "value": 300000,
+    "min": 0,
+    "max": 500000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Detail!G69",
+    "name": "totalQ1",
+    "label": "TOTAL Q1",
+    "unit": "USD"
+   },
+   {
+    "cell": "Detail!G65",
+    "name": "marchTotal",
+    "label": "March Total",
+    "unit": "USD"
+   },
+   {
+    "cell": "Detail!G30",
+    "name": "februaryTotal",
+    "label": "February Total",
+    "unit": "USD"
+   },
+   {
+    "cell": "Detail!G12",
+    "name": "januaryTotal",
+    "label": "January Total",
+    "unit": "USD"
+   },
+   {
+    "cell": "Detail!H64",
+    "name": "marchInvoicedTotal",
+    "label": "March invoiced total",
+    "unit": "USD"
+   },
+   {
+    "cell": "Detail!I64",
+    "name": "marchVarianceTotal",
+    "label": "March variance total",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "January",
+    "cells": [
+     "Detail!G6:G12"
+    ],
+    "explanation": "Max rate revenue is volume times max rate for each route (G6, G7) and summed in G8. The difference between the deal revenue (G4) and the SJ to WOT max rate revenue (G7) gives the January total in G12."
+   },
+   {
+    "title": "February",
+    "cells": [
+     "Detail!G18:G30"
+    ],
+    "explanation": "Sempra and Richardson deal revenues are compared with volume times max rate. The differences (G24, G28) are added into the February total in G30."
+   },
+   {
+    "title": "March",
+    "cells": [
+     "Detail!G35:G65"
+    ],
+    "explanation": "Each March deal's revenue is compared with its max rate revenue (G36, G42, G47, G58, G63) and added up in G65. Invoiced amounts and variances (H, I columns) are totalled in H64 and I64."
+   },
+   {
+    "title": "Q1 total",
+    "cells": [
+     "Detail!G69"
+    ],
+    "explanation": "Adds the January, February and March totals (G12, G30, G65) to give the quarter's total."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Detail!G7 SJ to WOT max rate revenue\n  const janSjWotMax = input.januaryVolumeSjWot * input.maxRateSjWot;\n  // Detail!G10 difference (G4-G7)\n  const janDiff = input.januaryDealRevenue - janSjWotMax;\n  // Detail!G12 January total\n  const januaryTotal = janDiff;\n\n  // Detail!G18 Sempra Feb revenue\n  const febSempraRev = input.febSempraEotWotRevenue + input.febSempraSjWotRevenue;\n  // Detail!G20 EOT to WOT max revenue\n  const febG20 = input.febSempraEotWotVolume * input.maxRateEotWot;\n  // Detail!G21 SJ to WOT max revenue (F21 hardcoded 0.3845)\n  const febG21 = input.febSempraSjWotVolume * 0.3845;\n  // Detail!G22\n  const febG22 = febG20 + febG21;\n  // Detail!G24 difference\n  const febG24 = febSempraRev - febG22;\n  // Detail!G27 Richardson max revenue (F27 hardcoded 0.3699)\n  const febG27 = input.febRichardsonVolume * 0.3699;\n  // Detail!G28 difference\n  const febG28 = input.febRichardsonRevenue - febG27;\n  // Detail!G30 February total\n  const februaryTotal = febG24 + febG28;\n\n  // Detail!G35, G36 Astra\n  const marG36 = input.marAstraRevenue - input.marAstraVolume * 0.3699;\n  // Detail!I34 Astra variance\n  const marI34 = input.marAstraRevenue - input.marAstraInvoiced;\n  // Detail!G41, G42 BP\n  const marG42 = input.marBpRevenue - input.marBpVolume * 0.3699;\n  // Detail!G46, G47 Reliant\n  const marG47 = input.marReliantRevenue - input.marReliantVolume * 0.3845;\n  // Detail!I45 Reliant variance\n  const marI45 = input.marReliantRevenue - input.marReliantInvoiced;\n  // Detail!G50 hardcoded 701293+105\n  const marG50 = 701293 + 105;\n  // Detail!G52 Sempra revenue\n  const marG52 = marG50 + input.marSempraSjWotRevenue;\n  // Detail!I50 Sempra variance\n  const marI50 = marG50 + input.marSempraSjWotRevenue - input.marSempraInvoiced;\n  // Detail!G54:G56 Sempra max revenue\n  const marG56 = input.marSempraEotWotVolume * 0.3699 + input.marSempraSjWotVolume * 0.3845;\n  // Detail!G58 difference\n  const marG58 = marG52 - marG56;\n  // Detail!G62, G63 Richardson\n  const marG63 = input.marRichardsonRevenue - input.marRichardsonVolume * 0.3699;\n  // Detail!I61 Richardson variance\n  const marI61 = input.marRichardsonRevenue - input.marRichardsonInvoiced;\n\n  // Detail!H64 invoiced total (H34:H61)\n  const marchInvoicedTotal = input.marAstraInvoiced + input.marReliantInvoiced + input.marSempraInvoiced + input.marRichardsonInvoiced;\n  // Detail!I64 variance total (I34:I61)\n  const marchVarianceTotal = marI34 + marI45 + marI50 + marI61;\n  // Detail!G65 March total\n  const marchTotal = marG36 + marG42 + marG47 + marG58 + marG63;\n  // Detail!G69 Q1 total\n  const totalQ1 = marchTotal + februaryTotal + januaryTotal;\n\n  return { totalQ1, marchTotal, februaryTotal, januaryTotal, marchInvoicedTotal, marchVarianceTotal };\n}",
+ "programNotes": "Several max rates are hardcoded in the sheet (0.3845 and 0.3699), and the Sempra March EOT revenue is hardcoded as 701293+105. January total uses only the SJ to WOT max revenue, ignoring SJ to EOT volume and rate.",
+ "firstDraftProgram": "function calculate(input) {\n  // Detail!G7 SJ to WOT max rate revenue\n  const janSjWotMax = input.januaryVolumeSjWot * input.maxRateSjWot;\n  // Detail!G10 difference (G4-G7)\n  const janDiff = input.januaryDealRevenue - janSjWotMax;\n  // Detail!G12 January total\n  const januaryTotal = janDiff;\n\n  // Detail!G18 Sempra Feb revenue\n  const febSempraRev = input.febSempraEotWotRevenue + input.febSempraSjWotRevenue;\n  // Detail!G20 EOT to WOT max revenue\n  const febG20 = input.febSempraEotWotVolume * input.maxRateEotWot;\n  // Detail!G21 SJ to WOT max revenue (F21 hardcoded 0.3845)\n  const febG21 = input.febSempraSjWotVolume * 0.3845;\n  // Detail!G22\n  const febG22 = febG20 + febG21;\n  // Detail!G24 difference\n  const febG24 = febSempraRev - febG22;\n  // Detail!G27 Richardson max revenue (F27 hardcoded 0.3699)\n  const febG27 = input.febRichardsonVolume * 0.3699;\n  // Detail!G28 difference\n  const febG28 = input.febRichardsonRevenue - febG27;\n  // Detail!G30 February total\n  const februaryTotal = febG24 + febG28;\n\n  // Detail!G35, G36 Astra\n  const marG36 = input.marAstraRevenue - input.marAstraVolume * 0.3699;\n  // Detail!I34 Astra variance\n  const marI34 = input.marAstraRevenue - input.marAstraInvoiced;\n  // Detail!G41, G42 BP\n  const marG42 = input.marBpRevenue - input.marBpVolume * 0.3699;\n  // Detail!G46, G47 Reliant\n  const marG47 = input.marReliantRevenue - input.marReliantVolume * 0.3845;\n  // Detail!I45 Reliant variance\n  const marI45 = input.marReliantRevenue - input.marReliantInvoiced;\n  // Detail!G50 hardcoded 701293+105\n  const marG50 = 701293 + 105;\n  // Detail!G52 Sempra revenue\n  const marG52 = marG50 + input.marSempraSjWotRevenue;\n  // Detail!I50 Sempra variance\n  const marI50 = marG50 + input.marSempraSjWotRevenue - input.marSempraInvoiced;\n  // Detail!G54:G56 Sempra max revenue\n  const marG56 = input.marSempraEotWotVolume * 0.3699 + input.marSempraSjWotVolume * 0.3845;\n  // Detail!G58 difference\n  const marG58 = marG52 - marG56;\n  // Detail!G62, G63 Richardson\n  const marG63 = input.marRichardsonRevenue - input.marRichardsonVolume * 0.3699;\n  // Detail!I61 Richardson variance\n  const marI61 = input.marRichardsonRevenue - input.marRichardsonInvoiced;\n\n  // Detail!H64 invoiced total (H34:H61)\n  const marchInvoicedTotal = input.marAstraInvoiced + input.marReliantInvoiced + input.marSempraInvoiced + input.marRichardsonInvoiced;\n  // Detail!I64 variance total (I34:I61)\n  const marchVarianceTotal = marI34 + marI45 + marI50 + marI61;\n  // Detail!G65 March total\n  const marchTotal = marG36 + marG42 + marG47 + marG58 + marG63;\n  // Detail!G69 Q1 total\n  const totalQ1 = marchTotal + februaryTotal + januaryTotal;\n\n  return { totalQ1, marchTotal, februaryTotal, januaryTotal, marchInvoicedTotal, marchVarianceTotal };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalQ1": 0,
+   "marchTotal": 0,
+   "februaryTotal": 0,
+   "januaryTotal": 0,
+   "marchInvoicedTotal": 0,
+   "marchVarianceTotal": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 107,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9892,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 9114
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 15018,
+   "usd": 0.034796,
+   "inputTokens": 3758,
+   "outputTokens": 2711,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 119218,
+   "usd": 0.02591,
+   "inputTokens": 4210,
+   "outputTokens": 1731,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:51:33.817Z"
+}

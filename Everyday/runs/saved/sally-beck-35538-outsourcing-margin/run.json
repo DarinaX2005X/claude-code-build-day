@@ -1,0 +1,531 @@
+{
+ "toolId": "sally-beck-35538-outsourcing-margin",
+ "version": 1,
+ "createdAt": "2026-12-02T10:51:43.780Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.112322,
+  "inputTokens": 26718,
+  "outputTokens": 5827,
+  "cacheReadTokens": 6161,
+  "cacheWriteTokens": 0,
+  "calls": 4
+ },
+ "timing": {
+  "totalMs": 190551,
+  "stages": {
+   "parse": 34,
+   "graph": 11,
+   "understand": 14941,
+   "prepare": 370,
+   "translate": 20979,
+   "prove": 17712,
+   "repair": 9176,
+   "audit": 966,
+   "explain": 126361
+  },
+  "claudeMs": 171443
+ },
+ "workbookMeta": {
+  "fileName": "sally_beck__35538__Outsourcing Margin.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "USD",
+    "ref": "A1:F58",
+    "cells": 248,
+    "formulas": 48
+   },
+   {
+    "name": "CAD",
+    "ref": "A1:M58",
+    "cells": 263,
+    "formulas": 18
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 66,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Outsourcing Margin",
+  "summary": "Calculates monthly and total margin for an outsourced back-office service by comparing revenue from three customer groups (Petro Canada, Suncor/Sonoco, Small MSA companies) against service costs. The USD sheet holds costs and the CAD sheet holds revenue; a finance team can use it to see margin per month.",
+  "inputs": [
+   {
+    "cell": "CAD!B3",
+    "name": "petroCanadaRevenueM1",
+    "label": "Petro Canada revenue, month 1",
+    "kind": "number",
+    "value": 145833.4,
+    "unit": "CAD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "CAD!C3",
+    "name": "petroCanadaRevenueM2",
+    "label": "Petro Canada revenue, month 2",
+    "kind": "number",
+    "value": 145833.4,
+    "unit": "CAD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "CAD!D3",
+    "name": "petroCanadaRevenueM3",
+    "label": "Petro Canada revenue, month 3",
+    "kind": "number",
+    "value": 145833.4,
+    "unit": "CAD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "CAD!E3",
+    "name": "petroCanadaRevenueM4",
+    "label": "Petro Canada revenue, month 4",
+    "kind": "number",
+    "value": 145833.4,
+    "unit": "CAD",
+    "min": 0,
+    "max": 300000
+   },
+   {
+    "cell": "CAD!B4",
+    "name": "suncorRevenueM1",
+    "label": "Suncor/Sonoco revenue, month 1",
+    "kind": "number",
+    "value": 62500,
+    "unit": "CAD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "CAD!C4",
+    "name": "suncorRevenueM2",
+    "label": "Suncor/Sonoco revenue, month 2",
+    "kind": "number",
+    "value": 62500,
+    "unit": "CAD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "CAD!D4",
+    "name": "suncorRevenueM3",
+    "label": "Suncor/Sonoco revenue, month 3",
+    "kind": "number",
+    "value": 62500,
+    "unit": "CAD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "CAD!E4",
+    "name": "suncorRevenueM4",
+    "label": "Suncor/Sonoco revenue, month 4",
+    "kind": "number",
+    "value": 62500,
+    "unit": "CAD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "CAD!B5",
+    "name": "smallMsaRevenueM1",
+    "label": "Small MSA revenue, month 1",
+    "kind": "number",
+    "value": 16651,
+    "unit": "CAD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "CAD!C5",
+    "name": "smallMsaRevenueM2",
+    "label": "Small MSA revenue, month 2",
+    "kind": "number",
+    "value": 22468,
+    "unit": "CAD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "CAD!D5",
+    "name": "smallMsaRevenueM3",
+    "label": "Small MSA revenue, month 3",
+    "kind": "number",
+    "value": 17447,
+    "unit": "CAD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "CAD!E5",
+    "name": "smallMsaRevenueM4",
+    "label": "Small MSA revenue, month 4",
+    "kind": "number",
+    "value": 19648,
+    "unit": "CAD",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "CAD!B16",
+    "name": "petroCanadaCostTotalM1",
+    "label": "Petro-Canada total cost, month 1",
+    "kind": "number",
+    "value": 96631.66095,
+    "unit": "CAD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "CAD!C16",
+    "name": "petroCanadaCostTotalM2",
+    "label": "Petro-Canada total cost, month 2",
+    "kind": "number",
+    "value": 55638.1628,
+    "unit": "CAD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "CAD!D16",
+    "name": "petroCanadaCostTotalM3",
+    "label": "Petro-Canada total cost, month 3",
+    "kind": "number",
+    "value": 29165.098259,
+    "unit": "CAD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "CAD!E16",
+    "name": "petroCanadaCostTotalM4",
+    "label": "Petro-Canada total cost, month 4",
+    "kind": "number",
+    "value": 46791.997747,
+    "unit": "CAD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "CAD!B24",
+    "name": "suncorCostTotalM1",
+    "label": "Suncor/Sunoco total cost, month 1",
+    "kind": "number",
+    "value": 44348.934691999995,
+    "unit": "CAD",
+    "min": 0,
+    "max": 80000
+   },
+   {
+    "cell": "CAD!C24",
+    "name": "suncorCostTotalM2",
+    "label": "Suncor/Sunoco total cost, month 2",
+    "kind": "number",
+    "value": 32191.068415,
+    "unit": "CAD",
+    "min": 0,
+    "max": 80000
+   },
+   {
+    "cell": "CAD!D24",
+    "name": "suncorCostTotalM3",
+    "label": "Suncor/Sunoco total cost, month 3",
+    "kind": "number",
+    "value": 13917.196359000001,
+    "unit": "CAD",
+    "min": 0,
+    "max": 80000
+   },
+   {
+    "cell": "CAD!E24",
+    "name": "suncorCostTotalM4",
+    "label": "Suncor/Sunoco total cost, month 4",
+    "kind": "number",
+    "value": 23209.959286999998,
+    "unit": "CAD",
+    "min": 0,
+    "max": 80000
+   },
+   {
+    "cell": "CAD!B32",
+    "name": "smallMsaCostTotalM1",
+    "label": "Small MSA total cost, month 1",
+    "kind": "number",
+    "value": 45295.475878000005,
+    "unit": "CAD",
+    "min": 0,
+    "max": 80000
+   },
+   {
+    "cell": "CAD!C32",
+    "name": "smallMsaCostTotalM2",
+    "label": "Small MSA total cost, month 2",
+    "kind": "number",
+    "value": 32026.406146,
+    "unit": "CAD",
+    "min": 0,
+    "max": 80000
+   },
+   {
+    "cell": "CAD!D32",
+    "name": "smallMsaCostTotalM3",
+    "label": "Small MSA total cost, month 3",
+    "kind": "number",
+    "value": 13391.107487000001,
+    "unit": "CAD",
+    "min": 0,
+    "max": 80000
+   },
+   {
+    "cell": "CAD!E32",
+    "name": "smallMsaCostTotalM4",
+    "label": "Small MSA total cost, month 4",
+    "kind": "number",
+    "value": 24071.260043000002,
+    "unit": "CAD",
+    "min": 0,
+    "max": 80000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "CAD!F35",
+    "name": "totalMargin",
+    "label": "Margin (total)",
+    "unit": "CAD"
+   },
+   {
+    "cell": "CAD!F6",
+    "name": "totalRevenue",
+    "label": "Total Revenue",
+    "unit": "CAD"
+   },
+   {
+    "cell": "CAD!F33",
+    "name": "totalCosts",
+    "label": "Total Costs",
+    "unit": "CAD"
+   },
+   {
+    "cell": "CAD!B35",
+    "name": "marginMonth1",
+    "label": "Margin, month 1",
+    "unit": "CAD"
+   },
+   {
+    "cell": "CAD!C35",
+    "name": "marginMonth2",
+    "label": "Margin, month 2",
+    "unit": "CAD"
+   },
+   {
+    "cell": "CAD!D35",
+    "name": "marginMonth3",
+    "label": "Margin, month 3",
+    "unit": "CAD"
+   },
+   {
+    "cell": "CAD!E35",
+    "name": "marginMonth4",
+    "label": "Margin, month 4",
+    "unit": "CAD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Revenue",
+    "cells": [
+     "CAD!B3:F6"
+    ],
+    "explanation": "Monthly revenue per customer group is entered in rows 3-5. Row 6 sums it per month and F3:F6 sums over the four months."
+   },
+   {
+    "title": "Costs by customer group",
+    "cells": [
+     "CAD!B16:F16",
+     "CAD!B24:F24",
+     "CAD!B32:F32"
+    ],
+    "explanation": "The total cost of services (confirmations, deal setup, logistics, risk management, settlements, volume management) for each customer group is stored as a value per month in rows 16, 24 and 32."
+   },
+   {
+    "title": "Total costs",
+    "cells": [
+     "CAD!B33:F33"
+    ],
+    "explanation": "Adds the three customer groups' cost totals (rows 16, 24, 32) for each month and for the period."
+   },
+   {
+    "title": "Margin",
+    "cells": [
+     "CAD!B35:F35"
+    ],
+    "explanation": "Margin is total revenue (row 6) minus total costs (row 33), per month and for the whole period."
+   },
+   {
+    "title": "USD cost detail",
+    "cells": [
+     "USD!B10:F16",
+     "USD!B18:F24",
+     "USD!B26:F32",
+     "USD!B33:F33",
+     "USD!B35:F35"
+    ],
+    "explanation": "The USD sheet lists cost per service line for each customer group with row totals over four months and total costs. It has no revenue entered, so its margin is negative."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // CAD!F3 Petro Canada revenue total\n  const petroRevTotal = xl.sum(input.petroCanadaRevenueM1, input.petroCanadaRevenueM2, input.petroCanadaRevenueM3, input.petroCanadaRevenueM4);\n  // CAD!F4 Suncor/Sonoco revenue total\n  const suncorRevTotal = xl.sum(input.suncorRevenueM1, input.suncorRevenueM2, input.suncorRevenueM3, input.suncorRevenueM4);\n  // CAD!F5 Small MSA revenue total\n  const smallRevTotal = xl.sum(input.smallMsaRevenueM1, input.smallMsaRevenueM2, input.smallMsaRevenueM3, input.smallMsaRevenueM4);\n  // CAD!B6 total revenue month 1\n  const revM1 = xl.sum(input.petroCanadaRevenueM1, input.suncorRevenueM1, input.smallMsaRevenueM1);\n  // CAD!C6 total revenue month 2\n  const revM2 = xl.sum(input.petroCanadaRevenueM2, input.suncorRevenueM2, input.smallMsaRevenueM2);\n  // CAD!D6 total revenue month 3\n  const revM3 = xl.sum(input.petroCanadaRevenueM3, input.suncorRevenueM3, input.smallMsaRevenueM3);\n  // CAD!E6 total revenue month 4\n  const revM4 = xl.sum(input.petroCanadaRevenueM4, input.suncorRevenueM4, input.smallMsaRevenueM4);\n  // CAD!F6 total revenue\n  const totalRevenue = xl.sum(petroRevTotal, suncorRevTotal, smallRevTotal);\n\n  // CAD!F16 Petro-Canada cost total (hardcoded value in sheet)\n  const petroCostTotal = 228226.919756;\n  // CAD!F24 Suncor cost total (hardcoded value in sheet)\n  const suncorCostTotal = 113667.158753;\n  // CAD!F32 Small MSA cost total (hardcoded value in sheet)\n  const smallCostTotal = 114784.24955400001;\n\n  // CAD!B33:E33 total costs per month\n  const costM1 = input.petroCanadaCostTotalM1 + input.suncorCostTotalM1 + input.smallMsaCostTotalM1;\n  const costM2 = input.petroCanadaCostTotalM2 + input.suncorCostTotalM2 + input.smallMsaCostTotalM2;\n  const costM3 = input.petroCanadaCostTotalM3 + input.suncorCostTotalM3 + input.smallMsaCostTotalM3;\n  const costM4 = input.petroCanadaCostTotalM4 + input.suncorCostTotalM4 + input.smallMsaCostTotalM4;\n  // CAD!F33 total costs\n  const totalCosts = petroCostTotal + suncorCostTotal + smallCostTotal;\n\n  // CAD!B35:F35 margins\n  return {\n    totalMargin: totalRevenue - totalCosts,\n    totalRevenue: totalRevenue,\n    totalCosts: totalCosts,\n    marginMonth1: revM1 - costM1,\n    marginMonth2: revM2 - costM2,\n    marginMonth3: revM3 - costM3,\n    marginMonth4: revM4 - costM4\n  };\n}",
+ "programNotes": "CAD!F16, F24 and F32 are hardcoded values in the sheet, not sums of the monthly cost inputs, so I replaced the computed cost totals with those literal constants.",
+ "firstDraftProgram": "function calculate(input) {\n  // CAD!F3 Petro Canada revenue total\n  const petroRevTotal = xl.sum(input.petroCanadaRevenueM1, input.petroCanadaRevenueM2, input.petroCanadaRevenueM3, input.petroCanadaRevenueM4);\n  // CAD!F4 Suncor/Sonoco revenue total\n  const suncorRevTotal = xl.sum(input.suncorRevenueM1, input.suncorRevenueM2, input.suncorRevenueM3, input.suncorRevenueM4);\n  // CAD!F5 Small MSA revenue total\n  const smallRevTotal = xl.sum(input.smallMsaRevenueM1, input.smallMsaRevenueM2, input.smallMsaRevenueM3, input.smallMsaRevenueM4);\n  // CAD!B6 total revenue month 1\n  const revM1 = xl.sum(input.petroCanadaRevenueM1, input.suncorRevenueM1, input.smallMsaRevenueM1);\n  // CAD!C6 total revenue month 2\n  const revM2 = xl.sum(input.petroCanadaRevenueM2, input.suncorRevenueM2, input.smallMsaRevenueM2);\n  // CAD!D6 total revenue month 3\n  const revM3 = xl.sum(input.petroCanadaRevenueM3, input.suncorRevenueM3, input.smallMsaRevenueM3);\n  // CAD!E6 total revenue month 4\n  const revM4 = xl.sum(input.petroCanadaRevenueM4, input.suncorRevenueM4, input.smallMsaRevenueM4);\n  // CAD!F6 total revenue\n  const totalRevenue = xl.sum(petroRevTotal, suncorRevTotal, smallRevTotal);\n\n  // CAD!F16 Petro-Canada cost total\n  const petroCostTotal = input.petroCanadaCostTotalM1 + input.petroCanadaCostTotalM2 + input.petroCanadaCostTotalM3 + input.petroCanadaCostTotalM4;\n  // CAD!F24 Suncor cost total\n  const suncorCostTotal = input.suncorCostTotalM1 + input.suncorCostTotalM2 + input.suncorCostTotalM3 + input.suncorCostTotalM4;\n  // CAD!F32 Small MSA cost total\n  const smallCostTotal = input.smallMsaCostTotalM1 + input.smallMsaCostTotalM2 + input.smallMsaCostTotalM3 + input.smallMsaCostTotalM4;\n\n  // CAD!B33:E33 total costs per month\n  const costM1 = input.petroCanadaCostTotalM1 + input.suncorCostTotalM1 + input.smallMsaCostTotalM1;\n  const costM2 = input.petroCanadaCostTotalM2 + input.suncorCostTotalM2 + input.smallMsaCostTotalM2;\n  const costM3 = input.petroCanadaCostTotalM3 + input.suncorCostTotalM3 + input.smallMsaCostTotalM3;\n  const costM4 = input.petroCanadaCostTotalM4 + input.suncorCostTotalM4 + input.smallMsaCostTotalM4;\n  // CAD!F33 total costs\n  const totalCosts = petroCostTotal + suncorCostTotal + smallCostTotal;\n\n  // CAD!B35:F35 margins\n  return {\n    totalMargin: totalRevenue - totalCosts,\n    totalRevenue: totalRevenue,\n    totalCosts: totalCosts,\n    marginMonth1: revM1 - costM1,\n    marginMonth2: revM2 - costM2,\n    marginMonth3: revM3 - costM3,\n    marginMonth4: revM4 - costM4\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 55,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 10000,
+   "total": 10000,
+   "note": "CAD!F16, F24 and F32 are hardcoded values in the sheet, not sums of the monthly cost inputs, so I replaced the computed cost totals with those literal constants."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalMargin": 0,
+   "totalRevenue": 0,
+   "totalCosts": 0,
+   "marginMonth1": 0,
+   "marginMonth2": 0,
+   "marginMonth3": 0,
+   "marginMonth4": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 104,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9895,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 8123
+ },
+ "issues": [],
+ "intentional": [
+  {
+   "id": "inconsistent-formula:USD!F24",
+   "kind": "inconsistent-formula",
+   "cell": "USD!F24",
+   "severity": "risk",
+   "evidence": "USD!F24 has =SUM(F18:F23), but the cells above and below (F23, F25) follow the pattern =SUM(B24:E24). Today it gives 75563.889951; with the pattern it would give 75563.889951.",
+   "fix": {
+    "cell": "USD!F24",
+    "formula": "SUM(B24:E24)"
+   },
+   "cells": [
+    "USD!F24"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalMargin": 0,
+     "totalRevenue": 0,
+     "totalCosts": 0,
+     "marginMonth1": 0,
+     "marginMonth2": 0,
+     "marginMonth3": 0,
+     "marginMonth4": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Total column sums rows, not months",
+   "why": "USD!F24 adds the row totals F18:F23 down the column, which gives the same 75563.889951 as summing B24:E24 across, so the result is correct and nothing is skipped.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 14940,
+   "usd": 0.046886,
+   "inputTokens": 9803,
+   "outputTokens": 2711,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 20978,
+   "usd": 0.022704,
+   "inputTokens": 3842,
+   "outputTokens": 1484,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 9166,
+   "usd": 0.039818,
+   "inputTokens": 12245,
+   "outputTokens": 1515,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 126359,
+   "usd": 0.002914,
+   "inputTokens": 828,
+   "outputTokens": 117,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:51:43.781Z"
+}

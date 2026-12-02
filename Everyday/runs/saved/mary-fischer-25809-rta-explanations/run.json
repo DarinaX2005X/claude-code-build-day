@@ -1,0 +1,754 @@
+{
+ "toolId": "mary-fischer-25809-rta-explanations",
+ "version": 1,
+ "createdAt": "2026-12-02T10:46:02.143Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.105924,
+  "inputTokens": 13237,
+  "outputTokens": 7910,
+  "cacheReadTokens": 3495,
+  "cacheWriteTokens": 0,
+  "calls": 2
+ },
+ "timing": {
+  "totalMs": 51191,
+  "stages": {
+   "parse": 18,
+   "graph": 6,
+   "understand": 27315,
+   "prepare": 393,
+   "translate": 18878,
+   "prove": 4578,
+   "audit": 3
+  },
+  "claudeMs": 46192
+ },
+ "workbookMeta": {
+  "fileName": "mary_fischer__25809__RTA explanations.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Item 2",
+    "ref": "A1:A12",
+    "cells": 7,
+    "formulas": 0
+   },
+   {
+    "name": "Item 4",
+    "ref": "A1:H160",
+    "cells": 229,
+    "formulas": 47
+   }
+  ],
+  "formulaCells": 47,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "RTA Differences – Question #4 Total Tax Change",
+  "summary": "Calculates the change in current, deferred and total income tax for seven company entities (003, 20Q, 20R, 272, 87C, 890, 969) from permanent, temporary and pre-tax book income differences between accrual and return. Intended for tax accounting staff reconciling return-to-accrual differences.",
+  "inputs": [
+   {
+    "cell": "Item 4!E8",
+    "name": "co003PShipEquityEarnings1",
+    "label": "P-ship Equity Earnings booked after close (003)",
+    "kind": "number",
+    "value": 1145989,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "Item 4!E9",
+    "name": "co003PShipEquityEarnings2",
+    "label": "P-ship Equity Earnings booked after close (003, second)",
+    "kind": "number",
+    "value": 46433,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "Item 4!E10",
+    "name": "co003TaxablePShipIncome",
+    "label": "Taxable P-ship income",
+    "kind": "number",
+    "value": -2123,
+    "unit": "USD",
+    "min": -10000,
+    "max": 10000
+   },
+   {
+    "cell": "Item 4!E11",
+    "name": "co003ProductionPayment1",
+    "label": "Estimated production payment (003)",
+    "kind": "number",
+    "value": 341771,
+    "unit": "USD",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "Item 4!E12",
+    "name": "co003ProductionPayment2",
+    "label": "Estimated production payment (003, second)",
+    "kind": "number",
+    "value": 730,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000
+   },
+   {
+    "cell": "Item 4!E15",
+    "name": "co003NibtDifference",
+    "label": "NIBT Differences (003)",
+    "kind": "number",
+    "value": -1192422,
+    "unit": "USD",
+    "min": -2000000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E30",
+    "name": "co20QPermDifference",
+    "label": "Perm. Difference (20Q)",
+    "kind": "number",
+    "value": 13803059,
+    "unit": "USD",
+    "min": 0,
+    "max": 25000000
+   },
+   {
+    "cell": "Item 4!E32",
+    "name": "co20QTaxAmortization",
+    "label": "Tax amortization estimate used for accrual",
+    "kind": "number",
+    "value": -252066,
+    "unit": "USD",
+    "min": -500000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E33",
+    "name": "co20QMtm",
+    "label": "MTM amount discovered on B/S after accrual",
+    "kind": "number",
+    "value": -8673064,
+    "unit": "USD",
+    "min": -15000000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E34",
+    "name": "co20QContingencyProvision",
+    "label": "Contingency provision at accrual",
+    "kind": "number",
+    "value": 4300000,
+    "unit": "USD",
+    "min": 0,
+    "max": 8000000
+   },
+   {
+    "cell": "Item 4!E36",
+    "name": "co20QBadDebtTransferReversal",
+    "label": "Reversal of transfer of bad debt expense to 985",
+    "kind": "number",
+    "value": -10000000,
+    "unit": "USD",
+    "min": -20000000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E38",
+    "name": "co20QBadDebtDeductionReversal",
+    "label": "Reversal of bad debt expense deduction booked on 20Q",
+    "kind": "number",
+    "value": -3668585,
+    "unit": "USD",
+    "min": -8000000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E49",
+    "name": "co20RPermDifference",
+    "label": "Perm. Difference (20R)",
+    "kind": "number",
+    "value": 165313,
+    "unit": "USD",
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Item 4!E51",
+    "name": "co20RAssetsAdjustment",
+    "label": "Assets owned adjustment at accrual",
+    "kind": "number",
+    "value": 9762640,
+    "unit": "USD",
+    "min": 0,
+    "max": 20000000
+   },
+   {
+    "cell": "Item 4!E55",
+    "name": "co20RDepreciationEstimate",
+    "label": "Accrual used estimated depreciation",
+    "kind": "number",
+    "value": -70190,
+    "unit": "USD",
+    "min": -150000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E56",
+    "name": "co20RLackedDetail1",
+    "label": "Lacked detail at accrual (1)",
+    "kind": "number",
+    "value": -1888623,
+    "unit": "USD",
+    "min": -4000000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E57",
+    "name": "co20RLackedDetail2",
+    "label": "Lacked detail at accrual (2)",
+    "kind": "number",
+    "value": 1658271,
+    "unit": "USD",
+    "min": 0,
+    "max": 3500000
+   },
+   {
+    "cell": "Item 4!E58",
+    "name": "co20RWrongSign",
+    "label": "Entered with wrong sign at accrual",
+    "kind": "number",
+    "value": 63820876,
+    "unit": "USD",
+    "min": 0,
+    "max": 130000000
+   },
+   {
+    "cell": "Item 4!E59",
+    "name": "co20RLackedDetail3",
+    "label": "Lacked detail at accrual (3)",
+    "kind": "number",
+    "value": 469271,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "Item 4!E60",
+    "name": "co20RBetterInformation",
+    "label": "Better information available at return",
+    "kind": "number",
+    "value": 1331683,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "Item 4!E62",
+    "name": "co20ROwensReversal",
+    "label": "Reversal of 1999 Owens deals included in accrual",
+    "kind": "number",
+    "value": -1088736,
+    "unit": "USD",
+    "min": -2500000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E74",
+    "name": "co272EquityEarnings",
+    "label": "Equity Earnings (272)",
+    "kind": "number",
+    "value": -1409640,
+    "unit": "USD",
+    "min": -3000000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E75",
+    "name": "co272BookGainTransfer",
+    "label": "Book gain to transfer unknown at YE",
+    "kind": "number",
+    "value": 3274400,
+    "unit": "USD",
+    "min": 0,
+    "max": 7000000
+   },
+   {
+    "cell": "Item 4!E79",
+    "name": "co272TaxablePShipIncome",
+    "label": "Taxable p-ship income unknown",
+    "kind": "number",
+    "value": 407858,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "Item 4!E80",
+    "name": "co272TaxablePShipLoss",
+    "label": "Taxable p-ship loss unknown",
+    "kind": "number",
+    "value": 19768135,
+    "unit": "USD",
+    "min": 0,
+    "max": 40000000
+   },
+   {
+    "cell": "Item 4!E81",
+    "name": "co272BookPShipIncomeLoss",
+    "label": "Book p-ship income/loss unknown",
+    "kind": "number",
+    "value": 6093688,
+    "unit": "USD",
+    "min": 0,
+    "max": 12000000
+   },
+   {
+    "cell": "Item 4!E82",
+    "name": "co272BookPShipGain",
+    "label": "Book p-ship gain unknown",
+    "kind": "number",
+    "value": 2604721,
+    "unit": "USD",
+    "min": 0,
+    "max": 5000000
+   },
+   {
+    "cell": "Item 4!E83",
+    "name": "co272AccrualEstimate",
+    "label": "Accrual estimate was inaccurate",
+    "kind": "number",
+    "value": 2091907,
+    "unit": "USD",
+    "min": 0,
+    "max": 4000000
+   },
+   {
+    "cell": "Item 4!E84",
+    "name": "co272BookGainLossTransfer",
+    "label": "Book gain/loss on transfer of asset unknown",
+    "kind": "number",
+    "value": 13156812,
+    "unit": "USD",
+    "min": 0,
+    "max": 26000000
+   },
+   {
+    "cell": "Item 4!E85",
+    "name": "co272TaxGainLossTransfer",
+    "label": "Tax gain/loss on transfer of asset unknown",
+    "kind": "number",
+    "value": 1018090,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "Item 4!E86",
+    "name": "co272MtmMapping",
+    "label": "MTM accounts mapped incorrectly",
+    "kind": "number",
+    "value": -54159762,
+    "unit": "USD",
+    "min": -110000000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E90",
+    "name": "co272NibtDiffFromEE",
+    "label": "NIBT Diff. From EE (272)",
+    "kind": "number",
+    "value": 217218,
+    "unit": "USD",
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Item 4!E99",
+    "name": "co87CPermDifference",
+    "label": "Perm. Differences (87C)",
+    "kind": "number",
+    "value": 24250412,
+    "unit": "USD",
+    "min": 0,
+    "max": 50000000
+   },
+   {
+    "cell": "Item 4!E101",
+    "name": "co87CGoodwillOverAccrual",
+    "label": "Over accrual of GW amortization",
+    "kind": "number",
+    "value": -925688,
+    "unit": "USD",
+    "min": -2000000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E102",
+    "name": "co87CIntercoGain1",
+    "label": "EEMC's portion of I/C gain not accrued (1)",
+    "kind": "number",
+    "value": -390050236,
+    "unit": "USD",
+    "min": -800000000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E103",
+    "name": "co87CIntercoGain2",
+    "label": "EEMC's portion of I/C gain not accrued (2)",
+    "kind": "number",
+    "value": 131340366,
+    "unit": "USD",
+    "min": 0,
+    "max": 260000000
+   },
+   {
+    "cell": "Item 4!E104",
+    "name": "co87CElectionDiff1",
+    "label": "Book/tax differences per election not accrued (1)",
+    "kind": "number",
+    "value": 1787694,
+    "unit": "USD",
+    "min": 0,
+    "max": 4000000
+   },
+   {
+    "cell": "Item 4!E105",
+    "name": "co87CElectionDiff2",
+    "label": "Book/tax differences per election not accrued (2)",
+    "kind": "number",
+    "value": -48971,
+    "unit": "USD",
+    "min": -100000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E106",
+    "name": "co87CElectionDiff3",
+    "label": "Book/tax differences per election not accrued (3)",
+    "kind": "number",
+    "value": 11037438,
+    "unit": "USD",
+    "min": 0,
+    "max": 22000000
+   },
+   {
+    "cell": "Item 4!E107",
+    "name": "co87CMeterDepreciation",
+    "label": "Tax depreciation of meters not accrued",
+    "kind": "number",
+    "value": 212009,
+    "unit": "USD",
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Item 4!E110",
+    "name": "co87CNibtDifference",
+    "label": "NIBT Difference (87C)",
+    "kind": "number",
+    "value": 0,
+    "unit": "USD",
+    "min": -1000000,
+    "max": 1000000
+   },
+   {
+    "cell": "Item 4!E123",
+    "name": "co890PermDifference",
+    "label": "Perm. Difference (890)",
+    "kind": "number",
+    "value": -1969608,
+    "unit": "USD",
+    "min": -4000000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E125",
+    "name": "co890IncomeStatementReversal",
+    "label": "Reversal of I/S activity not accounted for in accrual",
+    "kind": "number",
+    "value": -20000001,
+    "unit": "USD",
+    "min": -40000000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E128",
+    "name": "co890DeferredDebits",
+    "label": "M-1 from analysis of deferred debits",
+    "kind": "number",
+    "value": 8262727,
+    "unit": "USD",
+    "min": 0,
+    "max": 16000000
+   },
+   {
+    "cell": "Item 4!E140",
+    "name": "co969TopsideEntry",
+    "label": "Topside entry that caused difference at year end",
+    "kind": "number",
+    "value": 8000000,
+    "unit": "USD",
+    "min": 0,
+    "max": 16000000
+   },
+   {
+    "cell": "Item 4!E141",
+    "name": "co969EquityEarnings",
+    "label": "Equity Earnings (969)",
+    "kind": "number",
+    "value": 2896482,
+    "unit": "USD",
+    "min": 0,
+    "max": 6000000
+   },
+   {
+    "cell": "Item 4!E142",
+    "name": "co969BusinessExpense",
+    "label": "Business Expense @50%",
+    "kind": "number",
+    "value": -35806,
+    "unit": "USD",
+    "min": -100000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E143",
+    "name": "co969PoliticalContributions",
+    "label": "Pol. Activities Contributions",
+    "kind": "number",
+    "value": 350,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "cell": "Item 4!E146",
+    "name": "co969Mtm",
+    "label": "MTM (969)",
+    "kind": "number",
+    "value": -201547288,
+    "unit": "USD",
+    "min": -400000000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E147",
+    "name": "co969Fas125Eog",
+    "label": "FAS 125 - EOG",
+    "kind": "number",
+    "value": 230000000,
+    "unit": "USD",
+    "min": 0,
+    "max": 450000000
+   },
+   {
+    "cell": "Item 4!E148",
+    "name": "co969ForeignCurrency",
+    "label": "Foreign Currency",
+    "kind": "number",
+    "value": -20521,
+    "unit": "USD",
+    "min": -50000,
+    "max": 0
+   },
+   {
+    "cell": "Item 4!E151",
+    "name": "co969NibtDifference",
+    "label": "NIBT Difference (969)",
+    "kind": "number",
+    "value": -10896482,
+    "unit": "USD",
+    "min": -20000000,
+    "max": 0
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Item 4!E24",
+    "name": "totalTaxDifference003",
+    "label": "Total Tax Difference (003)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Item 4!E45",
+    "name": "totalTaxDifference20Q",
+    "label": "Total Tax Difference (20Q)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Item 4!E69",
+    "name": "totalTaxDifference20R",
+    "label": "Total Tax Difference (20R)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Item 4!E95",
+    "name": "totalTaxDifference272",
+    "label": "Total Tax Difference (272)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Item 4!E119",
+    "name": "totalTaxDifference87C",
+    "label": "Total Tax Difference (87C)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Item 4!E135",
+    "name": "totalTaxDifference890",
+    "label": "Total Tax Difference (890)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Item 4!E160",
+    "name": "totalTaxDifference969",
+    "label": "Total Tax Difference (969)",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Company 003",
+    "cells": [
+     "Item 4!E13:E24"
+    ],
+    "explanation": "Sums the temporary differences (E13), adds the NIBT difference to get state taxable income (E17), and applies the 3.7995% state rate (E18). Current tax (E22) and deferred tax (E23) use state tax plus 35% federal on the net-of-state amount; their sum is the total tax difference (E24)."
+   },
+   {
+    "title": "Company 20Q",
+    "cells": [
+     "Item 4!E39:E45"
+    ],
+    "explanation": "Sums the temporary differences (E39), adds the permanent difference for the total difference (E41), and applies 35% federal: current tax on the total (E43), deferred on temporary items (E44), summed in E45."
+   },
+   {
+    "title": "Company 20R",
+    "cells": [
+     "Item 4!E63:E69"
+    ],
+    "explanation": "Sums the temporary differences (E63) and adds the permanent difference (E65). Current tax at 35% on the total (E67) and deferred tax at 35% on temporary items (E68) combine into E69."
+   },
+   {
+    "title": "Company 272",
+    "cells": [
+     "Item 4!E77:E95"
+    ],
+    "explanation": "Sums permanent (E77) and temporary (E87) differences into total differences (E89), adds the NIBT difference for federal taxable income (E91). Current (E93) and deferred (E94) tax at 35% give the total in E95."
+   },
+   {
+    "title": "Company 87C",
+    "cells": [
+     "Item 4!E108:E119"
+    ],
+    "explanation": "Sums temporary differences (E108), adds the permanent difference (E111) and NIBT difference to get state taxable income (E112). The 0.475% state expense (E113) feeds the federal difference (E115). Current tax (E117) and deferred tax (E118) sum to E119."
+   },
+   {
+    "title": "Company 890",
+    "cells": [
+     "Item 4!E129:E135"
+    ],
+    "explanation": "Sums temporary differences (E129) and adds the permanent difference (E131). Current tax (E133) and deferred tax (E134) at 35% combine into the total in E135."
+   },
+   {
+    "title": "Company 969",
+    "cells": [
+     "Item 4!E144:E160"
+    ],
+    "explanation": "Sums permanent (E144) and temporary (E149) differences into total M's (E152), adds NIBT difference for state taxable income (E153), and applies the 3% state rate (E154). Federal difference (E156), current tax (E158) and deferred tax (E159) sum to E160."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Item 4!E13 temp differences 003\n  const temp003 = xl.sum(input.co003PShipEquityEarnings1, input.co003PShipEquityEarnings2, input.co003TaxablePShipIncome, input.co003ProductionPayment1, input.co003ProductionPayment2);\n  // Item 4!E17 state taxable income (E16 = E13)\n  const stateTI003 = input.co003NibtDifference + temp003;\n  // Item 4!E18 state tax\n  const stateTax003 = stateTI003 * 0.037995;\n  // Item 4!E20 diff in fed taxable income\n  const fedDiff003 = stateTI003 - stateTax003;\n  // Item 4!E22 current tax\n  const cur003 = ((stateTI003 * 0.037995) + (fedDiff003 * 0.35)) * -1;\n  // Item 4!E23 deferred tax\n  const def003 = (temp003 * 0.037995) + ((temp003 - (temp003 * 0.037995)) * 0.35);\n  // Item 4!E24 total\n  const totalTaxDifference003 = cur003 + def003;\n\n  // Item 4!E39 temp 20Q (E32:E38, blanks 0)\n  const temp20Q = xl.sum(input.co20QTaxAmortization, input.co20QMtm, input.co20QContingencyProvision, input.co20QBadDebtTransferReversal, input.co20QBadDebtDeductionReversal);\n  // Item 4!E41 total difference\n  const total20Q = input.co20QPermDifference + temp20Q;\n  // Item 4!E43 current tax\n  const cur20Q = total20Q * 0.35 * -1;\n  // Item 4!E44 deferred tax\n  const def20Q = temp20Q * 0.35;\n  // Item 4!E45 total\n  const totalTaxDifference20Q = cur20Q + def20Q;\n\n  // Item 4!E63 temp 20R\n  const temp20R = xl.sum(input.co20RAssetsAdjustment, input.co20RDepreciationEstimate, input.co20RLackedDetail1, input.co20RLackedDetail2, input.co20RWrongSign, input.co20RLackedDetail3, input.co20RBetterInformation, input.co20ROwensReversal);\n  // Item 4!E65 total difference\n  const total20R = input.co20RPermDifference + temp20R;\n  // Item 4!E67 current\n  const cur20R = total20R * 0.35 * -1;\n  // Item 4!E68 deferred\n  const def20R = temp20R * 0.35;\n  // Item 4!E69 total\n  const totalTaxDifference20R = cur20R + def20R;\n\n  // Item 4!E77 perm 272\n  const perm272 = xl.sum(input.co272EquityEarnings, input.co272BookGainTransfer);\n  // Item 4!E87 temp 272\n  const temp272 = xl.sum(input.co272TaxablePShipIncome, input.co272TaxablePShipLoss, input.co272BookPShipIncomeLoss, input.co272BookPShipGain, input.co272AccrualEstimate, input.co272BookGainLossTransfer, input.co272TaxGainLossTransfer, input.co272MtmMapping);\n  // Item 4!E89 total differences\n  const total272 = temp272 + perm272;\n  // Item 4!E91 fed taxable income\n  const fedTI272 = input.co272NibtDiffFromEE + total272;\n  // Item 4!E93 current\n  const cur272 = fedTI272 * 0.35 * -1;\n  // Item 4!E94 deferred\n  const def272 = temp272 * 0.35;\n  // Item 4!E95 total\n  const totalTaxDifference272 = cur272 + def272;\n\n  // Item 4!E108 temp 87C\n  const temp87C = xl.sum(input.co87CGoodwillOverAccrual, input.co87CIntercoGain1, input.co87CIntercoGain2, input.co87CElectionDiff1, input.co87CElectionDiff2, input.co87CElectionDiff3, input.co87CMeterDepreciation);\n  // Item 4!E111 total M's\n  const totalM87C = input.co87CPermDifference + temp87C;\n  // Item 4!E112 state taxable income\n  const stateTI87C = input.co87CNibtDifference + totalM87C;\n  // Item 4!E113 state expense\n  const stateTax87C = stateTI87C * 0.00475;\n  // Item 4!E115 fed difference (uses E111)\n  const fedDiff87C = totalM87C - stateTax87C;\n  // Item 4!E117 current\n  const cur87C = ((stateTI87C * 0.00475) + (fedDiff87C * 0.35)) * -1;\n  // Item 4!E118 deferred\n  const def87C = (temp87C * 0.00475) + (temp87C - (temp87C * 0.00475)) * 0.35;\n  // Item 4!E119 total\n  const totalTaxDifference87C = cur87C + def87C;\n\n  // Item 4!E129 temp 890 (E125:E128, blanks 0)\n  const temp890 = xl.sum(input.co890IncomeStatementReversal, input.co890DeferredDebits);\n  // Item 4!E131 total\n  const total890 = temp890 + input.co890PermDifference;\n  // Item 4!E133 current\n  const cur890 = total890 * 0.35 * -1;\n  // Item 4!E134 deferred\n  const def890 = temp890 * 0.35;\n  // Item 4!E135 total\n  const totalTaxDifference890 = cur890 + def890;\n\n  // Item 4!E144 perm 969\n  const perm969 = xl.sum(input.co969TopsideEntry, input.co969EquityEarnings, input.co969BusinessExpense, input.co969PoliticalContributions);\n  // Item 4!E149 temp 969\n  const temp969 = xl.sum(input.co969Mtm, input.co969Fas125Eog, input.co969ForeignCurrency);\n  // Item 4!E152 total M's\n  const totalM969 = perm969 + temp969;\n  // Item 4!E153 state taxable income\n  const stateTI969 = input.co969NibtDifference + totalM969;\n  // Item 4!E154 state tax\n  const stateTax969 = stateTI969 * 0.03;\n  // Item 4!E156 fed difference\n  const fedDiff969 = stateTI969 - stateTax969;\n  // Item 4!E158 current\n  const cur969 = ((stateTI969 * 0.03) + (fedDiff969 * 0.35)) * -1;\n  // Item 4!E159 deferred\n  const def969 = (temp969 * 0.03) + ((temp969 - (temp969 * 0.03)) * 0.35);\n  // Item 4!E160 total\n  const totalTaxDifference969 = cur969 + def969;\n\n  return { totalTaxDifference003, totalTaxDifference20Q, totalTaxDifference20R, totalTaxDifference272, totalTaxDifference87C, totalTaxDifference890, totalTaxDifference969 };\n}",
+ "programNotes": "Sums skip blank rows in the sheet (e.g. E31, E35, E37, E76, E100, E126-127) as zero; 87C's federal difference (E115) uses total M's (E111) rather than state taxable income, and the rates (3.7995%, 0.475%, 3%, 35%) are hardcoded.",
+ "firstDraftProgram": "function calculate(input) {\n  // Item 4!E13 temp differences 003\n  const temp003 = xl.sum(input.co003PShipEquityEarnings1, input.co003PShipEquityEarnings2, input.co003TaxablePShipIncome, input.co003ProductionPayment1, input.co003ProductionPayment2);\n  // Item 4!E17 state taxable income (E16 = E13)\n  const stateTI003 = input.co003NibtDifference + temp003;\n  // Item 4!E18 state tax\n  const stateTax003 = stateTI003 * 0.037995;\n  // Item 4!E20 diff in fed taxable income\n  const fedDiff003 = stateTI003 - stateTax003;\n  // Item 4!E22 current tax\n  const cur003 = ((stateTI003 * 0.037995) + (fedDiff003 * 0.35)) * -1;\n  // Item 4!E23 deferred tax\n  const def003 = (temp003 * 0.037995) + ((temp003 - (temp003 * 0.037995)) * 0.35);\n  // Item 4!E24 total\n  const totalTaxDifference003 = cur003 + def003;\n\n  // Item 4!E39 temp 20Q (E32:E38, blanks 0)\n  const temp20Q = xl.sum(input.co20QTaxAmortization, input.co20QMtm, input.co20QContingencyProvision, input.co20QBadDebtTransferReversal, input.co20QBadDebtDeductionReversal);\n  // Item 4!E41 total difference\n  const total20Q = input.co20QPermDifference + temp20Q;\n  // Item 4!E43 current tax\n  const cur20Q = total20Q * 0.35 * -1;\n  // Item 4!E44 deferred tax\n  const def20Q = temp20Q * 0.35;\n  // Item 4!E45 total\n  const totalTaxDifference20Q = cur20Q + def20Q;\n\n  // Item 4!E63 temp 20R\n  const temp20R = xl.sum(input.co20RAssetsAdjustment, input.co20RDepreciationEstimate, input.co20RLackedDetail1, input.co20RLackedDetail2, input.co20RWrongSign, input.co20RLackedDetail3, input.co20RBetterInformation, input.co20ROwensReversal);\n  // Item 4!E65 total difference\n  const total20R = input.co20RPermDifference + temp20R;\n  // Item 4!E67 current\n  const cur20R = total20R * 0.35 * -1;\n  // Item 4!E68 deferred\n  const def20R = temp20R * 0.35;\n  // Item 4!E69 total\n  const totalTaxDifference20R = cur20R + def20R;\n\n  // Item 4!E77 perm 272\n  const perm272 = xl.sum(input.co272EquityEarnings, input.co272BookGainTransfer);\n  // Item 4!E87 temp 272\n  const temp272 = xl.sum(input.co272TaxablePShipIncome, input.co272TaxablePShipLoss, input.co272BookPShipIncomeLoss, input.co272BookPShipGain, input.co272AccrualEstimate, input.co272BookGainLossTransfer, input.co272TaxGainLossTransfer, input.co272MtmMapping);\n  // Item 4!E89 total differences\n  const total272 = temp272 + perm272;\n  // Item 4!E91 fed taxable income\n  const fedTI272 = input.co272NibtDiffFromEE + total272;\n  // Item 4!E93 current\n  const cur272 = fedTI272 * 0.35 * -1;\n  // Item 4!E94 deferred\n  const def272 = temp272 * 0.35;\n  // Item 4!E95 total\n  const totalTaxDifference272 = cur272 + def272;\n\n  // Item 4!E108 temp 87C\n  const temp87C = xl.sum(input.co87CGoodwillOverAccrual, input.co87CIntercoGain1, input.co87CIntercoGain2, input.co87CElectionDiff1, input.co87CElectionDiff2, input.co87CElectionDiff3, input.co87CMeterDepreciation);\n  // Item 4!E111 total M's\n  const totalM87C = input.co87CPermDifference + temp87C;\n  // Item 4!E112 state taxable income\n  const stateTI87C = input.co87CNibtDifference + totalM87C;\n  // Item 4!E113 state expense\n  const stateTax87C = stateTI87C * 0.00475;\n  // Item 4!E115 fed difference (uses E111)\n  const fedDiff87C = totalM87C - stateTax87C;\n  // Item 4!E117 current\n  const cur87C = ((stateTI87C * 0.00475) + (fedDiff87C * 0.35)) * -1;\n  // Item 4!E118 deferred\n  const def87C = (temp87C * 0.00475) + (temp87C - (temp87C * 0.00475)) * 0.35;\n  // Item 4!E119 total\n  const totalTaxDifference87C = cur87C + def87C;\n\n  // Item 4!E129 temp 890 (E125:E128, blanks 0)\n  const temp890 = xl.sum(input.co890IncomeStatementReversal, input.co890DeferredDebits);\n  // Item 4!E131 total\n  const total890 = temp890 + input.co890PermDifference;\n  // Item 4!E133 current\n  const cur890 = total890 * 0.35 * -1;\n  // Item 4!E134 deferred\n  const def890 = temp890 * 0.35;\n  // Item 4!E135 total\n  const totalTaxDifference890 = cur890 + def890;\n\n  // Item 4!E144 perm 969\n  const perm969 = xl.sum(input.co969TopsideEntry, input.co969EquityEarnings, input.co969BusinessExpense, input.co969PoliticalContributions);\n  // Item 4!E149 temp 969\n  const temp969 = xl.sum(input.co969Mtm, input.co969Fas125Eog, input.co969ForeignCurrency);\n  // Item 4!E152 total M's\n  const totalM969 = perm969 + temp969;\n  // Item 4!E153 state taxable income\n  const stateTI969 = input.co969NibtDifference + totalM969;\n  // Item 4!E154 state tax\n  const stateTax969 = stateTI969 * 0.03;\n  // Item 4!E156 fed difference\n  const fedDiff969 = stateTI969 - stateTax969;\n  // Item 4!E158 current\n  const cur969 = ((stateTI969 * 0.03) + (fedDiff969 * 0.35)) * -1;\n  // Item 4!E159 deferred\n  const def969 = (temp969 * 0.03) + ((temp969 - (temp969 * 0.03)) * 0.35);\n  // Item 4!E160 total\n  const totalTaxDifference969 = cur969 + def969;\n\n  return { totalTaxDifference003, totalTaxDifference20Q, totalTaxDifference20R, totalTaxDifference272, totalTaxDifference87C, totalTaxDifference890, totalTaxDifference969 };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalTaxDifference003": 0,
+   "totalTaxDifference20Q": 0,
+   "totalTaxDifference20R": 0,
+   "totalTaxDifference272": 0,
+   "totalTaxDifference87C": 0,
+   "totalTaxDifference890": 0,
+   "totalTaxDifference969": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 210,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9789,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 4576
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 27315,
+   "usd": 0.063754,
+   "inputTokens": 5677,
+   "outputTokens": 5223,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 18877,
+   "usd": 0.04217,
+   "inputTokens": 7560,
+   "outputTokens": 2687,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:46:02.144Z"
+}

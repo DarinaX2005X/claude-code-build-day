@@ -1,0 +1,1009 @@
+{
+ "toolId": "kate-symes-18217-daily-eol-graphs2",
+ "version": 1,
+ "createdAt": "2026-12-02T10:41:14.078Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.15332,
+  "inputTokens": 38882,
+  "outputTokens": 7494,
+  "cacheReadTokens": 6161,
+  "cacheWriteTokens": 0,
+  "calls": 4
+ },
+ "timing": {
+  "totalMs": 142408,
+  "stages": {
+   "parse": 94,
+   "graph": 92,
+   "understand": 77846,
+   "prepare": 600,
+   "translate": 8186,
+   "prove": 13043,
+   "repair": 13099,
+   "audit": 12415,
+   "explain": 17032
+  },
+  "claudeMs": 116154
+ },
+ "workbookMeta": {
+  "fileName": "kate_symes__18217__Daily EOL Graphs2.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Sheet1",
+    "ref": "A1:E20",
+    "cells": 70,
+    "formulas": 50
+   },
+   {
+    "name": "Chart1",
+    "ref": "A1:D4",
+    "cells": 3,
+    "formulas": 0
+   },
+   {
+    "name": "EOL Deals",
+    "ref": "A1:BR87",
+    "cells": 846,
+    "formulas": 347
+   }
+  ],
+  "formulaCells": 397,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Enron – Average EOL & Non-EOL Deals per Region",
+  "summary": "Calculates the average number of EOL and non-EOL deals per trading day, by month and by desk region (LTCALI, LTNW, LTSW, STCA, STNW, STSW), for deal-count reporting and charting. It also totals the deals for Mar. 14th.",
+  "inputs": [
+   {
+    "cell": "EOL Deals!E20",
+    "name": "ltcaliEolDealsMar14",
+    "label": "LTCALI EOL Deals (Mar. 14)",
+    "kind": "integer",
+    "value": 7,
+    "unit": "deals",
+    "min": 0,
+    "max": 200
+   },
+   {
+    "cell": "EOL Deals!F20",
+    "name": "ltcaliNonEolDealsMar14",
+    "label": "LTCALI Non-EOL Deals (Mar. 14)",
+    "kind": "integer",
+    "value": 1,
+    "unit": "deals",
+    "min": 0,
+    "max": 200
+   },
+   {
+    "cell": "EOL Deals!H20",
+    "name": "ltnwEolDealsMar14",
+    "label": "LTNW EOL Deals (Mar. 14)",
+    "kind": "integer",
+    "value": 12,
+    "unit": "deals",
+    "min": 0,
+    "max": 200
+   },
+   {
+    "cell": "EOL Deals!I20",
+    "name": "ltnwNonEolDealsMar14",
+    "label": "LTNW Non-EOL Deals (Mar. 14)",
+    "kind": "integer",
+    "value": 18,
+    "unit": "deals",
+    "min": 0,
+    "max": 200
+   },
+   {
+    "cell": "EOL Deals!K20",
+    "name": "ltswEolDealsMar14",
+    "label": "LTSW EOL Deals (Mar. 14)",
+    "kind": "integer",
+    "value": 8,
+    "unit": "deals",
+    "min": 0,
+    "max": 200
+   },
+   {
+    "cell": "EOL Deals!L20",
+    "name": "ltswNonEolDealsMar14",
+    "label": "LTSW Non-EOL Deals (Mar. 14)",
+    "kind": "integer",
+    "value": 11,
+    "unit": "deals",
+    "min": 0,
+    "max": 200
+   },
+   {
+    "cell": "EOL Deals!N20",
+    "name": "stcaEolDealsMar14",
+    "label": "STCA EOL Deals (Mar. 14)",
+    "kind": "integer",
+    "value": 69,
+    "unit": "deals",
+    "min": 0,
+    "max": 300
+   },
+   {
+    "cell": "EOL Deals!O20",
+    "name": "stcaNonEolDealsMar14",
+    "label": "STCA Non-EOL Deals (Mar. 14)",
+    "kind": "integer",
+    "value": 42,
+    "unit": "deals",
+    "min": 0,
+    "max": 300
+   },
+   {
+    "cell": "EOL Deals!Q20",
+    "name": "stnwEolDealsMar14",
+    "label": "STNW EOL Deals (Mar. 14)",
+    "kind": "integer",
+    "value": 31,
+    "unit": "deals",
+    "min": 0,
+    "max": 200
+   },
+   {
+    "cell": "EOL Deals!R20",
+    "name": "stnwNonEolDealsMar14",
+    "label": "STNW Non-EOL Deals (Mar. 14)",
+    "kind": "integer",
+    "value": 25,
+    "unit": "deals",
+    "min": 0,
+    "max": 200
+   },
+   {
+    "cell": "EOL Deals!T20",
+    "name": "stswEolDealsMar14",
+    "label": "STSW EOL Deals (Mar. 14)",
+    "kind": "integer",
+    "value": 52,
+    "unit": "deals",
+    "min": 0,
+    "max": 200
+   },
+   {
+    "cell": "EOL Deals!U20",
+    "name": "stswNonEolDealsMar14",
+    "label": "STSW Non-EOL Deals (Mar. 14)",
+    "kind": "integer",
+    "value": 43,
+    "unit": "deals",
+    "min": 0,
+    "max": 200
+   },
+   {
+    "cell": "EOL Deals!E32",
+    "name": "totalDaysSep2000",
+    "label": "Total days (Sep 2000)",
+    "kind": "integer",
+    "value": 20,
+    "unit": "days",
+    "min": 1,
+    "max": 31
+   },
+   {
+    "cell": "EOL Deals!E39",
+    "name": "totalDaysMar14",
+    "label": "Total days (Mar. 14)",
+    "kind": "integer",
+    "value": 10,
+    "unit": "days",
+    "min": 1,
+    "max": 31
+   },
+   {
+    "cell": "EOL Deals!B47",
+    "name": "totalDaysDec1999",
+    "label": "Total days (Dec 1999)",
+    "kind": "integer",
+    "value": 12,
+    "unit": "days",
+    "min": 1,
+    "max": 31
+   },
+   {
+    "cell": "EOL Deals!B48",
+    "name": "totalDaysJan2000",
+    "label": "Total days (Jan 2000)",
+    "kind": "integer",
+    "value": 20,
+    "unit": "days",
+    "min": 1,
+    "max": 31
+   },
+   {
+    "cell": "EOL Deals!C48",
+    "name": "totalEolDealsJan2000",
+    "label": "Total EOL Deals (Jan 2000)",
+    "kind": "integer",
+    "value": 601,
+    "unit": "deals",
+    "min": 0,
+    "max": 5000
+   },
+   {
+    "cell": "EOL Deals!D48",
+    "name": "totalNonEolDealsJan2000",
+    "label": "Total Non-EOL Deals (Jan 2000)",
+    "kind": "integer",
+    "value": 1540,
+    "unit": "deals",
+    "min": 0,
+    "max": 5000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Sheet1!D19",
+    "name": "totalDealsMar14",
+    "label": "Total deals for Mar. 14th",
+    "unit": "deals"
+   },
+   {
+    "cell": "EOL Deals!C63",
+    "name": "totalEolDealsMar14",
+    "label": "Total EOL deals Mar. 14th",
+    "unit": "deals"
+   },
+   {
+    "cell": "EOL Deals!D63",
+    "name": "totalNonEolDealsMar14",
+    "label": "Total Non-EOL deals Mar. 14th",
+    "unit": "deals"
+   },
+   {
+    "cell": "Sheet1!D4",
+    "name": "avgTotalDealsJan2000",
+    "label": "Total average deals per day (first month)",
+    "unit": "deals/day"
+   },
+   {
+    "cell": "Sheet1!D12",
+    "name": "avgTotalDealsSep2000",
+    "label": "Total average deals per day (Sep 2000)",
+    "unit": "deals/day"
+   },
+   {
+    "cell": "Sheet1!D16",
+    "name": "avgTotalDealsJan2001",
+    "label": "Total average deals per day (Jan 2001)",
+    "unit": "deals/day"
+   },
+   {
+    "cell": "EOL Deals!G37",
+    "name": "avgEolLongTermDeals",
+    "label": "Average EOL deals per day, long-term desks",
+    "unit": "deals/day"
+   },
+   {
+    "cell": "EOL Deals!I37",
+    "name": "avgEolShortTermDeals",
+    "label": "Average EOL deals per day, short-term desks",
+    "unit": "deals/day"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Daily averages per desk",
+    "cells": [
+     "EOL Deals!E4:U19"
+    ],
+    "explanation": "Divides each desk's monthly EOL and non-EOL deal counts (rows 44-59) by the total trading days of that month (E23:E37) to give deals per day."
+   },
+   {
+    "title": "Term vs. cash desk averages",
+    "cells": [
+     "EOL Deals!G23:J38"
+    ],
+    "explanation": "Adds the long-term desks (LTCALI, LTNW, LTSW) and short-term desks (STCA, STNW, STSW) together and divides by the month's days to get averages for each group."
+   },
+   {
+    "title": "Mar. 14th daily totals",
+    "cells": [
+     "EOL Deals!G39:J39",
+     "EOL Deals!C63:D63"
+    ],
+    "explanation": "Sums the Mar. 14 deal counts across the desks, giving EOL and non-EOL totals for the day (C63 and D63)."
+   },
+   {
+    "title": "Monthly average summary",
+    "cells": [
+     "EOL Deals!B13:C20",
+     "EOL Deals!B32:C39",
+     "EOL Deals!C57:D62"
+    ],
+    "explanation": "Totals deals by month and passes the averages to the summary sheet."
+   },
+   {
+    "title": "Summary table",
+    "cells": [
+     "Sheet1!B4:D19"
+    ],
+    "explanation": "Shows EOL and non-EOL average deals per month by dividing monthly totals by trading days, and adds a Total column (EOL + non-EOL). The last row shows Mar. 14th totals."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Per-output error capture: a #DIV/0! in one cell must not wipe out the other outputs\n  function safe(fn) {\n    try {\n      return fn();\n    } catch (e) {\n      return { error: \"#DIV/0!\", type: \"DIV_BY_ZERO\" };\n    }\n  }\n\n  // Sheet1!B4, C4, D4 first month averages (EOL Deals!B48 days may be 0 -> #DIV/0!)\n  const avgTotalDealsJan2000 = safe(() => {\n    const eolAvg = xl.div(input.totalEolDealsJan2000, input.totalDaysJan2000);\n    const nonEolAvg = xl.div(input.totalNonEolDealsJan2000, input.totalDaysJan2000);\n    return eolAvg + nonEolAvg;\n  });\n\n  // EOL Deals!C56, D56 hardcoded Sep 2000 totals; Sheet1!B12, C12, D12 divided by E32 days\n  const sepEol = 2136;\n  const sepNonEol = 2165;\n  const avgTotalDealsSep2000 = safe(() => xl.div(sepEol, input.totalDaysSep2000) + xl.div(sepNonEol, input.totalDaysSep2000));\n\n  // EOL Deals!C60 EOL sum and D60 non-EOL sum (hardcoded F57:Q57)\n  const janEol = 67 + 87 + 72 + 764 + 219 + 471;\n  const janNonEol = 145 + 346 + 216 + 506 + 219 + 377;\n  // EOL Deals!B60 =E36\n  const daysJan2001 = 22;\n  // Sheet1!D16 total\n  const avgTotalDealsJan2001 = safe(() => xl.div(janEol, daysJan2001) + xl.div(janNonEol, daysJan2001));\n\n  // EOL Deals!C63 EOL total Mar 14 (W20 blank = 0)\n  const totalEolDealsMar14 = input.ltcaliEolDealsMar14 + input.ltnwEolDealsMar14 + input.ltswEolDealsMar14 + input.stcaEolDealsMar14 + input.stnwEolDealsMar14 + input.stswEolDealsMar14 + 0;\n  // EOL Deals!D63 non-EOL total Mar 14\n  const totalNonEolDealsMar14 = input.ltcaliNonEolDealsMar14 + input.ltnwNonEolDealsMar14 + input.ltswNonEolDealsMar14 + input.stcaNonEolDealsMar14 + input.stnwNonEolDealsMar14 + input.stswNonEolDealsMar14;\n  // Sheet1!D19 total\n  const totalDealsMar14 = totalEolDealsMar14 + totalNonEolDealsMar14;\n\n  // EOL Deals!B61 =E37 days\n  const days61 = 19;\n  // EOL Deals!G37 long-term average\n  const avgEolLongTermDeals = (32 + 84 + 51) / days61;\n  // EOL Deals!I37 short-term average\n  const avgEolShortTermDeals = (569 + 297 + 353) / days61;\n\n  return { totalDealsMar14, totalEolDealsMar14, totalNonEolDealsMar14, avgTotalDealsJan2000, avgTotalDealsSep2000, avgTotalDealsJan2001, avgEolLongTermDeals, avgEolShortTermDeals };\n}",
+ "programNotes": "A #DIV/0! in the Jan 2000 or Sep 2000 averages threw out of the whole function and wiped every output; each division-dependent output now catches its own error so the others still return their values.",
+ "firstDraftProgram": "function calculate(input) {\n  // Sheet1!B4 EOL avg first month\n  const eolAvgJan2000 = xl.div(input.totalEolDealsJan2000, input.totalDaysJan2000);\n  // Sheet1!C4 non-EOL avg first month\n  const nonEolAvgJan2000 = xl.div(input.totalNonEolDealsJan2000, input.totalDaysJan2000);\n  // Sheet1!D4 total\n  const avgTotalDealsJan2000 = eolAvgJan2000 + nonEolAvgJan2000;\n\n  // EOL Deals!C56, D56 hardcoded Sep 2000 totals\n  const sepEol = 2136;\n  const sepNonEol = 2165;\n  // Sheet1!B12 and C12 divided by E32 days\n  const avgTotalDealsSep2000 = xl.div(sepEol, input.totalDaysSep2000) + xl.div(sepNonEol, input.totalDaysSep2000);\n\n  // EOL Deals!F57..Q57 hardcoded Jan 2001 desk counts\n  // EOL Deals!C60 EOL sum\n  const janEol = 67 + 87 + 72 + 764 + 219 + 471;\n  // EOL Deals!D60 non-EOL sum\n  const janNonEol = 145 + 346 + 216 + 506 + 219 + 377;\n  // EOL Deals!B60 =E36\n  const daysJan2001 = 22;\n  // Sheet1!D16 total\n  const avgTotalDealsJan2001 = xl.div(janEol, daysJan2001) + xl.div(janNonEol, daysJan2001);\n\n  // EOL Deals!C63 EOL total Mar 14 (W20 blank)\n  const totalEolDealsMar14 = input.ltcaliEolDealsMar14 + input.ltnwEolDealsMar14 + input.ltswEolDealsMar14 + input.stcaEolDealsMar14 + input.stnwEolDealsMar14 + input.stswEolDealsMar14 + 0;\n  // EOL Deals!D63 non-EOL total Mar 14\n  const totalNonEolDealsMar14 = input.ltcaliNonEolDealsMar14 + input.ltnwNonEolDealsMar14 + input.ltswNonEolDealsMar14 + input.stcaNonEolDealsMar14 + input.stnwNonEolDealsMar14 + input.stswNonEolDealsMar14;\n  // Sheet1!D19 total\n  const totalDealsMar14 = totalEolDealsMar14 + totalNonEolDealsMar14;\n\n  // EOL Deals!B61 =E37 days\n  const days61 = 19;\n  // EOL Deals!G37 long-term average\n  const avgEolLongTermDeals = xl.div(32 + 84 + 51, days61);\n  // EOL Deals!I37 short-term average\n  const avgEolShortTermDeals = xl.div(569 + 297 + 353, days61);\n\n  return { totalDealsMar14, totalEolDealsMar14, totalNonEolDealsMar14, avgTotalDealsJan2000, avgTotalDealsSep2000, avgTotalDealsJan2001, avgEolLongTermDeals, avgEolShortTermDeals };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 9999,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 10000,
+   "total": 10000,
+   "note": "A #DIV/0! in the Jan 2000 or Sep 2000 averages threw out of the whole function and wiped every output; each division-dependent output now catches its own error so the others still return their values."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalDealsMar14": 0,
+   "totalEolDealsMar14": 0,
+   "totalNonEolDealsMar14": 0,
+   "avgTotalDealsJan2000": 0,
+   "avgTotalDealsSep2000": 0,
+   "avgTotalDealsJan2001": 0,
+   "avgEolLongTermDeals": 0,
+   "avgEolShortTermDeals": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 70,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9929,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 7670
+ },
+ "issues": [
+  {
+   "id": "inconsistent-formula:EOL Deals!G37",
+   "kind": "inconsistent-formula",
+   "cell": "EOL Deals!G37",
+   "severity": "money",
+   "evidence": "EOL Deals!G37 has =(F59+H59+J59)/$B61, but the cells above and below (G36, G38) follow the pattern =(F58+H58+J58)/$B61. Today it gives 8.7894736842; with the pattern it would give 9.6315789474. The same pattern repeats in 1 more cell(s): EOL Deals!H37.",
+   "fix": {
+    "cell": "EOL Deals!G37",
+    "formula": "(F58+H58+J58)/$B61"
+   },
+   "cells": [
+    "EOL Deals!G37",
+    "EOL Deals!H37"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalDealsMar14": 0,
+     "totalEolDealsMar14": 0,
+     "totalNonEolDealsMar14": 0,
+     "avgTotalDealsJan2000": 0,
+     "avgTotalDealsSep2000": 0,
+     "avgTotalDealsJan2001": 0,
+     "avgEolLongTermDeals": 1,
+     "avgEolShortTermDeals": 0
+    },
+    "example": {
+     "inputs": {
+      "ltcaliEolDealsMar14": 7,
+      "ltcaliNonEolDealsMar14": 1,
+      "ltnwEolDealsMar14": 12,
+      "ltnwNonEolDealsMar14": 18,
+      "ltswEolDealsMar14": 8,
+      "ltswNonEolDealsMar14": 11,
+      "stcaEolDealsMar14": 69,
+      "stcaNonEolDealsMar14": 42,
+      "stnwEolDealsMar14": 31,
+      "stnwNonEolDealsMar14": 25,
+      "stswEolDealsMar14": 52,
+      "stswNonEolDealsMar14": 43,
+      "totalDaysSep2000": 20,
+      "totalDaysMar14": 10,
+      "totalDaysDec1999": 12,
+      "totalDaysJan2000": 20,
+      "totalEolDealsJan2000": 601,
+      "totalNonEolDealsJan2000": 1540
+     },
+     "output": "avgEolLongTermDeals",
+     "before": 8.7894736842,
+     "after": 9.6315789474
+    },
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Feb 2001 long-term average uses wrong row",
+   "why": "G37 sums row 59 instead of row 58 like its neighbours, so the long-term EOL average shows 8.789473684210526 instead of the pattern's 9.6315789474.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:EOL Deals!I37",
+   "kind": "inconsistent-formula",
+   "cell": "EOL Deals!I37",
+   "severity": "money",
+   "evidence": "EOL Deals!I37 has =(L59+N59+P59)/B$61, but the cells above and below (I36, I38) follow the pattern =(L58+N58+P58)/$B61. Today it gives 64.157894737; with the pattern it would give 79.894736842.",
+   "fix": {
+    "cell": "EOL Deals!I37",
+    "formula": "(L58+N58+P58)/$B61"
+   },
+   "cells": [
+    "EOL Deals!I37"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalDealsMar14": 0,
+     "totalEolDealsMar14": 0,
+     "totalNonEolDealsMar14": 0,
+     "avgTotalDealsJan2000": 0,
+     "avgTotalDealsSep2000": 0,
+     "avgTotalDealsJan2001": 0,
+     "avgEolLongTermDeals": 0,
+     "avgEolShortTermDeals": 1
+    },
+    "example": {
+     "inputs": {
+      "ltcaliEolDealsMar14": 7,
+      "ltcaliNonEolDealsMar14": 1,
+      "ltnwEolDealsMar14": 12,
+      "ltnwNonEolDealsMar14": 18,
+      "ltswEolDealsMar14": 8,
+      "ltswNonEolDealsMar14": 11,
+      "stcaEolDealsMar14": 69,
+      "stcaNonEolDealsMar14": 42,
+      "stnwEolDealsMar14": 31,
+      "stnwNonEolDealsMar14": 25,
+      "stswEolDealsMar14": 52,
+      "stswNonEolDealsMar14": 43,
+      "totalDaysSep2000": 20,
+      "totalDaysMar14": 10,
+      "totalDaysDec1999": 12,
+      "totalDaysJan2000": 20,
+      "totalEolDealsJan2000": 601,
+      "totalNonEolDealsJan2000": 1540
+     },
+     "output": "avgEolShortTermDeals",
+     "before": 64.157894737,
+     "after": 79.894736842
+    },
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Short-term average pulls wrong data row",
+   "why": "I37 sums row 59 instead of row 58 as I36 and I38 do, so the short-term average reads 64.15789473684211 instead of 79.894736842.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:EOL Deals!J37",
+   "kind": "inconsistent-formula",
+   "cell": "EOL Deals!J37",
+   "severity": "money",
+   "evidence": "EOL Deals!J37 has =(M59+O59+Q59)/B$61, but the cells above and below (J36, J38) follow the pattern =(M58+O58+Q58)/$B61. Today it gives 38.105263158; with the pattern it would give 55.052631579.",
+   "fix": {
+    "cell": "EOL Deals!J37",
+    "formula": "(M58+O58+Q58)/$B61"
+   },
+   "cells": [
+    "EOL Deals!J37"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalDealsMar14": 0,
+     "totalEolDealsMar14": 0,
+     "totalNonEolDealsMar14": 0,
+     "avgTotalDealsJan2000": 0,
+     "avgTotalDealsSep2000": 0,
+     "avgTotalDealsJan2001": 0,
+     "avgEolLongTermDeals": 0,
+     "avgEolShortTermDeals": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Average sums wrong row",
+   "why": "J37 uses row 59 where the pattern uses row 58, so it shows 38.10526315789474 instead of 55.052631579.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!D54",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!D54",
+   "severity": "money",
+   "evidence": "EOL Deals!D54 holds the typed number 1240, while the cells above and below (D53, D55) calculate it with a formula. The same formula here (=G51+I51+K51+M51+O51+Q51) would give 1240 (the same today, but it will not update when inputs change). The same pattern repeats in 4 more cell(s): EOL Deals!D55, EOL Deals!D56, EOL Deals!E59, EOL Deals!F59.",
+   "fix": {
+    "cell": "EOL Deals!D54",
+    "formula": "G51+I51+K51+M51+O51+Q51"
+   },
+   "cells": [
+    "EOL Deals!D54",
+    "EOL Deals!D55",
+    "EOL Deals!D56",
+    "EOL Deals!E59",
+    "EOL Deals!F59"
+   ],
+   "verdict": "error",
+   "title": "Typed total won't update with inputs",
+   "why": "D54 holds a typed 1240 where D52 and D53 sum the monthly cells, so it matches today but will go stale if inputs change.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!A14",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!A14",
+   "severity": "risk",
+   "evidence": "EOL Deals!A14 holds the typed number 36800, while the cells above and below (A13, A15) calculate it with a formula. The same formula here (=D14) would give 36800 (the same today, but it will not update when inputs change). The same pattern repeats in 2 more cell(s): EOL Deals!A16, EOL Deals!A18.",
+   "fix": {
+    "cell": "EOL Deals!A14",
+    "formula": "D14"
+   },
+   "cells": [
+    "EOL Deals!A14",
+    "EOL Deals!A16",
+    "EOL Deals!A18"
+   ],
+   "verdict": "check",
+   "title": "Typed month date among linked dates",
+   "why": "A14 is typed 36800 while A13 and A15 link to column D; it matches D14 today but will not follow if the date changes.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!G14",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!G14",
+   "severity": "risk",
+   "evidence": "EOL Deals!G14 holds the typed number 36800, while the cells above and below (G13, G15) calculate it with a formula. The same formula here (=D14) would give 36800 (the same today, but it will not update when inputs change). The same pattern repeats in 2 more cell(s): EOL Deals!G16, EOL Deals!G18.",
+   "fix": {
+    "cell": "EOL Deals!G14",
+    "formula": "D14"
+   },
+   "cells": [
+    "EOL Deals!G14",
+    "EOL Deals!G16",
+    "EOL Deals!G18"
+   ],
+   "verdict": "check",
+   "title": "Typed month date among linked dates",
+   "why": "G14 is typed 36800 while G13 and G15 link to D; it matches today but is a label only and may drift.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!J14",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!J14",
+   "severity": "risk",
+   "evidence": "EOL Deals!J14 holds the typed number 36800, while the cells above and below (J13, J15) calculate it with a formula. The same formula here (=D14) would give 36800 (the same today, but it will not update when inputs change). The same pattern repeats in 2 more cell(s): EOL Deals!J16, EOL Deals!J18.",
+   "fix": {
+    "cell": "EOL Deals!J14",
+    "formula": "D14"
+   },
+   "cells": [
+    "EOL Deals!J14",
+    "EOL Deals!J16",
+    "EOL Deals!J18"
+   ],
+   "verdict": "check",
+   "title": "Typed month date among linked dates",
+   "why": "J14 is typed 36800 while J13 and J15 link to D; it matches today but is a label only and may drift.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!M14",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!M14",
+   "severity": "risk",
+   "evidence": "EOL Deals!M14 holds the typed number 36800, while the cells above and below (M13, M15) calculate it with a formula. The same formula here (=D14) would give 36800 (the same today, but it will not update when inputs change). The same pattern repeats in 2 more cell(s): EOL Deals!M16, EOL Deals!M18.",
+   "fix": {
+    "cell": "EOL Deals!M14",
+    "formula": "D14"
+   },
+   "cells": [
+    "EOL Deals!M14",
+    "EOL Deals!M16",
+    "EOL Deals!M18"
+   ],
+   "verdict": "check",
+   "title": "Typed month date among linked dates",
+   "why": "M14 is typed 36800 while M13 and M15 link to D; it matches today but is a label only and may drift.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!P14",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!P14",
+   "severity": "risk",
+   "evidence": "EOL Deals!P14 holds the typed number 36800, while the cells above and below (P13, P15) calculate it with a formula. The same formula here (=D14) would give 36800 (the same today, but it will not update when inputs change). The same pattern repeats in 2 more cell(s): EOL Deals!P16, EOL Deals!P18.",
+   "fix": {
+    "cell": "EOL Deals!P14",
+    "formula": "D14"
+   },
+   "cells": [
+    "EOL Deals!P14",
+    "EOL Deals!P16",
+    "EOL Deals!P18"
+   ],
+   "verdict": "check",
+   "title": "Typed month date among linked dates",
+   "why": "P14 is typed 36800 while P13 and P15 link to D; it matches today but is a label only and may drift.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!S14",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!S14",
+   "severity": "risk",
+   "evidence": "EOL Deals!S14 holds the typed number 36800, while the cells above and below (S13, S15) calculate it with a formula. The same formula here (=D14) would give 36800 (the same today, but it will not update when inputs change). The same pattern repeats in 2 more cell(s): EOL Deals!S16, EOL Deals!S18.",
+   "fix": {
+    "cell": "EOL Deals!S14",
+    "formula": "D14"
+   },
+   "cells": [
+    "EOL Deals!S14",
+    "EOL Deals!S16",
+    "EOL Deals!S18"
+   ],
+   "verdict": "check",
+   "title": "Typed month date among linked dates",
+   "why": "S14 is typed 36800 while S13 and S15 link to D; it matches today but is a label only and may drift.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!A35",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!A35",
+   "severity": "risk",
+   "evidence": "EOL Deals!A35 holds the typed number 36861, while the cells before it in the column calculate it with a formula. The same formula here (=D16) would give 36861 (the same today, but it will not update when inputs change).",
+   "fix": {
+    "cell": "EOL Deals!A35",
+    "formula": "D16"
+   },
+   "cells": [
+    "EOL Deals!A35"
+   ],
+   "verdict": "check",
+   "title": "Typed month date in label column",
+   "why": "A35 is typed 36861 while A34 links to D15; it matches D16 today but is a label that won't update.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!E20",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!E20",
+   "severity": "money",
+   "evidence": "EOL Deals!E20 holds the typed number 7, while the cells before it in the column calculate it with a formula. The same formula here (=F60/$E39) would give 0. The same pattern repeats in 1 more cell(s): EOL Deals!F20.",
+   "fix": {
+    "cell": "EOL Deals!E20",
+    "formula": "F60/$E39"
+   },
+   "cells": [
+    "EOL Deals!E20",
+    "EOL Deals!F20"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalDealsMar14": 0,
+     "totalEolDealsMar14": 0,
+     "totalNonEolDealsMar14": 0,
+     "avgTotalDealsJan2000": 0,
+     "avgTotalDealsSep2000": 0,
+     "avgTotalDealsJan2001": 0,
+     "avgEolLongTermDeals": 0,
+     "avgEolShortTermDeals": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Mar. 14 row holds raw deal counts",
+   "why": "E20 (7) and F20 are the typed Mar. 14 deal counts that feed the totals in D63, so they are inputs and not averages, and the suggested formula would wrongly give 0.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!H20",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!H20",
+   "severity": "money",
+   "evidence": "EOL Deals!H20 holds the typed number 12, while the cells before it in the column calculate it with a formula. The same formula here (=H60/$E39) would give 0. The same pattern repeats in 1 more cell(s): EOL Deals!I20.",
+   "fix": {
+    "cell": "EOL Deals!H20",
+    "formula": "H60/$E39"
+   },
+   "cells": [
+    "EOL Deals!H20",
+    "EOL Deals!I20"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalDealsMar14": 0,
+     "totalEolDealsMar14": 0,
+     "totalNonEolDealsMar14": 0,
+     "avgTotalDealsJan2000": 0,
+     "avgTotalDealsSep2000": 0,
+     "avgTotalDealsJan2001": 0,
+     "avgEolLongTermDeals": 0,
+     "avgEolShortTermDeals": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Mar. 14 row holds raw deal counts",
+   "why": "H20 (12) and I20 are typed Mar. 14 deal counts used by H39 and D63, so they are inputs and not averages.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!K20",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!K20",
+   "severity": "money",
+   "evidence": "EOL Deals!K20 holds the typed number 8, while the cells before it in the column calculate it with a formula. The same formula here (=J60/$E39) would give 0. The same pattern repeats in 1 more cell(s): EOL Deals!L20.",
+   "fix": {
+    "cell": "EOL Deals!K20",
+    "formula": "J60/$E39"
+   },
+   "cells": [
+    "EOL Deals!K20",
+    "EOL Deals!L20"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalDealsMar14": 0,
+     "totalEolDealsMar14": 0,
+     "totalNonEolDealsMar14": 0,
+     "avgTotalDealsJan2000": 0,
+     "avgTotalDealsSep2000": 0,
+     "avgTotalDealsJan2001": 0,
+     "avgEolLongTermDeals": 0,
+     "avgEolShortTermDeals": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Mar. 14 row holds raw deal counts",
+   "why": "K20 (8) and L20 are typed Mar. 14 deal counts used by H39 and D63, so they are inputs and not averages.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!N20",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!N20",
+   "severity": "money",
+   "evidence": "EOL Deals!N20 holds the typed number 69, while the cells before it in the column calculate it with a formula. The same formula here (=L60/$E39) would give 0. The same pattern repeats in 1 more cell(s): EOL Deals!O20.",
+   "fix": {
+    "cell": "EOL Deals!N20",
+    "formula": "L60/$E39"
+   },
+   "cells": [
+    "EOL Deals!N20",
+    "EOL Deals!O20"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalDealsMar14": 0,
+     "totalEolDealsMar14": 0,
+     "totalNonEolDealsMar14": 0,
+     "avgTotalDealsJan2000": 0,
+     "avgTotalDealsSep2000": 0,
+     "avgTotalDealsJan2001": 0,
+     "avgEolLongTermDeals": 0,
+     "avgEolShortTermDeals": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Mar. 14 row holds raw deal counts",
+   "why": "N20 (69) and O20 are typed Mar. 14 deal counts used by J39 and D63, so they are inputs and not averages.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!Q20",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!Q20",
+   "severity": "money",
+   "evidence": "EOL Deals!Q20 holds the typed number 31, while the cells before it in the column calculate it with a formula. The same formula here (=N60/$E39) would give 0. The same pattern repeats in 1 more cell(s): EOL Deals!R20.",
+   "fix": {
+    "cell": "EOL Deals!Q20",
+    "formula": "N60/$E39"
+   },
+   "cells": [
+    "EOL Deals!Q20",
+    "EOL Deals!R20"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalDealsMar14": 0,
+     "totalEolDealsMar14": 0,
+     "totalNonEolDealsMar14": 0,
+     "avgTotalDealsJan2000": 0,
+     "avgTotalDealsSep2000": 0,
+     "avgTotalDealsJan2001": 0,
+     "avgEolLongTermDeals": 0,
+     "avgEolShortTermDeals": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Mar. 14 row holds raw deal counts",
+   "why": "Q20 (31) and R20 are typed Mar. 14 deal counts used by J39 and D63, so they are inputs and not averages.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!T20",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!T20",
+   "severity": "money",
+   "evidence": "EOL Deals!T20 holds the typed number 52, while the cells before it in the column calculate it with a formula. The same formula here (=P60/$E39) would give 0. The same pattern repeats in 1 more cell(s): EOL Deals!U20.",
+   "fix": {
+    "cell": "EOL Deals!T20",
+    "formula": "P60/$E39"
+   },
+   "cells": [
+    "EOL Deals!T20",
+    "EOL Deals!U20"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalDealsMar14": 0,
+     "totalEolDealsMar14": 0,
+     "totalNonEolDealsMar14": 0,
+     "avgTotalDealsJan2000": 0,
+     "avgTotalDealsSep2000": 0,
+     "avgTotalDealsJan2001": 0,
+     "avgEolLongTermDeals": 0,
+     "avgEolShortTermDeals": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Mar. 14 row holds raw deal counts",
+   "why": "T20 (52) and U20 are typed Mar. 14 deal counts used by J39 and D63, so they are inputs and not averages.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:EOL Deals!D32",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "EOL Deals!D32",
+   "severity": "money",
+   "evidence": "EOL Deals!D32 holds the typed number 36770, while the cells before it in the row calculate it with a formula. The same formula here (=I32) would give 79.3. The same pattern repeats in 12 more cell(s): EOL Deals!E32, EOL Deals!D33, EOL Deals!E33, EOL Deals!D34, EOL Deals!E34, EOL Deals!D35, EOL Deals!E35, EOL Deals!D36 and 4 more.",
+   "fix": {
+    "cell": "EOL Deals!D32",
+    "formula": "I32"
+   },
+   "cells": [
+    "EOL Deals!D32",
+    "EOL Deals!E32",
+    "EOL Deals!D33",
+    "EOL Deals!E33",
+    "EOL Deals!D34",
+    "EOL Deals!E34",
+    "EOL Deals!D35",
+    "EOL Deals!E35",
+    "EOL Deals!D36",
+    "EOL Deals!E36",
+    "EOL Deals!D37",
+    "EOL Deals!E37",
+    "EOL Deals!E39"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalDealsMar14": 0,
+     "totalEolDealsMar14": 0,
+     "totalNonEolDealsMar14": 0,
+     "avgTotalDealsJan2000": 0,
+     "avgTotalDealsSep2000": 0,
+     "avgTotalDealsJan2001": 0,
+     "avgEolLongTermDeals": 0,
+     "avgEolShortTermDeals": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Month dates and trading-day counts are inputs",
+   "why": "D32 (36770) is a month date and E32 (20) is the trading-day count used as divisor, both legitimately typed, so replacing them with I32 would be wrong.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 77845,
+   "usd": 0.052728,
+   "inputTokens": 13494,
+   "outputTokens": 2557,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 8185,
+   "usd": 0.02075,
+   "inputTokens": 3925,
+   "outputTokens": 1272,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 13097,
+   "usd": 0.03105,
+   "inputTokens": 6151,
+   "outputTokens": 1857,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 17027,
+   "usd": 0.048792,
+   "inputTokens": 15312,
+   "outputTokens": 1808,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:41:14.080Z"
+}

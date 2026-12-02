@@ -1,0 +1,869 @@
+{
+ "toolId": "kimberly-watson-20561-index-indexmarginanalysissummaryunwind",
+ "version": 1,
+ "createdAt": "2026-12-02T10:44:21.156Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.143166,
+  "inputTokens": 24960,
+  "outputTokens": 9263,
+  "cacheReadTokens": 6161,
+  "cacheWriteTokens": 0,
+  "calls": 4
+ },
+ "timing": {
+  "totalMs": 187066,
+  "stages": {
+   "parse": 18,
+   "graph": 8,
+   "understand": 20437,
+   "prepare": 416,
+   "translate": 21230,
+   "prove": 49633,
+   "repair": 78109,
+   "audit": 12015,
+   "explain": 5200
+  },
+  "claudeMs": 124956
+ },
+ "workbookMeta": {
+  "fileName": "kimberly_watson__20561__Index-Indexmarginanalysissummaryunwind.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "I to I Summary",
+    "ref": "A1:O30",
+    "cells": 149,
+    "formulas": 51
+   },
+   {
+    "name": "Sheet2",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   },
+   {
+    "name": "Sheet3",
+    "ref": "",
+    "cells": 0,
+    "formulas": 0
+   }
+  ],
+  "formulaCells": 51,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Index-to-Index Margin Analysis and Unwind Summary",
+  "summary": "Summarizes gas transport contract margins per shipper and term (gross, fuel, net, per MMBtu) and values the unwind of the inception swap spreads against current Socal/SJ spread quotes. Used by a gas marketing/trading team to see locked-in margin on unwinding.",
+  "inputs": [
+   {
+    "cell": "I to I Summary!D6",
+    "name": "volumeDec01",
+    "label": "Volume Dynegy Dec. '01",
+    "kind": "number",
+    "value": 13500,
+    "unit": "MMBtu/d",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "I to I Summary!F6",
+    "name": "grossMarginDec01",
+    "label": "Gross Margin Dec. '01",
+    "kind": "number",
+    "value": 477090,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "I to I Summary!H6",
+    "name": "fuelAmountDec01",
+    "label": "Fuel Amount Dec. '01",
+    "kind": "number",
+    "value": 54342,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "I to I Summary!I6",
+    "name": "netMarginDec01",
+    "label": "Net Margin Dec. '01",
+    "kind": "number",
+    "value": 422748,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "I to I Summary!K6",
+    "name": "marginImprovementDec01",
+    "label": "Margin Improvement Dec. '01",
+    "kind": "number",
+    "value": 262755,
+    "unit": "USD",
+    "min": 0,
+    "max": 600000
+   },
+   {
+    "cell": "I to I Summary!D9",
+    "name": "volumeDynegy2002",
+    "label": "Volume Dynegy Nov-Dec '02",
+    "kind": "number",
+    "value": 21500,
+    "unit": "MMBtu/d",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "I to I Summary!F9",
+    "name": "grossMarginDynegy2002",
+    "label": "Gross Margin Dynegy Nov-Dec '02",
+    "kind": "number",
+    "value": 1350845,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "I to I Summary!H9",
+    "name": "fuelAmountDynegy2002",
+    "label": "Fuel Amount Dynegy Nov-Dec '02",
+    "kind": "number",
+    "value": 156987,
+    "unit": "USD",
+    "min": 0,
+    "max": 400000
+   },
+   {
+    "cell": "I to I Summary!I9",
+    "name": "netMarginDynegy2002",
+    "label": "Net Margin Dynegy Nov-Dec '02",
+    "kind": "number",
+    "value": 1193858,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "I to I Summary!K9",
+    "name": "marginImprovementDynegy2002",
+    "label": "Margin Improvement Dynegy Nov-Dec '02",
+    "kind": "number",
+    "value": 692472,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   },
+   {
+    "cell": "I to I Summary!D10",
+    "name": "volumeReliant2002",
+    "label": "Volume Reliant Calendar 2002",
+    "kind": "number",
+    "value": 27500,
+    "unit": "MMBtu/d",
+    "min": 0,
+    "max": 60000
+   },
+   {
+    "cell": "I to I Summary!F10",
+    "name": "grossMarginReliant2002",
+    "label": "Gross Margin Reliant Calendar 2002",
+    "kind": "number",
+    "value": 12747625,
+    "unit": "USD",
+    "min": 0,
+    "max": 25000000
+   },
+   {
+    "cell": "I to I Summary!H10",
+    "name": "fuelAmountReliant2002",
+    "label": "Fuel Amount Reliant Calendar 2002",
+    "kind": "number",
+    "value": 1229594,
+    "unit": "USD",
+    "min": 0,
+    "max": 2500000
+   },
+   {
+    "cell": "I to I Summary!I10",
+    "name": "netMarginReliant2002",
+    "label": "Net Margin Reliant Calendar 2002",
+    "kind": "number",
+    "value": 11518031,
+    "unit": "USD",
+    "min": 0,
+    "max": 25000000
+   },
+   {
+    "cell": "I to I Summary!K10",
+    "name": "marginImprovementReliant2002",
+    "label": "Margin Improvement Reliant Calendar 2002",
+    "kind": "number",
+    "value": 7680695,
+    "unit": "USD",
+    "min": 0,
+    "max": 15000000
+   },
+   {
+    "cell": "I to I Summary!D14",
+    "name": "volumeDynegy2003",
+    "label": "Volume Dynegy Calendar 2003",
+    "kind": "number",
+    "value": 35000,
+    "unit": "MMBtu/d",
+    "min": 0,
+    "max": 70000
+   },
+   {
+    "cell": "I to I Summary!F14",
+    "name": "grossMarginDynegy2003",
+    "label": "Gross Margin Dynegy Calendar 2003",
+    "kind": "number",
+    "value": 15585500,
+    "unit": "USD",
+    "min": 0,
+    "max": 30000000
+   },
+   {
+    "cell": "I to I Summary!H14",
+    "name": "fuelAmountDynegy2003",
+    "label": "Fuel Amount Dynegy Calendar 2003",
+    "kind": "number",
+    "value": 1529168,
+    "unit": "USD",
+    "min": 0,
+    "max": 3000000
+   },
+   {
+    "cell": "I to I Summary!I14",
+    "name": "netMarginDynegy2003",
+    "label": "Net Margin Dynegy Calendar 2003",
+    "kind": "number",
+    "value": 14056333,
+    "unit": "USD",
+    "min": 0,
+    "max": 30000000
+   },
+   {
+    "cell": "I to I Summary!L14",
+    "name": "inceptionSwapSpreadDynegy2003",
+    "label": "Inception Swaps Spread Dynegy 2003",
+    "kind": "number",
+    "value": 1.18,
+    "unit": "USD/MMBtu",
+    "min": 0,
+    "max": 3
+   },
+   {
+    "cell": "I to I Summary!D15",
+    "name": "volumeCalpine2003",
+    "label": "Volume Calpine Calendar 2003",
+    "kind": "number",
+    "value": 14000,
+    "unit": "MMBtu/d",
+    "min": 0,
+    "max": 30000
+   },
+   {
+    "cell": "I to I Summary!E15",
+    "name": "totalVolumeCalpine2003",
+    "label": "Total Volume Calpine Calendar 2003",
+    "kind": "number",
+    "value": 5110000,
+    "unit": "MMBtu",
+    "min": 0,
+    "max": 11000000
+   },
+   {
+    "cell": "I to I Summary!F15",
+    "name": "grossMarginCalpine2003",
+    "label": "Gross Margin Calpine Calendar 2003",
+    "kind": "number",
+    "value": 6533500,
+    "unit": "USD",
+    "min": 0,
+    "max": 13000000
+   },
+   {
+    "cell": "I to I Summary!H15",
+    "name": "fuelAmountCalpine2003",
+    "label": "Fuel Amount Calpine Calendar 2003",
+    "kind": "number",
+    "value": 611667,
+    "unit": "USD",
+    "min": 0,
+    "max": 1200000
+   },
+   {
+    "cell": "I to I Summary!I15",
+    "name": "netMarginCalpine2003",
+    "label": "Net Margin Calpine Calendar 2003",
+    "kind": "number",
+    "value": 5921833,
+    "unit": "USD",
+    "min": 0,
+    "max": 12000000
+   },
+   {
+    "cell": "I to I Summary!F16",
+    "name": "grossMarginTotal2003",
+    "label": "Gross Margin 2003 total",
+    "kind": "number",
+    "value": 22119000,
+    "unit": "USD",
+    "min": 0,
+    "max": 45000000
+   },
+   {
+    "cell": "I to I Summary!K16",
+    "name": "marginImprovementTotal2003",
+    "label": "Margin Improvement 2003 total",
+    "kind": "number",
+    "value": 13786579,
+    "unit": "USD",
+    "min": 0,
+    "max": 30000000
+   },
+   {
+    "cell": "I to I Summary!D27",
+    "name": "buySocalOffer2002",
+    "label": "Buy Socal Offer 2002",
+    "kind": "number",
+    "value": 58,
+    "unit": "cents/MMBtu",
+    "min": 0,
+    "max": 120
+   },
+   {
+    "cell": "I to I Summary!G27",
+    "name": "buySocalOffer2003",
+    "label": "Buy Socal Offer 2003",
+    "kind": "number",
+    "value": 34,
+    "unit": "cents/MMBtu",
+    "min": 0,
+    "max": 80
+   },
+   {
+    "cell": "I to I Summary!C28",
+    "name": "sellSJBid2002",
+    "label": "Sell SJ Bid 2002",
+    "kind": "number",
+    "value": -36,
+    "unit": "cents/MMBtu",
+    "min": -80,
+    "max": 0
+   },
+   {
+    "cell": "I to I Summary!F28",
+    "name": "sellSJBid2003",
+    "label": "Sell SJ Bid 2003",
+    "kind": "number",
+    "value": -26,
+    "unit": "cents/MMBtu",
+    "min": -60,
+    "max": 0
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "I to I Summary!O18",
+    "name": "totalLockedInMarginOnUnwind",
+    "label": "Margin $ locked-in on Unwind (total)",
+    "unit": "USD"
+   },
+   {
+    "cell": "I to I Summary!N18",
+    "name": "totalUnwindRate",
+    "label": "Margin Rate Unwind (total)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "I to I Summary!G18",
+    "name": "totalGrossMarginPerMMBtu",
+    "label": "Gross Margin per MMBtu (totals)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "I to I Summary!J18",
+    "name": "totalNetMarginPerMMBtu",
+    "label": "Net Margin per MMBtu (totals)",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "I to I Summary!H18",
+    "name": "totalFuelAmount",
+    "label": "Actual Fuel Amount (totals)",
+    "unit": "USD"
+   },
+   {
+    "cell": "I to I Summary!K18",
+    "name": "totalMarginImprovement",
+    "label": "Margin Improvement (totals)",
+    "unit": "USD"
+   },
+   {
+    "cell": "I to I Summary!N16",
+    "name": "unwindRate2003",
+    "label": "Margin Rate Unwind 2003",
+    "unit": "USD/MMBtu"
+   },
+   {
+    "cell": "I to I Summary!G11",
+    "name": "grossMarginPerMMBtu2002",
+    "label": "Gross Margin per MMBtu 2002",
+    "unit": "USD/MMBtu"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Volumes",
+    "cells": [
+     "I to I Summary!E6",
+     "I to I Summary!E9:E11",
+     "I to I Summary!E14",
+     "I to I Summary!E16",
+     "I to I Summary!D11",
+     "I to I Summary!D16"
+    ],
+    "explanation": "Converts daily volumes to total MMBtu by multiplying by the days in each term, then subtotals 2002 and 2003."
+   },
+   {
+    "title": "Margins per MMBtu",
+    "cells": [
+     "I to I Summary!G6",
+     "I to I Summary!J6",
+     "I to I Summary!G9:G11",
+     "I to I Summary!J9:J11",
+     "I to I Summary!G14:G16",
+     "I to I Summary!J14:J16"
+    ],
+    "explanation": "Divides gross and net margin by total volume for each shipper and term, giving per MMBtu margins."
+   },
+   {
+    "title": "Subtotals",
+    "cells": [
+     "I to I Summary!F11",
+     "I to I Summary!H11",
+     "I to I Summary!I11",
+     "I to I Summary!K11",
+     "I to I Summary!H16",
+     "I to I Summary!I16"
+    ],
+    "explanation": "Sums gross margin, fuel, net margin and margin improvement for the 2002 and 2003 groups."
+   },
+   {
+    "title": "Unwind spread and locked-in margin",
+    "cells": [
+     "I to I Summary!L10:O10",
+     "I to I Summary!M14:O14",
+     "I to I Summary!L15:O15",
+     "I to I Summary!O11",
+     "I to I Summary!N16:O16"
+    ],
+    "explanation": "Compares the inception swap spread (plus 0.05 for Reliant) with today's unwind spread from the quotes, giving the unwind rate and the margin dollars locked in by unwinding."
+   },
+   {
+    "title": "Grand totals",
+    "cells": [
+     "I to I Summary!E18:K18",
+     "I to I Summary!N18:O18"
+    ],
+    "explanation": "Adds 2001, 2002 and 2003 figures for overall volume, margins, fuel and unwind value, and derives the overall per MMBtu rates."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Each output cell is evaluated on its own, so an Excel error in one cell does not hide the others\n  const safe = (f) => { try { return f(); } catch (err) { return err; } };\n  // I to I Summary!E6 total volume Dec '01\n  const e6 = input.volumeDec01 * 31;\n  // I to I Summary!E9 Dynegy Nov-Dec '02 volume\n  const e9 = input.volumeDynegy2002 * 61;\n  // I to I Summary!E10 Reliant 2002 volume\n  const e10 = input.volumeReliant2002 * 365;\n  // I to I Summary!E11 2002 subtotal volume\n  const e11 = e9 + e10;\n  // I to I Summary!F11 2002 gross margin subtotal\n  const f11 = input.grossMarginDynegy2002 + input.grossMarginReliant2002;\n  // I to I Summary!H11 fuel subtotal 2002\n  const h11 = input.fuelAmountDynegy2002 + input.fuelAmountReliant2002;\n  // I to I Summary!I11 net margin subtotal 2002\n  const i11 = input.netMarginDynegy2002 + input.netMarginReliant2002;\n  // I to I Summary!K11 margin improvement subtotal 2002\n  const k11 = input.marginImprovementDynegy2002 + input.marginImprovementReliant2002;\n  // I to I Summary!E14 Dynegy 2003 volume\n  const e14 = input.volumeDynegy2003 * 365;\n  // I to I Summary!E15 Calpine total volume (input)\n  const e15 = input.totalVolumeCalpine2003;\n  // I to I Summary!E16 2003 volume subtotal\n  const e16 = e14 + e15;\n  // I to I Summary!H16 fuel 2003\n  const h16 = input.fuelAmountDynegy2003 + input.fuelAmountCalpine2003;\n  // I to I Summary!I16 net margin 2003\n  const i16 = input.netMarginDynegy2003 + input.netMarginCalpine2003;\n  // I to I Summary!E18 total volume\n  const e18 = e6 + e11 + e16;\n  // I to I Summary!F18 total gross margin (F16 is an input)\n  const f18 = input.grossMarginDec01 + f11 + input.grossMarginTotal2003;\n  // I to I Summary!I18\n  const i18 = input.netMarginDec01 + i11 + i16;\n  // I to I Summary!M14 unwind spread 2003\n  const m14 = (input.buySocalOffer2003 - input.sellSJBid2003) / 100;\n  // I to I Summary!N14\n  const n14 = input.inceptionSwapSpreadDynegy2003 - m14;\n  // I to I Summary!O14\n  const o14 = n14 * e14;\n  // I to I Summary!L15 Calpine blended inception spread\n  const l15 = ((2500 * 1.18) + (11500 * 1.3)) / 14000;\n  // I to I Summary!N15 (M15 = M14)\n  const n15 = l15 - m14;\n  // I to I Summary!O15\n  const o15 = n15 * e15;\n  // I to I Summary!O16\n  const o16 = o14 + o15;\n  // I to I Summary!O10 chain: L10 may be #DIV/0! when E10 = 0\n  const o10 = () => {\n    // I to I Summary!L10 Reliant inception spread plus 0.05\n    const l10 = xl.div(input.grossMarginReliant2002, e10) + 0.05;\n    // I to I Summary!M10 unwind spread 2002\n    const m10 = (input.buySocalOffer2002 - input.sellSJBid2002) / 100;\n    // I to I Summary!N10\n    const n10 = l10 - m10;\n    return n10 * e10;\n  };\n  // I to I Summary!G11 gross margin per MMBtu 2002 (hardcoded volumes)\n  const grossMarginPerMMBtu2002 = safe(() => xl.div(f11, 1311500 + 10037500));\n  // I to I Summary!N16 unwind rate 2003\n  const unwindRate2003 = safe(() => xl.div(o16, e16));\n  // I to I Summary!G18\n  const totalGrossMarginPerMMBtu = safe(() => xl.div(f18, e18));\n  // I to I Summary!H18\n  const totalFuelAmount = input.fuelAmountDec01 + h11 + h16;\n  // I to I Summary!J18\n  const totalNetMarginPerMMBtu = safe(() => xl.div(i18, e18));\n  // I to I Summary!K18\n  const totalMarginImprovement = input.marginImprovementDec01 + k11 + input.marginImprovementTotal2003;\n  // I to I Summary!O18 = O16 + O11 (O11 = O10)\n  const totalLockedInMarginOnUnwind = safe(() => o16 + o10());\n  // I to I Summary!N18 divides by E16+E10 (excludes Dynegy 2002)\n  const totalUnwindRate = safe(() => xl.div(o16 + o10(), e16 + e10));\n  return { totalLockedInMarginOnUnwind, totalUnwindRate, totalGrossMarginPerMMBtu, totalNetMarginPerMMBtu, totalFuelAmount, totalMarginImprovement, unwindRate2003, grossMarginPerMMBtu2002 };\n}",
+ "programNotes": "A #DIV/0! in one cell (e.g. L10 when Reliant volume is 0) aborted the whole function, but in the sheet only dependent cells error; each output is now evaluated independently with the error caught per output.",
+ "firstDraftProgram": "function calculate(input) {\n  // I to I Summary!E6 total volume Dec '01\n  const e6 = input.volumeDec01 * 31;\n  // I to I Summary!E9 Dynegy Nov-Dec '02 volume\n  const e9 = input.volumeDynegy2002 * 61;\n  // I to I Summary!E10 Reliant 2002 volume\n  const e10 = input.volumeReliant2002 * 365;\n  // I to I Summary!E11 2002 subtotal volume\n  const e11 = e9 + e10;\n  // I to I Summary!F11 2002 gross margin subtotal\n  const f11 = input.grossMarginDynegy2002 + input.grossMarginReliant2002;\n  // I to I Summary!G11 gross margin per MMBtu 2002 (hardcoded volumes 1311500+10037500)\n  const grossMarginPerMMBtu2002 = xl.div(f11, 1311500 + 10037500);\n  // I to I Summary!H11 fuel subtotal 2002\n  const h11 = input.fuelAmountDynegy2002 + input.fuelAmountReliant2002;\n  // I to I Summary!I11 net margin subtotal 2002\n  const i11 = input.netMarginDynegy2002 + input.netMarginReliant2002;\n  // I to I Summary!K11 margin improvement subtotal 2002\n  const k11 = input.marginImprovementDynegy2002 + input.marginImprovementReliant2002;\n  // I to I Summary!L10 Reliant inception spread plus 0.05\n  const l10 = xl.div(input.grossMarginReliant2002, e10) + 0.05;\n  // I to I Summary!M10 unwind spread 2002\n  const m10 = (input.buySocalOffer2002 - input.sellSJBid2002) / 100;\n  // I to I Summary!N10\n  const n10 = l10 - m10;\n  // I to I Summary!O10\n  const o10 = n10 * e10;\n  // I to I Summary!O11\n  const o11 = o10;\n  // I to I Summary!E14 Dynegy 2003 volume\n  const e14 = input.volumeDynegy2003 * 365;\n  // I to I Summary!M14 unwind spread 2003\n  const m14 = (input.buySocalOffer2003 - input.sellSJBid2003) / 100;\n  // I to I Summary!N14\n  const n14 = input.inceptionSwapSpreadDynegy2003 - m14;\n  // I to I Summary!O14\n  const o14 = n14 * e14;\n  // I to I Summary!E15 Calpine total volume (input)\n  const e15 = input.totalVolumeCalpine2003;\n  // I to I Summary!L15 Calpine blended inception spread\n  const l15 = ((2500 * 1.18) + (11500 * 1.3)) / 14000;\n  // I to I Summary!M15\n  const m15 = m14;\n  // I to I Summary!N15\n  const n15 = l15 - m15;\n  // I to I Summary!O15\n  const o15 = n15 * e15;\n  // I to I Summary!E16 2003 volume subtotal\n  const e16 = e14 + e15;\n  // I to I Summary!H16 fuel 2003\n  const h16 = input.fuelAmountDynegy2003 + input.fuelAmountCalpine2003;\n  // I to I Summary!I16 net margin 2003\n  const i16 = input.netMarginDynegy2003 + input.netMarginCalpine2003;\n  // I to I Summary!O16\n  const o16 = o14 + o15;\n  // I to I Summary!N16 unwind rate 2003\n  const unwindRate2003 = xl.div(o16, e16);\n  // I to I Summary!E18 total volume\n  const e18 = e6 + e11 + e16;\n  // I to I Summary!F18 total gross margin (F16 is an input)\n  const f18 = input.grossMarginDec01 + f11 + input.grossMarginTotal2003;\n  // I to I Summary!G18\n  const totalGrossMarginPerMMBtu = xl.div(f18, e18);\n  // I to I Summary!H18\n  const totalFuelAmount = input.fuelAmountDec01 + h11 + h16;\n  // I to I Summary!I18\n  const i18 = input.netMarginDec01 + i11 + i16;\n  // I to I Summary!J18\n  const totalNetMarginPerMMBtu = xl.div(i18, e18);\n  // I to I Summary!K18\n  const totalMarginImprovement = input.marginImprovementDec01 + k11 + input.marginImprovementTotal2003;\n  // I to I Summary!O18\n  const totalLockedInMarginOnUnwind = o16 + o11;\n  // I to I Summary!N18 divides by E16+E10 (excludes Dynegy 2002)\n  const totalUnwindRate = xl.div(totalLockedInMarginOnUnwind, e16 + e10);\n  return { totalLockedInMarginOnUnwind, totalUnwindRate, totalGrossMarginPerMMBtu, totalNetMarginPerMMBtu, totalFuelAmount, totalMarginImprovement, unwindRate2003, grossMarginPerMMBtu2002 };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 9997,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 10000,
+   "total": 10000,
+   "note": "A #DIV/0! in one cell (e.g. L10 when Reliant volume is 0) aborted the whole function, but in the sheet only dependent cells error; each output is now evaluated independently with the error caught per output."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalLockedInMarginOnUnwind": 0,
+   "totalUnwindRate": 0,
+   "totalGrossMarginPerMMBtu": 0,
+   "totalNetMarginPerMMBtu": 0,
+   "totalFuelAmount": 0,
+   "totalMarginImprovement": 0,
+   "unwindRate2003": 0,
+   "grossMarginPerMMBtu2002": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 126,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9873,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 25664
+ },
+ "issues": [
+  {
+   "id": "hardcoded-in-formula-run:I to I Summary!F16",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "I to I Summary!F16",
+   "severity": "money",
+   "evidence": "I to I Summary!F16 holds the typed number 22119000, while the cells left and right (E16, G16) calculate it with a formula. The same formula here (=SUM(F14:F15)) would give 22119000 (the same today, but it will not update when inputs change). The same pattern repeats in 1 more cell(s): I to I Summary!K16.",
+   "fix": {
+    "cell": "I to I Summary!F16",
+    "formula": "SUM(F14:F15)"
+   },
+   "cells": [
+    "I to I Summary!F16",
+    "I to I Summary!K16"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalLockedInMarginOnUnwind": 0,
+     "totalUnwindRate": 0,
+     "totalGrossMarginPerMMBtu": 0,
+     "totalNetMarginPerMMBtu": 0,
+     "totalFuelAmount": 0,
+     "totalMarginImprovement": 0,
+     "unwindRate2003": 0,
+     "grossMarginPerMMBtu2002": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "2003 gross margin total is typed number",
+   "why": "F16 holds typed 22119000 where =SUM(F14:F15) belongs, so it matches today but will not update when F14 or F15 change, and it feeds F18 and G16.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:I to I Summary!G11",
+   "kind": "inconsistent-formula",
+   "cell": "I to I Summary!G11",
+   "severity": "money",
+   "evidence": "I to I Summary!G11 has =F11/(1311500+10037500), but the cells left and right (F11, H11) follow the pattern =SUM(G9:G10). Today it gives 1.2422653978; with the pattern it would give 2.3. The same pattern repeats in 1 more cell(s): I to I Summary!J11.",
+   "fix": {
+    "cell": "I to I Summary!G11",
+    "formula": "SUM(G9:G10)"
+   },
+   "cells": [
+    "I to I Summary!G11",
+    "I to I Summary!J11"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalLockedInMarginOnUnwind": 0,
+     "totalUnwindRate": 0,
+     "totalGrossMarginPerMMBtu": 0,
+     "totalNetMarginPerMMBtu": 0,
+     "totalFuelAmount": 0,
+     "totalMarginImprovement": 0,
+     "unwindRate2003": 0,
+     "grossMarginPerMMBtu2002": 1
+    },
+    "example": {
+     "inputs": {
+      "volumeDec01": 13500,
+      "grossMarginDec01": 477090,
+      "fuelAmountDec01": 54342,
+      "netMarginDec01": 422748,
+      "marginImprovementDec01": 262755,
+      "volumeDynegy2002": 21500,
+      "grossMarginDynegy2002": 1350845,
+      "fuelAmountDynegy2002": 156987,
+      "netMarginDynegy2002": 1193858,
+      "marginImprovementDynegy2002": 692472,
+      "volumeReliant2002": 27500,
+      "grossMarginReliant2002": 12747625,
+      "fuelAmountReliant2002": 1229594,
+      "netMarginReliant2002": 11518031,
+      "marginImprovementReliant2002": 7680695,
+      "volumeDynegy2003": 35000,
+      "grossMarginDynegy2003": 15585500,
+      "fuelAmountDynegy2003": 1529168,
+      "netMarginDynegy2003": 14056333,
+      "inceptionSwapSpreadDynegy2003": 1.18,
+      "volumeCalpine2003": 14000,
+      "totalVolumeCalpine2003": 5110000,
+      "grossMarginCalpine2003": 6533500,
+      "fuelAmountCalpine2003": 611667,
+      "netMarginCalpine2003": 5921833,
+      "grossMarginTotal2003": 22119000,
+      "marginImprovementTotal2003": 13786579,
+      "buySocalOffer2002": 58,
+      "buySocalOffer2003": 34,
+      "sellSJBid2002": -36,
+      "sellSJBid2003": -26
+     },
+     "output": "grossMarginPerMMBtu2002",
+     "before": 1.2422653978,
+     "after": 2.3
+    },
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "2002 per-MMBtu rate uses typed volumes",
+   "why": "G11 divides by typed numbers (1311500+10037500) instead of cell references, so it will not update if volumes change, though it is a weighted rate rather than a sum like G9:G10 and the SUM pattern would be wrong.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "inconsistent-formula:I to I Summary!G16",
+   "kind": "inconsistent-formula",
+   "cell": "I to I Summary!G16",
+   "severity": "money",
+   "evidence": "I to I Summary!G16 has =F16/(D16*365), but the cells left and right (F16, H16) follow the pattern =SUM(G14:G15). Today it gives 1.2367346939; with the pattern it would give 2.4985714286.",
+   "fix": {
+    "cell": "I to I Summary!G16",
+    "formula": "SUM(G14:G15)"
+   },
+   "cells": [
+    "I to I Summary!G16"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalLockedInMarginOnUnwind": 0,
+     "totalUnwindRate": 0,
+     "totalGrossMarginPerMMBtu": 0,
+     "totalNetMarginPerMMBtu": 0,
+     "totalFuelAmount": 0,
+     "totalMarginImprovement": 0,
+     "unwindRate2003": 0,
+     "grossMarginPerMMBtu2002": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Per-MMBtu rate computed, not summed",
+   "why": "G16 =F16/(D16*365) is a proper weighted rate for the year, and summing the per-row rates G14:G15 would give a meaningless 2.4985714286.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:I to I Summary!G18",
+   "kind": "inconsistent-formula",
+   "cell": "I to I Summary!G18",
+   "severity": "money",
+   "evidence": "I to I Summary!G18 has =F18/E18, but the cells left and right (F18, H18) follow the pattern =G6+G11+G16. Today it gives 1.2374862153; with the pattern it would give 3.6190000917.",
+   "fix": {
+    "cell": "I to I Summary!G18",
+    "formula": "G6+G11+G16"
+   },
+   "cells": [
+    "I to I Summary!G18"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalLockedInMarginOnUnwind": 0,
+     "totalUnwindRate": 0,
+     "totalGrossMarginPerMMBtu": 0.998,
+     "totalNetMarginPerMMBtu": 0,
+     "totalFuelAmount": 0,
+     "totalMarginImprovement": 0,
+     "unwindRate2003": 0,
+     "grossMarginPerMMBtu2002": 0
+    },
+    "example": {
+     "inputs": {
+      "volumeDec01": 13500,
+      "grossMarginDec01": 477090,
+      "fuelAmountDec01": 54342,
+      "netMarginDec01": 422748,
+      "marginImprovementDec01": 262755,
+      "volumeDynegy2002": 21500,
+      "grossMarginDynegy2002": 1350845,
+      "fuelAmountDynegy2002": 156987,
+      "netMarginDynegy2002": 1193858,
+      "marginImprovementDynegy2002": 692472,
+      "volumeReliant2002": 27500,
+      "grossMarginReliant2002": 12747625,
+      "fuelAmountReliant2002": 1229594,
+      "netMarginReliant2002": 11518031,
+      "marginImprovementReliant2002": 7680695,
+      "volumeDynegy2003": 35000,
+      "grossMarginDynegy2003": 15585500,
+      "fuelAmountDynegy2003": 1529168,
+      "netMarginDynegy2003": 14056333,
+      "inceptionSwapSpreadDynegy2003": 1.18,
+      "volumeCalpine2003": 14000,
+      "totalVolumeCalpine2003": 5110000,
+      "grossMarginCalpine2003": 6533500,
+      "fuelAmountCalpine2003": 611667,
+      "netMarginCalpine2003": 5921833,
+      "grossMarginTotal2003": 22119000,
+      "marginImprovementTotal2003": 13786579,
+      "buySocalOffer2002": 58,
+      "buySocalOffer2003": 34,
+      "sellSJBid2002": -36,
+      "sellSJBid2003": -26
+     },
+     "output": "totalGrossMarginPerMMBtu",
+     "before": 1.2374862153,
+     "after": 3.6190000917
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Total rate is margin divided by volume",
+   "why": "G18 =F18/E18 gives the overall gross margin per MMBtu, whereas adding the yearly rates G6+G11+G16 would overstate it at 3.6190000917.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:I to I Summary!J18",
+   "kind": "inconsistent-formula",
+   "cell": "I to I Summary!J18",
+   "severity": "money",
+   "evidence": "I to I Summary!J18 has =I18/E18, but the cells left and right (I18, K18) follow the pattern =J6+J11+J16. Today it gives 1.1166951522; with the pattern it would give 3.247274166.",
+   "fix": {
+    "cell": "I to I Summary!J18",
+    "formula": "J6+J11+J16"
+   },
+   "cells": [
+    "I to I Summary!J18"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalLockedInMarginOnUnwind": 0,
+     "totalUnwindRate": 0,
+     "totalGrossMarginPerMMBtu": 0,
+     "totalNetMarginPerMMBtu": 0.998,
+     "totalFuelAmount": 0,
+     "totalMarginImprovement": 0,
+     "unwindRate2003": 0,
+     "grossMarginPerMMBtu2002": 0
+    },
+    "example": {
+     "inputs": {
+      "volumeDec01": 13500,
+      "grossMarginDec01": 477090,
+      "fuelAmountDec01": 54342,
+      "netMarginDec01": 422748,
+      "marginImprovementDec01": 262755,
+      "volumeDynegy2002": 21500,
+      "grossMarginDynegy2002": 1350845,
+      "fuelAmountDynegy2002": 156987,
+      "netMarginDynegy2002": 1193858,
+      "marginImprovementDynegy2002": 692472,
+      "volumeReliant2002": 27500,
+      "grossMarginReliant2002": 12747625,
+      "fuelAmountReliant2002": 1229594,
+      "netMarginReliant2002": 11518031,
+      "marginImprovementReliant2002": 7680695,
+      "volumeDynegy2003": 35000,
+      "grossMarginDynegy2003": 15585500,
+      "fuelAmountDynegy2003": 1529168,
+      "netMarginDynegy2003": 14056333,
+      "inceptionSwapSpreadDynegy2003": 1.18,
+      "volumeCalpine2003": 14000,
+      "totalVolumeCalpine2003": 5110000,
+      "grossMarginCalpine2003": 6533500,
+      "fuelAmountCalpine2003": 611667,
+      "netMarginCalpine2003": 5921833,
+      "grossMarginTotal2003": 22119000,
+      "marginImprovementTotal2003": 13786579,
+      "buySocalOffer2002": 58,
+      "buySocalOffer2003": 34,
+      "sellSJBid2002": -36,
+      "sellSJBid2003": -26
+     },
+     "output": "totalNetMarginPerMMBtu",
+     "before": 1.1166951522,
+     "after": 3.247274166
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Total net rate is net margin over volume",
+   "why": "J18 =I18/E18 gives the overall net margin per MMBtu, while summing the yearly rates would wrongly give 3.247274166.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 20435,
+   "usd": 0.04683,
+   "inputTokens": 4440,
+   "outputTokens": 3778,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 21229,
+   "usd": 0.030626,
+   "inputTokens": 5348,
+   "outputTokens": 1975,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 78095,
+   "usd": 0.050494,
+   "inputTokens": 10518,
+   "outputTokens": 2928,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 5197,
+   "usd": 0.015216,
+   "inputTokens": 4654,
+   "outputTokens": 582,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:44:21.157Z"
+}

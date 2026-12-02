@@ -1,0 +1,457 @@
+{
+ "toolId": "larry-campbell-21327-amp-cost-worksheet",
+ "version": 1,
+ "createdAt": "2026-12-02T10:42:43.064Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.10287,
+  "inputTokens": 30765,
+  "outputTokens": 4099,
+  "cacheReadTokens": 3495,
+  "cacheWriteTokens": 0,
+  "calls": 2
+ },
+ "timing": {
+  "totalMs": 80980,
+  "stages": {
+   "parse": 66,
+   "graph": 27,
+   "understand": 24677,
+   "prepare": 303,
+   "translate": 33048,
+   "prove": 22711,
+   "audit": 146
+  },
+  "claudeMs": 57703
+ },
+ "workbookMeta": {
+  "fileName": "larry_campbell__21327__AMP_COST_WORKSHEET.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Main",
+    "ref": "A1:E54",
+    "cells": 73,
+    "formulas": 24
+   },
+   {
+    "name": "Fuel Costs",
+    "ref": "A1:O59",
+    "cells": 391,
+    "formulas": 48
+   },
+   {
+    "name": "Variable Prod Costs",
+    "ref": "A1:I78",
+    "cells": 276,
+    "formulas": 139
+   },
+   {
+    "name": "Fixed Costs",
+    "ref": "A1:G62",
+    "cells": 168,
+    "formulas": 82
+   },
+   {
+    "name": "Other Costs",
+    "ref": "A1:I74",
+    "cells": 108,
+    "formulas": 9
+   }
+  ],
+  "formulaCells": 302,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Market Participant Reference Price Worksheet (AMP Cost Worksheet)",
+  "summary": "Calculates reference price components for a generating unit: weighted fuel costs, start-up costs, variable O&M, fixed overheads, risk premium, emergency output, opportunity and environmental costs. Intended for generation owners submitting reference prices to a market operator.",
+  "inputs": [
+   {
+    "cell": "Fuel Costs!D12",
+    "name": "primaryFuelCostSeg1Source1",
+    "label": "Primary fuel cost, Segment 1, source 1",
+    "kind": "number",
+    "value": 0,
+    "unit": "$/MMBTU",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "Fuel Costs!E12",
+    "name": "primaryFuelWeightSeg1Source1",
+    "label": "Primary fuel weighting, Segment 1, source 1",
+    "kind": "percent",
+    "value": 0,
+    "unit": "%",
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Variable Prod Costs!C7",
+    "name": "primaryOutputSeg1",
+    "label": "Output Segment 1 (primary fuel)",
+    "kind": "number",
+    "value": 0,
+    "unit": "MW",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "cell": "Variable Prod Costs!D7",
+    "name": "primaryHeatRateSeg1",
+    "label": "Heat rate Segment 1 (primary fuel)",
+    "kind": "number",
+    "value": 0,
+    "unit": "BTU/KWh",
+    "min": 0,
+    "max": 15000
+   },
+   {
+    "cell": "Variable Prod Costs!C8",
+    "name": "primaryOutputSeg2",
+    "label": "Output Segment 2 (primary fuel)",
+    "kind": "number",
+    "value": 0,
+    "unit": "MW",
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "cell": "Variable Prod Costs!D8",
+    "name": "primaryHeatRateSeg2",
+    "label": "Heat rate Segment 2 (primary fuel)",
+    "kind": "number",
+    "value": 0,
+    "unit": "BTU/KWh",
+    "min": 0,
+    "max": 15000
+   },
+   {
+    "cell": "Variable Prod Costs!F57",
+    "name": "variableOandM1",
+    "label": "Variable O&M item 1",
+    "kind": "number",
+    "value": 0,
+    "unit": "$/MWh",
+    "min": 0,
+    "max": 50
+   },
+   {
+    "cell": "Variable Prod Costs!F65",
+    "name": "otherVariableCost1",
+    "label": "Variable cost other than fuel and O&M, item 1",
+    "kind": "number",
+    "value": 0,
+    "unit": "$/MWh",
+    "min": 0,
+    "max": 50
+   },
+   {
+    "cell": "Fixed Costs!D7",
+    "name": "startupFuelSeg1Primary",
+    "label": "Fuel required to start up, Segment 1 (primary)",
+    "kind": "number",
+    "value": 0,
+    "unit": "MMBTU",
+    "min": 0,
+    "max": 5000
+   },
+   {
+    "cell": "Fixed Costs!D51",
+    "name": "supervisionEngineeringAnnual",
+    "label": "Supervision and engineering (annual)",
+    "kind": "number",
+    "value": 0,
+    "unit": "$",
+    "min": 0,
+    "max": 5000000
+   },
+   {
+    "cell": "Fixed Costs!E51",
+    "name": "supervisionEngineeringPerMW",
+    "label": "Supervision and engineering",
+    "kind": "number",
+    "value": 0,
+    "unit": "$/MW",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Other Costs!D24",
+    "name": "riskPremiumPerMWh",
+    "label": "Total Risk Premium",
+    "kind": "number",
+    "value": 0,
+    "unit": "$/MWh",
+    "min": 0,
+    "max": 50
+   },
+   {
+    "cell": "Other Costs!E24",
+    "name": "riskPremiumPerMW",
+    "label": "Total Risk Premium",
+    "kind": "number",
+    "value": 0,
+    "unit": "$/MW",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Other Costs!D48",
+    "name": "emergencyCostPerMWh",
+    "label": "Total Emergency Output Costs",
+    "kind": "number",
+    "value": 0,
+    "unit": "$/MWh",
+    "min": 0,
+    "max": 50
+   },
+   {
+    "cell": "Other Costs!E48",
+    "name": "emergencyCostPerMW",
+    "label": "Total Emergency Output Costs",
+    "kind": "number",
+    "value": 0,
+    "unit": "$/MW",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Other Costs!D58",
+    "name": "warrantyRisks",
+    "label": "Warranty risks",
+    "kind": "number",
+    "value": 0,
+    "unit": "$/MW",
+    "min": 0,
+    "max": 50000
+   },
+   {
+    "cell": "Other Costs!D67",
+    "name": "noxEmissionRate",
+    "label": "NOx emission rate",
+    "kind": "number",
+    "value": 0,
+    "unit": "Unit/MWh",
+    "min": 0,
+    "max": 10
+   },
+   {
+    "cell": "Other Costs!E67",
+    "name": "noxAllowanceCost",
+    "label": "NOx allowance cost",
+    "kind": "number",
+    "value": 0,
+    "unit": "$/Unit",
+    "min": 0,
+    "max": 10000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Main!C33",
+    "name": "primaryFuelVariableCost",
+    "label": "Fuel Cost Variable (Weighted), Fuel 1",
+    "unit": "$/MWh"
+   },
+   {
+    "cell": "Main!C34",
+    "name": "secondaryFuelVariableCost",
+    "label": "Fuel Cost Variable (Weighted), Fuel 2",
+    "unit": "$/MWh"
+   },
+   {
+    "cell": "Main!C38",
+    "name": "primaryStartupCostMax",
+    "label": "Fuel Cost Fixed (Maximum), Fuel 1",
+    "unit": "$"
+   },
+   {
+    "cell": "Main!C43",
+    "name": "variableOandMOther",
+    "label": "Variable O&M and Other Costs",
+    "unit": "$/MWh"
+   },
+   {
+    "cell": "Main!D44",
+    "name": "fixedOverheads",
+    "label": "Fixed Costs (Overheads)",
+    "unit": "$/MW"
+   },
+   {
+    "cell": "Main!C45",
+    "name": "riskPremium",
+    "label": "Risk Premium",
+    "unit": "$/MWh"
+   },
+   {
+    "cell": "Main!D47",
+    "name": "opportunityCosts",
+    "label": "Opportunity costs",
+    "unit": "$/MW"
+   },
+   {
+    "cell": "Main!C48",
+    "name": "environmentalCosts",
+    "label": "Environmental Costs",
+    "unit": "$/MWh"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Weighted fuel costs",
+    "cells": [
+     "Fuel Costs!D18:N18",
+     "Fuel Costs!D28:N28",
+     "Fuel Costs!D38:N38",
+     "Fuel Costs!D48:N48"
+    ],
+    "explanation": "For each fuel and segment, source costs ($/MMBTU) are multiplied by their weightings and summed to give a weighted average fuel cost."
+   },
+   {
+    "title": "Variable production cost by fuel",
+    "cells": [
+     "Variable Prod Costs!F7:I14",
+     "Variable Prod Costs!F20:I27",
+     "Variable Prod Costs!F33:I40",
+     "Variable Prod Costs!F46:I53"
+    ],
+    "explanation": "Cost per MWh per segment is heat rate times fuel cost divided by 1000; the weighted average across segments by MW output feeds Main!C33:C36."
+   },
+   {
+    "title": "Variable O&M and other costs",
+    "cells": [
+     "Variable Prod Costs!F61",
+     "Variable Prod Costs!F69",
+     "Variable Prod Costs!F72"
+    ],
+    "explanation": "Totals the itemised variable O&M and other variable costs into one $/MWh figure (F72)."
+   },
+   {
+    "title": "Start-up costs",
+    "cells": [
+     "Fixed Costs!F7:F14",
+     "Fixed Costs!F19:F26",
+     "Fixed Costs!F30:F37",
+     "Fixed Costs!F41:F48"
+    ],
+    "explanation": "Start-up cost per segment is fuel required times fuel cost; the maximum across segments is reported for each fuel."
+   },
+   {
+    "title": "Unit-level fixed costs",
+    "cells": [
+     "Fixed Costs!D61",
+     "Fixed Costs!E61"
+    ],
+    "explanation": "Sums annual and per-MW overhead items such as wages, insurance and taxes."
+   },
+   {
+    "title": "Other cost components",
+    "cells": [
+     "Other Costs!D24:E24",
+     "Other Costs!D48:E48",
+     "Other Costs!D63",
+     "Other Costs!F67:F74"
+    ],
+    "explanation": "Risk premium and emergency output costs are entered directly; opportunity costs are summed, and environmental costs are emission rate times allowance cost."
+   },
+   {
+    "title": "Summary price components",
+    "cells": [
+     "Main!C33:C36",
+     "Main!C38:C41",
+     "Main!C43:C48",
+     "Main!D44:D47"
+    ],
+    "explanation": "The Main sheet collects all components into the reference price form in $/MWh and $/MW."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Fuel Costs!D12:E12 primary fuel seg1 source1 cost and weighting; other sources are 0\n  // Fuel Costs!D18 weighted average cost, fuel 1, segment 1\n  const fuel1Seg1 = xl.sumproduct([input.primaryFuelCostSeg1Source1, 0, 0, 0, 0], [input.primaryFuelWeightSeg1Source1, 0, 0, 0, 0]);\n  // Fuel Costs!F18, H18, J18, L18, N18 are all zero (constants)\n  const fuel1Seg2 = 0, fuel1Seg3 = 0, fuel1Seg4 = 0, fuel1Seg5 = 0, fuel1Seg6 = 0;\n  // Fuel Costs!D28 etc. fuel 2 all zero\n  const fuel2Seg1 = 0;\n\n  // Variable Prod Costs!F7 segment 1 cost per MWh\n  const f7 = input.primaryHeatRateSeg1 * fuel1Seg1 / 1000;\n  // Variable Prod Costs!F8 segment 2 cost per MWh\n  const f8 = input.primaryHeatRateSeg2 * fuel1Seg2 / 1000;\n  // Variable Prod Costs!I7:I12 output-weighted cost (segments 3-6 have 0 output)\n  const i14 = input.primaryOutputSeg1 * f7 + input.primaryOutputSeg2 * f8;\n  // Variable Prod Costs!F14 weighted average\n  const totalOut = input.primaryOutputSeg1 + input.primaryOutputSeg2;\n  const primaryFuelVariableCost = totalOut === 0 ? 0 : i14 / totalOut;\n\n  // Variable Prod Costs!F27 fuel 2 weighted average (all outputs 0)\n  const secondaryFuelVariableCost = 0;\n\n  // Fixed Costs!F7:F12 startup cost per segment = fuel required * cost\n  const s1 = fuel1Seg1 * input.startupFuelSeg1Primary;\n  // Fixed Costs!F14 max across segments (others 0)\n  const primaryStartupCostMax = xl.max(s1, 0, 0, 0, 0, 0);\n\n  // Variable Prod Costs!F61 total variable O&M\n  const f61 = input.variableOandM1;\n  // Variable Prod Costs!F69 total other variable\n  const f69 = input.otherVariableCost1;\n  // Variable Prod Costs!F72\n  const variableOandMOther = f69 + f61;\n\n  // Fixed Costs!E61 total fixed per MW (D51 annual not included)\n  const fixedOverheads = input.supervisionEngineeringPerMW;\n\n  // Other Costs!D24 risk premium\n  const riskPremium = input.riskPremiumPerMWh;\n\n  // Other Costs!D63 opportunity costs sum\n  const opportunityCosts = input.warrantyRisks;\n\n  // Other Costs!F67 NOx cost; F74 total\n  const environmentalCosts = input.noxAllowanceCost * input.noxEmissionRate;\n\n  return { primaryFuelVariableCost, secondaryFuelVariableCost, primaryStartupCostMax, variableOandMOther, fixedOverheads, riskPremium, opportunityCosts, environmentalCosts };\n}",
+ "programNotes": "Main!D44 reports only the per-MW column (Fixed Costs!E61), so the annual supervision input is unused; risk premium uses the $/MWh input only. Only segment 1 of fuel 1 source 1 has an input, and the other segments' fuel costs are zero constants.",
+ "firstDraftProgram": "function calculate(input) {\n  // Fuel Costs!D12:E12 primary fuel seg1 source1 cost and weighting; other sources are 0\n  // Fuel Costs!D18 weighted average cost, fuel 1, segment 1\n  const fuel1Seg1 = xl.sumproduct([input.primaryFuelCostSeg1Source1, 0, 0, 0, 0], [input.primaryFuelWeightSeg1Source1, 0, 0, 0, 0]);\n  // Fuel Costs!F18, H18, J18, L18, N18 are all zero (constants)\n  const fuel1Seg2 = 0, fuel1Seg3 = 0, fuel1Seg4 = 0, fuel1Seg5 = 0, fuel1Seg6 = 0;\n  // Fuel Costs!D28 etc. fuel 2 all zero\n  const fuel2Seg1 = 0;\n\n  // Variable Prod Costs!F7 segment 1 cost per MWh\n  const f7 = input.primaryHeatRateSeg1 * fuel1Seg1 / 1000;\n  // Variable Prod Costs!F8 segment 2 cost per MWh\n  const f8 = input.primaryHeatRateSeg2 * fuel1Seg2 / 1000;\n  // Variable Prod Costs!I7:I12 output-weighted cost (segments 3-6 have 0 output)\n  const i14 = input.primaryOutputSeg1 * f7 + input.primaryOutputSeg2 * f8;\n  // Variable Prod Costs!F14 weighted average\n  const totalOut = input.primaryOutputSeg1 + input.primaryOutputSeg2;\n  const primaryFuelVariableCost = totalOut === 0 ? 0 : i14 / totalOut;\n\n  // Variable Prod Costs!F27 fuel 2 weighted average (all outputs 0)\n  const secondaryFuelVariableCost = 0;\n\n  // Fixed Costs!F7:F12 startup cost per segment = fuel required * cost\n  const s1 = fuel1Seg1 * input.startupFuelSeg1Primary;\n  // Fixed Costs!F14 max across segments (others 0)\n  const primaryStartupCostMax = xl.max(s1, 0, 0, 0, 0, 0);\n\n  // Variable Prod Costs!F61 total variable O&M\n  const f61 = input.variableOandM1;\n  // Variable Prod Costs!F69 total other variable\n  const f69 = input.otherVariableCost1;\n  // Variable Prod Costs!F72\n  const variableOandMOther = f69 + f61;\n\n  // Fixed Costs!E61 total fixed per MW (D51 annual not included)\n  const fixedOverheads = input.supervisionEngineeringPerMW;\n\n  // Other Costs!D24 risk premium\n  const riskPremium = input.riskPremiumPerMWh;\n\n  // Other Costs!D63 opportunity costs sum\n  const opportunityCosts = input.warrantyRisks;\n\n  // Other Costs!F67 NOx cost; F74 total\n  const environmentalCosts = input.noxAllowanceCost * input.noxEmissionRate;\n\n  return { primaryFuelVariableCost, secondaryFuelVariableCost, primaryStartupCostMax, variableOandMOther, fixedOverheads, riskPremium, opportunityCosts, environmentalCosts };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "primaryFuelVariableCost": 0,
+   "secondaryFuelVariableCost": 0,
+   "primaryStartupCostMax": 0,
+   "variableOandMOther": 0,
+   "fixedOverheads": 0,
+   "riskPremium": 0,
+   "opportunityCosts": 0,
+   "environmentalCosts": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 54,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9945,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 22260
+ },
+ "issues": [],
+ "intentional": [],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 24675,
+   "usd": 0.068966,
+   "inputTokens": 20573,
+   "outputTokens": 2765,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 33028,
+   "usd": 0.033904,
+   "inputTokens": 10192,
+   "outputTokens": 1334,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:42:43.096Z"
+}

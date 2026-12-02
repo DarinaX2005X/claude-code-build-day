@@ -1,0 +1,467 @@
+{
+ "toolId": "tracy-geaccone-40483-eott-summary-subunits",
+ "version": 1,
+ "createdAt": "2026-12-02T10:51:46.882Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.094816,
+  "inputTokens": 22344,
+  "outputTokens": 4969,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 147559,
+  "stages": {
+   "parse": 85,
+   "graph": 34,
+   "understand": 18055,
+   "prepare": 290,
+   "translate": 116149,
+   "prove": 8799,
+   "audit": 1035,
+   "explain": 3110
+  },
+  "claudeMs": 137310
+ },
+ "workbookMeta": {
+  "fileName": "tracy_geaccone__40483__EOTT Summary subunits.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Sell Ratio .35",
+    "ref": "A1:R57",
+    "cells": 143,
+    "formulas": 69
+   },
+   {
+    "name": "Sell Ratio .3",
+    "ref": "A1:S57",
+    "cells": 143,
+    "formulas": 70
+   },
+   {
+    "name": "Sell Ratio .25",
+    "ref": "A1:R57",
+    "cells": 143,
+    "formulas": 70
+   },
+   {
+    "name": "Sell Ratio .35 tie to K-1",
+    "ref": "A1:R50",
+    "cells": 131,
+    "formulas": 65
+   }
+  ],
+  "formulaCells": 274,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Project NFL: Gain/Loss Calculation",
+  "summary": "Estimates the book gain/loss, current and deferred tax, and net income on Enron's recapitalization of EOTT Sub-Units and API at a .35 conversion ratio, with .30 and .25 scenarios on separate sheets. Used by finance and tax staff for planning only.",
+  "inputs": [
+   {
+    "cell": "Sell Ratio .35!K46",
+    "name": "subUnits",
+    "label": "Sub-Units",
+    "kind": "integer",
+    "value": 7000000,
+    "unit": "units",
+    "min": 0,
+    "max": 15000000
+   },
+   {
+    "cell": "Sell Ratio .35!P47",
+    "name": "apiUnits",
+    "label": "API's",
+    "kind": "integer",
+    "value": 9318213,
+    "unit": "units",
+    "min": 0,
+    "max": 20000000
+   },
+   {
+    "cell": "Sell Ratio .35!K48",
+    "name": "subUnitConversionRatio",
+    "label": "Convertion Ratio (Sub-Units)",
+    "kind": "number",
+    "value": 0.35,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Sell Ratio .35!P48",
+    "name": "apiConversionRatio",
+    "label": "Convertion Ratio (API's)",
+    "kind": "number",
+    "value": 0.35,
+    "min": 0,
+    "max": 1
+   },
+   {
+    "cell": "Sell Ratio .35!K51",
+    "name": "marketPrice",
+    "label": "Market Price",
+    "kind": "number",
+    "value": 16.95,
+    "unit": "USD",
+    "min": 5,
+    "max": 40
+   },
+   {
+    "cell": "Sell Ratio .35!O10",
+    "name": "gpSaleProceeds",
+    "label": "Proceeds on Sale - Sell EOTT GP, Sub-Units and API",
+    "kind": "number",
+    "value": 33.4,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "Sell Ratio .35!O12",
+    "name": "gpBookBasis",
+    "label": "Book Basis per G/L - Sell EOTT GP, Sub-Units and API",
+    "kind": "number",
+    "value": 38.3,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 60
+   },
+   {
+    "cell": "Sell Ratio .35!P12",
+    "name": "apiBookBasis",
+    "label": "Book Basis per G/L - Sell Enron's API's",
+    "kind": "number",
+    "value": 9.32,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 20
+   },
+   {
+    "cell": "Sell Ratio .35!K29",
+    "name": "subUnitTaxBasis",
+    "label": "Tax Basis (Sub-Units recap)",
+    "kind": "number",
+    "value": -6.3,
+    "unit": "USD millions",
+    "min": -20,
+    "max": 20
+   },
+   {
+    "cell": "Sell Ratio .35!O29",
+    "name": "gpTaxBasis",
+    "label": "Tax Basis (Sell EOTT GP)",
+    "kind": "number",
+    "value": 1.8,
+    "unit": "USD millions",
+    "min": -20,
+    "max": 20
+   },
+   {
+    "cell": "Sell Ratio .35!K32",
+    "name": "statutoryTaxRate",
+    "label": "Statutory Tax Rate",
+    "kind": "percent",
+    "value": 0.383,
+    "unit": "%",
+    "min": 0,
+    "max": 0.6
+   },
+   {
+    "cell": "Sell Ratio .35!K42",
+    "name": "subUnitDeferredTaxPerGL",
+    "label": "Total Deferred Taxes per G/L",
+    "kind": "number",
+    "value": -11.9,
+    "unit": "USD millions",
+    "min": -30,
+    "max": 0
+   },
+   {
+    "cell": "Sell Ratio .35!O41",
+    "name": "gpDeferredTaxAdjustment",
+    "label": "Deferred tax adjustment (Sell EOTT GP)",
+    "kind": "number",
+    "value": 5.1,
+    "unit": "USD millions",
+    "min": 0,
+    "max": 15
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Sell Ratio .35!R23",
+    "name": "totalNetIncomeOnSale",
+    "label": "Net Income/(Loss) on Sale - Total",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "Sell Ratio .35!K23",
+    "name": "subUnitNetIncomeOnSale",
+    "label": "Net Income/(Loss) on Sale - Recapitalizing Sub-Units",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "Sell Ratio .35!O23",
+    "name": "gpNetIncomeOnSale",
+    "label": "Net Income/(Loss) on Sale - Sell EOTT GP",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "Sell Ratio .35!P23",
+    "name": "apiNetIncomeOnSale",
+    "label": "Net Income/(Loss) on Sale - API's",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "Sell Ratio .35!R25",
+    "name": "totalEffectiveTaxRate",
+    "label": "Effective Tax Rate on Sale - Total",
+    "unit": "%"
+   },
+   {
+    "cell": "Sell Ratio .35!R33",
+    "name": "totalCurrentTax",
+    "label": "Total Current Tax Expense",
+    "unit": "USD millions"
+   },
+   {
+    "cell": "Sell Ratio .35!R40",
+    "name": "totalDeferredTaxCalculated",
+    "label": "Subtotal Deferred Taxes Calculated",
+    "unit": "USD millions"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Proceeds from conversion",
+    "cells": [
+     "Sell Ratio .35!K46:K52",
+     "Sell Ratio .35!P47:P50",
+     "Sell Ratio .35!K10:R10"
+    ],
+    "explanation": "Sub-Units and API's are multiplied by the conversion ratio and, for Sub-Units, by the market price to give proceeds in millions (K10, P10, R10). The GP sale proceeds (O10) are entered directly."
+   },
+   {
+    "title": "Book gain/loss",
+    "cells": [
+     "Sell Ratio .35!K12:R16"
+    ],
+    "explanation": "Proceeds minus effective book basis gives the pre-tax book gain or loss for each unit and in total (row 16)."
+   },
+   {
+    "title": "Current tax",
+    "cells": [
+     "Sell Ratio .35!K28:R33"
+    ],
+    "explanation": "Taxable income is proceeds less tax basis plus contingency items, multiplied by the statutory tax rate (row 33) to give current tax."
+   },
+   {
+    "title": "Deferred tax",
+    "cells": [
+     "Sell Ratio .35!K36:R42"
+    ],
+    "explanation": "The book vs. tax basis difference times the statutory rate gives calculated deferred taxes (row 40). The G/L total in row 42 includes the adjustments entered for the GP sale and Sub-Units."
+   },
+   {
+    "title": "Tax expense and net income",
+    "cells": [
+     "Sell Ratio .35!K19:R25"
+    ],
+    "explanation": "Current and deferred taxes add up to total tax expense (row 21). Net income on sale is the pre-tax gain minus tax (row 23), and row 25 shows the effective tax rate."
+   },
+   {
+    "title": "Scenario sheets",
+    "cells": [
+     "Sell Ratio .3!K10:R42",
+     "Sell Ratio .25!K10:R42",
+     "Sell Ratio .35 tie to K-1!K10:R42"
+    ],
+    "explanation": "The same calculation at .30 and .25 conversion ratios, and a .35 version tied to the K-1 book basis (marked DO NOT USE)."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Sell Ratio .35!K50 base converted sub-units\n  const k50 = input.subUnits * input.subUnitConversionRatio;\n  // Sell Ratio .35!K52 sub-unit proceeds in dollars\n  const k52 = k50 * input.marketPrice;\n  // Sell Ratio .35!P50 API units converted (no market price applied)\n  const p50 = input.apiUnits * input.apiConversionRatio;\n  // Sell Ratio .35!K10 sub-unit proceeds, millions\n  const k10 = k52 / 1000000;\n  // Sell Ratio .35!O10 GP sale proceeds\n  const o10 = input.gpSaleProceeds;\n  // Sell Ratio .35!P10 API proceeds, millions\n  const p10 = p50 / 1000000;\n  // Sell Ratio .35!R10 total proceeds (excludes O10)\n  const r10 = p10 + k10;\n  // Sell Ratio .35!K12 book basis sub-units hardcoded\n  const k12 = 38.16 - 7.3;\n  const o12 = input.gpBookBasis;\n  const p12 = input.apiBookBasis;\n  // Sell Ratio .35!R12\n  const r12 = p12 + k12;\n  // Row 14 book basis\n  const k14 = k12;\n  const o14 = o12;\n  const p14 = p12;\n  const r14 = r12;\n  // Row 16 pre-tax gain/loss\n  const k16 = k10 - k14;\n  const o16 = o10 - o14;\n  const p16 = p10 - p14;\n  const r16 = r10 - r14;\n  // Row 28 proceeds\n  const k28 = k10;\n  const o28 = o10;\n  const p28 = p10;\n  const r28 = r10;\n  // Row 29 tax basis\n  const k29 = input.subUnitTaxBasis;\n  const o29 = input.gpTaxBasis;\n  const p29 = p14;\n  const r29 = p29 + k29;\n  // Row 30 contingency items\n  const k30 = 0, o30 = 0, p30 = 0, r30 = 0;\n  // Row 31 taxable income\n  const k31 = k28 - k29 + k30;\n  const o31 = o28 - o29 + o30;\n  const p31 = p28 - p29 + p30;\n  const r31 = r28 - r29 + r30;\n  // Row 32 statutory rate (only K32 is an input; others hardcoded)\n  const k32 = input.statutoryTaxRate;\n  const o32 = 0.383, p32 = 0.383, r32 = 0.383;\n  // Row 33 current tax\n  const k33 = k31 * k32;\n  const o33 = o31 * o32;\n  const p33 = p31 * p32;\n  const r33 = r31 * r32;\n  // Row 36 tax basis estimate\n  const k36 = k29;\n  const p36 = p29;\n  const r36 = p36 + k36;\n  // Row 37 book basis\n  const k37 = k12;\n  const p37 = p12;\n  const r37 = p37 + k37;\n  // Row 38 differences (O38 sums hardcoded O36 + O37)\n  const o38 = 1.8 + 33.9;\n  const p38 = p37 - p36;\n  const r38 = r37 - r36;\n  // Row 39 rate\n  const rate39 = 0.383;\n  // Row 40 calculated deferred tax\n  const o40 = o38 * -rate39;\n  const p40 = p38 * -rate39;\n  const r40 = r38 * -rate39;\n  // Row 41/42 deferred tax per G/L\n  const o41 = input.gpDeferredTaxAdjustment;\n  const k42 = input.subUnitDeferredTaxPerGL;\n  const o42 = o40 + o41;\n  const p42 = p40;\n  const r42 = p42 + k42;\n  // Row 19 current\n  const k19 = k33;\n  const o19 = o33;\n  const p19 = p33;\n  const r19 = p19 + k19;\n  // Row 20 deferred\n  const k20 = k42;\n  const o20 = o42;\n  const p20 = p42;\n  const r20 = r42;\n  // Row 21 total tax\n  const k21 = k19 + k20;\n  const o21 = o19 + o20;\n  const p21 = p19 + p20;\n  const r21 = r19 + r20;\n  // Row 23 net income\n  const k23 = k16 - k21;\n  const o23 = o16 - o21;\n  const p23 = p16 - p21;\n  const r23 = r16 - r21;\n  // Row 25 effective tax rate\n  const r25 = xl.div(r21, r16);\n  return {\n    totalNetIncomeOnSale: r23,\n    subUnitNetIncomeOnSale: k23,\n    gpNetIncomeOnSale: o23,\n    apiNetIncomeOnSale: p23,\n    totalEffectiveTaxRate: r25,\n    totalCurrentTax: r33,\n    totalDeferredTaxCalculated: r40\n  };\n}",
+ "programNotes": "API proceeds (P10) ignore the market price, the total proceeds R10 exclude the GP sale O10, and rate/basis cells in the O, P and R columns plus the K12 book basis are hardcoded; the total deferred tax calculated (R40) differs from the G/L total (R42), which uses the entered K42 figure.",
+ "firstDraftProgram": "function calculate(input) {\n  // Sell Ratio .35!K50 base converted sub-units\n  const k50 = input.subUnits * input.subUnitConversionRatio;\n  // Sell Ratio .35!K52 sub-unit proceeds in dollars\n  const k52 = k50 * input.marketPrice;\n  // Sell Ratio .35!P50 API units converted (no market price applied)\n  const p50 = input.apiUnits * input.apiConversionRatio;\n  // Sell Ratio .35!K10 sub-unit proceeds, millions\n  const k10 = k52 / 1000000;\n  // Sell Ratio .35!O10 GP sale proceeds\n  const o10 = input.gpSaleProceeds;\n  // Sell Ratio .35!P10 API proceeds, millions\n  const p10 = p50 / 1000000;\n  // Sell Ratio .35!R10 total proceeds (excludes O10)\n  const r10 = p10 + k10;\n  // Sell Ratio .35!K12 book basis sub-units hardcoded\n  const k12 = 38.16 - 7.3;\n  const o12 = input.gpBookBasis;\n  const p12 = input.apiBookBasis;\n  // Sell Ratio .35!R12\n  const r12 = p12 + k12;\n  // Row 14 book basis\n  const k14 = k12;\n  const o14 = o12;\n  const p14 = p12;\n  const r14 = r12;\n  // Row 16 pre-tax gain/loss\n  const k16 = k10 - k14;\n  const o16 = o10 - o14;\n  const p16 = p10 - p14;\n  const r16 = r10 - r14;\n  // Row 28 proceeds\n  const k28 = k10;\n  const o28 = o10;\n  const p28 = p10;\n  const r28 = r10;\n  // Row 29 tax basis\n  const k29 = input.subUnitTaxBasis;\n  const o29 = input.gpTaxBasis;\n  const p29 = p14;\n  const r29 = p29 + k29;\n  // Row 30 contingency items\n  const k30 = 0, o30 = 0, p30 = 0, r30 = 0;\n  // Row 31 taxable income\n  const k31 = k28 - k29 + k30;\n  const o31 = o28 - o29 + o30;\n  const p31 = p28 - p29 + p30;\n  const r31 = r28 - r29 + r30;\n  // Row 32 statutory rate (only K32 is an input; others hardcoded)\n  const k32 = input.statutoryTaxRate;\n  const o32 = 0.383, p32 = 0.383, r32 = 0.383;\n  // Row 33 current tax\n  const k33 = k31 * k32;\n  const o33 = o31 * o32;\n  const p33 = p31 * p32;\n  const r33 = r31 * r32;\n  // Row 36 tax basis estimate\n  const k36 = k29;\n  const p36 = p29;\n  const r36 = p36 + k36;\n  // Row 37 book basis\n  const k37 = k12;\n  const p37 = p12;\n  const r37 = p37 + k37;\n  // Row 38 differences (O38 sums hardcoded O36 + O37)\n  const o38 = 1.8 + 33.9;\n  const p38 = p37 - p36;\n  const r38 = r37 - r36;\n  // Row 39 rate\n  const rate39 = 0.383;\n  // Row 40 calculated deferred tax\n  const o40 = o38 * -rate39;\n  const p40 = p38 * -rate39;\n  const r40 = r38 * -rate39;\n  // Row 41/42 deferred tax per G/L\n  const o41 = input.gpDeferredTaxAdjustment;\n  const k42 = input.subUnitDeferredTaxPerGL;\n  const o42 = o40 + o41;\n  const p42 = p40;\n  const r42 = p42 + k42;\n  // Row 19 current\n  const k19 = k33;\n  const o19 = o33;\n  const p19 = p33;\n  const r19 = p19 + k19;\n  // Row 20 deferred\n  const k20 = k42;\n  const o20 = o42;\n  const p20 = p42;\n  const r20 = r42;\n  // Row 21 total tax\n  const k21 = k19 + k20;\n  const o21 = o19 + o20;\n  const p21 = p19 + p20;\n  const r21 = r19 + r20;\n  // Row 23 net income\n  const k23 = k16 - k21;\n  const o23 = o16 - o21;\n  const p23 = p16 - p21;\n  const r23 = r16 - r21;\n  // Row 25 effective tax rate\n  const r25 = xl.div(r21, r16);\n  return {\n    totalNetIncomeOnSale: r23,\n    subUnitNetIncomeOnSale: k23,\n    gpNetIncomeOnSale: o23,\n    apiNetIncomeOnSale: p23,\n    totalEffectiveTaxRate: r25,\n    totalCurrentTax: r33,\n    totalDeferredTaxCalculated: r40\n  };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalNetIncomeOnSale": 0,
+   "subUnitNetIncomeOnSale": 0,
+   "gpNetIncomeOnSale": 0,
+   "apiNetIncomeOnSale": 0,
+   "totalEffectiveTaxRate": 0,
+   "totalCurrentTax": 0,
+   "totalDeferredTaxCalculated": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 53,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9946,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [
+   {
+    "cell": "Sell Ratio .35!I56",
+    "fn": "CELL"
+   },
+   {
+    "cell": "Sell Ratio .3!I56",
+    "fn": "CELL"
+   },
+   {
+    "cell": "Sell Ratio .25!I56",
+    "fn": "CELL"
+   },
+   {
+    "cell": "Sell Ratio .35 tie to K-1!I49",
+    "fn": "CELL"
+   }
+  ],
+  "ms": 8702
+ },
+ "issues": [],
+ "intentional": [
+  {
+   "id": "hardcoded-in-formula-run:Sell Ratio .35!R39",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Sell Ratio .35!R39",
+   "severity": "money",
+   "evidence": "Sell Ratio .35!R39 holds the typed number 0.383, while the cells above and below (R38, R40) calculate it with a formula. The same formula here (=+P39+K39) would give 0.766. The same pattern repeats in 2 more cell(s): Sell Ratio .25!R39, Sell Ratio .35 tie to K-1!R39.",
+   "fix": {
+    "cell": "Sell Ratio .35!R39",
+    "formula": "+P39+K39"
+   },
+   "cells": [
+    "Sell Ratio .35!R39",
+    "Sell Ratio .25!R39",
+    "Sell Ratio .35 tie to K-1!R39"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalNetIncomeOnSale": 0,
+     "subUnitNetIncomeOnSale": 0,
+     "gpNetIncomeOnSale": 0,
+     "apiNetIncomeOnSale": 0,
+     "totalEffectiveTaxRate": 0,
+     "totalCurrentTax": 0,
+     "totalDeferredTaxCalculated": 1
+    },
+    "example": {
+     "inputs": {
+      "subUnits": 7000000,
+      "apiUnits": 9318213,
+      "subUnitConversionRatio": 0.35,
+      "apiConversionRatio": 0.35,
+      "marketPrice": 16.95,
+      "gpSaleProceeds": 33.4,
+      "gpBookBasis": 38.3,
+      "apiBookBasis": 9.32,
+      "subUnitTaxBasis": -6.3,
+      "gpTaxBasis": 1.8,
+      "statutoryTaxRate": 0.383,
+      "subUnitDeferredTaxPerGL": -11.9,
+      "gpDeferredTaxAdjustment": 5.1
+     },
+     "output": "totalDeferredTaxCalculated",
+     "before": -14.23228,
+     "after": -28.46456
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Total tax rate typed as 0.383",
+   "why": "R39 holds 0.383, the same statutory rate as K39 and P39, and the suggested fix (=+P39+K39) would add the two rates to 0.766, which would be wrong for a rate applied to the combined total in R40.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "unsupported-function:Sell Ratio .35!I56",
+   "kind": "unsupported-function",
+   "cell": "Sell Ratio .35!I56",
+   "severity": "info",
+   "evidence": "Sell Ratio .35!I56 uses CELL(), which our checker cannot compute, so results that depend on it are not proved.",
+   "cells": [
+    "Sell Ratio .35!I56"
+   ],
+   "verdict": "intentional",
+   "title": "File path stamp uses CELL function",
+   "why": "I56 only shows the file location as a footer label next to the author and date, and no money figure depends on it.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 18054,
+   "usd": 0.055302,
+   "inputTokens": 16061,
+   "outputTokens": 2301,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 116147,
+   "usd": 0.034098,
+   "inputTokens": 4764,
+   "outputTokens": 2439,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 3109,
+   "usd": 0.005416,
+   "inputTokens": 1519,
+   "outputTokens": 229,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:51:46.884Z"
+}

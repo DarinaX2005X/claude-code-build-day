@@ -1,0 +1,3457 @@
+{
+ "toolId": "saved-bankone-proforma-versions",
+ "version": 2,
+ "createdAt": "2026-12-02T10:46:26.239Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.20318,
+  "inputTokens": 46927,
+  "outputTokens": 10871,
+  "cacheReadTokens": 6161,
+  "cacheWriteTokens": 0,
+  "calls": 4
+ },
+ "timing": {
+  "totalMs": 108714,
+  "stages": {
+   "parse": 56,
+   "graph": 53,
+   "understand": 22708,
+   "prepare": 507,
+   "translate": 16458,
+   "prove": 22763,
+   "repair": 18123,
+   "audit": 16124,
+   "explain": 8814,
+   "diff": 3106
+  },
+  "claudeMs": 66084
+ },
+ "workbookMeta": {
+  "fileName": "v2.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Budget",
+    "ref": "A1:H40",
+    "cells": 112,
+    "formulas": 49
+   },
+   {
+    "name": "Breakeven",
+    "ref": "A1:J23",
+    "cells": 121,
+    "formulas": 73
+   },
+   {
+    "name": "Mkt.",
+    "ref": "A1:S33",
+    "cells": 279,
+    "formulas": 99
+   },
+   {
+    "name": "Mtg.",
+    "ref": "A5:I18",
+    "cells": 71,
+    "formulas": 14
+   },
+   {
+    "name": "Stabilized",
+    "ref": "A1:O51",
+    "cells": 272,
+    "formulas": 147
+   }
+  ],
+  "formulaCells": 382,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "Sagewood M/F Development Budget, Financing and Debt Coverage",
+  "summary": "Calculates the total project budget, equity and debt split, stabilized pro forma income, debt service and coverage ratios for a multifamily development, under both the bank's and the borrower's assumptions. Intended for developers and lenders sizing a construction loan.",
+  "inputs": [
+   {
+    "cell": "Budget!B7",
+    "name": "landCost",
+    "label": "Land",
+    "kind": "number",
+    "value": 1121670,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "Budget!B8",
+    "name": "improvementsCost",
+    "label": "Improvements",
+    "kind": "number",
+    "value": 500000,
+    "unit": "USD",
+    "min": 0,
+    "max": 1000000
+   },
+   {
+    "cell": "Budget!B10",
+    "name": "amenitiesCost",
+    "label": "Amenities",
+    "kind": "number",
+    "value": 700000,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   },
+   {
+    "cell": "Budget!B11",
+    "name": "unitConstructionCost",
+    "label": "Unit Const.",
+    "kind": "number",
+    "value": 7100000,
+    "unit": "USD",
+    "min": 0,
+    "max": 12000000
+   },
+   {
+    "cell": "Budget!B12",
+    "name": "constructionOverheadProfit",
+    "label": "Const. Overhead and Profit",
+    "kind": "number",
+    "value": 700000,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   },
+   {
+    "cell": "Budget!B14",
+    "name": "appraisalCost",
+    "label": "Appraisal",
+    "kind": "number",
+    "value": 4000,
+    "unit": "USD",
+    "min": 0,
+    "max": 10000
+   },
+   {
+    "cell": "Budget!B15",
+    "name": "originationFee",
+    "label": "Origination",
+    "kind": "number",
+    "value": 100000,
+    "unit": "USD",
+    "min": 0,
+    "max": 200000
+   },
+   {
+    "cell": "Budget!B16",
+    "name": "closingCosts",
+    "label": "Closing Costs",
+    "kind": "number",
+    "value": 30768,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "Budget!B17",
+    "name": "interestReserve",
+    "label": "Interest Reserve",
+    "kind": "number",
+    "value": 800000,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   },
+   {
+    "cell": "Budget!B22",
+    "name": "landEquity",
+    "label": "Equity: Land",
+    "kind": "number",
+    "value": 1121670,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "Budget!G11",
+    "name": "borrowerUnitConstruction",
+    "label": "Unit Const. (Borrower share)",
+    "kind": "number",
+    "value": 792238,
+    "unit": "USD",
+    "min": 0,
+    "max": 2000000
+   },
+   {
+    "cell": "Stabilized!B6",
+    "name": "units2BR25BAType1",
+    "label": "Units 2 BR/2.5 BA (small)",
+    "kind": "integer",
+    "value": 27,
+    "unit": "units",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Stabilized!B7",
+    "name": "units2BR25BAType2",
+    "label": "Units 2 BR/2.5 BA",
+    "kind": "integer",
+    "value": 33,
+    "unit": "units",
+    "min": 0,
+    "max": 100
+   },
+   {
+    "cell": "Stabilized!B8",
+    "name": "units3BR35BA",
+    "label": "Units 3 BR/3.5 BA",
+    "kind": "integer",
+    "value": 74,
+    "unit": "units",
+    "min": 0,
+    "max": 150
+   },
+   {
+    "cell": "Stabilized!F6",
+    "name": "bankRent2BRSmall",
+    "label": "Bank's Unit Rent 2 BR (small)",
+    "kind": "number",
+    "value": 550,
+    "unit": "USD/month",
+    "min": 300,
+    "max": 1500
+   },
+   {
+    "cell": "Stabilized!F7",
+    "name": "bankRent2BR",
+    "label": "Bank's Unit Rent 2 BR",
+    "kind": "number",
+    "value": 950,
+    "unit": "USD/month",
+    "min": 500,
+    "max": 1800
+   },
+   {
+    "cell": "Stabilized!F8",
+    "name": "bankRent3BR",
+    "label": "Bank's Unit Rent 3 BR",
+    "kind": "number",
+    "value": 1200,
+    "unit": "USD/month",
+    "min": 600,
+    "max": 2000
+   },
+   {
+    "cell": "Stabilized!I6",
+    "name": "borrowerRent2BRSmall",
+    "label": "Borrower's Unit Rent 2 BR (small)",
+    "kind": "number",
+    "value": 575,
+    "unit": "USD/month",
+    "min": 300,
+    "max": 1500
+   },
+   {
+    "cell": "Stabilized!I7",
+    "name": "borrowerRent2BR",
+    "label": "Borrower's Unit Rent 2 BR",
+    "kind": "number",
+    "value": 950,
+    "unit": "USD/month",
+    "min": 500,
+    "max": 1800
+   },
+   {
+    "cell": "Stabilized!I8",
+    "name": "borrowerRent3BR",
+    "label": "Borrower's Unit Rent 3 BR",
+    "kind": "number",
+    "value": 1250,
+    "unit": "USD/month",
+    "min": 600,
+    "max": 2000
+   },
+   {
+    "cell": "Stabilized!B15",
+    "name": "bankVacancy",
+    "label": "Stabilized Vacancy\\Collection (Bank)",
+    "kind": "percent",
+    "value": 0.05,
+    "unit": "%",
+    "min": 0,
+    "max": 0.2
+   },
+   {
+    "cell": "Stabilized!F15",
+    "name": "borrowerVacancy",
+    "label": "Stabilized Vacancy\\Collection (Borrower)",
+    "kind": "percent",
+    "value": 0.05,
+    "unit": "%",
+    "min": 0,
+    "max": 0.2
+   },
+   {
+    "cell": "Stabilized!B19",
+    "name": "bankOtherIncome",
+    "label": "Other Income (Bank)",
+    "kind": "number",
+    "value": 33168,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "Stabilized!F19",
+    "name": "borrowerOtherIncome",
+    "label": "Other Income (Borrower)",
+    "kind": "number",
+    "value": 33168,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "Stabilized!B24",
+    "name": "realEstateTaxes",
+    "label": "Real Estate Taxes",
+    "kind": "number",
+    "value": 234500,
+    "unit": "USD",
+    "min": 0,
+    "max": 500000
+   },
+   {
+    "cell": "Stabilized!B25",
+    "name": "insurance",
+    "label": "Insurance",
+    "kind": "number",
+    "value": 33500,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "Stabilized!B26",
+    "name": "managementFees",
+    "label": "Management Fees",
+    "kind": "number",
+    "value": 46900,
+    "unit": "USD",
+    "min": 0,
+    "max": 150000
+   },
+   {
+    "cell": "Stabilized!B27",
+    "name": "administration",
+    "label": "Administration",
+    "kind": "number",
+    "value": 116580,
+    "unit": "USD",
+    "min": 0,
+    "max": 250000
+   },
+   {
+    "cell": "Stabilized!B28",
+    "name": "utilities",
+    "label": "Utilities",
+    "kind": "number",
+    "value": 43550,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "Stabilized!B29",
+    "name": "maintenanceRepairs",
+    "label": "Maintenance/Repairs",
+    "kind": "number",
+    "value": 93800,
+    "unit": "USD",
+    "min": 0,
+    "max": 200000
+   },
+   {
+    "cell": "Stabilized!B36",
+    "name": "bankPhantomRate",
+    "label": "Phantom Rate (Bank)",
+    "kind": "percent",
+    "value": 0.0775,
+    "unit": "%",
+    "min": 0.03,
+    "max": 0.12
+   },
+   {
+    "cell": "Stabilized!F36",
+    "name": "borrowerPhantomRate",
+    "label": "Phantom Rate (Borrower)",
+    "kind": "percent",
+    "value": 0.0775,
+    "unit": "%",
+    "min": 0.03,
+    "max": 0.12
+   },
+   {
+    "cell": "Stabilized!B37",
+    "name": "bankAmortization",
+    "label": "Amortization (Bank)",
+    "kind": "integer",
+    "value": 300,
+    "unit": "months",
+    "min": 120,
+    "max": 480
+   },
+   {
+    "cell": "Stabilized!F37",
+    "name": "borrowerAmortization",
+    "label": "Amortization (Borrower)",
+    "kind": "integer",
+    "value": 300,
+    "unit": "months",
+    "min": 120,
+    "max": 480
+   },
+   {
+    "cell": "Breakeven!B19",
+    "name": "breakevenRateBank",
+    "label": "Phantom Rate (Break-even, Bank)",
+    "kind": "percent",
+    "value": 0.0865,
+    "unit": "%",
+    "min": 0.03,
+    "max": 0.12
+   },
+   {
+    "cell": "Breakeven!F19",
+    "name": "breakevenRateBorrower",
+    "label": "Phantom Rate (Break-even, Borrower)",
+    "kind": "percent",
+    "value": 0.0865,
+    "unit": "%",
+    "min": 0.03,
+    "max": 0.12
+   },
+   {
+    "cell": "Breakeven!B20",
+    "name": "breakevenAmortizationBank",
+    "label": "Amortization (Break-even, Bank)",
+    "kind": "integer",
+    "value": 300,
+    "unit": "months",
+    "min": 120,
+    "max": 480
+   },
+   {
+    "cell": "Breakeven!F20",
+    "name": "breakevenAmortizationBorrower",
+    "label": "Amortization (Break-even, Borrower)",
+    "kind": "integer",
+    "value": 300,
+    "unit": "months",
+    "min": 120,
+    "max": 480
+   },
+   {
+    "cell": "Mkt.!C21",
+    "name": "beginningInterestReserve",
+    "label": "Beginning Interest Reserve",
+    "kind": "number",
+    "value": 666632,
+    "unit": "USD",
+    "min": 0,
+    "max": 1500000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Budget!B18",
+    "name": "totalUseOfFunds",
+    "label": "Total Use of Funds",
+    "unit": "USD"
+   },
+   {
+    "cell": "Budget!B26",
+    "name": "debt",
+    "label": "Debt",
+    "unit": "USD"
+   },
+   {
+    "cell": "Stabilized!B34",
+    "name": "bankNoi",
+    "label": "NOI (Bank)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Stabilized!F34",
+    "name": "borrowerNoi",
+    "label": "NOI (Borrower)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Stabilized!B40",
+    "name": "bankDcr",
+    "label": "DCR (Bank)",
+    "unit": "x"
+   },
+   {
+    "cell": "Stabilized!F40",
+    "name": "borrowerDcr",
+    "label": "DCR (Borrower)",
+    "unit": "x"
+   },
+   {
+    "cell": "Budget!B24",
+    "name": "cashEquity",
+    "label": "Cash",
+    "unit": "USD"
+   },
+   {
+    "cell": "Mkt.!B25",
+    "name": "interestCoverage",
+    "label": "Interest Coverage",
+    "unit": "x"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Budget / Use of Funds",
+    "cells": [
+     "Budget!B7:B18",
+     "Budget!C7:E18"
+    ],
+    "explanation": "Lists each project cost (land, improvements, amenities, construction, fees, interest reserve) and totals them in B18. Per-unit, per-SF and percent-of-budget figures are derived using unit count and size from the Stabilized sheet."
+   },
+   {
+    "title": "Bank vs. Borrower funding split",
+    "cells": [
+     "Budget!F7:G18"
+    ],
+    "explanation": "Allocates each cost between the bank loan and the borrower. Overhead and profit is split 50/50, and unit construction in the bank column is the total less the borrower part."
+   },
+   {
+    "title": "Equity and debt",
+    "cells": [
+     "Budget!B22:C26"
+    ],
+    "explanation": "Equity is 25% and debt 75% of total uses. Cash equity is total equity less land and deferred profit/overhead."
+   },
+   {
+    "title": "Stabilized revenue",
+    "cells": [
+     "Stabilized!B6:K10",
+     "Stabilized!B18:I22"
+    ],
+    "explanation": "Computes rents by unit type and annual rental income, adds other income to get potential gross income, and subtracts vacancy to get effective gross income under bank and borrower assumptions."
+   },
+   {
+    "title": "Operating expenses and NOI",
+    "cells": [
+     "Stabilized!B24:F34"
+    ],
+    "explanation": "Sums expenses including reserves of $350 per unit and subtracts them from EGI to get net operating income."
+   },
+   {
+    "title": "Debt service and coverage",
+    "cells": [
+     "Stabilized!B35:F41"
+    ],
+    "explanation": "Calculates the loan payment from the loan amount, rate and amortization, then surplus, debt coverage ratio and constant coverage."
+   },
+   {
+    "title": "Break-even analysis",
+    "cells": [
+     "Breakeven!B4:I23"
+    ],
+    "explanation": "Finds the vacancy at which NOI just covers debt service, the units that must be occupied, and the resulting DCR at a stressed rate of 8.65%."
+   },
+   {
+    "title": "Funding schedule and interest reserve",
+    "cells": [
+     "Mkt.!B5:Q14",
+     "Mkt.!C16:Q18",
+     "Mkt.!B21:Q23",
+     "Mkt.!B25"
+    ],
+    "explanation": "Schedules monthly costs, subtracts developer equity, tracks the outstanding loan balance and interest, and runs down the interest reserve. Interest coverage compares the reserve with total interest."
+   },
+   {
+    "title": "Unit mix and rents",
+    "cells": [
+     "Mtg.!B8:I17"
+    ],
+    "explanation": "Shows rent roll by unit type for the subject and existing project under bank and borrower rents."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Budget!B18 total uses (B9 is text, ignored by SUM)\n  const totalUseOfFunds = xl.sum(input.landCost, input.improvementsCost, input.amenitiesCost, input.unitConstructionCost, input.constructionOverheadProfit, input.appraisalCost, input.originationFee, input.closingCosts, input.interestReserve);\n  // Budget!B25 total equity 25%\n  const totalEquity = totalUseOfFunds * 0.25;\n  // Budget!B26 debt 75%\n  const debt = totalUseOfFunds * 0.75;\n  // Budget!G12 overhead split 50/50\n  const g12 = input.constructionOverheadProfit * 0.5;\n  // Budget!B23 deferred profit/overhead\n  const deferred = g12;\n  // Budget!B24 cash equity\n  const cashEquity = totalEquity - input.landEquity - deferred;\n\n  // Stabilized!G6:G8, J6:J8 monthly rents\n  const bankMonthly = input.bankRent2BRSmall * input.units2BR25BAType1 + input.bankRent2BR * input.units2BR25BAType2 + input.bankRent3BR * input.units3BR35BA;\n  const borrowerMonthly = input.borrowerRent2BRSmall * input.units2BR25BAType1 + input.borrowerRent2BR * input.units2BR25BAType2 + input.borrowerRent3BR * input.units3BR35BA;\n  // Stabilized!B10 total units\n  const units = input.units2BR25BAType1 + input.units2BR25BAType2 + input.units3BR35BA;\n  // Stabilized!B18/F18 rental income\n  const bankRental = bankMonthly * 12;\n  const borrowerRental = borrowerMonthly * 12;\n  // Stabilized!B20/F20 PGI\n  const bankPgi = input.bankOtherIncome + bankRental;\n  const borrowerPgi = input.borrowerOtherIncome + borrowerRental;\n  // Stabilized!B22/F22 EGI\n  const bankEgi = bankPgi - bankPgi * input.bankVacancy;\n  const borrowerEgi = borrowerPgi - borrowerPgi * input.borrowerVacancy;\n  // Stabilized!B33 total expenses (bank uses inputs)\n  const reserves = units * 350;\n  const bankExpenses = input.realEstateTaxes + input.insurance + input.managementFees + input.administration + input.utilities + input.maintenanceRepairs + 670 + reserves;\n  // Stabilized!F33 borrower expenses are hardcoded constants\n  const borrowerExpenses = 234500 + 33500 + 46900 + 116580 + 43550 + 93800 + 670 + reserves;\n  // Stabilized!B34/F34 NOI\n  const bankNoi = bankEgi - bankExpenses;\n  const borrowerNoi = borrowerEgi - borrowerExpenses;\n\n  // Stabilized!B38/F38 PMT with nper = months/12 (quirk), annual rate; returns number or error marker\n  function dcrOf(noi, rate, months, pv) {\n    const nper = months / 12;\n    let ds;\n    if (nper === 0) return { error: \"#NUM!\", type: \"NUM\" };\n    if (rate === 0) ds = pv / nper;\n    else ds = pv * rate / (1 - Math.pow(1 + rate, -nper));\n    if (ds === 0) return { error: \"#DIV/0!\", type: \"DIV_BY_ZERO\" };\n    return noi / ds;\n  }\n  // Stabilized!B40/F40 DCR\n  const bankDcr = dcrOf(bankNoi, input.bankPhantomRate, input.bankAmortization, debt);\n  const borrowerDcr = dcrOf(borrowerNoi, input.borrowerPhantomRate, input.borrowerAmortization, debt);\n\n  // Mkt.!C14:Q14 monthly totals (columns C..Q)\n  const totals = [1266983, 429375, 234022, 489822, 923855, 1055985, 1389413, 0, 1433752, 1146903, 0, 1004998, 628557, 319787, 1537754];\n  // Mkt.!C16:Q16 developer equity\n  const equity = [1121670, 429375, 234022, 226369, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1340957];\n  // Mkt.!C17:Q17 cumulative principal; F17 adds F16 (quirk)\n  let principal = 0;\n  let interestTotal = 0;\n  for (let i = 0; i < totals.length; i++) {\n    if (i === 0) principal = totals[0] - equity[0];\n    else if (i === 3) principal = principal + totals[i] + equity[i];\n    else principal = principal + totals[i] - equity[i];\n    // Mkt.!C18:Q18 interest at 8.65% (C18 is 0)\n    if (i > 0) interestTotal += principal * (0.0865 / 12);\n  }\n  // Mkt.!B25 interest coverage\n  const interestCoverage = input.beginningInterestReserve / interestTotal;\n\n  return { totalUseOfFunds, debt, bankNoi, borrowerNoi, bankDcr, borrowerDcr, cashEquity, interestCoverage };\n}",
+ "programNotes": "A DCR error (#DIV/0! or #NUM!) threw out of the whole function, so every output failed; now DCRs return their own error values (#NUM! when nper is 0) and the other outputs still compute.",
+ "firstDraftProgram": "function calculate(input) {\n  // Budget!B18 total uses (B9 is text, ignored by SUM)\n  const totalUseOfFunds = xl.sum(input.landCost, input.improvementsCost, input.amenitiesCost, input.unitConstructionCost, input.constructionOverheadProfit, input.appraisalCost, input.originationFee, input.closingCosts, input.interestReserve);\n  // Budget!B25 total equity 25%\n  const totalEquity = totalUseOfFunds * 0.25;\n  // Budget!B26 debt 75%\n  const debt = totalUseOfFunds * 0.75;\n  // Budget!G12 overhead split 50/50\n  const g12 = input.constructionOverheadProfit * 0.5;\n  // Budget!B23 deferred profit/overhead\n  const deferred = g12;\n  // Budget!B24 cash equity\n  const cashEquity = totalEquity - input.landEquity - deferred;\n\n  // Stabilized!G6:G8, J6:J8 monthly rents\n  const bankMonthly = input.bankRent2BRSmall * input.units2BR25BAType1 + input.bankRent2BR * input.units2BR25BAType2 + input.bankRent3BR * input.units3BR35BA;\n  const borrowerMonthly = input.borrowerRent2BRSmall * input.units2BR25BAType1 + input.borrowerRent2BR * input.units2BR25BAType2 + input.borrowerRent3BR * input.units3BR35BA;\n  // Stabilized!B10 total units\n  const units = input.units2BR25BAType1 + input.units2BR25BAType2 + input.units3BR35BA;\n  // Stabilized!B18/F18 rental income\n  const bankRental = bankMonthly * 12;\n  const borrowerRental = borrowerMonthly * 12;\n  // Stabilized!B20/F20 PGI\n  const bankPgi = input.bankOtherIncome + bankRental;\n  const borrowerPgi = input.borrowerOtherIncome + borrowerRental;\n  // Stabilized!B22/F22 EGI\n  const bankEgi = bankPgi - bankPgi * input.bankVacancy;\n  const borrowerEgi = borrowerPgi - borrowerPgi * input.borrowerVacancy;\n  // Stabilized!B33 total expenses (bank uses inputs)\n  const reserves = units * 350;\n  const bankExpenses = input.realEstateTaxes + input.insurance + input.managementFees + input.administration + input.utilities + input.maintenanceRepairs + 670 + reserves;\n  // Stabilized!F33 borrower expenses are hardcoded constants\n  const borrowerExpenses = 234500 + 33500 + 46900 + 116580 + 43550 + 93800 + 670 + reserves;\n  // Stabilized!B34/F34 NOI\n  const bankNoi = bankEgi - bankExpenses;\n  const borrowerNoi = borrowerEgi - borrowerExpenses;\n\n  // Stabilized!B38/F38 PMT with nper = months/12 (quirk), annual rate\n  function pmt(rate, nper, pv) {\n    if (rate === 0) return xl.div(pv, nper);\n    return pv * rate / (1 - Math.pow(1 + rate, -nper));\n  }\n  const bankDs = pmt(input.bankPhantomRate, input.bankAmortization / 12, debt);\n  const borrowerDs = pmt(input.borrowerPhantomRate, input.borrowerAmortization / 12, debt);\n  // Stabilized!B40/F40 DCR\n  const bankDcr = xl.div(bankNoi, bankDs);\n  const borrowerDcr = xl.div(borrowerNoi, borrowerDs);\n\n  // Mkt.!C14:Q14 monthly totals (columns C..Q)\n  const totals = [1266983, 429375, 234022, 489822, 923855, 1055985, 1389413, 0, 1433752, 1146903, 0, 1004998, 628557, 319787, 1537754];\n  // Mkt.!C16:Q16 developer equity\n  const equity = [1121670, 429375, 234022, 226369, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1340957];\n  // Mkt.!C17:Q17 cumulative principal; F17 adds F16 (quirk)\n  let principal = 0;\n  let interestTotal = 0;\n  for (let i = 0; i < totals.length; i++) {\n    if (i === 0) principal = totals[0] - equity[0];\n    else if (i === 3) principal = principal + totals[i] + equity[i];\n    else principal = principal + totals[i] - equity[i];\n    // Mkt.!C18:Q18 interest at 8.65% (C18 is 0)\n    if (i > 0) interestTotal += principal * (0.0865 / 12);\n  }\n  // Mkt.!B25 interest coverage\n  const interestCoverage = xl.div(input.beginningInterestReserve, interestTotal);\n\n  return { totalUseOfFunds, debt, bankNoi, borrowerNoi, bankDcr, borrowerDcr, cashEquity, interestCoverage };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 9998,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  },
+  {
+   "round": 1,
+   "matched": 10000,
+   "total": 10000,
+   "note": "A DCR error (#DIV/0! or #NUM!) threw out of the whole function, so every output failed; now DCRs return their own error values (#NUM! when nper is 0) and the other outputs still compute."
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "totalUseOfFunds": 0,
+   "debt": 0,
+   "bankNoi": 0,
+   "borrowerNoi": 0,
+   "bankDcr": 0,
+   "borrowerDcr": 0,
+   "cashEquity": 0,
+   "interestCoverage": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 137,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9862,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 9746
+ },
+ "issues": [
+  {
+   "id": "inconsistent-formula:Breakeven!C14",
+   "kind": "inconsistent-formula",
+   "cell": "Breakeven!C14",
+   "severity": "money",
+   "evidence": "Breakeven!C14 has =B14/B14, but the cells above and below (C13, C15) follow the pattern =B14/B$12. Today it gives 1; with the pattern it would give 0.86911366733.",
+   "fix": {
+    "cell": "Breakeven!C14",
+    "formula": "B14/B$12"
+   },
+   "cells": [
+    "Breakeven!C14"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalUseOfFunds": 0,
+     "debt": 0,
+     "bankNoi": 0,
+     "borrowerNoi": 0,
+     "bankDcr": 0,
+     "borrowerDcr": 0,
+     "cashEquity": 0,
+     "interestCoverage": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "EGI percentage divides by itself",
+   "why": "Breakeven!C14 is =B14/B14 and always shows 1, whereas the other rows divide by B$12, so EGI's share of gross income is overstated.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Mkt.!F17",
+   "kind": "inconsistent-formula",
+   "cell": "Mkt.!F17",
+   "severity": "money",
+   "evidence": "Mkt.!F17 has =+E17+F14+F16, but the cells left and right (E17, G17) follow the pattern =+E17+F14-F16. Today it gives 861504; with the pattern it would give 408766.",
+   "fix": {
+    "cell": "Mkt.!F17",
+    "formula": "+E17+F14-F16"
+   },
+   "cells": [
+    "Mkt.!F17"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalUseOfFunds": 0,
+     "debt": 0,
+     "bankNoi": 0,
+     "borrowerNoi": 0,
+     "bankDcr": 0,
+     "borrowerDcr": 0,
+     "cashEquity": 0,
+     "interestCoverage": 0.996
+    },
+    "example": {
+     "inputs": {
+      "landCost": 1121670,
+      "improvementsCost": 500000,
+      "amenitiesCost": 700000,
+      "unitConstructionCost": 7100000,
+      "constructionOverheadProfit": 700000,
+      "appraisalCost": 4000,
+      "originationFee": 100000,
+      "closingCosts": 30768,
+      "interestReserve": 800000,
+      "landEquity": 1121670,
+      "borrowerUnitConstruction": 792238,
+      "units2BR25BAType1": 27,
+      "units2BR25BAType2": 33,
+      "units3BR35BA": 74,
+      "bankRent2BRSmall": 550,
+      "bankRent2BR": 950,
+      "bankRent3BR": 1200,
+      "borrowerRent2BRSmall": 575,
+      "borrowerRent2BR": 950,
+      "borrowerRent3BR": 1250,
+      "bankVacancy": 0.05,
+      "borrowerVacancy": 0.05,
+      "bankOtherIncome": 33168,
+      "borrowerOtherIncome": 33168,
+      "realEstateTaxes": 234500,
+      "insurance": 33500,
+      "managementFees": 46900,
+      "administration": 116580,
+      "utilities": 43550,
+      "maintenanceRepairs": 93800,
+      "bankPhantomRate": 0.0775,
+      "borrowerPhantomRate": 0.0775,
+      "bankAmortization": 300,
+      "borrowerAmortization": 300,
+      "breakevenRateBank": 0.0865,
+      "breakevenRateBorrower": 0.0865,
+      "breakevenAmortizationBank": 300,
+      "breakevenAmortizationBorrower": 300,
+      "beginningInterestReserve": 666632
+     },
+     "output": "interestCoverage",
+     "before": 1.3697732952,
+     "after": 1.4896425071
+    },
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Loan balance adds equity instead of subtracting",
+   "why": "Mkt.!F17 uses +F16 where every other column uses -F16, so the cumulative principal of 861504 is overstated and flows into interest and coverage.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Stabilized!H10",
+   "kind": "inconsistent-formula",
+   "cell": "Stabilized!H10",
+   "severity": "money",
+   "evidence": "Stabilized!H10 has =+G10/329, but the cells left and right (G10, I10) follow the pattern =SUM(H6:H8). Today it gives 410.3343465; with the pattern it would give 1425.",
+   "fix": {
+    "cell": "Stabilized!H10",
+    "formula": "SUM(H6:H8)"
+   },
+   "cells": [
+    "Stabilized!H10"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalUseOfFunds": 0,
+     "debt": 0,
+     "bankNoi": 0,
+     "borrowerNoi": 0,
+     "bankDcr": 0,
+     "borrowerDcr": 0,
+     "cashEquity": 0,
+     "interestCoverage": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Rent per bedroom divides by typed 329",
+   "why": "Stabilized!H10 =+G10/329 hardcodes a bedroom count instead of summing or referencing the rows, so the 410.33 result will not update when units change.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "hardcoded-in-formula-run:Budget!G10",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Budget!G10",
+   "severity": "money",
+   "evidence": "Budget!G10 holds the typed number 0, while the cells before it in the column calculate it with a formula. The same formula here (=+B10) would give 700000.",
+   "fix": {
+    "cell": "Budget!G10",
+    "formula": "+B10"
+   },
+   "cells": [
+    "Budget!G10"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalUseOfFunds": 0,
+     "debt": 0,
+     "bankNoi": 0,
+     "borrowerNoi": 0,
+     "bankDcr": 0,
+     "borrowerDcr": 0,
+     "cashEquity": 0,
+     "interestCoverage": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Amenities typed as 0 in column G",
+   "why": "Budget!G10 is a typed 0 while its neighbours calculate from column B (G8 =+B8), so the 700000 Amenities cost may be dropped from this column; confirm whether amenities are truly excluded here.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Budget!F12",
+   "kind": "inconsistent-formula",
+   "cell": "Budget!F12",
+   "severity": "money",
+   "evidence": "Budget!F12 has =B12*0.5, but the cells above and below (F11, F13) follow the pattern =+B12. Today it gives 350000; with the pattern it would give 700000.",
+   "fix": {
+    "cell": "Budget!F12",
+    "formula": "+B12"
+   },
+   "cells": [
+    "Budget!F12"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalUseOfFunds": 0,
+     "debt": 0,
+     "bankNoi": 0,
+     "borrowerNoi": 0,
+     "bankDcr": 0,
+     "borrowerDcr": 0,
+     "cashEquity": 0,
+     "interestCoverage": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Overhead and Profit halved in column F",
+   "why": "Budget!F12 uses =B12*0.5 (350000) like G12, while the other rows in F carry the full amount, so this may be a deliberate 50/50 split between F and G or a slip.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "error-value:Breakeven!A1",
+   "kind": "error-value",
+   "cell": "Breakeven!A1",
+   "severity": "money",
+   "evidence": "Breakeven!A1 (=#REF!) shows #REF! in the saved file.",
+   "cells": [
+    "Breakeven!A1"
+   ],
+   "verdict": "check",
+   "title": "Broken reference in title cell",
+   "why": "Breakeven!A1 shows #REF! from a deleted link; it sits above the title and feeds no results, but it should be cleared or fixed.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "sum-misses-row:Mkt.!C14",
+   "kind": "sum-misses-row",
+   "cell": "Mkt.!C14",
+   "severity": "money",
+   "evidence": "Mkt.!C14 adds up C5:C13, but Mkt.!C4 right above it holds 0 and is left out. Total now 1266983; including it gives 1266983. The same pattern repeats in 13 more cell(s): Mkt.!D14, Mkt.!E14, Mkt.!F14, Mkt.!G14, Mkt.!H14, Mkt.!I14, Mkt.!J14, Mkt.!K14 and 5 more.",
+   "fix": {
+    "cell": "Mkt.!C14",
+    "formula": "SUM(C4:C13)"
+   },
+   "cells": [
+    "Mkt.!C14",
+    "Mkt.!D14",
+    "Mkt.!E14",
+    "Mkt.!F14",
+    "Mkt.!G14",
+    "Mkt.!H14",
+    "Mkt.!I14",
+    "Mkt.!J14",
+    "Mkt.!K14",
+    "Mkt.!L14",
+    "Mkt.!N14",
+    "Mkt.!O14",
+    "Mkt.!P14",
+    "Mkt.!Q14"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalUseOfFunds": 0,
+     "debt": 0,
+     "bankNoi": 0,
+     "borrowerNoi": 0,
+     "bankDcr": 0,
+     "borrowerDcr": 0,
+     "cashEquity": 0,
+     "interestCoverage": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Total skips a zero header cell",
+   "why": "Mkt.!C4 holds 0 and is not used by anything, so leaving it out of =SUM(C5:C13) changes nothing.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Stabilized!D10",
+   "kind": "inconsistent-formula",
+   "cell": "Stabilized!D10",
+   "severity": "money",
+   "evidence": "Stabilized!D10 has =E10/B10, but the cells left and right (C10, E10) follow the pattern =SUM(D6:D8). Today it gives 1046; with the pattern it would give 2800.",
+   "fix": {
+    "cell": "Stabilized!D10",
+    "formula": "SUM(D6:D8)"
+   },
+   "cells": [
+    "Stabilized!D10"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalUseOfFunds": 0,
+     "debt": 0,
+     "bankNoi": 0,
+     "borrowerNoi": 0,
+     "bankDcr": 0,
+     "borrowerDcr": 0,
+     "cashEquity": 0,
+     "interestCoverage": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Total row shows average, not sum",
+   "why": "Stabilized!D10 =E10/B10 gives an average per unit (1046) for the TOTAL row, which is the sensible figure rather than summing the per-unit column.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Budget!C18",
+   "kind": "inconsistent-formula",
+   "cell": "Budget!C18",
+   "severity": "risk",
+   "evidence": "Budget!C18 has =+B18/Stabilized!$B$10, but the cells left and right (B18, D18) follow the pattern =SUM(C7:C17). Today it gives 82510.731343; with the pattern it would give 82510.731343.",
+   "fix": {
+    "cell": "Budget!C18",
+    "formula": "SUM(C7:C17)"
+   },
+   "cells": [
+    "Budget!C18"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalUseOfFunds": 0,
+     "debt": 0,
+     "bankNoi": 0,
+     "borrowerNoi": 0,
+     "bankDcr": 0,
+     "borrowerDcr": 0,
+     "cashEquity": 0,
+     "interestCoverage": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Total per-unit cost uses total divided by units",
+   "why": "Budget!C18 =+B18/Stabilized!$B$10 divides the total budget by units, which gives the same 82510.73 as summing the column, so it is a valid total.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Budget!D18",
+   "kind": "inconsistent-formula",
+   "cell": "Budget!D18",
+   "severity": "risk",
+   "evidence": "Budget!D18 has =+B18/Stabilized!$E$10, but the cells left and right (C18, E18) follow the pattern =SUM(D7:D17). Today it gives 78.882152336; with the pattern it would give 78.882152336.",
+   "fix": {
+    "cell": "Budget!D18",
+    "formula": "SUM(D7:D17)"
+   },
+   "cells": [
+    "Budget!D18"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "totalUseOfFunds": 0,
+     "debt": 0,
+     "bankNoi": 0,
+     "borrowerNoi": 0,
+     "bankDcr": 0,
+     "borrowerDcr": 0,
+     "cashEquity": 0,
+     "interestCoverage": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Total per-area cost uses total divided",
+   "why": "Budget!D18 =+B18/Stabilized!$E$10 gives the same 78.88 as summing the column, so the total is correct.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "ref-to-blank:Breakeven!E15",
+   "kind": "ref-to-blank",
+   "cell": "Breakeven!E15",
+   "severity": "risk",
+   "evidence": "Breakeven!E15 (=+B15/Stabilized!$E$10) uses Breakeven!B15, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong. The same pattern repeats in 1 more cell(s): Breakeven!I15.",
+   "cells": [
+    "Breakeven!E15",
+    "Breakeven!I15"
+   ],
+   "verdict": "intentional",
+   "title": "Blank spacer row in breakeven table",
+   "why": "Breakeven!E15 points to an empty B15 in the EXPENSES header row, so showing 0 is expected and affects no total.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "diff": {
+  "against": 1,
+  "total": 2000,
+  "changedShare": 0.999,
+  "perOutput": {
+   "bankDcr": {
+    "changedShare": 0.999,
+    "meanDelta": -0.08538027918652624,
+    "maxDelta": -2.7463425397000005
+   },
+   "borrowerDcr": {
+    "changedShare": 0.999,
+    "meanDelta": -0.08806590265973725,
+    "maxDelta": 3.4488475538000003
+   }
+  },
+  "segments": [
+   {
+    "input": "landCost",
+    "range": [
+     642102.79,
+     1121670
+    ],
+    "changedShare": 1,
+    "cases": 307
+   },
+   {
+    "input": "landCost",
+    "range": [
+     1121670,
+     1706940.09
+    ],
+    "changedShare": 1,
+    "cases": 493
+   },
+   {
+    "input": "landCost",
+    "range": [
+     1706940.09,
+     2339027.13
+    ],
+    "changedShare": 1,
+    "cases": 400
+   },
+   {
+    "input": "landCost",
+    "range": [
+     2339027.13,
+     3000000
+    ],
+    "changedShare": 1,
+    "cases": 401
+   },
+   {
+    "input": "improvementsCost",
+    "range": [
+     418487,
+     718062.66
+    ],
+    "changedShare": 1,
+    "cases": 400
+   }
+  ],
+  "headline": "DCR (Bank) changed for 100% of cases (average change -0.08538).",
+  "inputsAdded": [
+   "units2BR25BAType1",
+   "bankRent2BRSmall",
+   "bankRent2BR",
+   "bankRent3BR",
+   "borrowerRent2BRSmall",
+   "borrowerRent2BR",
+   "borrowerRent3BR",
+   "bankOtherIncome",
+   "borrowerOtherIncome",
+   "breakevenRateBank",
+   "breakevenRateBorrower",
+   "breakevenAmortizationBank",
+   "breakevenAmortizationBorrower"
+  ],
+  "inputsRemoved": [
+   "deferredOverheadProfit",
+   "units2BrSmall",
+   "bankRent2BrSmall",
+   "bankRent2Br",
+   "bankRent3Br",
+   "borrowerRent2BrSmall",
+   "borrowerRent2Br",
+   "borrowerRent3Br",
+   "otherIncome",
+   "stabilizedPhantomRate",
+   "stabilizedAmortization"
+  ],
+  "outputsAdded": [
+   "totalUseOfFunds",
+   "debt",
+   "bankNoi",
+   "borrowerNoi",
+   "cashEquity",
+   "interestCoverage"
+  ],
+  "outputsRemoved": [
+   "bankTotalFunding",
+   "borrowerTotalFunding",
+   "equityShare",
+   "bankSurplus",
+   "bankBreakevenUnits",
+   "totalFundings"
+  ],
+  "ms": 3068
+ },
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 22706,
+   "usd": 0.073288,
+   "inputTokens": 16149,
+   "outputTokens": 4082,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 16449,
+   "usd": 0.046226,
+   "inputTokens": 9468,
+   "outputTokens": 2711,
+   "replayed": false
+  },
+  {
+   "stage": "repair",
+   "model": "claude-sonnet-5-5",
+   "ms": 18117,
+   "usd": 0.055734,
+   "inputTokens": 13158,
+   "outputTokens": 2924,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 8812,
+   "usd": 0.027932,
+   "inputTokens": 8152,
+   "outputTokens": 1154,
+   "replayed": false
+  }
+ ],
+ "versions": [
+  {
+   "toolId": "saved-bankone-proforma-versions",
+   "version": 1,
+   "createdAt": "2026-12-02T10:44:40.630Z",
+   "source": "saved",
+   "claudeMode": "live",
+   "models": {
+    "understand": "claude-sonnet-5-5",
+    "translate": "claude-sonnet-5-5",
+    "repair": "claude-sonnet-5-5",
+    "triage": "claude-sonnet-5-5"
+   },
+   "cost": {
+    "usd": 0.143226,
+    "inputTokens": 32674,
+    "outputTokens": 7744,
+    "cacheReadTokens": 4378,
+    "cacheWriteTokens": 0,
+    "calls": 3
+   },
+   "timing": {
+    "totalMs": 151764,
+    "stages": {
+     "parse": 199,
+     "graph": 93,
+     "understand": 22006,
+     "prepare": 2531,
+     "translate": 20483,
+     "prove": 47572,
+     "audit": 50622,
+     "explain": 8105
+    },
+    "claudeMs": 50574
+   },
+   "workbookMeta": {
+    "fileName": "v1.xlsx",
+    "format": "xlsx",
+    "sheets": [
+     {
+      "name": "Budget",
+      "ref": "A1:H40",
+      "cells": 112,
+      "formulas": 47
+     },
+     {
+      "name": "Breakeven",
+      "ref": "A1:J23",
+      "cells": 121,
+      "formulas": 73
+     },
+     {
+      "name": "Mkt.",
+      "ref": "A1:S33",
+      "cells": 279,
+      "formulas": 99
+     },
+     {
+      "name": "Mtg.",
+      "ref": "A5:I18",
+      "cells": 71,
+      "formulas": 14
+     },
+     {
+      "name": "Stabilized",
+      "ref": "A1:O51",
+      "cells": 272,
+      "formulas": 147
+     }
+    ],
+    "formulaCells": 380,
+    "flags": {
+     "macros": false,
+     "externalLinks": [],
+     "hiddenSheets": [],
+     "noFormulas": false
+    },
+    "warnings": []
+   },
+   "spec": {
+    "title": "Sagewood M/F – Budget, Pro Forma, Break-even and Construction Funding",
+    "summary": "Multifamily development model for the Sagewood project. It builds the sources and uses budget, stabilized income and expenses, debt service coverage and break-even occupancy, and a construction funding and interest reserve schedule, for lenders and developers.",
+    "inputs": [
+     {
+      "cell": "Budget!B7",
+      "name": "landCost",
+      "label": "Land",
+      "kind": "number",
+      "value": 1121670,
+      "unit": "USD",
+      "min": 0,
+      "max": 3000000
+     },
+     {
+      "cell": "Budget!B8",
+      "name": "improvementsCost",
+      "label": "Improvements",
+      "kind": "number",
+      "value": 627030,
+      "unit": "USD",
+      "min": 0,
+      "max": 2000000
+     },
+     {
+      "cell": "Budget!B10",
+      "name": "amenitiesCost",
+      "label": "Amenities",
+      "kind": "number",
+      "value": 758447,
+      "unit": "USD",
+      "min": 0,
+      "max": 2000000
+     },
+     {
+      "cell": "Budget!B11",
+      "name": "unitConstructionCost",
+      "label": "Unit Const.",
+      "kind": "number",
+      "value": 7662441,
+      "unit": "USD",
+      "min": 0,
+      "max": 15000000
+     },
+     {
+      "cell": "Budget!B12",
+      "name": "overheadAndProfit",
+      "label": "Const. Overhead and Profit",
+      "kind": "number",
+      "value": 830000,
+      "unit": "USD",
+      "min": 0,
+      "max": 2000000
+     },
+     {
+      "cell": "Budget!G12",
+      "name": "deferredOverheadProfit",
+      "label": "Const. Overhead and Profit (Borrower share)",
+      "kind": "number",
+      "value": 415000,
+      "unit": "USD",
+      "min": 0,
+      "max": 2000000
+     },
+     {
+      "cell": "Budget!G11",
+      "name": "borrowerUnitConstruction",
+      "label": "Unit Const. (Borrower share)",
+      "kind": "number",
+      "value": 792238,
+      "unit": "USD",
+      "min": 0,
+      "max": 8000000
+     },
+     {
+      "cell": "Budget!B14",
+      "name": "appraisalCost",
+      "label": "Appraisal",
+      "kind": "number",
+      "value": 4000,
+      "unit": "USD",
+      "min": 0,
+      "max": 20000
+     },
+     {
+      "cell": "Budget!B15",
+      "name": "originationCost",
+      "label": "Origination",
+      "kind": "number",
+      "value": 123073,
+      "unit": "USD",
+      "min": 0,
+      "max": 400000
+     },
+     {
+      "cell": "Budget!B16",
+      "name": "closingCosts",
+      "label": "Closing Costs",
+      "kind": "number",
+      "value": 30768,
+      "unit": "USD",
+      "min": 0,
+      "max": 150000
+     },
+     {
+      "cell": "Budget!B17",
+      "name": "interestReserve",
+      "label": "Interest Reserve",
+      "kind": "number",
+      "value": 666322,
+      "unit": "USD",
+      "min": 0,
+      "max": 1500000
+     },
+     {
+      "cell": "Budget!B22",
+      "name": "landEquity",
+      "label": "Equity - Land",
+      "kind": "number",
+      "value": 1121670,
+      "unit": "USD",
+      "min": 0,
+      "max": 3000000
+     },
+     {
+      "cell": "Breakeven!B19",
+      "name": "bankPhantomRate",
+      "label": "Phantom Rate (Bank)",
+      "kind": "percent",
+      "value": 0.0865,
+      "unit": "%",
+      "min": 0.04,
+      "max": 0.12
+     },
+     {
+      "cell": "Breakeven!F19",
+      "name": "borrowerPhantomRate",
+      "label": "Phantom Rate (Borrower)",
+      "kind": "percent",
+      "value": 0.0865,
+      "unit": "%",
+      "min": 0.04,
+      "max": 0.12
+     },
+     {
+      "cell": "Breakeven!B20",
+      "name": "bankAmortization",
+      "label": "Amortization (Bank)",
+      "kind": "integer",
+      "value": 300,
+      "unit": "months",
+      "min": 120,
+      "max": 420
+     },
+     {
+      "cell": "Breakeven!F20",
+      "name": "borrowerAmortization",
+      "label": "Amortization (Borrower)",
+      "kind": "integer",
+      "value": 300,
+      "unit": "months",
+      "min": 120,
+      "max": 420
+     },
+     {
+      "cell": "Stabilized!B6",
+      "name": "units2BrSmall",
+      "label": "Units 2 BR/2.5 BA (first type)",
+      "kind": "integer",
+      "value": 27,
+      "unit": "units",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Stabilized!B7",
+      "name": "units2Br",
+      "label": "Units 2 BR/2.5 BA",
+      "kind": "integer",
+      "value": 33,
+      "unit": "units",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Stabilized!B8",
+      "name": "units3Br",
+      "label": "Units 3 BR/3.5 BA",
+      "kind": "integer",
+      "value": 74,
+      "unit": "units",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Stabilized!F6",
+      "name": "bankRent2BrSmall",
+      "label": "Bank unit rent 2 BR (first type)",
+      "kind": "number",
+      "value": 550,
+      "unit": "USD/month",
+      "min": 300,
+      "max": 1500
+     },
+     {
+      "cell": "Stabilized!F7",
+      "name": "bankRent2Br",
+      "label": "Bank unit rent 2 BR",
+      "kind": "number",
+      "value": 950,
+      "unit": "USD/month",
+      "min": 300,
+      "max": 1500
+     },
+     {
+      "cell": "Stabilized!F8",
+      "name": "bankRent3Br",
+      "label": "Bank unit rent 3 BR",
+      "kind": "number",
+      "value": 1200,
+      "unit": "USD/month",
+      "min": 500,
+      "max": 2000
+     },
+     {
+      "cell": "Stabilized!I6",
+      "name": "borrowerRent2BrSmall",
+      "label": "Borrower unit rent 2 BR (first type)",
+      "kind": "number",
+      "value": 575,
+      "unit": "USD/month",
+      "min": 300,
+      "max": 1500
+     },
+     {
+      "cell": "Stabilized!I7",
+      "name": "borrowerRent2Br",
+      "label": "Borrower unit rent 2 BR",
+      "kind": "number",
+      "value": 950,
+      "unit": "USD/month",
+      "min": 300,
+      "max": 1500
+     },
+     {
+      "cell": "Stabilized!I8",
+      "name": "borrowerRent3Br",
+      "label": "Borrower unit rent 3 BR",
+      "kind": "number",
+      "value": 1250,
+      "unit": "USD/month",
+      "min": 500,
+      "max": 2000
+     },
+     {
+      "cell": "Stabilized!B15",
+      "name": "bankVacancy",
+      "label": "Stabilized Vacancy\\Collection (Bank)",
+      "kind": "percent",
+      "value": 0.05,
+      "unit": "%",
+      "min": 0,
+      "max": 0.2
+     },
+     {
+      "cell": "Stabilized!F15",
+      "name": "borrowerVacancy",
+      "label": "Stabilized Vacancy\\Collection (Borrower)",
+      "kind": "percent",
+      "value": 0.05,
+      "unit": "%",
+      "min": 0,
+      "max": 0.2
+     },
+     {
+      "cell": "Stabilized!B19",
+      "name": "otherIncome",
+      "label": "Other Income",
+      "kind": "number",
+      "value": 33168,
+      "unit": "USD/year",
+      "min": 0,
+      "max": 100000
+     },
+     {
+      "cell": "Stabilized!B24",
+      "name": "realEstateTaxes",
+      "label": "Real Estate Taxes",
+      "kind": "number",
+      "value": 234500,
+      "unit": "USD/year",
+      "min": 0,
+      "max": 500000
+     },
+     {
+      "cell": "Stabilized!B25",
+      "name": "insurance",
+      "label": "Insurance",
+      "kind": "number",
+      "value": 33500,
+      "unit": "USD/year",
+      "min": 0,
+      "max": 100000
+     },
+     {
+      "cell": "Stabilized!B26",
+      "name": "managementFees",
+      "label": "Management Fees",
+      "kind": "number",
+      "value": 46900,
+      "unit": "USD/year",
+      "min": 0,
+      "max": 150000
+     },
+     {
+      "cell": "Stabilized!B27",
+      "name": "administration",
+      "label": "Administration",
+      "kind": "number",
+      "value": 116580,
+      "unit": "USD/year",
+      "min": 0,
+      "max": 250000
+     },
+     {
+      "cell": "Stabilized!B28",
+      "name": "utilities",
+      "label": "Utilities",
+      "kind": "number",
+      "value": 43550,
+      "unit": "USD/year",
+      "min": 0,
+      "max": 100000
+     },
+     {
+      "cell": "Stabilized!B29",
+      "name": "maintenanceRepairs",
+      "label": "Maintenance/Repairs",
+      "kind": "number",
+      "value": 93800,
+      "unit": "USD/year",
+      "min": 0,
+      "max": 200000
+     },
+     {
+      "cell": "Stabilized!B36",
+      "name": "stabilizedPhantomRate",
+      "label": "Phantom Rate (Stabilized, Bank)",
+      "kind": "percent",
+      "value": 0.0775,
+      "unit": "%",
+      "min": 0.04,
+      "max": 0.12
+     },
+     {
+      "cell": "Stabilized!B37",
+      "name": "stabilizedAmortization",
+      "label": "Amortization (Stabilized, Bank)",
+      "kind": "integer",
+      "value": 300,
+      "unit": "months",
+      "min": 120,
+      "max": 420
+     },
+     {
+      "cell": "Mkt.!C21",
+      "name": "beginningInterestReserve",
+      "label": "Beginning Interest Reserve",
+      "kind": "number",
+      "value": 666632,
+      "unit": "USD",
+      "min": 0,
+      "max": 1500000
+     }
+    ],
+    "outputs": [
+     {
+      "cell": "Budget!F18",
+      "name": "bankTotalFunding",
+      "label": "Total Use of Funds (Bank)",
+      "unit": "USD"
+     },
+     {
+      "cell": "Budget!G18",
+      "name": "borrowerTotalFunding",
+      "label": "Total Use of Funds (Borrower)",
+      "unit": "USD"
+     },
+     {
+      "cell": "Budget!C25",
+      "name": "equityShare",
+      "label": "Total Equity as share of budget",
+      "unit": "%"
+     },
+     {
+      "cell": "Stabilized!B40",
+      "name": "bankDcr",
+      "label": "DCR (Bank)",
+      "unit": "x"
+     },
+     {
+      "cell": "Stabilized!F40",
+      "name": "borrowerDcr",
+      "label": "DCR (Borrower)",
+      "unit": "x"
+     },
+     {
+      "cell": "Stabilized!B39",
+      "name": "bankSurplus",
+      "label": "Surplus (Bank)",
+      "unit": "USD"
+     },
+     {
+      "cell": "Breakeven!B6",
+      "name": "bankBreakevenUnits",
+      "label": "Units Occupied (Bank break-even)",
+      "unit": "units"
+     },
+     {
+      "cell": "Mkt.!B14",
+      "name": "totalFundings",
+      "label": "TOTAL fundings",
+      "unit": "USD"
+     }
+    ],
+    "blocks": [
+     {
+      "title": "Budget / Use of funds",
+      "cells": [
+       "Budget!B7:G18"
+      ],
+      "explanation": "Lists land, improvements, amenities, construction, overhead, fees and interest reserve. It totals them in B18 and splits the funding between Bank (F) and Borrower (G), with per-unit, per-SF and percent-of-budget columns."
+     },
+     {
+      "title": "Equity and debt",
+      "cells": [
+       "Budget!B22:C26"
+      ],
+      "explanation": "Equity is land, deferred overhead/profit (G12) and cash, totalled in B25. Debt is 75% of the total budget (B26), the loan-to-cost."
+     },
+     {
+      "title": "Unit mix and rents",
+      "cells": [
+       "Stabilized!B6:K10",
+       "Mtg.!B8:I17"
+      ],
+      "explanation": "Unit counts, sizes and monthly rents under Bank and Borrower assumptions give total rent, average rent and size. Mtg. repeats the rent comparison by unit type."
+     },
+     {
+      "title": "Stabilized pro forma",
+      "cells": [
+       "Stabilized!B18:I34"
+      ],
+      "explanation": "Annual rent plus other income gives potential gross income. Vacancy is deducted for effective gross income, then operating expenses and reserves ($350/unit) are subtracted to get NOI."
+     },
+     {
+      "title": "Debt service and coverage",
+      "cells": [
+       "Stabilized!B35:F41"
+      ],
+      "explanation": "Debt service is computed on the loan amount at the phantom rate and amortization. Surplus, DCR and constant coverage compare NOI to the debt."
+     },
+     {
+      "title": "Break-even analysis",
+      "cells": [
+       "Breakeven!B4:I23"
+      ],
+      "explanation": "Finds the vacancy at which NOI just covers debt service at the break-even phantom rate, along with break-even occupancy and units occupied. It also shows income, expenses, DCR and constant coverage."
+     },
+     {
+      "title": "Construction funding and interest reserve",
+      "cells": [
+       "Mkt.!B5:Q23",
+       "Mkt.!B25"
+      ],
+      "explanation": "Monthly draws by cost category, less developer equity, build the cumulative loan balance. Interest at 8.65% is charged against the interest reserve, giving the ending reserve (Q23) and interest coverage (B25)."
+     }
+    ]
+   },
+   "specWarnings": [],
+   "program": "function calculate(input) {\n  function pmt(rate, nper, pv) {\n    // Excel PMT(rate, nper, -pv) with positive payment result\n    if (rate === 0) return pv / nper;\n    return pv * rate / (1 - Math.pow(1 + rate, -nper));\n  }\n  // Budget!B18 total uses\n  const totalUses = input.landCost + input.improvementsCost + input.amenitiesCost + input.unitConstructionCost + input.overheadAndProfit + input.appraisalCost + input.originationCost + input.closingCosts + input.interestReserve;\n  // Budget!F11 bank share of unit construction\n  const bankUnitConst = input.unitConstructionCost - input.borrowerUnitConstruction;\n  // Budget!F18 bank funding (F12 hardcoded 415000)\n  const bankTotalFunding = 0 + 0 + input.amenitiesCost + bankUnitConst + 415000 + input.appraisalCost + input.originationCost + input.closingCosts + input.interestReserve;\n  // Budget!G18 borrower funding\n  const borrowerTotalFunding = input.landCost + input.improvementsCost + 0 + input.borrowerUnitConstruction + input.deferredOverheadProfit;\n  // Budget!B25 total equity (B24 cash hardcoded)\n  const totalEquity = input.landEquity + input.deferredOverheadProfit + (1351924 + 67344);\n  // Budget!C25\n  const equityShare = totalEquity / totalUses;\n  // Budget!B26 debt = 75% of budget\n  const loan = totalUses * 0.75;\n  // Stabilized!B10 total units\n  const totalUnits = input.units2BrSmall + input.units2Br + input.units3Br;\n  // Stabilized!G10 bank monthly rent\n  const bankRent = input.bankRent2BrSmall * input.units2BrSmall + input.bankRent2Br * input.units2Br + input.bankRent3Br * input.units3Br;\n  // Stabilized!J10 borrower monthly rent\n  const borrowerRent = input.borrowerRent2BrSmall * input.units2BrSmall + input.borrowerRent2Br * input.units2Br + input.borrowerRent3Br * input.units3Br;\n  // Stabilized!B18, F18\n  const bankRentalIncome = bankRent * 12;\n  const borrowerRentalIncome = borrowerRent * 12;\n  // Stabilized!B20, F20 PGI (F19 hardcoded 33168)\n  const bankPgi = input.otherIncome + bankRentalIncome;\n  const borrowerPgi = 33168 + borrowerRentalIncome;\n  // Stabilized!B22, F22 EGI\n  const bankEgi = bankPgi - bankPgi * input.bankVacancy;\n  const borrowerEgi = borrowerPgi - borrowerPgi * input.borrowerVacancy;\n  // Stabilized!B32 reserves (F32 also uses B10)\n  const reserves = totalUnits * 350;\n  // Stabilized!B33 bank expenses (misc 670)\n  const bankExpenses = input.realEstateTaxes + input.insurance + input.managementFees + input.administration + input.utilities + input.maintenanceRepairs + 670 + reserves;\n  // Stabilized!F33 borrower expenses all hardcoded\n  const borrowerExpenses = 234500 + 33500 + 46900 + 116580 + 43550 + 93800 + 670 + reserves;\n  // Stabilized!B34, F34 NOI\n  const bankNoi = bankEgi - bankExpenses;\n  const borrowerNoi = borrowerEgi - borrowerExpenses;\n  // Stabilized!B38 DS (annual payments: nper = months/12)\n  const bankDs = pmt(input.stabilizedPhantomRate, input.stabilizedAmortization / 12, loan);\n  // Stabilized!F38 DS hardcoded rate and amortization\n  const borrowerDs = pmt(0.0775, 300 / 12, loan);\n  // Stabilized!B39, B40, F40\n  const bankSurplus = bankNoi - bankDs;\n  const bankDcr = bankNoi / bankDs;\n  const borrowerDcr = borrowerNoi / borrowerDs;\n  // Breakeven!B12 PGI\n  const bePgi = input.otherIncome + bankRentalIncome;\n  // Breakeven!B21 DS\n  const beDs = pmt(input.bankPhantomRate, input.bankAmortization / 12, loan);\n  // Breakeven!B13 and C13 vacancy\n  const beVacancyAmt = bePgi - bankExpenses - beDs;\n  const beVacancy = beVacancyAmt / bePgi;\n  // Breakeven!B5, B6\n  const beOccupancy = 1 - beVacancy;\n  const bankBreakevenUnits = beOccupancy * totalUnits;\n  // Mkt.!B5:B13 category totals, B14 total\n  const totalFundings = 1121670 + 627030 + 785645 + 7929823 + 830000 + 145313 + 421725;\n  return { bankTotalFunding, borrowerTotalFunding, equityShare, bankDcr, borrowerDcr, bankSurplus, bankBreakevenUnits, totalFundings };\n}",
+   "programNotes": "PMT is called with nper = months/12 (so 25 periods) with the annual rate, which the sheet does on purpose; borrower expenses and the borrower debt service use hardcoded constants rather than inputs, and Mkt. totals are hardcoded (amenities B7 = 785645 differs from Budget amenities 758447).",
+   "firstDraftProgram": "function calculate(input) {\n  function pmt(rate, nper, pv) {\n    // Excel PMT(rate, nper, -pv) with positive payment result\n    if (rate === 0) return pv / nper;\n    return pv * rate / (1 - Math.pow(1 + rate, -nper));\n  }\n  // Budget!B18 total uses\n  const totalUses = input.landCost + input.improvementsCost + input.amenitiesCost + input.unitConstructionCost + input.overheadAndProfit + input.appraisalCost + input.originationCost + input.closingCosts + input.interestReserve;\n  // Budget!F11 bank share of unit construction\n  const bankUnitConst = input.unitConstructionCost - input.borrowerUnitConstruction;\n  // Budget!F18 bank funding (F12 hardcoded 415000)\n  const bankTotalFunding = 0 + 0 + input.amenitiesCost + bankUnitConst + 415000 + input.appraisalCost + input.originationCost + input.closingCosts + input.interestReserve;\n  // Budget!G18 borrower funding\n  const borrowerTotalFunding = input.landCost + input.improvementsCost + 0 + input.borrowerUnitConstruction + input.deferredOverheadProfit;\n  // Budget!B25 total equity (B24 cash hardcoded)\n  const totalEquity = input.landEquity + input.deferredOverheadProfit + (1351924 + 67344);\n  // Budget!C25\n  const equityShare = totalEquity / totalUses;\n  // Budget!B26 debt = 75% of budget\n  const loan = totalUses * 0.75;\n  // Stabilized!B10 total units\n  const totalUnits = input.units2BrSmall + input.units2Br + input.units3Br;\n  // Stabilized!G10 bank monthly rent\n  const bankRent = input.bankRent2BrSmall * input.units2BrSmall + input.bankRent2Br * input.units2Br + input.bankRent3Br * input.units3Br;\n  // Stabilized!J10 borrower monthly rent\n  const borrowerRent = input.borrowerRent2BrSmall * input.units2BrSmall + input.borrowerRent2Br * input.units2Br + input.borrowerRent3Br * input.units3Br;\n  // Stabilized!B18, F18\n  const bankRentalIncome = bankRent * 12;\n  const borrowerRentalIncome = borrowerRent * 12;\n  // Stabilized!B20, F20 PGI (F19 hardcoded 33168)\n  const bankPgi = input.otherIncome + bankRentalIncome;\n  const borrowerPgi = 33168 + borrowerRentalIncome;\n  // Stabilized!B22, F22 EGI\n  const bankEgi = bankPgi - bankPgi * input.bankVacancy;\n  const borrowerEgi = borrowerPgi - borrowerPgi * input.borrowerVacancy;\n  // Stabilized!B32 reserves (F32 also uses B10)\n  const reserves = totalUnits * 350;\n  // Stabilized!B33 bank expenses (misc 670)\n  const bankExpenses = input.realEstateTaxes + input.insurance + input.managementFees + input.administration + input.utilities + input.maintenanceRepairs + 670 + reserves;\n  // Stabilized!F33 borrower expenses all hardcoded\n  const borrowerExpenses = 234500 + 33500 + 46900 + 116580 + 43550 + 93800 + 670 + reserves;\n  // Stabilized!B34, F34 NOI\n  const bankNoi = bankEgi - bankExpenses;\n  const borrowerNoi = borrowerEgi - borrowerExpenses;\n  // Stabilized!B38 DS (annual payments: nper = months/12)\n  const bankDs = pmt(input.stabilizedPhantomRate, input.stabilizedAmortization / 12, loan);\n  // Stabilized!F38 DS hardcoded rate and amortization\n  const borrowerDs = pmt(0.0775, 300 / 12, loan);\n  // Stabilized!B39, B40, F40\n  const bankSurplus = bankNoi - bankDs;\n  const bankDcr = bankNoi / bankDs;\n  const borrowerDcr = borrowerNoi / borrowerDs;\n  // Breakeven!B12 PGI\n  const bePgi = input.otherIncome + bankRentalIncome;\n  // Breakeven!B21 DS\n  const beDs = pmt(input.bankPhantomRate, input.bankAmortization / 12, loan);\n  // Breakeven!B13 and C13 vacancy\n  const beVacancyAmt = bePgi - bankExpenses - beDs;\n  const beVacancy = beVacancyAmt / bePgi;\n  // Breakeven!B5, B6\n  const beOccupancy = 1 - beVacancy;\n  const bankBreakevenUnits = beOccupancy * totalUnits;\n  // Mkt.!B5:B13 category totals, B14 total\n  const totalFundings = 1121670 + 627030 + 785645 + 7929823 + 830000 + 145313 + 421725;\n  return { bankTotalFunding, borrowerTotalFunding, equityShare, bankDcr, borrowerDcr, bankSurplus, bankBreakevenUnits, totalFundings };\n}",
+   "rounds": [
+    {
+     "round": 0,
+     "matched": 10000,
+     "total": 10000,
+     "note": "First draft (one prompt)"
+    }
+   ],
+   "proof": {
+    "total": 10000,
+    "matched": 10000,
+    "mismatched": 0,
+    "unsupported": 0,
+    "cases": [],
+    "tolerance": {
+     "abs": 0.000001,
+     "rel": 1e-9
+    },
+    "perOutput": {
+     "bankTotalFunding": 0,
+     "borrowerTotalFunding": 0,
+     "equityShare": 0,
+     "bankDcr": 0,
+     "borrowerDcr": 0,
+     "bankSurplus": 0,
+     "bankBreakevenUnits": 0,
+     "totalFundings": 0
+    },
+    "byKind": {
+     "observed": {
+      "total": 1,
+      "mismatched": 0
+     },
+     "edge": {
+      "total": 136,
+      "mismatched": 0
+     },
+     "random": {
+      "total": 9863,
+      "mismatched": 0
+     }
+    },
+    "unsupportedFunctions": [],
+    "ms": 47277
+   },
+   "issues": [
+    {
+     "id": "inconsistent-formula:Breakeven!C14",
+     "kind": "inconsistent-formula",
+     "cell": "Breakeven!C14",
+     "severity": "money",
+     "evidence": "Breakeven!C14 has =B14/B14, but the cells above and below (C13, C15) follow the pattern =B14/B$12. Today it gives 1; with the pattern it would give 0.90355351066.",
+     "fix": {
+      "cell": "Breakeven!C14",
+      "formula": "B14/B$12"
+     },
+     "cells": [
+      "Breakeven!C14"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "bankTotalFunding": 0,
+       "borrowerTotalFunding": 0,
+       "equityShare": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "bankSurplus": 0,
+       "bankBreakevenUnits": 0,
+       "totalFundings": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "error",
+     "title": "EGI percentage divides by itself",
+     "why": "Breakeven!C14 is =B14/B14 so it always shows 1 instead of EGI's share of income in B12 like the other rows.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "inconsistent-formula:Mkt.!F17",
+     "kind": "inconsistent-formula",
+     "cell": "Mkt.!F17",
+     "severity": "money",
+     "evidence": "Mkt.!F17 has =+E17+F14+F16, but the cells left and right (E17, G17) follow the pattern =+E17+F14-F16. Today it gives 861504; with the pattern it would give 408766.",
+     "fix": {
+      "cell": "Mkt.!F17",
+      "formula": "+E17+F14-F16"
+     },
+     "cells": [
+      "Mkt.!F17"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "bankTotalFunding": 0,
+       "borrowerTotalFunding": 0,
+       "equityShare": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "bankSurplus": 0,
+       "bankBreakevenUnits": 0,
+       "totalFundings": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "error",
+     "title": "Principal balance adds equity instead of subtracting",
+     "why": "Mkt.!F17 uses +F16 where every other column subtracts it, so the outstanding principal is overstated at 861504 and carries into later columns and interest.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "hardcoded-in-formula-run:Budget!G10",
+     "kind": "hardcoded-in-formula-run",
+     "cell": "Budget!G10",
+     "severity": "money",
+     "evidence": "Budget!G10 holds the typed number 0, while the cells before it in the column calculate it with a formula. The same formula here (=+B10) would give 758447.",
+     "fix": {
+      "cell": "Budget!G10",
+      "formula": "+B10"
+     },
+     "cells": [
+      "Budget!G10"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "bankTotalFunding": 0,
+       "borrowerTotalFunding": 0.997,
+       "equityShare": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "bankSurplus": 0,
+       "bankBreakevenUnits": 0,
+       "totalFundings": 0
+      },
+      "example": {
+       "inputs": {
+        "landCost": 1121670,
+        "improvementsCost": 627030,
+        "amenitiesCost": 758447,
+        "unitConstructionCost": 7662441,
+        "overheadAndProfit": 830000,
+        "deferredOverheadProfit": 415000,
+        "borrowerUnitConstruction": 792238,
+        "appraisalCost": 4000,
+        "originationCost": 123073,
+        "closingCosts": 30768,
+        "interestReserve": 666322,
+        "landEquity": 1121670,
+        "bankPhantomRate": 0.0865,
+        "borrowerPhantomRate": 0.0865,
+        "bankAmortization": 300,
+        "borrowerAmortization": 300,
+        "units2BrSmall": 27,
+        "units2Br": 33,
+        "units3Br": 74,
+        "bankRent2BrSmall": 550,
+        "bankRent2Br": 950,
+        "bankRent3Br": 1200,
+        "borrowerRent2BrSmall": 575,
+        "borrowerRent2Br": 950,
+        "borrowerRent3Br": 1250,
+        "bankVacancy": 0.05,
+        "borrowerVacancy": 0.05,
+        "otherIncome": 33168,
+        "realEstateTaxes": 234500,
+        "insurance": 33500,
+        "managementFees": 46900,
+        "administration": 116580,
+        "utilities": 43550,
+        "maintenanceRepairs": 93800,
+        "stabilizedPhantomRate": 0.0775,
+        "stabilizedAmortization": 300,
+        "beginningInterestReserve": 666632
+       },
+       "output": "borrowerTotalFunding",
+       "before": 2955938,
+       "after": 3714385
+      },
+      "cases": 1000
+     },
+     "verdict": "check",
+     "title": "Amenities borrower column typed as 0",
+     "why": "Budget!G10 is a typed 0 while B10 is 758447, so the borrower total may leave out amenities; confirm whether the borrower really pays nothing for them.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "hardcoded-in-formula-run:Budget!F12",
+     "kind": "hardcoded-in-formula-run",
+     "cell": "Budget!F12",
+     "severity": "money",
+     "evidence": "Budget!F12 holds the typed number 415000, while the cells above and below (F11, F13) calculate it with a formula. The same formula here (=+B12) would give 830000.",
+     "fix": {
+      "cell": "Budget!F12",
+      "formula": "+B12"
+     },
+     "cells": [
+      "Budget!F12"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "bankTotalFunding": 1,
+       "borrowerTotalFunding": 0,
+       "equityShare": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "bankSurplus": 0,
+       "bankBreakevenUnits": 0,
+       "totalFundings": 0
+      },
+      "example": {
+       "inputs": {
+        "landCost": 1121670,
+        "improvementsCost": 627030,
+        "amenitiesCost": 758447,
+        "unitConstructionCost": 7662441,
+        "overheadAndProfit": 830000,
+        "deferredOverheadProfit": 415000,
+        "borrowerUnitConstruction": 792238,
+        "appraisalCost": 4000,
+        "originationCost": 123073,
+        "closingCosts": 30768,
+        "interestReserve": 666322,
+        "landEquity": 1121670,
+        "bankPhantomRate": 0.0865,
+        "borrowerPhantomRate": 0.0865,
+        "bankAmortization": 300,
+        "borrowerAmortization": 300,
+        "units2BrSmall": 27,
+        "units2Br": 33,
+        "units3Br": 74,
+        "bankRent2BrSmall": 550,
+        "bankRent2Br": 950,
+        "bankRent3Br": 1200,
+        "borrowerRent2BrSmall": 575,
+        "borrowerRent2Br": 950,
+        "borrowerRent3Br": 1250,
+        "bankVacancy": 0.05,
+        "borrowerVacancy": 0.05,
+        "otherIncome": 33168,
+        "realEstateTaxes": 234500,
+        "insurance": 33500,
+        "managementFees": 46900,
+        "administration": 116580,
+        "utilities": 43550,
+        "maintenanceRepairs": 93800,
+        "stabilizedPhantomRate": 0.0775,
+        "stabilizedAmortization": 300,
+        "beginningInterestReserve": 666632
+       },
+       "output": "bankTotalFunding",
+       "before": 8867813,
+       "after": 9282813
+      },
+      "cases": 1000
+     },
+     "verdict": "check",
+     "title": "Overhead and profit typed as 415000",
+     "why": "Budget!F12 is a typed 415000, half of B12 (830000), and matches the typed G12 of 415000, which looks like a deliberate bank/borrower split but is not linked to B12.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "inconsistent-formula:Stabilized!H10",
+     "kind": "inconsistent-formula",
+     "cell": "Stabilized!H10",
+     "severity": "money",
+     "evidence": "Stabilized!H10 has =+G10/329, but the cells left and right (G10, I10) follow the pattern =SUM(H6:H8). Today it gives 410.3343465; with the pattern it would give 1425.",
+     "fix": {
+      "cell": "Stabilized!H10",
+      "formula": "SUM(H6:H8)"
+     },
+     "cells": [
+      "Stabilized!H10"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "bankTotalFunding": 0,
+       "borrowerTotalFunding": 0,
+       "equityShare": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "bankSurplus": 0,
+       "bankBreakevenUnits": 0,
+       "totalFundings": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "check",
+     "title": "Rent per bedroom divides by typed 329",
+     "why": "Stabilized!H10 divides G10 by a hardcoded 329, presumably the bedroom count, which will not update if the unit mix changes.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "error-value:Breakeven!A1",
+     "kind": "error-value",
+     "cell": "Breakeven!A1",
+     "severity": "money",
+     "evidence": "Breakeven!A1 (=#REF!) shows #REF! in the saved file.",
+     "cells": [
+      "Breakeven!A1"
+     ],
+     "verdict": "check",
+     "title": "Broken reference in sheet title cell",
+     "why": "Breakeven!A1 shows #REF!, which looks like a lost title link; it feeds no calculation but should be fixed or cleared.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    }
+   ],
+   "intentional": [
+    {
+     "id": "sum-misses-row:Mkt.!C14",
+     "kind": "sum-misses-row",
+     "cell": "Mkt.!C14",
+     "severity": "money",
+     "evidence": "Mkt.!C14 adds up C5:C13, but Mkt.!C4 right above it holds 0 and is left out. Total now 1266983; including it gives 1266983. The same pattern repeats in 13 more cell(s): Mkt.!D14, Mkt.!E14, Mkt.!F14, Mkt.!G14, Mkt.!H14, Mkt.!I14, Mkt.!J14, Mkt.!K14 and 5 more.",
+     "fix": {
+      "cell": "Mkt.!C14",
+      "formula": "SUM(C4:C13)"
+     },
+     "cells": [
+      "Mkt.!C14",
+      "Mkt.!D14",
+      "Mkt.!E14",
+      "Mkt.!F14",
+      "Mkt.!G14",
+      "Mkt.!H14",
+      "Mkt.!I14",
+      "Mkt.!J14",
+      "Mkt.!K14",
+      "Mkt.!L14",
+      "Mkt.!N14",
+      "Mkt.!O14",
+      "Mkt.!P14",
+      "Mkt.!Q14"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "bankTotalFunding": 0,
+       "borrowerTotalFunding": 0,
+       "equityShare": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "bankSurplus": 0,
+       "bankBreakevenUnits": 0,
+       "totalFundings": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "intentional",
+     "title": "Total skips an empty zero row",
+     "why": "Mkt.!C4 holds 0, so leaving it out of SUM(C5:C13) does not change the total of 1266983.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "inconsistent-formula:Stabilized!D10",
+     "kind": "inconsistent-formula",
+     "cell": "Stabilized!D10",
+     "severity": "money",
+     "evidence": "Stabilized!D10 has =E10/B10, but the cells left and right (C10, E10) follow the pattern =SUM(D6:D8). Today it gives 1046; with the pattern it would give 2800.",
+     "fix": {
+      "cell": "Stabilized!D10",
+      "formula": "SUM(D6:D8)"
+     },
+     "cells": [
+      "Stabilized!D10"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "bankTotalFunding": 0,
+       "borrowerTotalFunding": 0,
+       "equityShare": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "bankSurplus": 0,
+       "bankBreakevenUnits": 0,
+       "totalFundings": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "intentional",
+     "title": "Average per unit instead of a sum",
+     "why": "Stabilized!D10 =E10/B10 gives the average value per unit (1046), which is correct for a total row; summing the column would be meaningless.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "inconsistent-formula:Budget!C18",
+     "kind": "inconsistent-formula",
+     "cell": "Budget!C18",
+     "severity": "risk",
+     "evidence": "Budget!C18 has =+B18/Stabilized!$B$10, but the cells left and right (B18, D18) follow the pattern =SUM(C7:C17). Today it gives 88236.947761; with the pattern it would give 88236.947761.",
+     "fix": {
+      "cell": "Budget!C18",
+      "formula": "SUM(C7:C17)"
+     },
+     "cells": [
+      "Budget!C18"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "bankTotalFunding": 0,
+       "borrowerTotalFunding": 0,
+       "equityShare": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "bankSurplus": 0,
+       "bankBreakevenUnits": 0,
+       "totalFundings": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "intentional",
+     "title": "Total row uses per-unit ratio",
+     "why": "Budget!C18 divides the total B18 by unit count, giving a cost per unit of 88236.94776119402, which is the right figure for a total row; summing would give the same.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "inconsistent-formula:Budget!D18",
+     "kind": "inconsistent-formula",
+     "cell": "Budget!D18",
+     "severity": "risk",
+     "evidence": "Budget!D18 has =+B18/Stabilized!$E$10, but the cells left and right (C18, E18) follow the pattern =SUM(D7:D17). Today it gives 84.356546617; with the pattern it would give 84.356546617.",
+     "fix": {
+      "cell": "Budget!D18",
+      "formula": "SUM(D7:D17)"
+     },
+     "cells": [
+      "Budget!D18"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "bankTotalFunding": 0,
+       "borrowerTotalFunding": 0,
+       "equityShare": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "bankSurplus": 0,
+       "bankBreakevenUnits": 0,
+       "totalFundings": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "intentional",
+     "title": "Total row uses per-square-foot ratio",
+     "why": "Budget!D18 divides total B18 by the area in Stabilized!E10, giving 84.3565466168203, which equals the sum of the column above.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "ref-to-blank:Breakeven!E15",
+     "kind": "ref-to-blank",
+     "cell": "Breakeven!E15",
+     "severity": "risk",
+     "evidence": "Breakeven!E15 (=+B15/Stabilized!$E$10) uses Breakeven!B15, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong. The same pattern repeats in 1 more cell(s): Breakeven!I15.",
+     "cells": [
+      "Breakeven!E15",
+      "Breakeven!I15"
+     ],
+     "verdict": "intentional",
+     "title": "Blank spacer row shows 0",
+     "why": "Breakeven!E15 refers to the empty header row B15 and just shows 0, so no money figure is affected.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    }
+   ],
+   "status": "proved",
+   "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+   "calls": [
+    {
+     "stage": "understand",
+     "model": "claude-sonnet-5-5",
+     "ms": 21996,
+     "usd": 0.070728,
+     "inputTokens": 16164,
+     "outputTokens": 3823,
+     "replayed": false
+    },
+    {
+     "stage": "translate",
+     "model": "claude-sonnet-5-5",
+     "ms": 20477,
+     "usd": 0.04497,
+     "inputTokens": 8320,
+     "outputTokens": 2815,
+     "replayed": false
+    },
+    {
+     "stage": "explain",
+     "model": "claude-sonnet-5-5",
+     "ms": 8101,
+     "usd": 0.027528,
+     "inputTokens": 8190,
+     "outputTokens": 1106,
+     "replayed": false
+    }
+   ]
+  },
+  {
+   "toolId": "saved-bankone-proforma-versions",
+   "version": 2,
+   "createdAt": "2026-12-02T10:46:26.239Z",
+   "source": "saved",
+   "claudeMode": "live",
+   "models": {
+    "understand": "claude-sonnet-5-5",
+    "translate": "claude-sonnet-5-5",
+    "repair": "claude-sonnet-5-5",
+    "triage": "claude-sonnet-5-5"
+   },
+   "cost": {
+    "usd": 0.20318,
+    "inputTokens": 46927,
+    "outputTokens": 10871,
+    "cacheReadTokens": 6161,
+    "cacheWriteTokens": 0,
+    "calls": 4
+   },
+   "timing": {
+    "totalMs": 108714,
+    "stages": {
+     "parse": 56,
+     "graph": 53,
+     "understand": 22708,
+     "prepare": 507,
+     "translate": 16458,
+     "prove": 22763,
+     "repair": 18123,
+     "audit": 16124,
+     "explain": 8814,
+     "diff": 3106
+    },
+    "claudeMs": 66084
+   },
+   "workbookMeta": {
+    "fileName": "v2.xlsx",
+    "format": "xlsx",
+    "sheets": [
+     {
+      "name": "Budget",
+      "ref": "A1:H40",
+      "cells": 112,
+      "formulas": 49
+     },
+     {
+      "name": "Breakeven",
+      "ref": "A1:J23",
+      "cells": 121,
+      "formulas": 73
+     },
+     {
+      "name": "Mkt.",
+      "ref": "A1:S33",
+      "cells": 279,
+      "formulas": 99
+     },
+     {
+      "name": "Mtg.",
+      "ref": "A5:I18",
+      "cells": 71,
+      "formulas": 14
+     },
+     {
+      "name": "Stabilized",
+      "ref": "A1:O51",
+      "cells": 272,
+      "formulas": 147
+     }
+    ],
+    "formulaCells": 382,
+    "flags": {
+     "macros": false,
+     "externalLinks": [],
+     "hiddenSheets": [],
+     "noFormulas": false
+    },
+    "warnings": []
+   },
+   "spec": {
+    "title": "Sagewood M/F Development Budget, Financing and Debt Coverage",
+    "summary": "Calculates the total project budget, equity and debt split, stabilized pro forma income, debt service and coverage ratios for a multifamily development, under both the bank's and the borrower's assumptions. Intended for developers and lenders sizing a construction loan.",
+    "inputs": [
+     {
+      "cell": "Budget!B7",
+      "name": "landCost",
+      "label": "Land",
+      "kind": "number",
+      "value": 1121670,
+      "unit": "USD",
+      "min": 0,
+      "max": 2000000
+     },
+     {
+      "cell": "Budget!B8",
+      "name": "improvementsCost",
+      "label": "Improvements",
+      "kind": "number",
+      "value": 500000,
+      "unit": "USD",
+      "min": 0,
+      "max": 1000000
+     },
+     {
+      "cell": "Budget!B10",
+      "name": "amenitiesCost",
+      "label": "Amenities",
+      "kind": "number",
+      "value": 700000,
+      "unit": "USD",
+      "min": 0,
+      "max": 1500000
+     },
+     {
+      "cell": "Budget!B11",
+      "name": "unitConstructionCost",
+      "label": "Unit Const.",
+      "kind": "number",
+      "value": 7100000,
+      "unit": "USD",
+      "min": 0,
+      "max": 12000000
+     },
+     {
+      "cell": "Budget!B12",
+      "name": "constructionOverheadProfit",
+      "label": "Const. Overhead and Profit",
+      "kind": "number",
+      "value": 700000,
+      "unit": "USD",
+      "min": 0,
+      "max": 1500000
+     },
+     {
+      "cell": "Budget!B14",
+      "name": "appraisalCost",
+      "label": "Appraisal",
+      "kind": "number",
+      "value": 4000,
+      "unit": "USD",
+      "min": 0,
+      "max": 10000
+     },
+     {
+      "cell": "Budget!B15",
+      "name": "originationFee",
+      "label": "Origination",
+      "kind": "number",
+      "value": 100000,
+      "unit": "USD",
+      "min": 0,
+      "max": 200000
+     },
+     {
+      "cell": "Budget!B16",
+      "name": "closingCosts",
+      "label": "Closing Costs",
+      "kind": "number",
+      "value": 30768,
+      "unit": "USD",
+      "min": 0,
+      "max": 100000
+     },
+     {
+      "cell": "Budget!B17",
+      "name": "interestReserve",
+      "label": "Interest Reserve",
+      "kind": "number",
+      "value": 800000,
+      "unit": "USD",
+      "min": 0,
+      "max": 1500000
+     },
+     {
+      "cell": "Budget!B22",
+      "name": "landEquity",
+      "label": "Equity: Land",
+      "kind": "number",
+      "value": 1121670,
+      "unit": "USD",
+      "min": 0,
+      "max": 2000000
+     },
+     {
+      "cell": "Budget!G11",
+      "name": "borrowerUnitConstruction",
+      "label": "Unit Const. (Borrower share)",
+      "kind": "number",
+      "value": 792238,
+      "unit": "USD",
+      "min": 0,
+      "max": 2000000
+     },
+     {
+      "cell": "Stabilized!B6",
+      "name": "units2BR25BAType1",
+      "label": "Units 2 BR/2.5 BA (small)",
+      "kind": "integer",
+      "value": 27,
+      "unit": "units",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Stabilized!B7",
+      "name": "units2BR25BAType2",
+      "label": "Units 2 BR/2.5 BA",
+      "kind": "integer",
+      "value": 33,
+      "unit": "units",
+      "min": 0,
+      "max": 100
+     },
+     {
+      "cell": "Stabilized!B8",
+      "name": "units3BR35BA",
+      "label": "Units 3 BR/3.5 BA",
+      "kind": "integer",
+      "value": 74,
+      "unit": "units",
+      "min": 0,
+      "max": 150
+     },
+     {
+      "cell": "Stabilized!F6",
+      "name": "bankRent2BRSmall",
+      "label": "Bank's Unit Rent 2 BR (small)",
+      "kind": "number",
+      "value": 550,
+      "unit": "USD/month",
+      "min": 300,
+      "max": 1500
+     },
+     {
+      "cell": "Stabilized!F7",
+      "name": "bankRent2BR",
+      "label": "Bank's Unit Rent 2 BR",
+      "kind": "number",
+      "value": 950,
+      "unit": "USD/month",
+      "min": 500,
+      "max": 1800
+     },
+     {
+      "cell": "Stabilized!F8",
+      "name": "bankRent3BR",
+      "label": "Bank's Unit Rent 3 BR",
+      "kind": "number",
+      "value": 1200,
+      "unit": "USD/month",
+      "min": 600,
+      "max": 2000
+     },
+     {
+      "cell": "Stabilized!I6",
+      "name": "borrowerRent2BRSmall",
+      "label": "Borrower's Unit Rent 2 BR (small)",
+      "kind": "number",
+      "value": 575,
+      "unit": "USD/month",
+      "min": 300,
+      "max": 1500
+     },
+     {
+      "cell": "Stabilized!I7",
+      "name": "borrowerRent2BR",
+      "label": "Borrower's Unit Rent 2 BR",
+      "kind": "number",
+      "value": 950,
+      "unit": "USD/month",
+      "min": 500,
+      "max": 1800
+     },
+     {
+      "cell": "Stabilized!I8",
+      "name": "borrowerRent3BR",
+      "label": "Borrower's Unit Rent 3 BR",
+      "kind": "number",
+      "value": 1250,
+      "unit": "USD/month",
+      "min": 600,
+      "max": 2000
+     },
+     {
+      "cell": "Stabilized!B15",
+      "name": "bankVacancy",
+      "label": "Stabilized Vacancy\\Collection (Bank)",
+      "kind": "percent",
+      "value": 0.05,
+      "unit": "%",
+      "min": 0,
+      "max": 0.2
+     },
+     {
+      "cell": "Stabilized!F15",
+      "name": "borrowerVacancy",
+      "label": "Stabilized Vacancy\\Collection (Borrower)",
+      "kind": "percent",
+      "value": 0.05,
+      "unit": "%",
+      "min": 0,
+      "max": 0.2
+     },
+     {
+      "cell": "Stabilized!B19",
+      "name": "bankOtherIncome",
+      "label": "Other Income (Bank)",
+      "kind": "number",
+      "value": 33168,
+      "unit": "USD",
+      "min": 0,
+      "max": 100000
+     },
+     {
+      "cell": "Stabilized!F19",
+      "name": "borrowerOtherIncome",
+      "label": "Other Income (Borrower)",
+      "kind": "number",
+      "value": 33168,
+      "unit": "USD",
+      "min": 0,
+      "max": 100000
+     },
+     {
+      "cell": "Stabilized!B24",
+      "name": "realEstateTaxes",
+      "label": "Real Estate Taxes",
+      "kind": "number",
+      "value": 234500,
+      "unit": "USD",
+      "min": 0,
+      "max": 500000
+     },
+     {
+      "cell": "Stabilized!B25",
+      "name": "insurance",
+      "label": "Insurance",
+      "kind": "number",
+      "value": 33500,
+      "unit": "USD",
+      "min": 0,
+      "max": 100000
+     },
+     {
+      "cell": "Stabilized!B26",
+      "name": "managementFees",
+      "label": "Management Fees",
+      "kind": "number",
+      "value": 46900,
+      "unit": "USD",
+      "min": 0,
+      "max": 150000
+     },
+     {
+      "cell": "Stabilized!B27",
+      "name": "administration",
+      "label": "Administration",
+      "kind": "number",
+      "value": 116580,
+      "unit": "USD",
+      "min": 0,
+      "max": 250000
+     },
+     {
+      "cell": "Stabilized!B28",
+      "name": "utilities",
+      "label": "Utilities",
+      "kind": "number",
+      "value": 43550,
+      "unit": "USD",
+      "min": 0,
+      "max": 100000
+     },
+     {
+      "cell": "Stabilized!B29",
+      "name": "maintenanceRepairs",
+      "label": "Maintenance/Repairs",
+      "kind": "number",
+      "value": 93800,
+      "unit": "USD",
+      "min": 0,
+      "max": 200000
+     },
+     {
+      "cell": "Stabilized!B36",
+      "name": "bankPhantomRate",
+      "label": "Phantom Rate (Bank)",
+      "kind": "percent",
+      "value": 0.0775,
+      "unit": "%",
+      "min": 0.03,
+      "max": 0.12
+     },
+     {
+      "cell": "Stabilized!F36",
+      "name": "borrowerPhantomRate",
+      "label": "Phantom Rate (Borrower)",
+      "kind": "percent",
+      "value": 0.0775,
+      "unit": "%",
+      "min": 0.03,
+      "max": 0.12
+     },
+     {
+      "cell": "Stabilized!B37",
+      "name": "bankAmortization",
+      "label": "Amortization (Bank)",
+      "kind": "integer",
+      "value": 300,
+      "unit": "months",
+      "min": 120,
+      "max": 480
+     },
+     {
+      "cell": "Stabilized!F37",
+      "name": "borrowerAmortization",
+      "label": "Amortization (Borrower)",
+      "kind": "integer",
+      "value": 300,
+      "unit": "months",
+      "min": 120,
+      "max": 480
+     },
+     {
+      "cell": "Breakeven!B19",
+      "name": "breakevenRateBank",
+      "label": "Phantom Rate (Break-even, Bank)",
+      "kind": "percent",
+      "value": 0.0865,
+      "unit": "%",
+      "min": 0.03,
+      "max": 0.12
+     },
+     {
+      "cell": "Breakeven!F19",
+      "name": "breakevenRateBorrower",
+      "label": "Phantom Rate (Break-even, Borrower)",
+      "kind": "percent",
+      "value": 0.0865,
+      "unit": "%",
+      "min": 0.03,
+      "max": 0.12
+     },
+     {
+      "cell": "Breakeven!B20",
+      "name": "breakevenAmortizationBank",
+      "label": "Amortization (Break-even, Bank)",
+      "kind": "integer",
+      "value": 300,
+      "unit": "months",
+      "min": 120,
+      "max": 480
+     },
+     {
+      "cell": "Breakeven!F20",
+      "name": "breakevenAmortizationBorrower",
+      "label": "Amortization (Break-even, Borrower)",
+      "kind": "integer",
+      "value": 300,
+      "unit": "months",
+      "min": 120,
+      "max": 480
+     },
+     {
+      "cell": "Mkt.!C21",
+      "name": "beginningInterestReserve",
+      "label": "Beginning Interest Reserve",
+      "kind": "number",
+      "value": 666632,
+      "unit": "USD",
+      "min": 0,
+      "max": 1500000
+     }
+    ],
+    "outputs": [
+     {
+      "cell": "Budget!B18",
+      "name": "totalUseOfFunds",
+      "label": "Total Use of Funds",
+      "unit": "USD"
+     },
+     {
+      "cell": "Budget!B26",
+      "name": "debt",
+      "label": "Debt",
+      "unit": "USD"
+     },
+     {
+      "cell": "Stabilized!B34",
+      "name": "bankNoi",
+      "label": "NOI (Bank)",
+      "unit": "USD"
+     },
+     {
+      "cell": "Stabilized!F34",
+      "name": "borrowerNoi",
+      "label": "NOI (Borrower)",
+      "unit": "USD"
+     },
+     {
+      "cell": "Stabilized!B40",
+      "name": "bankDcr",
+      "label": "DCR (Bank)",
+      "unit": "x"
+     },
+     {
+      "cell": "Stabilized!F40",
+      "name": "borrowerDcr",
+      "label": "DCR (Borrower)",
+      "unit": "x"
+     },
+     {
+      "cell": "Budget!B24",
+      "name": "cashEquity",
+      "label": "Cash",
+      "unit": "USD"
+     },
+     {
+      "cell": "Mkt.!B25",
+      "name": "interestCoverage",
+      "label": "Interest Coverage",
+      "unit": "x"
+     }
+    ],
+    "blocks": [
+     {
+      "title": "Budget / Use of Funds",
+      "cells": [
+       "Budget!B7:B18",
+       "Budget!C7:E18"
+      ],
+      "explanation": "Lists each project cost (land, improvements, amenities, construction, fees, interest reserve) and totals them in B18. Per-unit, per-SF and percent-of-budget figures are derived using unit count and size from the Stabilized sheet."
+     },
+     {
+      "title": "Bank vs. Borrower funding split",
+      "cells": [
+       "Budget!F7:G18"
+      ],
+      "explanation": "Allocates each cost between the bank loan and the borrower. Overhead and profit is split 50/50, and unit construction in the bank column is the total less the borrower part."
+     },
+     {
+      "title": "Equity and debt",
+      "cells": [
+       "Budget!B22:C26"
+      ],
+      "explanation": "Equity is 25% and debt 75% of total uses. Cash equity is total equity less land and deferred profit/overhead."
+     },
+     {
+      "title": "Stabilized revenue",
+      "cells": [
+       "Stabilized!B6:K10",
+       "Stabilized!B18:I22"
+      ],
+      "explanation": "Computes rents by unit type and annual rental income, adds other income to get potential gross income, and subtracts vacancy to get effective gross income under bank and borrower assumptions."
+     },
+     {
+      "title": "Operating expenses and NOI",
+      "cells": [
+       "Stabilized!B24:F34"
+      ],
+      "explanation": "Sums expenses including reserves of $350 per unit and subtracts them from EGI to get net operating income."
+     },
+     {
+      "title": "Debt service and coverage",
+      "cells": [
+       "Stabilized!B35:F41"
+      ],
+      "explanation": "Calculates the loan payment from the loan amount, rate and amortization, then surplus, debt coverage ratio and constant coverage."
+     },
+     {
+      "title": "Break-even analysis",
+      "cells": [
+       "Breakeven!B4:I23"
+      ],
+      "explanation": "Finds the vacancy at which NOI just covers debt service, the units that must be occupied, and the resulting DCR at a stressed rate of 8.65%."
+     },
+     {
+      "title": "Funding schedule and interest reserve",
+      "cells": [
+       "Mkt.!B5:Q14",
+       "Mkt.!C16:Q18",
+       "Mkt.!B21:Q23",
+       "Mkt.!B25"
+      ],
+      "explanation": "Schedules monthly costs, subtracts developer equity, tracks the outstanding loan balance and interest, and runs down the interest reserve. Interest coverage compares the reserve with total interest."
+     },
+     {
+      "title": "Unit mix and rents",
+      "cells": [
+       "Mtg.!B8:I17"
+      ],
+      "explanation": "Shows rent roll by unit type for the subject and existing project under bank and borrower rents."
+     }
+    ]
+   },
+   "specWarnings": [],
+   "program": "function calculate(input) {\n  // Budget!B18 total uses (B9 is text, ignored by SUM)\n  const totalUseOfFunds = xl.sum(input.landCost, input.improvementsCost, input.amenitiesCost, input.unitConstructionCost, input.constructionOverheadProfit, input.appraisalCost, input.originationFee, input.closingCosts, input.interestReserve);\n  // Budget!B25 total equity 25%\n  const totalEquity = totalUseOfFunds * 0.25;\n  // Budget!B26 debt 75%\n  const debt = totalUseOfFunds * 0.75;\n  // Budget!G12 overhead split 50/50\n  const g12 = input.constructionOverheadProfit * 0.5;\n  // Budget!B23 deferred profit/overhead\n  const deferred = g12;\n  // Budget!B24 cash equity\n  const cashEquity = totalEquity - input.landEquity - deferred;\n\n  // Stabilized!G6:G8, J6:J8 monthly rents\n  const bankMonthly = input.bankRent2BRSmall * input.units2BR25BAType1 + input.bankRent2BR * input.units2BR25BAType2 + input.bankRent3BR * input.units3BR35BA;\n  const borrowerMonthly = input.borrowerRent2BRSmall * input.units2BR25BAType1 + input.borrowerRent2BR * input.units2BR25BAType2 + input.borrowerRent3BR * input.units3BR35BA;\n  // Stabilized!B10 total units\n  const units = input.units2BR25BAType1 + input.units2BR25BAType2 + input.units3BR35BA;\n  // Stabilized!B18/F18 rental income\n  const bankRental = bankMonthly * 12;\n  const borrowerRental = borrowerMonthly * 12;\n  // Stabilized!B20/F20 PGI\n  const bankPgi = input.bankOtherIncome + bankRental;\n  const borrowerPgi = input.borrowerOtherIncome + borrowerRental;\n  // Stabilized!B22/F22 EGI\n  const bankEgi = bankPgi - bankPgi * input.bankVacancy;\n  const borrowerEgi = borrowerPgi - borrowerPgi * input.borrowerVacancy;\n  // Stabilized!B33 total expenses (bank uses inputs)\n  const reserves = units * 350;\n  const bankExpenses = input.realEstateTaxes + input.insurance + input.managementFees + input.administration + input.utilities + input.maintenanceRepairs + 670 + reserves;\n  // Stabilized!F33 borrower expenses are hardcoded constants\n  const borrowerExpenses = 234500 + 33500 + 46900 + 116580 + 43550 + 93800 + 670 + reserves;\n  // Stabilized!B34/F34 NOI\n  const bankNoi = bankEgi - bankExpenses;\n  const borrowerNoi = borrowerEgi - borrowerExpenses;\n\n  // Stabilized!B38/F38 PMT with nper = months/12 (quirk), annual rate; returns number or error marker\n  function dcrOf(noi, rate, months, pv) {\n    const nper = months / 12;\n    let ds;\n    if (nper === 0) return { error: \"#NUM!\", type: \"NUM\" };\n    if (rate === 0) ds = pv / nper;\n    else ds = pv * rate / (1 - Math.pow(1 + rate, -nper));\n    if (ds === 0) return { error: \"#DIV/0!\", type: \"DIV_BY_ZERO\" };\n    return noi / ds;\n  }\n  // Stabilized!B40/F40 DCR\n  const bankDcr = dcrOf(bankNoi, input.bankPhantomRate, input.bankAmortization, debt);\n  const borrowerDcr = dcrOf(borrowerNoi, input.borrowerPhantomRate, input.borrowerAmortization, debt);\n\n  // Mkt.!C14:Q14 monthly totals (columns C..Q)\n  const totals = [1266983, 429375, 234022, 489822, 923855, 1055985, 1389413, 0, 1433752, 1146903, 0, 1004998, 628557, 319787, 1537754];\n  // Mkt.!C16:Q16 developer equity\n  const equity = [1121670, 429375, 234022, 226369, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1340957];\n  // Mkt.!C17:Q17 cumulative principal; F17 adds F16 (quirk)\n  let principal = 0;\n  let interestTotal = 0;\n  for (let i = 0; i < totals.length; i++) {\n    if (i === 0) principal = totals[0] - equity[0];\n    else if (i === 3) principal = principal + totals[i] + equity[i];\n    else principal = principal + totals[i] - equity[i];\n    // Mkt.!C18:Q18 interest at 8.65% (C18 is 0)\n    if (i > 0) interestTotal += principal * (0.0865 / 12);\n  }\n  // Mkt.!B25 interest coverage\n  const interestCoverage = input.beginningInterestReserve / interestTotal;\n\n  return { totalUseOfFunds, debt, bankNoi, borrowerNoi, bankDcr, borrowerDcr, cashEquity, interestCoverage };\n}",
+   "programNotes": "A DCR error (#DIV/0! or #NUM!) threw out of the whole function, so every output failed; now DCRs return their own error values (#NUM! when nper is 0) and the other outputs still compute.",
+   "firstDraftProgram": "function calculate(input) {\n  // Budget!B18 total uses (B9 is text, ignored by SUM)\n  const totalUseOfFunds = xl.sum(input.landCost, input.improvementsCost, input.amenitiesCost, input.unitConstructionCost, input.constructionOverheadProfit, input.appraisalCost, input.originationFee, input.closingCosts, input.interestReserve);\n  // Budget!B25 total equity 25%\n  const totalEquity = totalUseOfFunds * 0.25;\n  // Budget!B26 debt 75%\n  const debt = totalUseOfFunds * 0.75;\n  // Budget!G12 overhead split 50/50\n  const g12 = input.constructionOverheadProfit * 0.5;\n  // Budget!B23 deferred profit/overhead\n  const deferred = g12;\n  // Budget!B24 cash equity\n  const cashEquity = totalEquity - input.landEquity - deferred;\n\n  // Stabilized!G6:G8, J6:J8 monthly rents\n  const bankMonthly = input.bankRent2BRSmall * input.units2BR25BAType1 + input.bankRent2BR * input.units2BR25BAType2 + input.bankRent3BR * input.units3BR35BA;\n  const borrowerMonthly = input.borrowerRent2BRSmall * input.units2BR25BAType1 + input.borrowerRent2BR * input.units2BR25BAType2 + input.borrowerRent3BR * input.units3BR35BA;\n  // Stabilized!B10 total units\n  const units = input.units2BR25BAType1 + input.units2BR25BAType2 + input.units3BR35BA;\n  // Stabilized!B18/F18 rental income\n  const bankRental = bankMonthly * 12;\n  const borrowerRental = borrowerMonthly * 12;\n  // Stabilized!B20/F20 PGI\n  const bankPgi = input.bankOtherIncome + bankRental;\n  const borrowerPgi = input.borrowerOtherIncome + borrowerRental;\n  // Stabilized!B22/F22 EGI\n  const bankEgi = bankPgi - bankPgi * input.bankVacancy;\n  const borrowerEgi = borrowerPgi - borrowerPgi * input.borrowerVacancy;\n  // Stabilized!B33 total expenses (bank uses inputs)\n  const reserves = units * 350;\n  const bankExpenses = input.realEstateTaxes + input.insurance + input.managementFees + input.administration + input.utilities + input.maintenanceRepairs + 670 + reserves;\n  // Stabilized!F33 borrower expenses are hardcoded constants\n  const borrowerExpenses = 234500 + 33500 + 46900 + 116580 + 43550 + 93800 + 670 + reserves;\n  // Stabilized!B34/F34 NOI\n  const bankNoi = bankEgi - bankExpenses;\n  const borrowerNoi = borrowerEgi - borrowerExpenses;\n\n  // Stabilized!B38/F38 PMT with nper = months/12 (quirk), annual rate\n  function pmt(rate, nper, pv) {\n    if (rate === 0) return xl.div(pv, nper);\n    return pv * rate / (1 - Math.pow(1 + rate, -nper));\n  }\n  const bankDs = pmt(input.bankPhantomRate, input.bankAmortization / 12, debt);\n  const borrowerDs = pmt(input.borrowerPhantomRate, input.borrowerAmortization / 12, debt);\n  // Stabilized!B40/F40 DCR\n  const bankDcr = xl.div(bankNoi, bankDs);\n  const borrowerDcr = xl.div(borrowerNoi, borrowerDs);\n\n  // Mkt.!C14:Q14 monthly totals (columns C..Q)\n  const totals = [1266983, 429375, 234022, 489822, 923855, 1055985, 1389413, 0, 1433752, 1146903, 0, 1004998, 628557, 319787, 1537754];\n  // Mkt.!C16:Q16 developer equity\n  const equity = [1121670, 429375, 234022, 226369, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1340957];\n  // Mkt.!C17:Q17 cumulative principal; F17 adds F16 (quirk)\n  let principal = 0;\n  let interestTotal = 0;\n  for (let i = 0; i < totals.length; i++) {\n    if (i === 0) principal = totals[0] - equity[0];\n    else if (i === 3) principal = principal + totals[i] + equity[i];\n    else principal = principal + totals[i] - equity[i];\n    // Mkt.!C18:Q18 interest at 8.65% (C18 is 0)\n    if (i > 0) interestTotal += principal * (0.0865 / 12);\n  }\n  // Mkt.!B25 interest coverage\n  const interestCoverage = xl.div(input.beginningInterestReserve, interestTotal);\n\n  return { totalUseOfFunds, debt, bankNoi, borrowerNoi, bankDcr, borrowerDcr, cashEquity, interestCoverage };\n}",
+   "rounds": [
+    {
+     "round": 0,
+     "matched": 9998,
+     "total": 10000,
+     "note": "First draft (one prompt)"
+    },
+    {
+     "round": 1,
+     "matched": 10000,
+     "total": 10000,
+     "note": "A DCR error (#DIV/0! or #NUM!) threw out of the whole function, so every output failed; now DCRs return their own error values (#NUM! when nper is 0) and the other outputs still compute."
+    }
+   ],
+   "proof": {
+    "total": 10000,
+    "matched": 10000,
+    "mismatched": 0,
+    "unsupported": 0,
+    "cases": [],
+    "tolerance": {
+     "abs": 0.000001,
+     "rel": 1e-9
+    },
+    "perOutput": {
+     "totalUseOfFunds": 0,
+     "debt": 0,
+     "bankNoi": 0,
+     "borrowerNoi": 0,
+     "bankDcr": 0,
+     "borrowerDcr": 0,
+     "cashEquity": 0,
+     "interestCoverage": 0
+    },
+    "byKind": {
+     "observed": {
+      "total": 1,
+      "mismatched": 0
+     },
+     "edge": {
+      "total": 137,
+      "mismatched": 0
+     },
+     "random": {
+      "total": 9862,
+      "mismatched": 0
+     }
+    },
+    "unsupportedFunctions": [],
+    "ms": 9746
+   },
+   "issues": [
+    {
+     "id": "inconsistent-formula:Breakeven!C14",
+     "kind": "inconsistent-formula",
+     "cell": "Breakeven!C14",
+     "severity": "money",
+     "evidence": "Breakeven!C14 has =B14/B14, but the cells above and below (C13, C15) follow the pattern =B14/B$12. Today it gives 1; with the pattern it would give 0.86911366733.",
+     "fix": {
+      "cell": "Breakeven!C14",
+      "formula": "B14/B$12"
+     },
+     "cells": [
+      "Breakeven!C14"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "totalUseOfFunds": 0,
+       "debt": 0,
+       "bankNoi": 0,
+       "borrowerNoi": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "cashEquity": 0,
+       "interestCoverage": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "error",
+     "title": "EGI percentage divides by itself",
+     "why": "Breakeven!C14 is =B14/B14 and always shows 1, whereas the other rows divide by B$12, so EGI's share of gross income is overstated.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "inconsistent-formula:Mkt.!F17",
+     "kind": "inconsistent-formula",
+     "cell": "Mkt.!F17",
+     "severity": "money",
+     "evidence": "Mkt.!F17 has =+E17+F14+F16, but the cells left and right (E17, G17) follow the pattern =+E17+F14-F16. Today it gives 861504; with the pattern it would give 408766.",
+     "fix": {
+      "cell": "Mkt.!F17",
+      "formula": "+E17+F14-F16"
+     },
+     "cells": [
+      "Mkt.!F17"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "totalUseOfFunds": 0,
+       "debt": 0,
+       "bankNoi": 0,
+       "borrowerNoi": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "cashEquity": 0,
+       "interestCoverage": 0.996
+      },
+      "example": {
+       "inputs": {
+        "landCost": 1121670,
+        "improvementsCost": 500000,
+        "amenitiesCost": 700000,
+        "unitConstructionCost": 7100000,
+        "constructionOverheadProfit": 700000,
+        "appraisalCost": 4000,
+        "originationFee": 100000,
+        "closingCosts": 30768,
+        "interestReserve": 800000,
+        "landEquity": 1121670,
+        "borrowerUnitConstruction": 792238,
+        "units2BR25BAType1": 27,
+        "units2BR25BAType2": 33,
+        "units3BR35BA": 74,
+        "bankRent2BRSmall": 550,
+        "bankRent2BR": 950,
+        "bankRent3BR": 1200,
+        "borrowerRent2BRSmall": 575,
+        "borrowerRent2BR": 950,
+        "borrowerRent3BR": 1250,
+        "bankVacancy": 0.05,
+        "borrowerVacancy": 0.05,
+        "bankOtherIncome": 33168,
+        "borrowerOtherIncome": 33168,
+        "realEstateTaxes": 234500,
+        "insurance": 33500,
+        "managementFees": 46900,
+        "administration": 116580,
+        "utilities": 43550,
+        "maintenanceRepairs": 93800,
+        "bankPhantomRate": 0.0775,
+        "borrowerPhantomRate": 0.0775,
+        "bankAmortization": 300,
+        "borrowerAmortization": 300,
+        "breakevenRateBank": 0.0865,
+        "breakevenRateBorrower": 0.0865,
+        "breakevenAmortizationBank": 300,
+        "breakevenAmortizationBorrower": 300,
+        "beginningInterestReserve": 666632
+       },
+       "output": "interestCoverage",
+       "before": 1.3697732952,
+       "after": 1.4896425071
+      },
+      "cases": 1000
+     },
+     "verdict": "error",
+     "title": "Loan balance adds equity instead of subtracting",
+     "why": "Mkt.!F17 uses +F16 where every other column uses -F16, so the cumulative principal of 861504 is overstated and flows into interest and coverage.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "inconsistent-formula:Stabilized!H10",
+     "kind": "inconsistent-formula",
+     "cell": "Stabilized!H10",
+     "severity": "money",
+     "evidence": "Stabilized!H10 has =+G10/329, but the cells left and right (G10, I10) follow the pattern =SUM(H6:H8). Today it gives 410.3343465; with the pattern it would give 1425.",
+     "fix": {
+      "cell": "Stabilized!H10",
+      "formula": "SUM(H6:H8)"
+     },
+     "cells": [
+      "Stabilized!H10"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "totalUseOfFunds": 0,
+       "debt": 0,
+       "bankNoi": 0,
+       "borrowerNoi": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "cashEquity": 0,
+       "interestCoverage": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "error",
+     "title": "Rent per bedroom divides by typed 329",
+     "why": "Stabilized!H10 =+G10/329 hardcodes a bedroom count instead of summing or referencing the rows, so the 410.33 result will not update when units change.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "hardcoded-in-formula-run:Budget!G10",
+     "kind": "hardcoded-in-formula-run",
+     "cell": "Budget!G10",
+     "severity": "money",
+     "evidence": "Budget!G10 holds the typed number 0, while the cells before it in the column calculate it with a formula. The same formula here (=+B10) would give 700000.",
+     "fix": {
+      "cell": "Budget!G10",
+      "formula": "+B10"
+     },
+     "cells": [
+      "Budget!G10"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "totalUseOfFunds": 0,
+       "debt": 0,
+       "bankNoi": 0,
+       "borrowerNoi": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "cashEquity": 0,
+       "interestCoverage": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "check",
+     "title": "Amenities typed as 0 in column G",
+     "why": "Budget!G10 is a typed 0 while its neighbours calculate from column B (G8 =+B8), so the 700000 Amenities cost may be dropped from this column; confirm whether amenities are truly excluded here.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "inconsistent-formula:Budget!F12",
+     "kind": "inconsistent-formula",
+     "cell": "Budget!F12",
+     "severity": "money",
+     "evidence": "Budget!F12 has =B12*0.5, but the cells above and below (F11, F13) follow the pattern =+B12. Today it gives 350000; with the pattern it would give 700000.",
+     "fix": {
+      "cell": "Budget!F12",
+      "formula": "+B12"
+     },
+     "cells": [
+      "Budget!F12"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "totalUseOfFunds": 0,
+       "debt": 0,
+       "bankNoi": 0,
+       "borrowerNoi": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "cashEquity": 0,
+       "interestCoverage": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "check",
+     "title": "Overhead and Profit halved in column F",
+     "why": "Budget!F12 uses =B12*0.5 (350000) like G12, while the other rows in F carry the full amount, so this may be a deliberate 50/50 split between F and G or a slip.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "error-value:Breakeven!A1",
+     "kind": "error-value",
+     "cell": "Breakeven!A1",
+     "severity": "money",
+     "evidence": "Breakeven!A1 (=#REF!) shows #REF! in the saved file.",
+     "cells": [
+      "Breakeven!A1"
+     ],
+     "verdict": "check",
+     "title": "Broken reference in title cell",
+     "why": "Breakeven!A1 shows #REF! from a deleted link; it sits above the title and feeds no results, but it should be cleared or fixed.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    }
+   ],
+   "intentional": [
+    {
+     "id": "sum-misses-row:Mkt.!C14",
+     "kind": "sum-misses-row",
+     "cell": "Mkt.!C14",
+     "severity": "money",
+     "evidence": "Mkt.!C14 adds up C5:C13, but Mkt.!C4 right above it holds 0 and is left out. Total now 1266983; including it gives 1266983. The same pattern repeats in 13 more cell(s): Mkt.!D14, Mkt.!E14, Mkt.!F14, Mkt.!G14, Mkt.!H14, Mkt.!I14, Mkt.!J14, Mkt.!K14 and 5 more.",
+     "fix": {
+      "cell": "Mkt.!C14",
+      "formula": "SUM(C4:C13)"
+     },
+     "cells": [
+      "Mkt.!C14",
+      "Mkt.!D14",
+      "Mkt.!E14",
+      "Mkt.!F14",
+      "Mkt.!G14",
+      "Mkt.!H14",
+      "Mkt.!I14",
+      "Mkt.!J14",
+      "Mkt.!K14",
+      "Mkt.!L14",
+      "Mkt.!N14",
+      "Mkt.!O14",
+      "Mkt.!P14",
+      "Mkt.!Q14"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "totalUseOfFunds": 0,
+       "debt": 0,
+       "bankNoi": 0,
+       "borrowerNoi": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "cashEquity": 0,
+       "interestCoverage": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "intentional",
+     "title": "Total skips a zero header cell",
+     "why": "Mkt.!C4 holds 0 and is not used by anything, so leaving it out of =SUM(C5:C13) changes nothing.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "inconsistent-formula:Stabilized!D10",
+     "kind": "inconsistent-formula",
+     "cell": "Stabilized!D10",
+     "severity": "money",
+     "evidence": "Stabilized!D10 has =E10/B10, but the cells left and right (C10, E10) follow the pattern =SUM(D6:D8). Today it gives 1046; with the pattern it would give 2800.",
+     "fix": {
+      "cell": "Stabilized!D10",
+      "formula": "SUM(D6:D8)"
+     },
+     "cells": [
+      "Stabilized!D10"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "totalUseOfFunds": 0,
+       "debt": 0,
+       "bankNoi": 0,
+       "borrowerNoi": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "cashEquity": 0,
+       "interestCoverage": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "intentional",
+     "title": "Total row shows average, not sum",
+     "why": "Stabilized!D10 =E10/B10 gives an average per unit (1046) for the TOTAL row, which is the sensible figure rather than summing the per-unit column.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "inconsistent-formula:Budget!C18",
+     "kind": "inconsistent-formula",
+     "cell": "Budget!C18",
+     "severity": "risk",
+     "evidence": "Budget!C18 has =+B18/Stabilized!$B$10, but the cells left and right (B18, D18) follow the pattern =SUM(C7:C17). Today it gives 82510.731343; with the pattern it would give 82510.731343.",
+     "fix": {
+      "cell": "Budget!C18",
+      "formula": "SUM(C7:C17)"
+     },
+     "cells": [
+      "Budget!C18"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "totalUseOfFunds": 0,
+       "debt": 0,
+       "bankNoi": 0,
+       "borrowerNoi": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "cashEquity": 0,
+       "interestCoverage": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "intentional",
+     "title": "Total per-unit cost uses total divided by units",
+     "why": "Budget!C18 =+B18/Stabilized!$B$10 divides the total budget by units, which gives the same 82510.73 as summing the column, so it is a valid total.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "inconsistent-formula:Budget!D18",
+     "kind": "inconsistent-formula",
+     "cell": "Budget!D18",
+     "severity": "risk",
+     "evidence": "Budget!D18 has =+B18/Stabilized!$E$10, but the cells left and right (C18, E18) follow the pattern =SUM(D7:D17). Today it gives 78.882152336; with the pattern it would give 78.882152336.",
+     "fix": {
+      "cell": "Budget!D18",
+      "formula": "SUM(D7:D17)"
+     },
+     "cells": [
+      "Budget!D18"
+     ],
+     "impact": {
+      "outputsChanged": {
+       "totalUseOfFunds": 0,
+       "debt": 0,
+       "bankNoi": 0,
+       "borrowerNoi": 0,
+       "bankDcr": 0,
+       "borrowerDcr": 0,
+       "cashEquity": 0,
+       "interestCoverage": 0
+      },
+      "example": null,
+      "cases": 1000
+     },
+     "verdict": "intentional",
+     "title": "Total per-area cost uses total divided",
+     "why": "Budget!D18 =+B18/Stabilized!$E$10 gives the same 78.88 as summing the column, so the total is correct.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    },
+    {
+     "id": "ref-to-blank:Breakeven!E15",
+     "kind": "ref-to-blank",
+     "cell": "Breakeven!E15",
+     "severity": "risk",
+     "evidence": "Breakeven!E15 (=+B15/Stabilized!$E$10) uses Breakeven!B15, which is empty, so it counts as 0. If a value was meant to go there, the result is wrong. The same pattern repeats in 1 more cell(s): Breakeven!I15.",
+     "cells": [
+      "Breakeven!E15",
+      "Breakeven!I15"
+     ],
+     "verdict": "intentional",
+     "title": "Blank spacer row in breakeven table",
+     "why": "Breakeven!E15 points to an empty B15 in the EXPENSES header row, so showing 0 is expected and affects no total.",
+     "triaged": true,
+     "triageModel": "claude-sonnet-5-5"
+    }
+   ],
+   "status": "proved",
+   "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+   "diff": {
+    "against": 1,
+    "total": 2000,
+    "changedShare": 0.999,
+    "perOutput": {
+     "bankDcr": {
+      "changedShare": 0.999,
+      "meanDelta": -0.08538027918652624,
+      "maxDelta": -2.7463425397000005
+     },
+     "borrowerDcr": {
+      "changedShare": 0.999,
+      "meanDelta": -0.08806590265973725,
+      "maxDelta": 3.4488475538000003
+     }
+    },
+    "segments": [
+     {
+      "input": "landCost",
+      "range": [
+       642102.79,
+       1121670
+      ],
+      "changedShare": 1,
+      "cases": 307
+     },
+     {
+      "input": "landCost",
+      "range": [
+       1121670,
+       1706940.09
+      ],
+      "changedShare": 1,
+      "cases": 493
+     },
+     {
+      "input": "landCost",
+      "range": [
+       1706940.09,
+       2339027.13
+      ],
+      "changedShare": 1,
+      "cases": 400
+     },
+     {
+      "input": "landCost",
+      "range": [
+       2339027.13,
+       3000000
+      ],
+      "changedShare": 1,
+      "cases": 401
+     },
+     {
+      "input": "improvementsCost",
+      "range": [
+       418487,
+       718062.66
+      ],
+      "changedShare": 1,
+      "cases": 400
+     }
+    ],
+    "headline": "DCR (Bank) changed for 100% of cases (average change -0.08538).",
+    "inputsAdded": [
+     "units2BR25BAType1",
+     "bankRent2BRSmall",
+     "bankRent2BR",
+     "bankRent3BR",
+     "borrowerRent2BRSmall",
+     "borrowerRent2BR",
+     "borrowerRent3BR",
+     "bankOtherIncome",
+     "borrowerOtherIncome",
+     "breakevenRateBank",
+     "breakevenRateBorrower",
+     "breakevenAmortizationBank",
+     "breakevenAmortizationBorrower"
+    ],
+    "inputsRemoved": [
+     "deferredOverheadProfit",
+     "units2BrSmall",
+     "bankRent2BrSmall",
+     "bankRent2Br",
+     "bankRent3Br",
+     "borrowerRent2BrSmall",
+     "borrowerRent2Br",
+     "borrowerRent3Br",
+     "otherIncome",
+     "stabilizedPhantomRate",
+     "stabilizedAmortization"
+    ],
+    "outputsAdded": [
+     "totalUseOfFunds",
+     "debt",
+     "bankNoi",
+     "borrowerNoi",
+     "cashEquity",
+     "interestCoverage"
+    ],
+    "outputsRemoved": [
+     "bankTotalFunding",
+     "borrowerTotalFunding",
+     "equityShare",
+     "bankSurplus",
+     "bankBreakevenUnits",
+     "totalFundings"
+    ],
+    "ms": 3068
+   },
+   "calls": [
+    {
+     "stage": "understand",
+     "model": "claude-sonnet-5-5",
+     "ms": 22706,
+     "usd": 0.073288,
+     "inputTokens": 16149,
+     "outputTokens": 4082,
+     "replayed": false
+    },
+    {
+     "stage": "translate",
+     "model": "claude-sonnet-5-5",
+     "ms": 16449,
+     "usd": 0.046226,
+     "inputTokens": 9468,
+     "outputTokens": 2711,
+     "replayed": false
+    },
+    {
+     "stage": "repair",
+     "model": "claude-sonnet-5-5",
+     "ms": 18117,
+     "usd": 0.055734,
+     "inputTokens": 13158,
+     "outputTokens": 2924,
+     "replayed": false
+    },
+    {
+     "stage": "explain",
+     "model": "claude-sonnet-5-5",
+     "ms": 8812,
+     "usd": 0.027932,
+     "inputTokens": 8152,
+     "outputTokens": 1154,
+     "replayed": false
+    }
+   ]
+  }
+ ],
+ "savedAt": "2026-12-02T10:46:29.347Z",
+ "featured": 2
+}

@@ -1,0 +1,530 @@
+{
+ "toolId": "lindy-donoho-22186-socalintcalc",
+ "version": 1,
+ "createdAt": "2026-12-02T10:45:23.553Z",
+ "source": "saved",
+ "claudeMode": "live",
+ "models": {
+  "understand": "claude-sonnet-5-5",
+  "translate": "claude-sonnet-5-5",
+  "repair": "claude-sonnet-5-5",
+  "triage": "claude-sonnet-5-5"
+ },
+ "cost": {
+  "usd": 0.118102,
+  "inputTokens": 23962,
+  "outputTokens": 6974,
+  "cacheReadTokens": 4378,
+  "cacheWriteTokens": 0,
+  "calls": 3
+ },
+ "timing": {
+  "totalMs": 134095,
+  "stages": {
+   "parse": 18,
+   "graph": 181,
+   "understand": 66880,
+   "prepare": 1116,
+   "translate": 30721,
+   "prove": 11401,
+   "audit": 7421,
+   "explain": 16355
+  },
+  "claudeMs": 113916
+ },
+ "workbookMeta": {
+  "fileName": "lindy_donoho__22186__SoCalIntCalc.xlsx",
+  "format": "xlsx",
+  "sheets": [
+   {
+    "name": "Revised Offer",
+    "ref": "A1:H20",
+    "cells": 36,
+    "formulas": 10
+   },
+   {
+    "name": "Calculations",
+    "ref": "A1:J140",
+    "cells": 508,
+    "formulas": 194
+   }
+  ],
+  "formulaCells": 204,
+  "flags": {
+   "macros": false,
+   "externalLinks": [],
+   "hiddenSheets": [],
+   "noFormulas": false
+  },
+  "warnings": []
+ },
+ "spec": {
+  "title": "SoCal Interest Calculator and Settlement Offer",
+  "summary": "Calculates the interest owed on disputed monthly revenue amounts (Nov 1996 - Oct 2001) and splits the totals into what SoCal pays and what TW gives up under the proposed settlement. It is used by the party negotiating the settlement.",
+  "inputs": [
+   {
+    "cell": "Calculations!B4",
+    "name": "disputedAmountNov1996",
+    "label": "Amount in Dispute (Nov 1996)",
+    "kind": "number",
+    "value": 35639.58,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "Calculations!B5",
+    "name": "disputedAmountNov1996b",
+    "label": "Amount in Dispute (Nov 1996, second entry)",
+    "kind": "number",
+    "value": 2982.09,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "Calculations!D5",
+    "name": "interestRateNov1996",
+    "label": "Interest Rate (Nov 1996)",
+    "kind": "percent",
+    "value": 0.0068,
+    "unit": "% per month",
+    "min": 0,
+    "max": 0.02
+   },
+   {
+    "cell": "Calculations!B85",
+    "name": "disputedAmountJul2000",
+    "label": "Amount in Dispute (Jul 2000)",
+    "kind": "number",
+    "value": 45280.4,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "Calculations!D85",
+    "name": "interestRateJul2000",
+    "label": "Interest Rate (Jul 2000)",
+    "kind": "percent",
+    "value": 0.0076,
+    "unit": "% per month",
+    "min": 0,
+    "max": 0.02
+   },
+   {
+    "cell": "Calculations!B86",
+    "name": "disputedAmountAug2000",
+    "label": "Amount in Dispute (Aug 2000)",
+    "kind": "number",
+    "value": 45027.46,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "Calculations!G86",
+    "name": "interestRateAug2000Offer",
+    "label": "Interest Rate for offer (Aug 2000)",
+    "kind": "percent",
+    "value": 0.0076,
+    "unit": "% per month",
+    "min": 0,
+    "max": 0.02
+   },
+   {
+    "cell": "Calculations!B94",
+    "name": "disputedAmountFeb2001",
+    "label": "Amount in Dispute (Feb 2001)",
+    "kind": "number",
+    "value": 44931.54,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   },
+   {
+    "cell": "Calculations!G94",
+    "name": "interestRateFeb2001Offer",
+    "label": "Interest Rate for offer (Feb 2001)",
+    "kind": "percent",
+    "value": 0.0073,
+    "unit": "% per month",
+    "min": 0,
+    "max": 0.02
+   },
+   {
+    "cell": "Revised Offer!E7",
+    "name": "socalPaysInterestAugJan",
+    "label": "SoCal pays: Aug 2000 - Jan 2001 Interest",
+    "kind": "number",
+    "value": 51696.85,
+    "unit": "USD",
+    "min": 0,
+    "max": 100000
+   }
+  ],
+  "outputs": [
+   {
+    "cell": "Revised Offer!E11",
+    "name": "socalPaysTotal",
+    "label": "Total SoCal Pays",
+    "unit": "USD"
+   },
+   {
+    "cell": "Revised Offer!F11",
+    "name": "twGivesUpTotal",
+    "label": "Total TW Gives Up",
+    "unit": "USD"
+   },
+   {
+    "cell": "Revised Offer!D11",
+    "name": "totalInDispute",
+    "label": "Total Amount in Dispute",
+    "unit": "USD"
+   },
+   {
+    "cell": "Calculations!E131",
+    "name": "socalPaysRevisedTotal",
+    "label": "SoCal Pays (revised offer)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Calculations!F131",
+    "name": "twGivesUpRevisedTotal",
+    "label": "TW Gives Up (revised offer)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Calculations!E119",
+    "name": "socalPaysSplit5050",
+    "label": "SoCal Pays (50/50 split option)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Calculations!G119",
+    "name": "socalPaysSixMonths",
+    "label": "SoCal Pays (6 months back option)",
+    "unit": "USD"
+   },
+   {
+    "cell": "Calculations!B106",
+    "name": "twelveMonthAverage",
+    "label": "12 Month Average",
+    "unit": "USD"
+   }
+  ],
+  "blocks": [
+   {
+    "title": "Cumulative balance and interest, Nov 1996 - Jan 2001",
+    "cells": [
+     "Calculations!B4:B91",
+     "Calculations!C5:C91",
+     "Calculations!D5:D91",
+     "Calculations!E5:E91",
+     "Calculations!E92"
+    ],
+    "explanation": "Monthly disputed amounts accumulate in column C and each month's interest is the running balance times that month's rate (column D). Cell B92 totals the revenue and E92 the interest."
+   },
+   {
+    "title": "Interest for the offer, Aug 2000 - Jan 2001",
+    "cells": [
+     "Calculations!F85:F91",
+     "Calculations!G86:G91",
+     "Calculations!H86:H91",
+     "Calculations!H92"
+    ],
+    "explanation": "Starts from 50% of principal through July 2000 (F85), adds each month's revenue and applies the offer rate to get interest for Aug 2000 - Jan 2001 (H92)."
+   },
+   {
+    "title": "Feb - Oct 2001 revenue and interest",
+    "cells": [
+     "Calculations!B94:B102",
+     "Calculations!C94:C101",
+     "Calculations!E94:E101",
+     "Calculations!F94:F102",
+     "Calculations!H94:H102",
+     "Calculations!B103",
+     "Calculations!E103",
+     "Calculations!H103"
+    ],
+    "explanation": "Adds the later months' revenue to the running balances and computes interest on them. Totals are in B103, E103 and H103."
+   },
+   {
+    "title": "12-month average",
+    "cells": [
+     "Calculations!B105",
+     "Calculations!E105",
+     "Calculations!B106"
+    ],
+    "explanation": "Sums the last twelve months' revenue and divides by 12 for the monthly average (B106). E105 is total interest across both periods."
+   },
+   {
+    "title": "Settlement options",
+    "cells": [
+     "Calculations!D114:H117",
+     "Calculations!D119:H119"
+    ],
+    "explanation": "Compares two options without interest: splitting the retroactive amount 50/50, or SoCal paying 6 months back. Shows SoCal Pays and TW Gives Up in each case."
+   },
+   {
+    "title": "Revised settlement offer",
+    "cells": [
+     "Calculations!D124:F129",
+     "Calculations!D131:F131",
+     "Revised Offer!D4:F9",
+     "Revised Offer!D11:F11"
+    ],
+    "explanation": "SoCal pays half of revenue before 6 months back, all revenue since, and interest for the recent periods. TW waives the rest. The Revised Offer sheet restates this with typed amounts."
+   }
+  ]
+ },
+ "specWarnings": [],
+ "program": "function calculate(input) {\n  // Calculations!B4:B85 groups: [amounts summed into column C, rate in column D]\n  const groups = [\n    [[input.disputedAmountNov1996, input.disputedAmountNov1996b], input.interestRateNov1996],\n    [[715.66, 3825, 20698.23, 13857.65], 0.007],\n    [[4743, 76.5, 18968.72, 17683.44], 0.007],\n    [[27990.81, 9515.91], 0.0063],\n    [[32973.72, 8091.81], 0.007],\n    [[36480.35, 4202.04], 0.0068],\n    [[37603.4, 2341.81], 0.007],\n    [[36191.27, 1885.71], 0.0069],\n    [[29958.14, 11129.83], 0.0072],\n    [[24571.34, 17143.64], 0.0072],\n    [[17171.28, 21795.76], 0.0069],\n    [[36283.46, 6563.28], 0.0072],\n    [[28201.34, 9456.983], 0.007],\n    [[17504.03, 9486.32], 0.0072],\n    [[34788.56, 4528.66], 0.0072],\n    [[18491.87, 18751.11], 0.0065],\n    [[33086.5, 6998.83], 0.0072],\n    [[38017.62, 1430.49, 406.83], 0.007],\n    [[38659.06, 2027.07], 0.0072],\n    [[36269.4, 1713.72, 618.51], 0.007],\n    [[20480.09, 20906.94], 0.0072],\n    [[36591.82, 3216.71], 0.0072],\n    [[32274.69, 6497.35], 0.007],\n    [[34225.15, 1849.78], 0.0072],\n    [[39147.4], 0.007],\n    [[42354.03], 0.0072],\n    [[43185.33], 0.0069],\n    [[39097.37], 0.0063],\n    [[41489.31, 2002.5], 0.0069],\n    [[49039.05, 115.31], 0.0064],\n    [[48265.27, 130.97, 174.62, 600], 0.0066],\n    [[42416.78], 0.0064],\n    [[44132.91], 0.0066],\n    [[43640.36], 0.0066],\n    [[42416.65], 0.0064],\n    [[44319.95], 0.0068],\n    [[45699.42], 0.0065],\n    [[47310.94], 0.0068],\n    [[47018.51, 320], 0.007],\n    [[44084.48, 200], 0.0066],\n    [[51828.25], 0.007],\n    [[40635.95], 0.007],\n    [[46607.72], 0.0073],\n    [[43796.64], 0.007],\n    [[input.disputedAmountJul2000], input.interestRateJul2000]\n  ];\n  // Calculations!C5:C85, E5:E85 cumulative balance and interest through Jul 2000\n  let balance = 0;\n  let interestToJul2000 = 0;\n  let principalSum = 0;\n  groups.forEach((g, i) => {\n    const s = xl.sum(g[0]);\n    balance = i === 0 ? (g[0][1] + g[0][0]) : s + balance;\n    interestToJul2000 += balance * g[1];\n    principalSum += s;\n  });\n  const c85 = balance; // Calculations!C85\n  // Calculations!B86:B91, D86:D91 Aug 2000 - Jan 2001\n  const augAmts = [input.disputedAmountAug2000, 42450.18, 43792.73, 48689.7, 50241.81, 49987.46];\n  const augRates = [0.0076, 0.0074, 0.0081, 0.0078, 0.0081, 0.0081];\n  let bal = c85;\n  let augJanInterest = 0; // Calculations!D127 = SUM(E86:E91)\n  augAmts.forEach((a, i) => {\n    bal = bal + a;\n    augJanInterest += bal * augRates[i];\n  });\n  const augJanRevenue = xl.sum(augAmts); // Calculations!D126 / G114\n  const b92 = principalSum + augJanRevenue; // Calculations!B92\n  // Calculations!F85 half of principal through Jul 2000\n  let f = principalSum / 2;\n  // Calculations!F86:H91 offer interest Aug 2000 - Jan 2001\n  const offerRates = [input.interestRateAug2000Offer, 0.0074, 0.0081, 0.0078, 0.0081, 0.0081];\n  let h92 = 0;\n  augAmts.forEach((a, i) => {\n    f = f + a;\n    h92 += f * offerRates[i];\n  });\n  // Calculations!B94:B102, G94:G102 Feb - Oct 2001\n  const febAmts = [input.disputedAmountFeb2001, 49623.5, 47715.96, 48145.57, 48653.71, 50013.5, 49723.05, 47737.68, 50268.16];\n  const febRates = [input.interestRateFeb2001Offer, 0.0081, 0.0074, 0.0076, 0.0074, 0.0066, 0.0066, 0.0064, 0.0058];\n  let h103 = 0;\n  febAmts.forEach((a, i) => {\n    f = f + a;\n    h103 += f * febRates[i];\n  });\n  const b103 = xl.sum(febAmts); // Calculations!B103\n  // Calculations!B105:B106 12 month average\n  const b105 = b103 + (augAmts[3] + augAmts[4] + augAmts[5]);\n  const twelveMonthAverage = b105 / 12;\n  // Calculations!E119 50/50 split option\n  const socalPaysSplit5050 = b92 / 2 + b103;\n  // Calculations!G119 six months back option\n  const socalPaysSixMonths = augJanRevenue + b103;\n  // Calculations!E131 / F131 revised offer\n  const socalPaysRevisedTotal = c85 / 2 + augJanRevenue + h92 + b103 + h103;\n  const twGivesUpRevisedTotal = c85 / 2 + interestToJul2000 + (augJanInterest - h92);\n  // Revised Offer!D4:F11 typed amounts\n  const d4 = 1872872.98, d5 = 286959.96, d6 = 280189.34, d7 = 95803.01, d8 = 436812.67, d9 = 91405.22;\n  const e7 = input.socalPaysInterestAugJan; // Revised Offer!E7\n  const totalInDispute = d4 + d5 + d6 + d7 + d8 + d9; // Revised Offer!D11\n  const socalPaysTotal = d4 / 2 + d6 + e7 + d8 + d9; // Revised Offer!E11\n  const twGivesUpTotal = d4 / 2 + d5 + (d7 - e7); // Revised Offer!F11\n  return { socalPaysTotal, twGivesUpTotal, totalInDispute, socalPaysRevisedTotal, twGivesUpRevisedTotal, socalPaysSplit5050, socalPaysSixMonths, twelveMonthAverage };\n}",
+ "programNotes": "The Revised Offer sheet uses typed constants (only E7 is an input), so it does not track the Calculations sheet. The 12-month average sums Feb-Oct 2001 plus only Nov 2000-Jan 2001 (B89:B91), which is 12 months, and the offer interest in H92 uses 50% principal as its base.",
+ "firstDraftProgram": "function calculate(input) {\n  // Calculations!B4:B85 groups: [amounts summed into column C, rate in column D]\n  const groups = [\n    [[input.disputedAmountNov1996, input.disputedAmountNov1996b], input.interestRateNov1996],\n    [[715.66, 3825, 20698.23, 13857.65], 0.007],\n    [[4743, 76.5, 18968.72, 17683.44], 0.007],\n    [[27990.81, 9515.91], 0.0063],\n    [[32973.72, 8091.81], 0.007],\n    [[36480.35, 4202.04], 0.0068],\n    [[37603.4, 2341.81], 0.007],\n    [[36191.27, 1885.71], 0.0069],\n    [[29958.14, 11129.83], 0.0072],\n    [[24571.34, 17143.64], 0.0072],\n    [[17171.28, 21795.76], 0.0069],\n    [[36283.46, 6563.28], 0.0072],\n    [[28201.34, 9456.983], 0.007],\n    [[17504.03, 9486.32], 0.0072],\n    [[34788.56, 4528.66], 0.0072],\n    [[18491.87, 18751.11], 0.0065],\n    [[33086.5, 6998.83], 0.0072],\n    [[38017.62, 1430.49, 406.83], 0.007],\n    [[38659.06, 2027.07], 0.0072],\n    [[36269.4, 1713.72, 618.51], 0.007],\n    [[20480.09, 20906.94], 0.0072],\n    [[36591.82, 3216.71], 0.0072],\n    [[32274.69, 6497.35], 0.007],\n    [[34225.15, 1849.78], 0.0072],\n    [[39147.4], 0.007],\n    [[42354.03], 0.0072],\n    [[43185.33], 0.0069],\n    [[39097.37], 0.0063],\n    [[41489.31, 2002.5], 0.0069],\n    [[49039.05, 115.31], 0.0064],\n    [[48265.27, 130.97, 174.62, 600], 0.0066],\n    [[42416.78], 0.0064],\n    [[44132.91], 0.0066],\n    [[43640.36], 0.0066],\n    [[42416.65], 0.0064],\n    [[44319.95], 0.0068],\n    [[45699.42], 0.0065],\n    [[47310.94], 0.0068],\n    [[47018.51, 320], 0.007],\n    [[44084.48, 200], 0.0066],\n    [[51828.25], 0.007],\n    [[40635.95], 0.007],\n    [[46607.72], 0.0073],\n    [[43796.64], 0.007],\n    [[input.disputedAmountJul2000], input.interestRateJul2000]\n  ];\n  // Calculations!C5:C85, E5:E85 cumulative balance and interest through Jul 2000\n  let balance = 0;\n  let interestToJul2000 = 0;\n  let principalSum = 0;\n  groups.forEach((g, i) => {\n    const s = xl.sum(g[0]);\n    balance = i === 0 ? (g[0][1] + g[0][0]) : s + balance;\n    interestToJul2000 += balance * g[1];\n    principalSum += s;\n  });\n  const c85 = balance; // Calculations!C85\n  // Calculations!B86:B91, D86:D91 Aug 2000 - Jan 2001\n  const augAmts = [input.disputedAmountAug2000, 42450.18, 43792.73, 48689.7, 50241.81, 49987.46];\n  const augRates = [0.0076, 0.0074, 0.0081, 0.0078, 0.0081, 0.0081];\n  let bal = c85;\n  let augJanInterest = 0; // Calculations!D127 = SUM(E86:E91)\n  augAmts.forEach((a, i) => {\n    bal = bal + a;\n    augJanInterest += bal * augRates[i];\n  });\n  const augJanRevenue = xl.sum(augAmts); // Calculations!D126 / G114\n  const b92 = principalSum + augJanRevenue; // Calculations!B92\n  // Calculations!F85 half of principal through Jul 2000\n  let f = principalSum / 2;\n  // Calculations!F86:H91 offer interest Aug 2000 - Jan 2001\n  const offerRates = [input.interestRateAug2000Offer, 0.0074, 0.0081, 0.0078, 0.0081, 0.0081];\n  let h92 = 0;\n  augAmts.forEach((a, i) => {\n    f = f + a;\n    h92 += f * offerRates[i];\n  });\n  // Calculations!B94:B102, G94:G102 Feb - Oct 2001\n  const febAmts = [input.disputedAmountFeb2001, 49623.5, 47715.96, 48145.57, 48653.71, 50013.5, 49723.05, 47737.68, 50268.16];\n  const febRates = [input.interestRateFeb2001Offer, 0.0081, 0.0074, 0.0076, 0.0074, 0.0066, 0.0066, 0.0064, 0.0058];\n  let h103 = 0;\n  febAmts.forEach((a, i) => {\n    f = f + a;\n    h103 += f * febRates[i];\n  });\n  const b103 = xl.sum(febAmts); // Calculations!B103\n  // Calculations!B105:B106 12 month average\n  const b105 = b103 + (augAmts[3] + augAmts[4] + augAmts[5]);\n  const twelveMonthAverage = b105 / 12;\n  // Calculations!E119 50/50 split option\n  const socalPaysSplit5050 = b92 / 2 + b103;\n  // Calculations!G119 six months back option\n  const socalPaysSixMonths = augJanRevenue + b103;\n  // Calculations!E131 / F131 revised offer\n  const socalPaysRevisedTotal = c85 / 2 + augJanRevenue + h92 + b103 + h103;\n  const twGivesUpRevisedTotal = c85 / 2 + interestToJul2000 + (augJanInterest - h92);\n  // Revised Offer!D4:F11 typed amounts\n  const d4 = 1872872.98, d5 = 286959.96, d6 = 280189.34, d7 = 95803.01, d8 = 436812.67, d9 = 91405.22;\n  const e7 = input.socalPaysInterestAugJan; // Revised Offer!E7\n  const totalInDispute = d4 + d5 + d6 + d7 + d8 + d9; // Revised Offer!D11\n  const socalPaysTotal = d4 / 2 + d6 + e7 + d8 + d9; // Revised Offer!E11\n  const twGivesUpTotal = d4 / 2 + d5 + (d7 - e7); // Revised Offer!F11\n  return { socalPaysTotal, twGivesUpTotal, totalInDispute, socalPaysRevisedTotal, twGivesUpRevisedTotal, socalPaysSplit5050, socalPaysSixMonths, twelveMonthAverage };\n}",
+ "rounds": [
+  {
+   "round": 0,
+   "matched": 10000,
+   "total": 10000,
+   "note": "First draft (one prompt)"
+  }
+ ],
+ "proof": {
+  "total": 10000,
+  "matched": 10000,
+  "mismatched": 0,
+  "unsupported": 0,
+  "cases": [],
+  "tolerance": {
+   "abs": 0.000001,
+   "rel": 1e-9
+  },
+  "perOutput": {
+   "socalPaysTotal": 0,
+   "twGivesUpTotal": 0,
+   "totalInDispute": 0,
+   "socalPaysRevisedTotal": 0,
+   "twGivesUpRevisedTotal": 0,
+   "socalPaysSplit5050": 0,
+   "socalPaysSixMonths": 0,
+   "twelveMonthAverage": 0
+  },
+  "byKind": {
+   "observed": {
+    "total": 1,
+    "mismatched": 0
+   },
+   "edge": {
+    "total": 38,
+    "mismatched": 0
+   },
+   "random": {
+    "total": 9961,
+    "mismatched": 0
+   }
+  },
+  "unsupportedFunctions": [],
+  "ms": 11340
+ },
+ "issues": [
+  {
+   "id": "inconsistent-formula:Calculations!C94",
+   "kind": "inconsistent-formula",
+   "cell": "Calculations!C94",
+   "severity": "money",
+   "evidence": "Calculations!C94 has =+B94+C91, but the cells above and below (C93, C95) follow the pattern =+C93+B94. Today it gives 2197993.863; with the pattern it would give 44931.54.",
+   "fix": {
+    "cell": "Calculations!C94",
+    "formula": "+C93+B94"
+   },
+   "cells": [
+    "Calculations!C94"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "socalPaysTotal": 0,
+     "twGivesUpTotal": 0,
+     "totalInDispute": 0,
+     "socalPaysRevisedTotal": 0,
+     "twGivesUpRevisedTotal": 0,
+     "socalPaysSplit5050": 0,
+     "socalPaysSixMonths": 0,
+     "twelveMonthAverage": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "error",
+   "title": "Running balance skips rows, breaks its chain",
+   "why": "Calculations!C94 adds B94 to C91 instead of C93, so the running balance jumps over the retro-billing rows and interest in E94 builds on a possibly wrong base.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Calculations!F94",
+   "kind": "inconsistent-formula",
+   "cell": "Calculations!F94",
+   "severity": "money",
+   "evidence": "Calculations!F94 has =F91+B94, but the cells above and below (F93, F95) follow the pattern =F93+B94. Today it gives 1261557.3715; with the pattern it would give 44931.54.",
+   "fix": {
+    "cell": "Calculations!F94",
+    "formula": "F93+B94"
+   },
+   "cells": [
+    "Calculations!F94"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "socalPaysTotal": 0,
+     "twGivesUpTotal": 0,
+     "totalInDispute": 0,
+     "socalPaysRevisedTotal": 1,
+     "twGivesUpRevisedTotal": 0,
+     "socalPaysSplit5050": 0,
+     "socalPaysSixMonths": 0,
+     "twelveMonthAverage": 0
+    },
+    "example": {
+     "inputs": {
+      "disputedAmountNov1996": 35639.58,
+      "disputedAmountNov1996b": 2982.09,
+      "interestRateNov1996": 0.0068,
+      "disputedAmountJul2000": 45280.4,
+      "interestRateJul2000": 0.0076,
+      "disputedAmountAug2000": 45027.46,
+      "interestRateAug2000Offer": 0.0076,
+      "disputedAmountFeb2001": 44931.54,
+      "interestRateFeb2001Offer": 0.0073,
+      "socalPaysInterestAugJan": 51696.85
+     },
+     "output": "socalPaysRevisedTotal",
+     "before": 1796540.5673,
+     "after": 1719649.8148
+    },
+    "cases": 1000
+   },
+   "verdict": "check",
+   "title": "Second running balance also skips a row",
+   "why": "Calculations!F94 builds on F91 rather than F93, the same pattern as C94, so it may be deliberate for the retro billing but a person should confirm it.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "intentional": [
+  {
+   "id": "hardcoded-in-formula-run:Revised Offer!E7",
+   "kind": "hardcoded-in-formula-run",
+   "cell": "Revised Offer!E7",
+   "severity": "money",
+   "evidence": "Revised Offer!E7 holds the typed number 51696.85, while the cells above and below (E6, E8) calculate it with a formula. The same formula here (=D7) would give 95803.01.",
+   "fix": {
+    "cell": "Revised Offer!E7",
+    "formula": "D7"
+   },
+   "cells": [
+    "Revised Offer!E7"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "socalPaysTotal": 0,
+     "twGivesUpTotal": 0,
+     "totalInDispute": 0,
+     "socalPaysRevisedTotal": 0,
+     "twGivesUpRevisedTotal": 0,
+     "socalPaysSplit5050": 0,
+     "socalPaysSixMonths": 0,
+     "twelveMonthAverage": 0
+    },
+    "example": null,
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Typed SoCal interest matches revised-offer calculation",
+   "why": "Revised Offer!E7 holds 51696.85, which matches the Calculations!E127 value of the alternate-interest calculation (H92), so it is a deliberate offer figure rather than a full =D7 payment.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  },
+  {
+   "id": "inconsistent-formula:Calculations!E127",
+   "kind": "inconsistent-formula",
+   "cell": "Calculations!E127",
+   "severity": "money",
+   "evidence": "Calculations!E127 has =H92, but the cells above and below (E126, E128) follow the pattern =D127. Today it gives 51696.849407; with the pattern it would give 95803.008156.",
+   "fix": {
+    "cell": "Calculations!E127",
+    "formula": "D127"
+   },
+   "cells": [
+    "Calculations!E127"
+   ],
+   "impact": {
+    "outputsChanged": {
+     "socalPaysTotal": 0,
+     "twGivesUpTotal": 0,
+     "totalInDispute": 0,
+     "socalPaysRevisedTotal": 1,
+     "twGivesUpRevisedTotal": 1,
+     "socalPaysSplit5050": 0,
+     "socalPaysSixMonths": 0,
+     "twelveMonthAverage": 0
+    },
+    "example": {
+     "inputs": {
+      "disputedAmountNov1996": 35639.58,
+      "disputedAmountNov1996b": 2982.09,
+      "interestRateNov1996": 0.0068,
+      "disputedAmountJul2000": 45280.4,
+      "interestRateJul2000": 0.0076,
+      "disputedAmountAug2000": 45027.46,
+      "interestRateAug2000Offer": 0.0076,
+      "disputedAmountFeb2001": 44931.54,
+      "interestRateFeb2001Offer": 0.0073,
+      "socalPaysInterestAugJan": 51696.85
+     },
+     "output": "socalPaysRevisedTotal",
+     "before": 1796540.5673,
+     "after": 1840646.7261
+    },
+    "cases": 1000
+   },
+   "verdict": "intentional",
+   "title": "Revised offer uses reduced interest on purpose",
+   "why": "Calculations!E127 pulls the lower interest total from H92 instead of the full D127, which reads as the deliberate revised offer, and it splits what TW gives up in F127.",
+   "triaged": true,
+   "triageModel": "claude-sonnet-5-5"
+  }
+ ],
+ "status": "proved",
+ "statusLine": "Proved: matches the sheet on all 10,000 inputs.",
+ "calls": [
+  {
+   "stage": "understand",
+   "model": "claude-sonnet-5-5",
+   "ms": 66878,
+   "usd": 0.041754,
+   "inputTokens": 10187,
+   "outputTokens": 2121,
+   "replayed": false
+  },
+  {
+   "stage": "translate",
+   "model": "claude-sonnet-5-5",
+   "ms": 30686,
+   "usd": 0.064454,
+   "inputTokens": 10202,
+   "outputTokens": 4387,
+   "replayed": false
+  },
+  {
+   "stage": "explain",
+   "model": "claude-sonnet-5-5",
+   "ms": 16352,
+   "usd": 0.011894,
+   "inputTokens": 3573,
+   "outputTokens": 466,
+   "replayed": false
+  }
+ ],
+ "savedAt": "2026-12-02T10:45:23.555Z"
+}

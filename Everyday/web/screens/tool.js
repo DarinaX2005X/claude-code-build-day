@@ -134,10 +134,10 @@ export function mountUploader(slot, { toolId, navigate, text = 'Upload a new ver
 
 /* ---------- issues ---------- */
 const SEV = { money: ['sev--money', 'Money'], risk: ['sev--risk', 'Risk'], info: ['sev--info', 'Note'] };
-const verdictOf = (i) => i.verdict || (i.severity === 'money' ? 'error' : 'check');
+const verdictOf = (i) => (VERDICT_ORDER[i.verdict] != null ? i.verdict : 'check');
 const VERDICT_ORDER = { error: 0, check: 1, intentional: 2 };
 const SEV_ORDER = { money: 0, risk: 1, info: 2 };
-const VERDICT_WORD = { error: 'Error', check: 'Check', intentional: 'Intentional' };
+const VERDICT_WORD = { error: 'Error', check: 'Check by hand', intentional: 'Intentional' };
 
 function impactLine(i, spec) {
   const by = i.impact?.outputsChanged;
@@ -160,11 +160,11 @@ function issueCard(i, spec) {
   const v = verdictOf(i);
   const card = h('article', 'card issue tr-issue'); card.dataset.verdict = v;
   const head = h('div', 'issue__head');
-  const [sc, sw] = SEV[i.severity] || SEV.info;
-  const sev = h('span', `sev ${sc}`); sev.append(icon('i-alert'), sw);
-  head.append(sev, h('span', 'tr-verdict', VERDICT_WORD[v] || 'Check'), cellRef(i.cell, { miss: v === 'error' }));
+  const vc = h('span', `sev ${v === 'error' ? 'sev--money' : v === 'check' ? 'sev--risk' : 'sev--info'}`); vc.append(icon(v === 'error' ? 'i-alert' : v === 'check' ? 'i-info' : 'i-check'), VERDICT_WORD[v]);
+  head.append(vc, cellRef(i.cell, { miss: v === 'error' }));
   card.append(head);
-  card.append(h('p', 'issue__text', clean(i.why || i.title || i.evidence)));
+  if (i.title) card.append(h('p', 'issue__title', clean(i.title)));
+  card.append(h('p', 'issue__text', clean(i.why || i.evidence || i.title)));
   if (i.fix?.formula) {
     const fx = h('div', 'issue__fix'); const ins = h('ins', null, `=${String(i.fix.formula).replace(/^=/, '')}`);
     fx.append(h('span', 'tr-fixlabel', `Suggested for ${String(i.fix.cell || i.cell).split('!').pop()}`), ins);
@@ -347,7 +347,8 @@ export function mount(root, { params, query, navigate }) {
     page.append(upRow);
 
     /* jump row */
-    const issues = (run.issues || []).slice().sort((a, b) => (VERDICT_ORDER[verdictOf(a)] - VERDICT_ORDER[verdictOf(b)]) || ((SEV_ORDER[a.severity] ?? 3) - (SEV_ORDER[b.severity] ?? 3)));
+    const seen = new Set();
+    const issues = [...(run.issues || []), ...(run.intentional || [])].filter((i) => { const k = i.id || `${i.kind}:${i.cell}`; if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => (VERDICT_ORDER[verdictOf(a)] - VERDICT_ORDER[verdictOf(b)]) || ((SEV_ORDER[a.severity] ?? 3) - (SEV_ORDER[b.severity] ?? 3)));
     const shown = issues.filter((i) => verdictOf(i) !== 'intentional');
     const folded = issues.filter((i) => verdictOf(i) === 'intentional');
     const sections = [];
