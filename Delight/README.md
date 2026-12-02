@@ -4,6 +4,8 @@ Thaw turns an arXiv paper into a living article. Claude reads the PDF with its f
 
 Built in one day at Claude Code Build Day Astana, Delight track, with Claude Code.
 
+**Demo film (1.5 min):** [video/thaw-demo.mp4](video/thaw-demo.mp4). It was made in code; the product screens in it are real captures, and the build shown is a replay of a saved run, labelled as such on screen.
+
 <p align="center"><img src="docs/readme/article.png" width="830" alt="Thaw article page for arXiv:2102.02916: Figure 4(a) as printed in the PDF on the left, the live rebuild on the right with the paper's points as open circles sitting on the live curve, and the pill 'Matches Figure 4(a) within 1.0%'."></p>
 
 <p align="center">

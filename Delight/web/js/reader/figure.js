@@ -83,7 +83,7 @@ export function mountFigure(fig, ctx) {
     <div class="figpair">
       <div class="figpane figpane--paper">
         <div class="figpane__label"><span>${esc(fig.paperLabel)} in the paper</span>${fig.page ? pageRef(ctx, fig.page) : ""}</div>
-        <div class="figpane__frame fig__paper">${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(`${fig.paperLabel} as printed in the paper. ${fig.caption || ""}`)}" decoding="async">` : ""}<p class="fig__missing t-small" hidden>The crop of the printed figure is missing.</p></div>
+        <div class="figpane__frame fig__paper">${imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(`${fig.paperLabel} as printed in the paper. ${fig.caption || ""}`)}" decoding="async" loading="lazy">` : ""}<p class="fig__missing t-small" hidden>The crop of the printed figure is missing.</p></div>
       </div>
       <div class="figpane figpane--live">
         <div class="figpane__label"><span>Live</span><span class="fig__state t-faint" aria-live="polite">At the paper's values</span></div>
@@ -132,11 +132,23 @@ export function mountFigure(fig, ctx) {
     cleanups.push(() => { img.removeEventListener("load", onLoad); img.removeEventListener("error", onErr); });
   }
 
-  const plot = createPlot(liveFrame, { axes: fig.axes, series: fig.series || [] });
-  plot.setDigitized(fig.digitized || {});
-  cleanups.push(() => plot.destroy());
+  // the chart is built when the figure nears the screen (see ensureStarted), so the text paints first
+  let plot = null;
+  const buildPlot = () => {
+    plot = createPlot(liveFrame, { axes: fig.axes, series: fig.series || [] });
+    plot.setDigitized(fig.digitized || {});
+    const legend = liveFrame.querySelector(".plot__legend");
+    on(legend, "pointerover", (e) => { const li = e.target.closest("li[data-key]"); plot.highlight(li ? li.dataset.key : null); });
+    on(legend, "pointerleave", () => plot.highlight(null));
+  };
+  cleanups.push(() => { if (plot) plot.destroy(); });
 
-  const sim = createSimulator(fig.code);
+  // the sandboxed simulator is created when the figure nears the screen, so the text paints first
+  let simInst = null;
+  const sim = {
+    run: (vals) => (simInst ||= createSimulator(fig.code)).run(vals),
+    destroy: () => { if (simInst) simInst.destroy(); simInst = null; },
+  };
   cleanups.push(() => sim.destroy());
   let paperResult = null;
   let alive = true;
@@ -217,20 +229,34 @@ export function mountFigure(fig, ctx) {
   });
   // a row of the check table focuses its curve in the live chart
   const table = $(".checks__table tbody");
-  on(table, "pointerover", (e) => { const tr = e.target.closest("tr[data-key]"); plot.highlight(tr ? tr.dataset.key : null); });
-  on(table, "pointerleave", () => plot.highlight(null));
-  const legend = liveFrame.querySelector(".plot__legend");
-  on(legend, "pointerover", (e) => { const li = e.target.closest("li[data-key]"); plot.highlight(li ? li.dataset.key : null); });
-  on(legend, "pointerleave", () => plot.highlight(null));
+  on(table, "pointerover", (e) => { const tr = e.target.closest("tr[data-key]"); plot?.highlight(tr ? tr.dataset.key : null); });
+  on(table, "pointerleave", () => plot?.highlight(null));
 
   // first draw: the paper's values (kept as the ghost), then the opening values if an author changed them
   syncState();
-  sim.run({ ...paperVals }).then((res) => {
+  const firstDraw = () => sim.run({ ...paperVals }).then((res) => {
     if (!alive || !res) return;
     paperResult = res;
     if (atPaper()) { plot.setLive(res, { asPaper: true }); plot.setGhost(null); }
     else rerun();
   }, (e) => { if (alive) showError(e.message); });
+  let started = false;
+  let io = null;
+  const ensureStarted = () => {
+    if (started || !alive) return;
+    started = true;
+    if (io) { io.disconnect(); io = null; }
+    buildPlot();
+    firstDraw();
+  };
+  const rawRun = sim.run;
+  // a slider moved before the figure came into view still has to work
+  sim.run = (vals) => { ensureStarted(); return rawRun(vals); };
+  if ("IntersectionObserver" in window) {
+    io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) ensureStarted(); }, { rootMargin: "600px 0px" });
+    io.observe(el);
+    cleanups.push(() => { if (io) io.disconnect(); io = null; });
+  } else ensureStarted();
 
   return {
     el,

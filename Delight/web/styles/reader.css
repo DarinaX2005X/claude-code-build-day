@@ -1,6 +1,10 @@
 /* Reader: the living article at /a/<slug>. Tokens only; builds on base.css and plot.css. */
 
 /* ---------- top bar ---------- */
+/* reserve the header's height so late-arriving mark and buttons do not push the article down */
+.reader-top { min-height: 72px; }
+.reader-top .wordmark svg, .reader-top [data-mark] { width: 30px; height: 30px; }
+.reader-top__tools { min-height: var(--control-h-sm); }
 .reader-top { display: grid; grid-template-columns: 1fr auto 1fr; }
 .reader-top .nav-back { justify-self: start; }
 .reader-top__mark { justify-self: center; }
@@ -14,6 +18,7 @@
 }
 
 #main { display: block; min-height: 60vh; outline: none; }
+body:has(#main[aria-busy="true"]) .foot { visibility: hidden; }
 #main[aria-busy="true"]:empty::before {
   content: "";
   display: block;
@@ -234,3 +239,4 @@ body[data-editing="true"] [data-field="md"] { white-space: pre-wrap; }
 .foot__line { font-size: 1.0625rem; line-height: 1.5; max-width: 40rem; color: var(--ink-2); }
 .fig__actions .btn { white-space: normal; text-align: center; line-height: 1.2; padding-block: var(--s-2); max-width: 100%; }
 body[data-editing="true"] .toasts { bottom: calc(var(--control-h) + var(--s-6)); }
+.fig-holder { min-height: 70vh; }
