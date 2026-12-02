@@ -106,20 +106,25 @@ prog = [[50, 57, 62, 65, 69], [46, 53, 58, 62, 65], [53, 60, 65, 69, 72], [48, 5
 roots = [38, 34, 41, 36]
 motif = [74, 77, 81, 79, 76]
 
+SH = round(ev['dur'] - 92, 3)  # v4: the hook got reading holds; everything after it moved by SH (a whole number of bars)
 def section(t):
-    if t < 10: return 'hook'
-    if t < 22: return 'problem'
-    if t < 41: return 'drop'
-    if t < 51.5: return 'check'
-    if t < 68: return 'reader'
-    if t < 75: return 'fail'
-    if t < 84: return 'cost'
+    if t < 10 + SH: return 'hook'
+    if t < 22 + SH: return 'problem'
+    if t < 41 + SH: return 'drop'
+    if t < 51.5 + SH: return 'check'
+    if t < 68 + SH: return 'reader'
+    if t < 75 + SH: return 'fail'
+    if t < 84 + SH: return 'cost'
     return 'end'
+def shaker(key, v=1.):  # pencil-on-paper grain, a 16th-note texture while the product works
+    d = .05; t = T(d); n = rng(key).standard_normal(len(t))
+    return bp(n, 2500, 8000) * np.minimum(1, t / .006) * np.exp(-t * 90) * v * .3
+walk = [0, 0, 7, 0, 12, 0, 10, 7]
 
-nbars = int(86 / BAR) + 1
+nbars = int((86 + SH) / BAR) + 1
 for b in range(nbars):
     t0 = b * BAR; sec = section(t0 + .01); ch = prog[b % 4]; root = roots[b % 4]
-    if t0 >= 86: break
+    if t0 >= 86 + SH: break
     # pads: everywhere except hook start, filter by section
     cut = {'hook': 900, 'problem': 1300, 'drop': 2400, 'check': 1100, 'reader': 3000, 'fail': 900, 'cost': 2600, 'end': 2000}[sec]
     pv = {'hook': .5, 'problem': .9, 'drop': .7, 'check': .6, 'reader': .7, 'fail': .9, 'cost': .7, 'end': .8}[sec]
@@ -130,7 +135,10 @@ for b in range(nbars):
             if k % 2 == 0: drums.add(kick(.95 if k % 4 == 0 else .7), tt)
             if k in (2, 6): drums.add(clap(('cl', b, k)), tt, .7)
             drums.add(hat(('h', b, k), .8 if k % 2 else .5, open_=(k == 7 and b % 2)), tt + (.012 if k % 2 else 0), 1, pan=.3)
-            if k % 2 == 0 or k == 7: bassb.add(bass(root + (12 if k == 7 else 0), BEAT * .9, .8), tt)
+            bassb.add(bass(root + walk[k], BEAT * .45, .8 if k % 2 == 0 else .6), tt)
+            for q in (0, 1):  # 16ths
+                drums.add(shaker(('sh', b, k, q), .9 if q else .5), tt + q * BEAT / 4, 1, pan=-.35)
+            if s2 == 'reader' and k == 7 and b % 2: drums.add(kick(.6), tt + BEAT / 4)
         elif s2 == 'hook':
             if k in (0, 3, 6): drums.add(kick(.8), tt)
             if k == 4: drums.add(clap(('hc', b, k), .6), tt, .6)
@@ -142,8 +150,9 @@ for b in range(nbars):
             if k == 0: bassb.add(bass(root, BAR * .9, .7), tt)
         elif s2 == 'check':
             drums.add(hat(('ch', b, k), .7), tt, 1, pan=-.4)
-            if k == 0 and not (43.0 < tt < 47.2): drums.add(kick(.8), tt)
-            if k in (0, 4) and not (43.0 < tt < 47.2): bassb.add(bass(root, BEAT * 1.6, .6), tt)
+            if not (43.0 + SH < tt < 47.2 + SH): drums.add(shaker(('csh', b, k), .7), tt + BEAT / 4, 1, pan=.35)
+            if k in (0, 3, 4) and not (43.0 + SH < tt < 47.2 + SH): drums.add(kick(.8 if k != 3 else .55), tt)
+            if k in (0, 4) and not (43.0 + SH < tt < 47.2 + SH): bassb.add(bass(root, BEAT * 1.6, .6), tt)
         elif s2 == 'fail':
             if k == 0: drums.add(kick(.7), tt); bassb.add(bass(root, BAR * .9, .6), tt)
     # motif plucks
@@ -153,11 +162,10 @@ for b in range(nbars):
             mus.add(pluck(m - (12 if sec == 'hook' else 0) + (0 if b % 4 == 0 else -2 if j == 3 else 0), .9, .6, key=(b, j), bright=.6), tt, .9, pan=(j - 2) * .25)
 # ending: rising figure and resolved chord on the logo hit at 86.0
 for j, m in enumerate([62, 65, 69, 72, 74, 77]):
-    mus.add(pluck(m, 1.2, .7, key=('end', j)), 84.5 + j * .25, .9, pan=(j - 2.5) * .2)
+    mus.add(pluck(m, 1.2, .7, key=('end', j)), 84.5 + SH + j * .25, .9, pan=(j - 2.5) * .2)
 fin = [41, 53, 60, 65, 69, 72, 79]  # F add9 spread
-l, r = pad(fin, 12, 2600, 1.3); padb.addst(l, r, 86.0)
-for j, m in enumerate([65, 72, 77, 81]): mus.add(bell(m, 4, .7), 86.0 + j * .04, .8, pan=(j - 1.5) * .3)
-bassb.add(bass(29, 4, 1.), 86.0); drums.add(kick(1.2), 86.0)
+l, r = pad(fin, 12, 2600, 1.3); padb.addst(l, r, 86.0 + SH)
+bassb.add(bass(29, 4, 1.), 86.0 + SH); drums.add(kick(1.2), 86.0 + SH)
 
 # sidechain pads + bass to kicks (rough: envelope from drum low band)
 low = lp(drums.L + drums.R, 150); envk = np.abs(low); envk = lp(envk, 12); envk = envk / (envk.max() + 1e-9)
@@ -172,9 +180,9 @@ music_L += sendL * .35; music_R += sendR * .35
 gain = np.ones(N); tt = np.arange(N) / SR
 def dip(a, b, g, fade=.08):
     m = (tt > a) & (tt < b); gain[m] = np.minimum(gain[m], g)
-dip(43.3, 44.4, .25)     # shatter: music drops away
-dip(21.9, 22.0, .2)      # breath before the drop
-dip(9.95, 10.2, .35)     # dive breath
+dip(43.3 + SH, 44.4 + SH, .25)     # shatter: music drops away
+dip(21.9 + SH, 22.0 + SH, .2)      # breath before the drop
+dip(9.95 + SH, 10.2 + SH, .35)     # dive breath
 gain = lp(gain, 20)
 music_L *= gain; music_R *= gain
 
@@ -211,6 +219,18 @@ def riser(key, d=1.):
         a, b = int(i * len(n) / segs), int((i + 1) * len(n) / segs); f = 400 * (12 ** (i / segs))
         out[a:b] = bp(n, f * .8, f * 1.25)[a:b]
     return out * (t / d) ** 2.2 * .7
+def pen(key, v=1.):  # nib touching paper: a dry, short tick with a little wooden body
+    d = .05; t = T(d); n = noise(key, d)
+    return (bp(n, 2200, 7000) * np.exp(-t * 260) * .8 + np.sin(2 * np.pi * 950 * var(key, .1) * t) * np.exp(-t * 140) * .35) * v * .7
+def ink(ms=(41, 48, 53, 57), d=1.8, v=1., key='ink'):  # ink bloom: warm low chord that swells in and soaks away, no bell partials
+    t = T(d); x = np.zeros_like(t)
+    for j, m in enumerate(ms): x += np.sin(2 * np.pi * mtof(m) * t + .4 * np.sin(2 * np.pi * mtof(m) * .5 * t)) / (1 + j * .5)
+    a = np.minimum(1, t / .07) * np.exp(-t * 2.2 / d * 1.8)
+    bleed = lp(noise(key, d), 500) * np.minimum(1, t / .15) * np.exp(-t * 3) * .5
+    return lp(x * a + bleed, 1400) * v * .45
+def page(key, d=.5):  # a sheet lifting: airy paper flutter
+    t = T(d); n = noise(key, d); fl = 1 + .7 * np.sin(2 * np.pi * (14 + 10 * t / d) * t + rng(key).random() * 6)
+    return bp(n, 700, 6000) * fl * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 1.5 * .35
 def chime(m=81, v=1.):
     return S(bell(m, 1.4, v), bell(m + 7, 1.2, v * .6), bell(m + 12, 1.0, v * .3))
 def glitch(key, d=.35):
@@ -223,7 +243,7 @@ for i, e in enumerate(ev['events']):
     elif k == 'smear': fx.add(whoosh(key, .6, 2000, 300), t, .5, pan)
     elif k == 'paper_slam': fx.add(S(paper(key, .35), .7 * thump(key, .7)), t, .8, pan)
     elif k == 'print_run': fx.add(np.concatenate([tick((key, j), 1800 + 300 * j * v, .8) for j in range(1)]), t, .0, pan); [fx.add(tick((key, j), 1500 + 90 * j), t + j * .05, .5, pan + j * .04) for j in range(18)]
-    elif k in ('word', 'word_low'): fx.add(pop(key, 700 * v if k == 'word' else 420 * v, 160, .14, .9), t, .55, pan)
+    elif k in ('word', 'word_low'): fx.add(S(pen(key, 1. if k == 'word' else .8), .35 * pop(key, 380 * v if k == 'word' else 260 * v, 140, .12, .9)), t, .55, pan)
     elif k == 'stamp': fx.add(S(thump(key, .8, 90), paper(key, .12)), t, .6, pan)
     elif k in ('stamp_big', 'stamp_fail'): fx.add(S(thump(key, 1.1, 55), paper(key, .2, 1.2), (glitch(key, .25) if k == 'stamp_fail' else np.zeros(10))), t, .85, pan)
     elif k == 'thaw_swell': fx.add(swell(.4, 1600), t - .1, .9, pan); fx.add(whoosh(key, .7, 400, 2500), t, .35, pan)
@@ -232,16 +252,16 @@ for i, e in enumerate(ev['events']):
         n = e.get('n', 8); d = e.get('dur', .5)
         for j in range(n):
             f = mtof([74, 77, 81, 84, 86][j % 5] + 12 * (j // 5 % 2)) if k == 'refreeze_ticks' else 900 + 60 * j
-            fx.add(tick((key, j), f, .9) if k == 'refreeze_ticks' else pop((key, j), f, 300, .08, .6), t + j * d / n, .5, pan - .5 + j / n)
-    elif k == 'chime_ok': fx.add(chime(81, .9), t, .7, pan)
+            fx.add(S(pen((key, j), .5), pop((key, j, 1), f * .5, f * .35, .08, .5)) if k == 'refreeze_ticks' else pop((key, j), f, 300, .08, .6), t + j * d / n, .5, pan - .5 + j / n)
+    elif k == 'chime_ok': fx.add(pen(key, 1.1), t, .8, pan); fx.add(ink((50, 57, 62, 65), 1.6, 1., key), t + .03, .8, pan)
     elif k == 'slide_grow': fx.add(whoosh(key, .5, 300, 1500), t, .4, pan)
     elif k == 'grab': fx.add(click(key, 1.), t, .8, pan)
     elif k == 'drag':
         d = e.get('dur', 1.); tt_ = T(d); n = bp(noise(key, d), 300, 1200) * (.4 + .3 * np.sin(2 * np.pi * 7 * tt_)); fx.add(n * np.sin(np.pi * tt_ / d), t, .35, pan)
     elif k == 'release': fx.add(click(key, .7), t, .6, pan)
     elif k == 'dive': fx.add(riser(key, e.get('dur', 1)), t, .55, 0); fx.add(thump(key, 1.1, 45), t + e.get('dur', 1), .8, 0)
-    elif k in ('whoosh_in', 'whoosh'): fx.add(whoosh(key, e.get('dur', .4)), t, .5, pan)
-    elif k == 'tick_soft': fx.add(tick(key, 1200 * v, .6), t, .5, pan)
+    elif k in ('whoosh_in', 'whoosh'): fx.add(S(.5 * whoosh(key, e.get('dur', .4)), page(key, e.get('dur', .4) + .1)), t, .5, pan)
+    elif k == 'tick_soft': fx.add(pen(key, .7), t, .5, pan)
     elif k == 'plate': fx.add(S(pop(key, 500, 120, .2, 1.), paper(key, .1)), t, .7, pan)
     elif k == 'paper_slide': fx.add(paper(key, .45, .9), t, .7, pan)
     elif k == 'scribble':
@@ -267,7 +287,7 @@ for i, e in enumerate(ev['events']):
         for j in range(18):
             u = j / 18; fx.add(tick((key, j), 1400 + 600 * u, .7), t + d * (1 - (1 - u) ** 2), .5, pan)
     elif k == 'logo_hit':
-        fx.add(thump(key, 1.4, 42), t, 1.0, 0); fx.add(chime(77, 1.), t, .8, 0); fx.add(whoosh(key, .4, 4000, 800), t - .05, .4, 0)
+        fx.add(thump(key, 1.4, 42), t, 1.0, 0); fx.add(pen(key, 1.3), t, .9, 0); fx.add(ink((41, 48, 53, 57, 60), 3.5, 1.3, key), t + .04, .9, 0); fx.add(whoosh(key, .4, 4000, 800), t - .05, .4, 0)
 
 # fx reverb tail
 irl2, irr2 = ir(1.2, 2, 6000)
