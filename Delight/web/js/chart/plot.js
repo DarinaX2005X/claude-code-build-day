@@ -203,6 +203,24 @@ export function createPlot(container, { axes = {}, series = [], compact = false 
     if (!compact && axes.x?.label) ax += `<text class="plot__axis-label" x="${((pl + pr) / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${esc(axes.x.label)}${X.log ? " (log)" : ""}</text>`;
     if (!compact && axes.y?.label) ax += `<text class="plot__axis-label" transform="translate(13 ${((pt + pb) / 2).toFixed(1)}) rotate(-90)" text-anchor="middle">${esc(axes.y.label)}${Y.log ? " (log)" : ""}</text>`;
     gAxes.innerHTML = ax;
+    fitAxisLabels();
+  }
+
+  // A long axis label (a model sometimes writes a sentence) must stay inside the chart:
+  // drop a trailing parenthetical first, then cut with an ellipsis; the full text stays in a tooltip.
+  function fitAxisLabels() {
+    for (const el of gAxes.querySelectorAll(".plot__axis-label")) {
+      const isY = el.hasAttribute("transform");
+      const room = (isY ? H : W) - 12;
+      const full = el.textContent;
+      try {
+        if (el.getComputedTextLength() <= room) continue;
+        let s = full.replace(/\s*\([^()]*\)\s*$/, "");
+        el.textContent = s;
+        while (s.length > 4 && el.getComputedTextLength() > room) { s = s.slice(0, -2).trimEnd(); el.textContent = s + "…"; }
+      } catch { continue; } // not rendered yet: nothing to measure
+      const t = document.createElementNS("http://www.w3.org/2000/svg", "title"); t.textContent = full; el.appendChild(t);
+    }
   }
 
   function drawDigitized() {

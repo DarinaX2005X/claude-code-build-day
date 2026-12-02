@@ -35,6 +35,8 @@ body::before {
   background-image: var(--grain);
 }
 body > * { position: relative; z-index: 1; }
+/* the header's menus (theme) open over the page below, which is a later sibling at the same level */
+body > .topbar { z-index: 30; }
 
 ::selection { background: var(--selection); color: var(--ink); }
 
@@ -507,8 +509,8 @@ a.card:focus-visible { outline-offset: 6px; }
 }
 .slider__input:hover::-webkit-slider-thumb { box-shadow: 0 0 0 6px var(--live-wash), 0 4px 10px -2px rgb(0 0 0 / .2); }
 .slider__input:active::-webkit-slider-thumb { transform: scale(1.08); }
-.slider__input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--focus); }
-.slider__input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--focus); }
+.slider__input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--sheet), 0 0 0 5px var(--focus); }
+.slider__input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--sheet), 0 0 0 5px var(--focus); }
 /* thumb centre travels from thumb/2 to 100% - thumb/2 */
 .slider__paper, .slider__bubble {
   position: absolute;
@@ -535,7 +537,7 @@ a.card:focus-visible { outline-offset: 6px; }
   padding: 1px 7px;
   border-radius: var(--r-1);
   background: var(--ink);
-  color: var(--paper);
+  color: var(--sheet); /* not --paper: inside .slider, --paper is the paper's numeric value */
   font-size: var(--t-micro);
   font-weight: var(--w-strong);
   line-height: 16px;
